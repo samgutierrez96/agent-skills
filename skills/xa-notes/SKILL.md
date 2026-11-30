@@ -1236,22 +1236,24 @@ agent who is **not yet** attached.
 
 ## Close of escrow (coe)
 
-**Check the offer cohort before using the baseline windows.** The November 7,
-2026 announcement sets a January 2027 default for new/refreshed Final Offers
-under that year-end program; offers already active at the change and existing
-contracts are treated separately and honored. Do not promise an earlier date
-from a generic minimum or apply January-only treatment to every seller.
-For an earlier-2026 exception review, the announcement directs an accepted-offer
-seller to their HSA without guaranteeing approval, a date or an adjusted amount.
-For new underwriting whose only option is January, the owner clarified that an
-extended-closing fee should not be added merely for that forced January date;
-do not generalize this into a waiver of every fee. Use current verified offer/
-contract options, not a planned feature's forecast launch date. With an unknown
-cohort, do not invent a 21-day or January-only case fact. Notes retain only what
-was actually discussed; ordinary drafting performs no new research or action.
-Sources: https://opendoor.slack.com/archives/C02K6JVSNUF/p1794102345269489
-and owner clarification
-https://opendoor.slack.com/archives/C0A3J59CS67/p1794267281669999.
+**Check the November 19 rollout cohort and current offer options first.** The
+later program splits Final Offers at November 19, 2026, 5 p.m. Pacific; engineering
+confirmed it back live November 20 at 1 p.m. Pacific. Post-cutoff Final Offers
+regain normal closing-date options plus extension, with an additional fee for
+the earlier portion; some can close in December. The rollout describes pre-
+cutoff offers as January 1 to February 1. Verify the actual Final Offer cohort,
+current calendar and charges rather than inferring dates from a lead/refresh
+label or assuming an earlier-active offer is grandfathered. Existing contracts
+remain separate and keep their actual contract/change-authorization gates.
+Sam's standard 21–60 / homebuilder 21–120 day baselines below remain; neither a
+baseline nor the original January announcement guarantees a case's availability.
+HSA review of offer/date options is not an approved date/amount or contract change.
+The November 9 forced-January fee safeguard is a limited legacy condition, not a
+waiver of the later optional-earlier-date fee or every charge. Do not invent an
+8-week anchor, fee percentage, adjusted amount or fee removal. Notes retain only
+what was actually discussed; ordinary drafting adds no research or action.
+Sources: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179
+and https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
 
 **Baseline windows outside a verified temporary restriction depend on seller
 type and are not interchangeable.**
@@ -2169,8 +2171,9 @@ Follow Up Link: N/A
 The standard window remains 21 to 60 days for a non-homebuilder seller;
 Lennar/homebuilder partners retain the separate 21 to 120 day baseline in Part 6.
 Use the current offer's available closing options and Part 6's dated cohort
-guard. The holiday/year-end January 2027 date floor is an additional restriction
-for affected offers, not a permanent replacement of the standard range.
+guard. The later year-end rollout is cohort-specific: post-cutoff normal dates
+may be available with an additional earlier-date fee. January-only wording is
+not the default for all new offers or a replacement of the standard range.
 
 Choose only the example that matches what the XA actually told the caller.
 Use the holiday example only when the XA stated the affected offer's January
@@ -2498,7 +2501,7 @@ uploaded for the digital checkout."
     described.
 14. Buyer's agent commission on the resale side is negotiated in the offer.
 15. **Close of escrow guidance matches the verified offer cohort/options and
-    seller type.** Apply the dated January-default guard before baseline ranges;
+    seller type.** Apply the November 19 cohort split before baseline ranges;
     never invent a 21-day availability promise, January-only case fact or 14 days.
 16. Every acronym spelled out, product names capitalized, HODW never about a
     dashboard.

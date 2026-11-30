@@ -1,5 +1,23 @@
 # Skill manifest
 
+## Implemented year-end offer-cohort date split — November 29, 2026
+
+The Sunday deep-source review found later owner replies and the linked
+implemented rollout, including its explicit back-live confirmation. Replaced
+the old rest-of-year January default with the November 19 offer-cohort split:
+post-cutoff Final Offers regain normal dates plus extension with an earlier-date
+fee; the legacy cohort retains its dated window. Current calendar/charges and
+actual contracts remain decisive. Sam's baseline ranges and historical spoken
+examples are preserved; no universal fee waiver, dynamic calculation anchor,
+customer date promise or contract-change authority is invented.
+
+Notes, its human reference, Zendesk Closing/policy route, compact/detailed
+Escalations and applicable older globals are reconciled with five required
+local distribution pairs and three local-only owner/reference hashes. Shared
+source evidence and immutable policy-history decisions remain local. No customer
+action, record/chat, fee, appointment or service was changed. GitHub publication
+remains with the existing evening synchronization.
+
 ## Scoped merge warnings and operator-completed handoffs — November 25, 2026
 
 The account-merge probe now separates the exact pre-existing MLS-agent lookup
