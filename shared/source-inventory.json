@@ -1,5 +1,5 @@
 {
-  "audited_on": "2026-11-25",
+  "audited_on": "2026-11-29",
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
@@ -128,7 +128,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/context/decisions-and-conventions.md",
       "destination": "adapters/codex/xa-notes/context/decisions-and-conventions.md",
-      "sha256": "afaa7534ec6d360c130956fc3ad450cbc5242557bd3c92fc95d6b95562f17b73"
+      "sha256": "7ddc2038378a7a823dad117f14828650251deecff4023b2d31bcbe65cd47a39f"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/AGENTS.md",
@@ -271,7 +271,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "5e43f92c7512e483a0d6edd94ae7492e62d4e57e00ec61e5bb78cd42df1feecb"
+      "sha256": "8f8501c90b4178ce1f9d366ebcf1be73f82250d7239e6ecd76a6d282cc5c4508"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/hqi-report-and-note.md",
@@ -303,7 +303,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "a005b88f20d3de84c0f6949e05064df2e0e23fa5019a56161e5a1889c11f6222"
+      "sha256": "92e3e91bce814baba0b9daf31f3e56c96653d170030727611a0869f7c71d696d"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -335,7 +335,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "6ed5a01b73a997ef20fbf9cd27d8f7bbc942e5807ae0490a2026bdeb2ce41629"
+      "sha256": "f74e03d5316b3ef7a45a43f7a156aa9712bf0dfbe56879d22920673f0754c31e"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
@@ -410,7 +410,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/policy-product.md",
       "destination": "skills/zendesk-record-retrieval/recipes/policy-product.md",
-      "sha256": "c1cfbbd878dd7285700f0f903adf79bad6d98d860e89f2bfdfc066afccf1fd93"
+      "sha256": "7489c96370c0d9abd31e10ae56f28d8cda22daee60f8d43ba3976d27d802fae2"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/preliminary-next-steps.md",
@@ -659,7 +659,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/references/year-end-closing-dates-2026-11.md",
       "owner": "company-knowledge-update",
-      "sha256": "adbbff5c4ffc7305ef7058b600ea1eb1932b1dd115aba997ae2be94088f679cb"
+      "sha256": "34e19d2328aab0c3a961ef98d5a28475c55878661a4edb054a34d954610ed2ff"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/pricing-valuation-scope-2026-10.md",
@@ -684,7 +684,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/SKILL.md",
       "owner": "company-knowledge-update",
-      "sha256": "bc6591e6b5bc9a5b8fa628453ad9fab6bff578e84c0f8444b873cde3f412544e"
+      "sha256": "b9a09cd173cfe769b616f76953f4d9a331600456694cd633d27fe8ca86001dd4"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/agent-representation-tracking-2026-10.md",
@@ -724,7 +724,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/skills/xa-quick-slack/SKILL.md",
       "owner": "xa-quick-slack",
-      "sha256": "7735dff90d8d78b689c54b858225113667929e2551213c20d22594a15eaf7216"
+      "sha256": "dd9e111cf8190fb86ce5879205606ded161c70b31687a0b3d691d4b40e83ef63"
     },
     {
       "source": ".codex/AGENTS.md",

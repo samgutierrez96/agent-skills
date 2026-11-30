@@ -1184,13 +1184,16 @@ Rules:
   partner even when its state is `CONTINGENCIES_RELEASED`.
 - Close date, late checkout, digital checkout, checkout photos, settlement
   statement, closing documents, or missing/incorrect contract documents:
-  For the dated November 7 year-end program, an affected new/refreshed Final
-  Offer defaults to January 2027. A request to review an earlier-2026 exception
-  is an HSA offer-options review, not approval or execution of a contract date
-  change. Already-active offers/existing contracts stay separate; actual date-
-  change execution retains the closing-side/verified named-target routing below.
-  Do not promise a date, amount, automatic fee removal or universal adjustment.
-  Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1794102345269489.
+  Apply the later November 19, 5 p.m. Pacific cohort split, confirmed back live
+  November 20 at 1 p.m. Pacific. Post-cutoff Final Offers regain normal dates
+  plus extension with an earlier-date fee; December may be available. Pre-cutoff
+  offers are described as January 1 to February 1. Verify the live calendar and
+  charges, not a universal January default or active-offer grandfathering.
+  Existing contracts remain separate. A restricted-cohort exception inquiry is
+  an HSA offer-options review, not approval/execution of a contract-date change;
+  actual changes retain the closing-side/verified named-target routing below.
+  Do not promise a date/amount, compute an unstated fee anchor or waive charges.
+  Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179.
   Preserve the XA's explicit current and requested dates as the caller's
   request, not a completed/approved schedule change. Do not correct their
   explanation or ask them to reconfirm those dates merely because a relative

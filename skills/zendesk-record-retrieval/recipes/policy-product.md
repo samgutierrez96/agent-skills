@@ -18,12 +18,15 @@ read the matching full-playbook section before drafting; this card is the first 
   directly. Inspect current source content and stop on sufficient evidence;
   historical customer sends alone are not policy authority. Do not classify
   this seller inquiry as a rental scam.
-- **Seller closing-date availability:** read the full playbook's Closing bullet
-  before quoting a minimum/window. Distinguish affected new/refreshed year-end
-  offers (January 2027 default) from already-active offers/existing contracts;
-  verify current options. Earlier-2026 exception review is not an approved date
-  or a universal quoted fee/price adjustment. Retain the scoped forced-January
-  extended-fee safeguard, not a blanket waiver.
+- **Seller closing-date availability:** read the full Closing bullet and verify
+  the actual offer's cohort/calendar/fees. The later November 19, 5 p.m. Pacific
+  split restores normal dates plus extension to post-cutoff Final Offers, with
+  an earlier-date fee; December may be possible. Pre-cutoff offers are described
+  as January 1 to February 1. Existing contracts remain separate. Preserve the
+  standard seller-type baselines, not a universal January floor, grandfathering
+  or fee waiver. HSA option review is not an executed contract change. Sources:
+  https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179 and
+  https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
 - **Home Loans / mortgage licensing or lender referral:** read the full
   playbook's named-listing seller-finance recipe under “Per-type recipes” and
   check [ODHL Disclosures and Licenses](https://www.opendoor.com/homeloans/licenses).

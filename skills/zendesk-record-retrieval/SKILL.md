@@ -3401,19 +3401,21 @@ market-dependent, so confirm the market before offering it as an option.
 - For a post-contract repair or condition-change report, request photos of the
   damage when needed for review. Do not ask the customer for repair quotes unless
   the record or reviewing team specifically requires them.
-- Closing: verify the offer cohort and its current available dates before using
-  a baseline closing window. The November 7, 2026 year-end update defaults affected
-  new/refreshed Final Offers to January 2027; already-active offers and existing
-  contracts are separate and honored. Do not promise a 21-day close from generic
-  timing alone, or treat every seller as January-only. Accepted-offer sellers
-  needing an earlier-2026 exception review go to their HSA without a guaranteed
-  date/amount. New underwriting with only a January option should not incur an
-  extended-closing fee just because that date is forced; this is not a blanket
-  fee waiver. Verify scope and route an unexpected charge for review rather than
-  claiming it was removed. Sources:
-  https://opendoor.slack.com/archives/C02K6JVSNUF/p1794102345269489
-  and https://opendoor.slack.com/archives/C0A3J59CS67/p1794267281669999.
-  A forecast dynamic-pricing rollout is not proof of present availability.
+- Closing: verify the current Final Offer cohort, calendar and fees. The later
+  rollout splits at November 19, 2026, 5 p.m. Pacific and was confirmed back live
+  November 20 at 1 p.m. Pacific: post-cutoff Final Offers regain normal dates plus
+  extension, with a fee for the earlier portion; some can close in December.
+  Pre-cutoff offers are described as January 1 to February 1. Do not infer the
+  cohort from lead age/a refresh label or promise grandfathered active-offer dates.
+  Existing contracts remain separate. Retain Sam's standard 21–60 / homebuilder
+  21–120 day baselines, not a date guarantee. An HSA offer-options review is not
+  approval or execution of a contract change. The November 9 forced-January fee
+  safeguard is legacy-scoped, not a waiver of the later early-date fee. Do not
+  invent a fee, quote a universal percentage, compute an unstated 8-week anchor,
+  or claim a charge was removed. Verify actual options/charges and route questions
+  to the appropriate advisor/closing owner. Sources:
+  https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179 and
+  https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
   Lockbox arrives 7 days before close, digital checkout
   the day before. **Funds are released on the selected close-of-escrow date.** When
   an agent or seller asks to close and get paid (especially naming 21 days), say
