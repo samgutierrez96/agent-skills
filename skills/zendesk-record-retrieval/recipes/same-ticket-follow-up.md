@@ -7,6 +7,13 @@ read the matching full-playbook section before drafting; this card is the first 
 
 - **Same-ticket follow-up:** reuse facts and schemas already in the chat. Do not
   restart customer/property lookups unless the new reply needs a missing fact.
+  Preserve the selected case's known name/address and verified OpsHub links in
+  wording-only revisions, with their original evidence/check time. Follow
+  AGENTS.md's record-context gate when a known address still lacks the required
+  requester/property links: a draft edit is not a no-read instruction. Retrieve
+  only the missing identity/link evidence, unless new lookups are explicitly
+  prohibited. Never replace a known address with a missing-link placeholder or
+  import another customer's link. A changed case needs its own verification.
   For seller assessment scheduling, apply
   [readiness intake before slot selection](../SKILL.md#assessment-reschedules-and-confirmations):
   keep supplied availability and ask only the remaining presence/access questions.

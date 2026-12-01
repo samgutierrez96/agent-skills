@@ -3,7 +3,7 @@
     "source": "Synthetic offline acceptance fixture, November 18, 2026; not an observed model result",
     "id": "assigned-hsa-name-on-post",
     "kind": "post",
-    "input": "202-555-0112, 123 Example Lane. Seller called to schedule with their HSA. Scheduled the appointment. Post it.",
+    "input": "202-555-0112, 123 Example Lane. Seller called to schedule with their HSA. Scheduled the appointment. Post it. Confirmed appointment: December 2, 2026 at 10:30 a.m. ET.",
     "verified_context": {
       "property": "123 Example Lane",
       "role": "Home Sale Advisor",
@@ -26,7 +26,7 @@
         }
       }
     },
-    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called to schedule an appointment with their home sale advisor.\n\nCustomer Concerns: Seller needed an appointment with their advisor.\n\nSolution Offered: Scheduled an appointment for the seller to speak with their home sale advisor, Alex Example.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called to schedule an appointment with their home sale advisor.\n\nCustomer Concerns: Seller needed an appointment with their advisor.\n\nSolution Offered: Scheduled an appointment for the seller to speak with their home sale advisor, Alex Example. Appointment scheduled for December 2, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
     "required_phrases": [
       "home sale advisor, Alex Example"
     ],
@@ -145,8 +145,8 @@
   {
     "id": "iwt-reschedule",
     "kind": "note",
-    "input": "iwt reschedule",
-    "expected": "```\nProperty Address: N/A\n\nReason for Call: The in-home walkthrough needed to be rescheduled.\n\nCustomer Concerns: Seller needed a new time for the walkthrough.\n\nSolution Offered: Rescheduled the in-home walkthrough appointment with Showami.\n\nFollow Up Link: N/A\n```",
+    "input": "iwt reschedule Confirmed appointment: December 2, 2026 at 10:30 a.m. ET.",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: The in-home walkthrough needed to be rescheduled.\n\nCustomer Concerns: Seller needed a new time for the walkthrough.\n\nSolution Offered: Rescheduled the in-home walkthrough appointment with Showami. Appointment scheduled for December 2, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: N/A\n```",
     "forbidden_phrases": [
       "business days"
     ]
@@ -218,15 +218,15 @@
     "id": "agent-access-verified-lockbox",
     "kind": "note",
     "source": "recent XA chat sample, anonymized",
-    "input": "Agent called for access to the property, verified info, gave the lockbox code, and scheduled the appointment.",
-    "expected": "```\nProperty Address: N/A\n\nReason for Call: Agent called for access to the property.\n\nCustomer Concerns: Agent needed to get into the home for a showing.\n\nSolution Offered: Verified identity and license, scheduled the appointment, and provided the lockbox code.\n\nFollow Up Link: N/A\n```"
+    "input": "Agent called for access to the property, verified info, gave the lockbox code, and scheduled the appointment. Confirmed appointment: December 2, 2026 at 10:30 a.m. ET.",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: Agent called for access to the property.\n\nCustomer Concerns: Agent needed to get into the home for a showing.\n\nSolution Offered: Verified identity and license, scheduled the appointment, and provided the lockbox code. Appointment scheduled for December 2, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: N/A\n```"
   },
   {
     "id": "agent-viewing-verified-details-timing",
     "kind": "note",
     "source": "recent XA edge-case run",
-    "input": "Agent called to view listing, verified info",
-    "expected": "```\nProperty Address: N/A\n\nReason for Call: Agent called for access to the property.\n\nCustomer Concerns: Agent needed to get into the home for a showing.\n\nSolution Offered: Verified identity and license, scheduled the appointment, and let the agent know the access details go out 1 hour to 30 minutes before the appointment.\n\nFollow Up Link: N/A\n```"
+    "input": "Agent called to view listing, verified info Confirmed appointment: December 2, 2026 at 10:30 a.m. ET.",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: Agent called for access to the property.\n\nCustomer Concerns: Agent needed to get into the home for a showing.\n\nSolution Offered: Verified identity and license, scheduled the appointment, and let the agent know the access details go out 1 hour to 30 minutes before the appointment. Appointment scheduled for December 2, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: N/A\n```"
   },
   {
     "id": "already-written-vacant-assessment",

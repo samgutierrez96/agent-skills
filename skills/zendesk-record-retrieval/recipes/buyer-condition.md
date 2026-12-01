@@ -29,3 +29,9 @@ matching per-type passage; do not search repeatedly through the entire playbook.
 A separate touring/access, assessment, stage or identity question keeps its required
 gates. A public-information-only answer does not need trust or access research to
 fill an appendix. Use two non-empty copy boxes; no internal discrepancies outward.
+
+Observed on-site condition problems still need the applicable report intake,
+not only a listing-facts response. Ordinary drafting identifies that next step;
+an explicit operator request to file/post uses
+[same-ticket report and note](incident-report.md), then returns both Zendesk
+draft boxes with the verified outcome. Do not invent report submission.

@@ -17,7 +17,21 @@
     if (headings.length > 1) throw Error('Ambiguous merge panel');
     if (!headings.length) return null;
     for (let e = headings[0].parentElement; e && e !== document.body; e = e.parentElement) {
-      if (e.querySelector('input') && uuid(e.innerText)) return e;
+      // The heading may precede its form as a sibling. Never let an ascent
+      // include an earlier profile just because the shared parent has inputs.
+      const range = document.createRange();
+      range.setStartBefore(headings[0]);
+      range.setEnd(e, e.childNodes.length);
+      const inside = node => range.intersectsNode(node) && !node.contains(headings[0]);
+      const inputs = [...e.querySelectorAll('input')].filter(inside);
+      const text = range.toString();
+      const ids = new Set([...text.matchAll(/UUID:\s*([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})/ig)]
+        .map(match => match[1].toLowerCase()));
+      if (inputs.length && uuid(text)) {
+        if (ids.size !== 1) throw Error('Ambiguous merge panel identities');
+        return {innerText: text, contains: inside,
+          querySelectorAll: selector => [...e.querySelectorAll(selector)].filter(inside)};
+      }
     }
     throw Error('Incomplete merge panel');
   };

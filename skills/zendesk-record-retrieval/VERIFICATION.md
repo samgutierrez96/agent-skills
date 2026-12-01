@@ -15,6 +15,46 @@ state only if observable. Do not introduce automatic warm-up requests.
 
 ## Representative checks
 
+### Known-address links and wording revisions — November 30, 2026
+
+Synthetic expected-behavior scenarios, not generated-model or live acceptance:
+
+- A record-specific draft already has an exact address but lacks OpsHub URLs:
+  resolve the address and match the ticket requester; return the property and
+  requester customer links, not an unsupported “link unverified” stopping point.
+- Several people share that address: choose only the requester supported by
+  matching contact/participant evidence; a property contact or advisor alone is
+  not enough. Keep an actual ambiguity visible rather than guessing a customer.
+- A wording-only edit has verified same-case links: retain them and the original
+  check time without repeating the lookup, dropping the address or claiming a
+  fresh stage verification. A genuinely changed case does not inherit them.
+- A wording edit still lacks required links: make only the missing narrow read.
+  Draft-only does not forbid read-only verification. Explicit no-new-lookups or
+  unavailable access keeps the known name/address visible and the link blocker.
+- A link is unverified, malformed or missing: the known text remains visible,
+  without a fabricated or unsafe hyperlink. No read/write on opening saved work.
+
+### Report intake and visible record context — November 30, 2026
+
+Synthetic acceptance scenarios, not generated-model or live-action results:
+
+- A seller shares a third-party appraisal; the same qualified acquisition has
+  a completed assessment, completed finalization and completed final-offer-ready
+  email workflow step. Reply acknowledges the report and says the final offer
+  is ready in the dashboard, not merely thanks or another assessment/wait window.
+- Same inbound, but current status Finalizing or only assessment complete:
+  no claim that a final offer is ready. A bare Accepted label, email subject or
+  open call task alone cannot pass the issuance gate.
+- Buyer on an Opendoor resale submits an appraisal: keep buyer/resale context;
+  no former seller acquisition status or private pricing in the reply.
+- Older Assessment stamp conflicts with current confirmed issuance: use current
+  same-transaction evidence, without treating issuance as a signed contract.
+- Several leads/properties or missing stage access: preserve the exact ambiguity
+  or evidence blocker; never borrow a more convenient record or guess a URL.
+- Person/full-address links and stage/check/evidence labels remain outside both
+  reply boxes in the appendix. No appendix-only research, external write, send,
+  post, assignment, service restart or automatic replay is authorized.
+
 ### Presented-final-offer advisor routing — November 25, 2026
 
 Synthetic acceptance scenarios only, not a semantic-model evaluation or

@@ -1145,6 +1145,22 @@ Rules:
 - For an access call about a scheduled appointment, keep the XA-supplied
   appointment context in Reason for Call. This note context is not an
   instruction to repeat it in Slack.
+- Any appointment newly scheduled or rescheduled on this call, not only an
+  IWT, includes its type, confirmed calendar date, time/full window and known
+  time zone in Solution Offered. Preserve exact verification wording and append
+  a short slot sentence if needed. Recognize `scheduled iwt`, `scheduled appt`
+  and misspellings such as `schedueld appt`; generic `appt` is not automatically
+  an IWT. Reuse the operator's same-call facts or retained verified booking
+  evidence. Resolve relative dates only with an unambiguous original call-date
+  anchor, including during later recovery; never guess a zone or use another
+  caller's/old/canceled appointment. If date or time/window is missing or
+  conflicting, ask only for that missing detail before finalizing/sending/posting,
+  retaining the original caller, pending authorization, draft and completed
+  receipts. Do not add browser/history lookups just to fill the note, repeat a
+  booking or resend completed Slack work. Existing appointments preserve known
+  details without being claimed as new bookings or forcing new slot intake.
+  Requested slots, link handoffs and unconfirmed bookings keep their actual
+  status; a slot answer is not booking or additional send/post authorization.
 
 ## Note patterns and routing
 

@@ -65,6 +65,12 @@ or contract do not trigger HSA escalation.
 
 ## Customer acknowledgment after an escalation
 
+For an explicit same-ticket property-report or related CONTACT-note action,
+use [same-ticket report and note](recipes/incident-report.md). This is the
+narrow exception to ordinary draft-only behavior, with original-case binding
+and separate report/note receipts; already-filed + post never refiles. Return
+the customer reply and Zendesk internal-note drafts after report verification.
+
 An unanswered customer question still needs a brief public acknowledgment when
 Support must investigate, retrieve a document or wait for another team. After a
 confirmed escalation, draft the customer reply and separate internal note using
@@ -342,6 +348,23 @@ the draft, remove redundant mentions of the current ticket number; the note is
 already being added inside that ticket. Preserve full URLs to different verified
 Zendesk tickets when the note references them. Follow AGENTS.md for cross-channel
 pending actions; closing an older SMS does not resolve a newer email request.
+
+**Scheduling-detail rule:** Whenever the operator reports or an authorized
+workflow verifies a new/rescheduled appointment of any type, both the customer
+reply and internal note include its type, confirmed calendar date, exact time or
+full window, and time zone when known. This includes `scheduled iwt`, `scheduled
+appt`, and misspelled equivalents; generic `appt` does not identify an IWT.
+Reuse same-ticket/caller booking evidence and sufficient required record reads.
+If date/time is missing, ambiguous or conflicting, ask only for that missing
+detail before finalizing the booking confirmation; preserve existing drafts and
+completed outcomes. Resolve relative dates only with the original request's
+unambiguous date anchor, never recovery day or a different customer's visit.
+Do not guess time zones, use stale/canceled slots, or browse merely to enrich
+the note. Existing appointments preserve known slots without being claimed as
+new bookings or requiring unrelated intake. Requested availability, links and
+unconfirmed bookings keep their actual status. Drafting/clarification never
+authorizes booking, rebooking, sending or posting; retain all existing action
+boundaries and do not repeat a completed booking to discover its schedule.
 
 Do not apologize or imply Opendoor caused an issue unless the record supports an
 Opendoor error. When the customer should be able to access an existing offer or
@@ -1438,8 +1461,10 @@ the shape, the record wins, see "Stage gates the playbook".
   documenting the reported issues so home property management (HPM) is aware.
   Do not treat a listing-agent handoff or keep-open note as a substitute for
   that filing step when the inbound is a post-visit property problem report.
-  This drafting workflow does not file the report; it records the required
-  next action in the paste-ready internal note.
+  Ordinary drafting does not file the report; it records the required next
+  action in the paste-ready internal note. If the operator explicitly asks to
+  file it or post its OpsHub note, use the same-ticket report/note procedure
+  above, preserving the report-type and original-case checks.
 - **Buyer email asking for access / a quick look at "this [city or area] home"
   with no street.** Glean the ticket, then open the Zendesk ticket if requester
   email or a street is missing (Glean often dumps the body and hides metadata).
@@ -1789,6 +1814,16 @@ operator has already done that. Do not treat tax records as a substitute for
 the inspection. Verified on Greene ME ticket 4939568.
 
 ## Stage gates the playbook, not the customer's wording
+
+Apply this gate to record-specific report sharing too, not only explicit offer
+questions. For appraisal/inspection intake, read
+[document follow-up](recipes/document-follow-up.md) before acknowledging or
+proposing a handoff: establish seller/acquisition versus buyer/resale, verify
+current assessment and offer progress, and answer from the latest authoritative
+state. Do not let an older Assessment stamp conceal completed finalization and
+confirmed final-offer issuance. Retain matched OpsHub person/address links and
+the stage/check/evidence fields in the operator appendix per AGENTS.md; never
+put internal OpsHub context into the customer reply or invent missing evidence.
 
 **Verification gate:** before drafting or advancing a customer-facing answer,
 verify every load-bearing fact in its authoritative source and confirm that it

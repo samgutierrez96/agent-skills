@@ -34,11 +34,26 @@ skill is present, do not read this summary; the first caller reuses that source.
 - Cover every distinct ask, but do not turn scheduling context into a second
   call type.
 - Do not invent facts, escalations, contacts, URLs, or future actions.
+- New/rescheduled appointments of any type include the confirmed calendar date,
+  time/window and known time zone under the full skill's Part 2 scheduling rule.
+  `scheduled iwt` and `scheduled appt` both qualify; generic `appt` is not an IWT
+  by default. For missing showing/access slots, including `verified info`
+  expansions, reuse same-call evidence or perform the caller/property-matched
+  read in `reference/viewing-schedule.md` before asking, even for scoped drafts.
+  Identity-only reads do not check a schedule; an IWT is not showing evidence.
+  For a missing IWT/assessment slot, reuse same-call evidence or
+  perform Part 2's required bounded OpsHub appointment read before asking, even
+  for a draft with scoped identifiers. An empty visit aggregate still needs its
+  scoped current booking/Showami checks in `reference/assessment-schedule.md`;
+  availability is not a booked slot. Explicit no-new-lookups still wins. Ask
+  only about unresolved details and name the concrete gap. Retain this caller
+  and existing authority without booking/reposting. Preserve existing-appointment
+  wording and known details without claiming a new booking.
 - Property facts from authorized lookups use only the current applicable
   **Qualified flips** record, never **Unqualified flips**. A newer unqualified
   denial cannot override a qualified expired offer; missing qualification is
-  unresolved, not denial/no offer. Ordinary drafts remain tool-free except for
-  the full skill's bounded filed-report link lookup.
+  unresolved, not denial/no offer. Ordinary drafts keep only the full skill's
+  explicit read-only exceptions.
 
 ## Tool boundary
 
@@ -48,8 +63,8 @@ skill is present, do not read this summary; the first caller reuses that source.
   only when requested. This is not triggered by past-tense filed-work wording
   or `Post it` alone. Reuse confirmed reports when only note posting remains.
 
-- Ordinary notes use zero tools, except the full skill's silent listing-type
-  check and bounded read-only completed-work link lookup. When the XA reports
+- Ordinary notes use zero tools, except the full skill's bounded read-only
+  scheduling check, silent listing-type check and completed-work link lookup. When the XA reports
   completed work in their own words, reuse its verified URL or retrieve the
   matching Slack, ticket, report or document link under Part 11 and include it
   once. Anything filed/reported/posted/sent in a named Slack channel uses that

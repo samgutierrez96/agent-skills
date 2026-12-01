@@ -170,6 +170,28 @@ assert.deepEqual(clone(api.plan(nameOnly)).request.variables.input.params,
   {firstName: 'Alex Jordan', lastName: 'Morgan'}, 'omit every unchanged contact, role and preference');
 console.log('PASS: explicit confirmed name/contact delta, primary-email preservation, exact saved-name verification and unconfirmed-name guards.');
 
+// The owning workflow resolves pair identity/keeping-account choices. A confirmed
+// minor spelling variation preserves that account's name, not a new correction.
+const preservedNameInput = input();
+preservedNameInput.customer.firstName = 'Jordan';
+preservedNameInput.customer.lastName = 'Reyes';
+const preservedName = clone(api.plan(preservedNameInput));
+assert.equal(preservedName.state, 'ready');
+assert.deepEqual(Object.keys(preservedName.request.variables.input.params), ['phones']);
+assert.equal(preservedName.expected.firstName, 'Jordan');
+assert.equal(preservedName.expected.lastName, 'Reyes');
+const preservedNameSaved = clone(preservedNameInput.customer);
+preservedNameSaved.otherPhoneNumbers = [];
+assert.equal(api.verify(preservedName, preservedNameSaved, true), true);
+preservedNameSaved.lastName = 'Reyez';
+assert.equal(api.verify(preservedName, preservedNameSaved, true), false,
+  'cleanup must not silently replace the keeping profile spelling');
+assert.equal(api.plan({...preservedNameInput, identityVerified: false}).state, 'blocked',
+  'name preservation never supplies missing caller identity');
+assert.equal(api.plan({...preservedNameInput, nameCorrectionPending: true}).state, 'blocked',
+  'genuine unresolved name corrections still block');
+console.log('PASS: unchanged keeping-profile name, exact persisted spelling and independent identity/name-correction gates.');
+
 for (const [original, suggested] of [
   ['alex.@example.invalid', 'alex@example.invalid'],
   [' alex@example.invalid ', 'alex@example.invalid'],

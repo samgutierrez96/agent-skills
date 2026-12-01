@@ -26,6 +26,17 @@ fields/Admin-link verification, channel-join recovery and exact composer control
 A saved draft is not a sent escalation; a prepared form is not submitted.
 Do not Slack an HSA on an estimated/expired offer without a final offer or contract.
 
+**Explicit same-ticket report/note exception (November 30, 2026):** For an
+operator request to file a property incident/home issue report or post its
+OpsHub note from the selected ticket, read
+[same-ticket report and note](skills/zendesk-record-retrieval/recipes/incident-report.md).
+That procedure permits only the requested report and/or caller CONTACT note,
+retaining the original ticket/requester/property and independent receipts.
+An already-filed report plus `post it` is note-only, not a new caller or refile.
+Draft the customer reply and separate Zendesk internal note immediately after
+report verification; neither is sent/posted automatically. Ordinary drafting,
+source maintenance, recordings and explicit read-only limits grant no writes.
+
 **SMS format rule:** When the ticket channel is SMS/text, keep the customer reply in concise text-message format. Do not use the full email sign-off (`Best, Sam, The Opendoor Team`) unless the message is an email.
 For the first outbound SMS from Sam on a ticket, include the greeting and sender introduction even when the customer has already sent multiple messages. Omit greetings on same-ticket follow-ups after Sam's initial outbound reply.
 The initial SMS greeting should identify the sender: `Hi [First], this is Sam with Opendoor.`
@@ -101,7 +112,8 @@ Use this read-only whitelist for retrieval. A separately authorized ticket merge
 uses the narrow workflow below, not an ordinary update/close call.
 Do not hunt for Claude-era tools (`browser_batch`,
 `get_page_text`, `ToolSearch`, `mcp__claude-in-chrome__*`) or inspect unrelated
-connector catalogs.
+connector catalogs. The explicit same-ticket report/note exception above has
+its own narrowly scoped operation and verification reads.
 
 | Need | Tool |
 |------|------|
@@ -146,7 +158,7 @@ independent reads can run together, and when to stop. Reuse loaded schemas and
 do not re-inspect them in the same chat. Keep the safety boundaries here: do not
 inspect unrelated tools speculatively, and never use OpsHub write tools
 (`send_sms`, complete/cancel task, status note, or record edits) from this
-drafting project.
+drafting project outside the explicit report/CONTACT-note exception above.
 
 Never inspect the whole `user-opshub` catalog.
 
@@ -228,6 +240,44 @@ identity or property scope is unclear, ask for the missing detail and leave
 both profiles unchanged.
 
 ## Business intent, evidence and conflicting guidance
+
+**Record-grounded replies and visible OpsHub context (Sam, November 30, 2026):**
+For property-specific messages, including a customer merely sharing an appraisal
+or inspection report, verify the requester's role and transaction side and let
+the matching current qualified transaction's stage govern the reply. Do not
+route from the word “appraisal” or stop at a generic thank-you. Read the
+[document follow-up card](skills/zendesk-record-retrieval/recipes/document-follow-up.md)
+for report intake. A seller-side acquisition is not a buyer's appraisal of an
+Opendoor resale. Reuse sufficient current evidence; retrieve only missing facts.
+Keep confirmed final-offer readiness distinct from assessment completion,
+Finalizing, a bare SENT/Accepted label, an email subject or an open call task.
+
+For each record-grounded draft, put these plain labeled lines in the operator
+appendix after both copy boxes: `OpsHub customer: [Verified name](verified URL)`,
+`OpsHub property: [Full matched address](verified URL)`, `Transaction side: ...`,
+`Current stage: ...`, `Stage checked: ...`, and `Stage evidence: ...`.
+Use the record's actual customer/property links and retained authoritative
+stage evidence plus the actual check time/time zone. These are internal display
+context, not customer-reply text or a fresh check when old work is reopened.
+A known case address is a lookup key, not a reason to stop with “link unverified.”
+For a record-grounded reply, reuse verified IDs/links already retained; otherwise
+resolve the exact address through the narrow OpsHub lookup and verify the ticket
+requester's matching customer using their contact/participant evidence. Return
+both record links when that match succeeds. Property-linked people are candidates,
+not automatically the requester; never substitute the HSA, former seller or a
+same-address contact. Build canonical links only from verified record IDs.
+This missing identity/link check is part of case verification, not decorative
+appendix-only research, and draft-only prohibits writes—not required reads.
+Actual no-new-lookups instructions still win; unavailable access or ambiguous
+matches keep their concrete blocker. Do not invent a UUID/link or borrow status.
+
+Wording-only revisions retain the same case's known name/address, verified
+customer/property links and their original check evidence; do not erase them or
+call them freshly checked. If those required links were never established,
+complete only the missing narrow read unless new lookups are explicitly forbidden.
+Keep a known name/address visible even while its link remains unverified; a
+missing link is not a missing address. An actual changed requester/property needs
+its own identity check. These reads authorize no send, post, assignment or merge.
 
 Read the sender/agency, subject, customer-written body and relevant prior exchange
 together before choosing a business route. A fire-station sender and fire-investigation

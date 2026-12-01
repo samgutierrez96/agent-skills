@@ -68,9 +68,16 @@ for redrafting, use their explicit completion report with the supplied exact
 slot; ask only for missing material details. Do not book again or claim independent
 verification of an operator-reported action.
 
-1. State the actual scheduled/requested status, date and time in the property
-   time zone. Prefer an absolute date; “tomorrow” may accompany it but must not
-   become a reusable fixed value. Do not say an assessor accepted or will attend
+1. State the actual scheduled/requested status, confirmed calendar date, exact
+   time or full window and verified property time zone in both the customer
+   reply and internal-note draft. Apply this to a booking or reschedule, including
+   `scheduled iwt` / `scheduled appt` shorthand; generic `appt` does not establish
+   the appointment type or provider. “Tomorrow” may accompany an absolute date
+   only from an unambiguous original call/request-date anchor. Reuse the same
+   customer's retained booking confirmation; ask only for missing/conflicting
+   date/time before finalizing, never invent it, select a different appointment
+   or book again. A link, requested slot or uncertain submission stays distinct
+   from a confirmed booking. Do not say an assessor accepted or will attend
    unless the current appointment evidence establishes it.
 2. Keep the reply concise and answer the remaining ask. Retain confirmed
    attendance/access arrangements when useful, but never echo access codes or

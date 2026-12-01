@@ -7,6 +7,65 @@ through the retained workflow; reload only missing or changed sections.
 All authorization, identity, background-window and no-replay guards in SKILL.md
 remain in force. Relative script paths below are rooted at the skill package.
 
+## Admin access readiness
+
+Before searching, establish Admin readiness on this workflow's bound unfocused
+Admin tab. Do not infer a required login from Okta's “Connecting to…” page or its
+generic “Sign in with your account to access Opendoor Admin” heading. The browser
+can return before the SSO redirect finishes. Readiness is visible Admin controls;
+a credential field, MFA challenge or account chooser is actual operator input.
+
+Load `scripts/admin_access.js` once with the other trusted helpers. Its
+`agent360({tools, guard})` adapter performs read-only DOM observations, waiting up
+to ten seconds for a transition. A cross-document redirect can destroy the
+original observer; it reads the same selected task tab once and, if still
+connecting, makes one replacement-document wait. It never handles credentials,
+reads input values, returns OAuth query strings, changes focus or clicks anything.
+The one recovery navigation goes only to the known Admin entry point; never
+reload/reconstruct an OAuth callback URL or inspect cookies/tokens/private state.
+
+After selecting the retained Admin task tab through the documented non-activating
+browser control, use this shape in one orchestration call:
+
+```javascript
+const access = eval(load('adminAccessSource'));
+const operationId = retainedWorkflowId + ':admin-access';
+const recovery = load('adminAccessRecovery') || {operationId, attempted: false};
+let outcome;
+try {
+  outcome = await access.ensure({operationId, recovery,
+    priorWriteUncertain: false, pristineTaskTab: true,
+    io: access.agent360({tools, guard})});
+} finally { store('adminAccessRecovery', recovery); }
+text(outcome);
+```
+
+Those flags require actual evidence: the selected tab belongs to this original
+workflow and has no unsaved work, and no merge/contact save or other customer
+write has an uncertain outcome. Otherwise reconcile that write first; never use
+the flags to manufacture recovery authority. Retain the recovery record across
+turns under the original workflow, not a new request ID to obtain another retry.
+If the earlier run already restarted Admin for this access attempt, initialize
+`attempted: true` from that evidence instead of granting a second restart.
+
+`ready` continues Customers/search → reviewed merge → verified cleanup → the
+containing workflow's remaining authorized actions in this same run. It proves
+only access, never customer identity or a completed merge/verification/note.
+`authentication-required` pauses for the specific operator authentication step;
+`session-timeout`, `sso-transition-did-not-settle`, denial or unreadable state
+reports that actual remaining blocker. Ask in the retained Router reply, not
+`browser_ask_user` with a short timeout; an expired browser dialog is not a login
+response. Do not ask the XA to repeat the already-selected verification decision,
+keeping email or same-person answer. Once the XA explicitly continues after a
+real login, recheck access and finish only remaining authorized work against the
+same caller/case; never replay completed or uncertain actions. A maintenance
+correction or report of manual completion is not a new live continuation.
+
+Provider-free regression: `node scripts/test_admin_access.mjs`. Its synthetic
+DOM/transport checks cover delayed readiness, one recovery, real authentication,
+denial, cross-document observer loss and original-request/no-replay guards. They
+are not proof of live Okta timing or Agent 360 background capability.
+
 ## Search submission and same-run recovery
 
 For Agent 360 search forms, load the current shared guard and use its tested

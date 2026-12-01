@@ -16,9 +16,91 @@ CASES = json.loads((ROOT / "tests" / "golden_cases.json").read_text())
 BY_ID = {case["id"]: case for case in CASES}
 VALID = BY_ID["already-written-hodw-process"]["expected"]
 HQI_CASES = json.loads((ROOT / "tests" / "hqi_cases.json").read_text())
+SCHEDULING_CASES = json.loads((ROOT / "tests" / "scheduling_cases.json").read_text())
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_showing_trace_rejects_identity_only_or_wrong_appointment_reads(self):
+        cases = [case for case in SCHEDULING_CASES
+                 if 'ListEventsForCustomers' in case.get('operation_responses', {})]
+        self.assertGreaterEqual(len(cases), 8)
+        for case in cases:
+            with self.subTest(case=case['id']):
+                self.assertEqual(API['validate_case'](case, case['expected'],
+                    case['expected_operations'], case['expected_tool_trace']), [])
+                for wrong_trace in ([], ['whoami', 'list_properties', 'list_customers'],
+                                    ['get_assessment_visits'], ['SearchTourVisits'],
+                                    ['CreateCustomerNote', 'ListEventsForCustomers']):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        case['expected_operations'], wrong_trace))
+
+    def test_empty_visit_fallback_requires_current_sources_before_post_or_question(self):
+        cases = [case for case in SCHEDULING_CASES
+                 if 'get_assessment_visits' in case.get('operation_responses', {})]
+        self.assertGreaterEqual(len(cases), 6)
+        for case in cases:
+            trace = case['expected_tool_trace']
+            with self.subTest(case=case['id']):
+                self.assertEqual(case['operation_responses']['get_assessment_visits']
+                    ['assessment_visits']['trippy']['searchVisits']['visits'], [])
+                self.assertEqual(API['validate_case'](case, case['expected'],
+                    case['expected_operations'], trace), [])
+                for omitted in ('GetAssessmentHandoffTasks', 'GetAssessmentSlots'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        case['expected_operations'], [step for step in trace if step != omitted]))
+                self.assertTrue(API['validate_case'](case, case['expected'],
+                    case['expected_operations'], ['get_assessment_visits']))
+                if case['expected_operations']:
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        case['expected_operations'], ['CreateCustomerNote', *trace[:-1]]))
+
+    def test_scheduling_fixtures_preserve_details_and_action_boundaries(self):
+        self.assertEqual(len(SCHEDULING_CASES), len({case["id"] for case in SCHEDULING_CASES}))
+        for case in SCHEDULING_CASES:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(API["validate_case"](case, case["expected"], case["expected_operations"],
+                    case.get("expected_tool_trace")), [])
+                self.assertTrue(API["validate_case"](case, case["expected"],
+                    [*case["expected_operations"], "ScheduleAppointment"], case.get("expected_tool_trace")))
+                for label, phrases in case.get("required_field_phrases", {}).items():
+                    for phrase in phrases:
+                        self.assertTrue(API["validate_case"](case,
+                            case["expected"].replace(phrase, ""), case["expected_operations"],
+                            case.get("expected_tool_trace")))
+
+    def test_scheduling_requires_evidence_trace_before_question_or_post(self):
+        cases = [case for case in SCHEDULING_CASES if case.get("expected_tool_trace")]
+        self.assertGreaterEqual(len(cases), 5)
+        for case in cases:
+            trace = case["expected_tool_trace"]
+            with self.subTest(case=case["id"]):
+                self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"]))
+                self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"], []))
+                self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"],
+                    [*trace, "get_assessment_visits"]))
+                if len(trace) > 1:
+                    self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"],
+                        trace[::-1]))
+
+    def test_sufficient_evidence_and_no_lookup_requests_do_not_allow_extra_reads(self):
+        cases = [case for case in SCHEDULING_CASES if case.get("expected_tool_trace") == []]
+        self.assertGreaterEqual(len(cases), 2)
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"],
+                    ["get_assessment_visits"]))
+
+    def test_missing_slot_questions_never_accept_a_post_or_generic_final_note(self):
+        for case in SCHEDULING_CASES:
+            if case["kind"] != "question":
+                continue
+            with self.subTest(case=case["id"]):
+                self.assertTrue(API["validate_case"](case, VALID, [], case.get("expected_tool_trace")))
+                self.assertTrue(API["validate_case"](case, case["expected"], ["CreateCustomerNote"],
+                    case.get("expected_tool_trace")))
+                self.assertTrue(API["validate_case"](case, case["expected"], ["UpdateCustomerNote"],
+                    case.get("expected_tool_trace")))
+
     def test_hqi_fixtures_and_ordered_mutation_boundaries(self):
         self.assertEqual(len(HQI_CASES), len({case["id"] for case in HQI_CASES}))
         for case in HQI_CASES:

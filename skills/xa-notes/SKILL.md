@@ -53,7 +53,7 @@ nothing below it.
   exception)
 - an offer to add something to the skill
 
-**There are exactly three permitted exceptions, ever.**
+**There are exactly four permitted exceptions, ever.**
 
 The first: when the XA has just corrected a note you wrote, add one route line
 under the corrected fence. Classify the correction and name where it belongs:
@@ -81,6 +81,12 @@ A required supporting-link lookup that cannot be completed permits a concise
 missing-link blocker and question under the otherwise ready draft, even on an
 ordinary paste. Keep the note unposted until the required link is resolved.
 Never auto-post because an address or a report was mentioned in the shorthand.
+
+The fourth: missing confirmed scheduling details take Part 2's evidence-first
+check before a finished note or post. For an IWT/assessment or a showing/access
+appointment, check its matching OpsHub evidence before asking the XA. Only an unresolved detail after that
+check permits a focused blocker/question, retaining this call's draft and posting
+intent. This is not an extra call, a booking action, or permission to change a past note.
 
 **If the shorthand does not cover something, the note covers only what they
 said, and you say nothing about it.** No flag, no caveat, no "I used the closest
@@ -280,7 +286,8 @@ is in the paste.
 
 After warm-up, do not Read, grep, search, or slice this file for a normal note
 or post — including grepping for a heading, a template, or Part 11. Additional
-routine note-only post-time skill reads are limited to the exact shared `opshub-context/SKILL.md`
+routine note-only post-time skill reads are limited to Part 2's applicable
+on-demand schedule reference, the exact shared `opshub-context/SKILL.md`
 required by Part 11 after an empty phone lookup, or missing account-merge content
 and its on-demand execution reference for a real profile conflict. Reuse full
 current attachments and already-loaded references; none of these exceptions
@@ -324,10 +331,11 @@ Before drafting any sentence:
 4. If **already written:** map what they typed into the five fields. Do not
    swap in a template Solution Offered. Expand only tokens they actually used
    (`verified info`, `hodw`).
-5. Return the fenced note immediately, with no commentary. Tool exceptions are
-   the silent `list_properties` listing-type check in Part 4 and the bounded,
-   read-only filed-report link lookup in Part 11. Other ordinary notes remain
-   tool-free.
+5. Apply Part 2's confirmed scheduling details check, then return the fenced
+   note immediately, with no commentary. Tool exceptions are
+   Part 2's bounded read-only appointment-slot checks, the silent
+   `list_properties` listing-type check in Part 4, and the bounded read-only
+   filed-report link lookup in Part 11. Other ordinary notes remain tool-free.
 
 **One index hit is the answer when there is one ask.** If two tokens appear but
 one is only context (renters, a callback later, a no-show that already
@@ -427,12 +435,14 @@ answer to anything listed here, and neither is a search.
 | dashboard, cant see dashboard, dashboard access, sent their link, dashboard link, opendoor.com/agent | Part 5, "Dashboards, links, and access to them (dashboard, link)" |
 | attached to the property, already attached, confirm attached, added to property | Part 6, "Confirming an agent is attached (attached)" |
 | lennar, trade in, homebuilder | Part 6, "The Lennar trade in program (lennar, trade in)" |
-| iwt, IWT, walkthrough, reschedule, showami, no show, vacant, vacant property, already scheduled, scheduled iwt, scheduled appt | Part 5, "In-home walkthroughs (iwt)" |
+| iwt, IWT, walkthrough, reschedule, showami, no show, vacant, vacant property, scheduled iwt | Part 5, "In-home walkthroughs (iwt)", plus Part 2, "Confirmed scheduling details" |
+| scheduled appt, scheduled appointment, schedueld appt, scheduled, rescheduled, already scheduled | Part 2, "Confirmed scheduling details", then the stated appointment type; do not assume an in-home walkthrough |
 | fo, FO, final offer, offer pending, refresh, withdrawn, withdrawn offer, expired, expired offer, confirm refreshed, confirm offer was refreshed | Part 5, "Assessment, offers, timelines" |
 | lockbox not opening, key not opening, won't open, home issue, HQI | Part 6, "Incident reports (incident)" — write the ticket the XA named; do not route as an access call |
 | file/submit/create an HQI or home issue report, with or without posting its note | "Optional action: file HQI, then post this call's note" above; explicit action, not a past-tense filed report |
 | verified info, access, lockbox, appraiser, inspector, showing | The expansion table below, plus Part 4 |
 | appraisal scheduler, appraisal scheduling company | Part 4, "Appraisal scheduler referral" |
+| inspection scheduler, inspection scheduling company, scheduler for an inspection | Part 4, "Inspection scheduler referral" |
 | traditional listing, trad listing | Part 4, "Traditional listing vs Opendoor listing" |
 | vendor, partnership, provider, added as vendor, contractor | Part 6, "Vendors and partnership solicitations (vendor, partnership)" |
 | commission, concession, buyer agent commission | Part 6, "Commission (commission)" |
@@ -650,6 +660,88 @@ The reply is the note, per the rule at the top. Inside the note:
 
 # PART 2 — Accuracy
 
+## Confirmed scheduling details
+
+Whenever this call schedules or reschedules anything, include the confirmed
+appointment type, calendar date, time or full time window, and time zone when
+known in **Solution Offered**. This applies to in-home walkthroughs/assessments,
+showings, buyer/agent/appraiser/inspector visits, advisor calls, callbacks and
+other appointments, including `scheduled iwt`, `scheduled appt`, `schedueld
+appt` and equivalent shorthand. A generic `appt` does not identify its type.
+Keep the exact verification/standing sentence and append a short slot sentence
+when needed: "Appointment scheduled for December 2, 2026, from 12 to 4 p.m. ET."
+Do not let a generic template erase confirmed appointment details.
+
+Reuse the operator's explicit same-call details or a verified booking receipt
+already retained for this caller/property. Resolve relative dates to a calendar
+date only from an unambiguous call-date anchor; retain the original call date
+during recovery, not today's date. Preserve a window, AM/PM and its zone; never
+turn a window into an exact start or guess a zone from a phone area code or
+the operator's location. Conflicting slots or ambiguous dates/times need a
+focused clarification. An unknown zone needs a question only when needed to
+interpret the supplied slot safely.
+
+**Showings/access visits: evidence before operator intake.** If a newly scheduled
+or rescheduled showing or buyer/agent/appraiser/inspector visit lacks its date,
+time/window or a necessary zone, reuse sufficient same-call evidence first.
+This includes an appointment asserted by the `verified info` standing expansion.
+Otherwise use the bounded [showing/access schedule read](reference/viewing-schedule.md)
+for this caller and property before asking the XA, including draft-only notes
+with scoped identifiers. Customer/property identity lookups alone are not a
+schedule check. Do not require the operator to say "check again" or repeat
+their posting command. An IWT record is not showing/access evidence.
+
+**IWT/assessment: OpsHub before operator intake.** If a newly scheduled or
+rescheduled IWT/assessment lacks its date, time/window or a necessary zone,
+first reuse sufficient same-call booking or OpsHub evidence. Otherwise, resolve
+only the caller and property already in scope with the Part 11 read-only
+identity tools, reusing returned identifiers. Follow the on-demand
+[assessment schedule read](reference/assessment-schedule.md): a unique current
+booking or Showami handoff can resolve the slot even when `get_assessment_visits`
+returns no visits. An empty aggregate is not the end of the lookup. This is
+a required evidence check before asking the XA, not an optional step after clarification
+or only after a posting command. It applies to draft-only notes too when the
+operator supplied a property/caller identifier or verified same-call context.
+Draft-only is not no-lookups; an explicit no-new-lookups instruction still wins.
+Do not call `whoami` for a draft, browse, inspect unrelated history, book/rebook,
+or post merely to retrieve a slot. Missing/ambiguous case identity needs only
+its identifying question, never a guess from the currently open record.
+
+Use only a unique confirmed appointment on the verified caller/property's
+applicable qualified engagement, matching the appointment type and stated action.
+Reuse the seller/property association; a Showami service agent is not a different
+seller. Reject old, canceled, superseded, requested-only or unrelated visits;
+a reschedule needs the confirmed replacement slot, not its canceled original.
+Do not choose a conflicting slot by recency alone. Preserve the returned full
+window and explicit zone, or convert an offset timestamp using a verified
+property time zone with the appointment date's daylight-saving offset. The
+operator's location and phone area code never establish that zone.
+
+Only if a detail remains unresolved after the required evidence check above
+may you ask for it, because evidence is missing, ambiguous, conflicting or unavailable.
+Briefly name the actual gap, such as unavailable visit access or multiple
+matching visits; never ask for a date, time or zone already resolved. A prior
+sufficient same-call read is reused, not repeated on the answer. A failed/empty
+read is unknown, not proof no appointment exists. For advisor calls, callbacks
+and other appointment types without a supported lookup here, reuse retained
+same-case evidence or ask only for missing details. Never substitute one
+appointment type's evidence for another.
+
+Retain the same caller, property, draft, original post authorization and completed
+receipts through any question. Its answer supplies facts, not authority to
+book/rebook or replay a completed post. No placeholders, invented details or
+silently finalized generic "scheduled" note.
+
+An **already scheduled** appointment stays existing, not scheduled on this call;
+preserve any known slot in the relevant field without forcing new slot intake
+for a call merely referring to it. A requested slot, availability, scheduling
+link, referral, blocked booking or uncertain write stays requested/offered/
+unconfirmed, never a completed booking. An explicitly reported completed
+booking remains completed work even if its note is waiting for slot details.
+Never repeat a booking or post just to obtain or display its schedule.
+
+## Other accuracy rules
+
 **Solution Offered never restates the Reason for Call.** It is what was done and
 what guidance was given.
 
@@ -784,6 +876,18 @@ and no appointment, on any row.
 **A third party verifies by calling in.** Being named by the customer is not
 verification.
 
+## Inspection scheduler referral
+
+Keep the inspection scheduler distinct from the inspector. When the XA reports
+this referral, use the wording below without adding verification, a completed
+booking or a code provided by the XA. Preserve any different or additional
+guidance actually stated on the call.
+
+> Advised the scheduler to have the inspector contact the buyer's agent for the access code or call us directly.
+
+Source: Sam's requested reusable call wording, November 30, 2026. This records
+the referral given, not completed verification, scheduling or code sharing.
+
 ## Appraisal scheduler referral
 
 Keep an appraisal scheduler distinct from the appraiser. When the XA reports
@@ -814,7 +918,7 @@ they will call back when ready) to that line.
 | Traditional listing (Opendoor does not own) | "Let the caller know this is a traditional listing and that they need to schedule with a licensed agent." |
 
 **Silent OpsHub check when a street is in the paste** (ordinary note or post).
-This is the only ordinary-note OpsHub exception besides the skill warm-up read.
+This and Part 2's bounded scheduling check are the ordinary-note OpsHub exceptions.
 Do not post. Do not write the lookup into the note. Tools stay silent.
 
 1. `list_properties` with `address` (the street they typed), `limit` 5.
@@ -1087,10 +1191,13 @@ the seller has to ask the agent for it.
 - "Seller called to schedule" means it was scheduled: "Scheduled the in-home
   walkthrough appointment." If they could not pick a time and will call back,
   use Part 9, "Scheduling blocked, seller will call back" instead. Do not write
-  that it was scheduled.
-- **Already scheduled.** "Already scheduled," "scheduled appt," or asking
-  whether they can complete the in-home walkthrough (including with a vacant
-  property) means the appointment exists. Name the **scheduled** in-home
+  that it was scheduled. Apply Part 2's confirmed scheduling details before
+  finalizing this sentence, including for a reschedule.
+- **Already scheduled.** "Already scheduled," "already scheduled appt," or
+  asking about completing an existing walkthrough (including with a vacant
+  property) means the appointment exists. Bare "scheduled appt" follows the
+  stated action/context and Part 2, not an automatic existing-IWT assumption.
+  Name the **scheduled** in-home
   walkthrough in Reason for Call and Customer Concerns. Do not write that it
   was scheduled on this call. Vacant is the question about that appointment,
   not a generic walkthrough. Copy HODW and any add-agent action they named.
@@ -2674,8 +2781,9 @@ of when to post. Save requests alone are not posting. Direct edits to a verified
 already-posted note follow the in-place path above, not new-note creation. A pending
 authorized post may continue after its required identity/email choice; a
 maintenance turn must not resume it. Without an authorized post, return the
-fence with **zero OpsHub**, except silent `list_properties` when Part 4 needs
-listing type and a street is in the paste. A street, phone, or email in the
+fence with **zero OpsHub**, except Part 2's bounded read-only scheduling check
+and silent `list_properties` when Part 4 needs listing type and a street is in
+the paste. A street, phone, or email in the
 paste is not a post. Not on `ready`. Do not auto-post.
 
 **Direct command means execute.** When the XA directly says `Post it`, that is
@@ -2705,6 +2813,19 @@ with the call identifies the caller and therefore the target customer page.
 
 Allowed tools, exact names, namespace **`user-opshub`**: `list_properties`,
 `list_customers`, `get_customer_profile`, `whoami`, `call_operation`.
+`get_assessment_visits` and the named read-only `call_operation` queries in
+[assessment schedule read](reference/assessment-schedule.md) are additionally
+allowed when Part 2's missing-IWT/assessment-slot check applies. Reuse sufficient
+evidence; an empty visit aggregate requires the scoped current-booking checks,
+not the same question again. Neither reads nor their identity resolution require
+post authority. Reuse loaded bindings; if deferred, bind only the missing tool's
+exact runtime name and documented schema once under the post card below,
+without a speculative call. The named `ListEventsForCustomers` query in
+[showing/access schedule read](reference/viewing-schedule.md) is also allowed
+for Part 2's missing-showing/access-slot check, including drafts. Its one-caller
+events are appointment evidence only when explicitly matched to this property
+and call, not a full activity/contact audit. These read exceptions never permit
+a booking mutation.
 `global_search` and `get_customer` are additionally allowed only for the
 bounded empty-phone recovery below; they do not authorize posting.
 
@@ -2760,8 +2881,9 @@ qualification gate above rather than substituting an unqualified record.
 Older streets on an agent or repeat-seller page are history, not a second
 current property. If that payload has no `address_token`, the next call is
 `list_properties` with that street (`limit` 5), then `CreateCustomerNote`.
-No other tool in between except the shared merge skill's applicable incomplete-
-seller/property check. Reuse any sufficient property read for that check;
+No other tool in between except Part 2's required scheduling read or the shared
+merge skill's applicable incomplete-seller/property check. Reuse any sufficient
+property read for that check;
 do not add a fourth lookup round merely to repeat known evidence.
 
 **Then the fence, in this order:** (1) lookup batch below, (2)

@@ -1,4 +1,41 @@
-# Signed-document or counteroffer follow-up
+# Shared reports, signed-document or counteroffer follow-up
+
+## Appraisal or inspection report intake
+
+A report-sharing message is a record-specific request even when it contains no
+question mark. Before a generic acknowledgment or proposed handoff:
+
+- Match the sender to the exact property and current qualified transaction;
+  establish seller/acquisition versus buyer/resale from participants and the
+  transaction, not “appraisal”, a subject line, a listing hit or an old lead.
+- Read the current assessment and offer/finalization evidence using the narrow
+  OpsHub records; the shared browser skill handles genuinely missing page facts.
+  Reconcile older engagement/stage stamps with newer authoritative workflow
+  progress. Keep completion separate from issuance: completed assessment alone,
+  pricing totals, a bare SENT/Accepted state, an email subject and an open Final
+  Offer Call task do not prove a viewable final offer.
+- On the same verified acquisition, a presented/viewed final offer, or completed
+  finalization with the completed `send_final_offer_ready_email` workflow step,
+  supports saying the final offer is ready to review in the dashboard. Give that
+  useful current status alongside thanks for sharing the report; do not repeat
+  an already-finished assessment path or an obsolete waiting window. A prepared,
+  Finalizing or unreleased offer is not ready. Use only stage-appropriate next
+  steps, preserving the existing advisor/expiry route when discussion is asked for.
+- A buyer/resale appraisal keeps its own buyer transaction and question; never
+  import the former seller's acquisition offer or private pricing. If the role,
+  property or stage is ambiguous, ask only for the missing fact and show that
+  blocker internally. Do not substitute a polished generic reply for verification.
+- Report receipt is not attachment accessibility, appraisal review, underwriting
+  acceptance or a pricing change. Claim only what was actually checked. Hand off
+  only if the unresolved request needs an owner; no automatic promise of review.
+- Emit the verified person and full-address OpsHub links, transaction side,
+  current stage, actual check time/time zone and concise source evidence in the
+  operator appendix using AGENTS.md's labeled fields. Keep internal context out
+  of the customer-reply box. A known case address follows AGENTS.md's narrow
+  address-to-property and requester-to-customer link verification; this is not
+  optional display decoration. Do not repeat already-sufficient reads.
+
+## Signed documents and counteroffers
 
 Apply AGENTS.md, [same-ticket follow-up](same-ticket-follow-up.md) and the mandatory
 [document-handoff guide](../guides/document-handoffs.md) when selecting an owner or
