@@ -87,10 +87,15 @@ without repeating a write or choosing/submitting the operator's reserved decisio
 If the browser surface needs an explicit keep-open/handoff mark, apply it to the
 relevant workflow pages before returning. Report what is open and unresolved.
 
-Once the final checkpoint is saved and no requested customer work or operator
-handoff remains, close only the workflow-created tabs and return the short
-verified result immediately. Router allows at most eight
-seconds for this wrap-up and preserves the checkpoint if the worker stops.
+Once the final checkpoint is saved, preserve the populated Agent Verification
+inputs/results and matching Alfred case / Full Results pages under **Browser
+handoff — leave evidence open** in the entry skill, then return the short verified
+result immediately. Completed verification does not authorize closing those tabs
+or their workflow window, clearing inputs, rerunning Search or substituting a
+queue/blank page. Apply a documented deliverable/keep-open mark if required for
+completed pages; unfinished work keeps its handoff mark. No extra customer action
+is needed to retain existing pages. Router allows at most eight seconds for this
+wrap-up and preserves the checkpoint if the worker stops.
 Do not run help commands, discover telemetry tools, inspect history, or perform
 optional work here. Timing is best-effort using the already-known logger call;
 missing telemetry cannot postpone delivery. A checkpoint reports verified

@@ -172,7 +172,10 @@ If documentation is blocked, return the actual verified closure/status result
 and each note's separate pending/unconfirmed blocker, retaining that conversation
 for continuation. Do not call the terminal probe merely to clear unfinished work.
 A verified final summary reports both note outcomes without dumping identifiers,
-bodies or private operator tokens. Close only workflow-created tabs when done.
+bodies or private operator tokens. Preserve the populated Agent Verification and
+matching Alfred pages under **Browser handoff — leave evidence open** in the entry
+skill, even after both notes are verified. Do not close that workflow window or
+clear/reload/recreate its evidence pages as documentation cleanup.
 
 ## Synthetic acceptance scenarios
 

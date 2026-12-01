@@ -59,6 +59,10 @@ and extra context remain on demand, with the current package rules taking priori
   the destination, save an unsent Slack draft when applicable, confirm its draft
   ID and open the destination. This never authorizes sending; email tickets have
   no OpsHub call note. Preserve stage-sensitive HSA escalation restrictions.
+  A separate explicit same-ticket property-report/CONTACT-note request uses
+  [incident-report.md](recipes/incident-report.md), with original-case binding,
+  no duplicate filing and independent receipts. This is not ordinary drafting;
+  the resulting Zendesk reply/internal-note boxes remain unsent/unposted.
 
 Preserve AGENTS.md's same-requester/property/concern recent-notes resolution check
 for record-specific replies, including focused browser fallback when structured

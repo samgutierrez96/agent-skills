@@ -36,6 +36,10 @@ unrelated tool catalogs or raw connector payloads beside the source packet.
 - Two complete plain copy boxes: customer reply first, internal note second;
   optional appendix last. No current ticket number/process critique in the note;
   include full URLs for different referenced tickets. Exact macros stay verbatim.
+- A new/rescheduled appointment of any type includes its confirmed calendar date,
+  time/window and known time zone in both drafts; see SKILL.md's scheduling-detail
+  rule. Reuse same-ticket evidence or ask for missing date/time before finalizing;
+  `scheduled appt` is not automatically an IWT and never authorizes a booking.
 - No send, post, close, merge or record change in ordinary drafting. Explicit
   draft-only/read-only overrides standing composer/draft-preparation exceptions.
 - STOP/spam cannot swallow privacy, partnership or another substantive ask.
@@ -50,6 +54,12 @@ unrelated tool catalogs or raw connector payloads beside the source packet.
 
 Each route keeps its own evidence gates. Combine only routes needed for separate
 asks. Read a linked detailed section only for the condition named on that line.
+
+- Explicitly file a property incident/home issue report, or post its OpsHub note
+  while remaining in this ticket → [same-ticket report and note](recipes/incident-report.md).
+  Already filed + post is note-only. Ordinary drafts do not trigger actions.
+  After report verification return the customer-reply/internal-note drafts in
+  this ticket; keep report, OpsHub note and customer sending separate.
 
 - Agent existing assessment photos → [agent photos](recipes/agent-assessment-photos.md).
 - Requested merge, split conversation or same-episode duplicate already answered
@@ -71,6 +81,10 @@ asks. Read a linked detailed section only for the condition named on that line.
   when that stage is verified; retain action-verification gates.
 - Seller asks about existing tenants/vacancy at close →
   [tenant-occupancy policy](recipes/tenant-occupancy.md), not rental-scam routing.
+- Shared appraisal/inspection report, even without an explicit status question →
+  [document follow-up](recipes/document-follow-up.md): verify seller/acquisition
+  versus buyer/resale and current stage before choosing the reply. Keep verified
+  OpsHub person/address links and stage evidence in the operator appendix.
 - Supplied signed documents/counteroffer acknowledgment →
   [document follow-up](recipes/document-follow-up.md). Do not infer completion.
 - Record-specific access/appraisal/inspection/appointment, including disputed or
@@ -181,4 +195,6 @@ Never treat truncated output as a completed read. Store large responses, inspect
 coverage/contradictions/newer messages, and emit focused source evidence once.
 Discover exact recipe-required schemas once; no whole connector catalogs.
 No appendix-only research, automatic warm-up or skipped safety check for speed.
+Resolving a known case address and its ticket requester to OpsHub links is case
+verification, not appendix decoration; do it once, then cache the result.
 [Under-25-second measurement target](VERIFICATION.md) is not a verified claim.

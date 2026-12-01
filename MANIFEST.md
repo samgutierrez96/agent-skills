@@ -1,5 +1,213 @@
 # Skill manifest
 
+## Showing/access evidence before operator intake — November 30, 2026
+
+The registered Notes owner now extends its evidence-first schedule check to
+showings and buyer/agent/appraiser/inspector access visits, including an
+appointment asserted by the `verified info` expansion. Identity-only lookups
+do not count. Its on-demand `reference/viewing-schedule.md` uses the configured
+connector's existing caller-scoped `ListEventsForCustomers` read and accepts
+only explicit confirmed caller/property/type-matched appointment evidence.
+Event occurrence times and ID-only tour/assessment reads are not showing slots.
+Missing, conflicting and unavailable evidence retains a focused blocker;
+bounded reads, no-new-lookups, pending intent and independent receipts remain.
+
+Active/canonical owner, CORE, project adapter, synthetic samples and inventory
+hashes are saved locally on the existing working branch after comparison with
+fetched main. Ten new expected-output/trace samples and source-refresh checks
+cover the correction; fixture success is not live or generated-model acceptance.
+No customer conversation, existing note, service, browser, booking or external
+action was changed. Publication remains with the existing 7 p.m. synchronization.
+
+## Same-ticket property report and caller-note actions — November 30, 2026
+
+The registered Zendesk owner now routes explicit report/CONTACT-note requests
+through an on-demand `recipes/incident-report.md` exception. It retains the
+original ticket/requester/property, distinguishes security incident from Home
+Feedback intake, reuses already-filed reports and verifies independent outcomes.
+After report verification it returns the customer-reply and Zendesk internal-note
+drafts without another request; neither box is automatically sent or posted.
+Ordinary drafting, source maintenance and recordings grant no action authority.
+
+Active owner, entry, index, condition card, project adapter, new recipe and
+canonical mirrors/hashes are reconciled locally on the existing branch.
+Synthetic transport/UI checks are not live-model filing acceptance. Router's
+matching application changes remain in its own repository; no overlay, customer
+fixtures, connector review-marker edits, commit or push is included here.
+
+## Current-booking fallback after empty visit history — November 30, 2026
+
+The earlier evidence-first correction stopped at `get_assessment_visits`, whose
+aggregate does not include the current Showami handoff or exterior booking.
+Notes now loads its on-demand `reference/assessment-schedule.md` for unresolved
+IWT details: scoped `GetAssessmentHandoffTasks` and `GetAssessmentSlots` reads,
+reusing identifiers/evidence and checking only the needed current sources.
+Availability, pending tasks, completion flags and conflicting provider records
+cannot become a confirmed slot; query/access failures remain concrete blockers.
+The existing caller, qualified engagement, original post intent and completed
+receipts stay bound. No booking, repost or live workflow continuation is added.
+
+The full owner, CORE and project adapter are reconciled with their active local
+copies and provenance hashes. Six synthetic API-shaped output/trace samples
+and Router's isolated source-refresh/caller-binding checks cover this gap; they
+do not establish generated-model or live retrieval success. No Router business
+rule overlay, service restart, live conversation repair or customer action is
+part of the source save. Publication remains with the evening synchronization.
+
+Validation: 216 focused isolated Router tests, 29 offline validator regressions,
+27 scheduling expected-output/trace samples, two entrypoint validators, 18 Notes
+owner/mirror/hash records, submission and routing checks pass. Saved-call
+post-continuity/runtime-refresh headless fixtures pass. The 1,386-test broad
+isolated suite retains one skip and its known unrelated Escalations runtime-topic
+fingerprint failure; the separate Notes-reuse browser fixture has an unchanged
+"not posted" versus "Not saved to OpsHub" wording assertion mismatch. Neither
+unrelated template/assertion/evidence was edited. No live-model acceptance claim.
+
+## Evidence-first walkthrough schedule lookup — November 30, 2026
+
+The registered Notes owner now requires sufficient same-call evidence or one
+read-only OpsHub assessment-visit lookup before asking for a missing IWT date,
+time/window or necessary zone. This includes drafts with scoped identifiers;
+explicit no-new-lookups, uncertain identity, conflicting visits and access failures
+retain focused blockers. Its tool allowlist, project adapter and CORE now agree.
+Only the verified caller/property's current matching appointment can supply
+the slot; canceled originals, unrelated visits and service-agent identity do
+not replace it. No booking/rebooking, post, replay or live-chat maintenance is
+authorized by a schedule lookup or this source correction.
+
+Canonical and active sources, test-only adapters and six provenance hashes are
+saved locally on the existing branch after comparison with fetched main.
+Eight added synthetic scenarios and ordered tool-trace validation cover lookup
+before clarification/posting, draft-only reads, access and ambiguity blockers,
+replacement visits, sufficient-evidence reuse and no-new-lookups. These validate
+expected outputs and transport contracts, not live/generated model behavior.
+No pending customer conversation, service or browser was operated. Publication
+and main integration remain with the existing 7 p.m. synchronization task.
+
+## Known-address identity and saved-context continuity — November 30, 2026
+
+The Zendesk owner and same-ticket/report cards now treat a known case address as
+a narrow property/requester lookup key, not an appendix-only research exclusion.
+Preserve verified same-case links/check evidence through wording edits; draft-only
+still permits required reads. Explicit no-new-lookups, unavailable access,
+ambiguous requester/property matches and changed cases keep their own gates.
+Missing URLs never justify hiding a known name/address or fabricating a link.
+No new send/post/assignment/merge authority is added.
+
+Four active/canonical owners and provenance hashes are saved locally on the
+existing branch, preserving the earlier accepted edits. Synthetic acceptance
+scenarios, source-loading/revision checks, validators, 165 focused Router tests,
+submission/routing checks and isolated browser fixtures pass; these are not a
+fresh-model or live-action evaluation. Router's separate presentation adapter
+supports older saved/stopped drafts and same-inbound matching link retention.
+No customer data/cases, live history repair, service restart, commit or push
+enters this source update. GitHub publication remains with the evening sync.
+
+## Stage-grounded report intake and visible OpsHub context — November 30, 2026
+
+The registry-selected Zendesk owner now routes shared appraisals/inspection
+reports through verified role, seller/acquisition-versus-buyer/resale and current
+qualified transaction evidence before choosing a reply or handoff. A completed
+assessment is not a ready final offer; confirmed current issuance wins over an
+older Assessment stamp. The operator appendix carries retained person/address
+OpsHub links, side, stage, check time and source evidence, without extra decorative
+lookups or internal links in the customer reply. No send/post/assignment authority
+is added. Synthetic acceptance scenarios cover ready/finalizing, resale, ambiguity
+and unknown evidence; they are not generated-model acceptance results.
+
+Five active/canonical owner pairs and inventory hashes are reconciled locally on
+codex/zendesk-current-refresh after fetching/inspecting main and preserving accepted
+scheduling changes. Source-contract/revision tests, validators and Router's isolated
+presentation/draft-preservation checks pass. The full Router suite retains its
+known unrelated Escalations runtime-topic fingerprint failure and one skip.
+The separately authorized local case draft was corrected first in private runtime;
+no customer data, real-case fixtures or recording enters this repository. No
+service restart, commit, push or main integration; publication awaits evening sync.
+
+## Confirmed scheduling details in future notes — November 30, 2026
+
+Sam's requested output correction applies to every newly scheduled/rescheduled
+appointment, not only IWTs. Notes, compact/detailed Escalations, Bot Tasks,
+final-offer booking documentation and Zendesk booking/reply drafts now retain
+the confirmed calendar date, time/window and known time zone. Generic appointment
+shorthand is not automatically an IWT. Missing/conflicting slot details prompt
+only the needed clarification before finalization/posting; same-case evidence,
+original date anchors, caller identity, pending authority and completed receipts
+carry forward. Existing-appointment mentions and requested/link/unconfirmed
+outcomes remain distinct. No booking/send/post authority is added.
+
+Canonical packages and inventory-selected active/installed copies are saved on
+the existing branch after fetching and inspecting current main. The 13 new
+synthetic scheduling samples and validator regressions check expected output
+and operation boundaries, not generated model behavior or live acceptance.
+No customer record, past note, working browser, production conversation or
+service was changed. GitHub publication remains with the evening sync.
+
+Validation: six skill entrypoint validators; 26 offline validator tests; 41
+existing, 13 scheduling and 12 HQI expected-output samples; 226 focused isolated
+Router tests; submission checks; 17 routing/nine legacy formatter regressions;
+13 active/canonical/hash pairs plus the detailed local Escalations hash; and
+both repository whitespace checks pass. The source-derived saved-wording display
+was rebuilt and verified, without adding Router workflow rules. The broader
+1,362-test isolated suite retains one skipped test and the already-documented
+unrelated Escalations runtime-topics evidence-fingerprint failure. The indexed-
+file publication guard passed; untracked publication review and GitHub integration
+remain with the evening task. No all-green publication or live/model claim.
+
+## Admin SSO readiness in retained verification — November 30, 2026
+
+The shared account-merge procedure now waits for Admin/Okta readiness instead of
+treating the generic “Connecting to…” sign-in heading as an authentication
+blocker. Its source-owned helper observes a bounded transition, handles a lost
+observer on a normal redirect and allows one known-entry session recovery before
+uncertain customer writes. Real credentials/MFA, access denial, unexpected hosts
+and exhausted readiness retain precise blockers; no login bypass, credential
+handling, focus change, approval popup or customer-action retry is added.
+Agent Verification explicitly carries its original caller/case, independent
+profile choices, selected outcome and receipts through this shared step and
+continues only remaining authorized closure/status/documentation work.
+
+Canonical packages, installed owners and provenance records are saved locally
+on the existing branch after comparison with fetched main, preserving earlier
+accepted edits. Provider-free synthetic DOM/transport tests exercise readiness,
+recovery and scope guards; they do not prove live SSO timing, background browser
+delivery or semantic-model acceptance. No customer case, saved conversation,
+browser, service restart, commit or push is part of this correction. Publication
+remains with the scheduled evening synchronization.
+
+Validation: 24 new provider-free readiness scenarios, both skill entrypoint
+validators, 139 focused isolated Router tests, submission checks, 17 routing/
+nine fast-path cases, 26 applicable owner/mirror/hash records and both repository
+whitespace checks pass. Publication validation remains with the evening sync.
+
+## Retain confirmed duplicate name spellings — November 30, 2026
+
+The shared account-merge owner no longer asks for another name choice when the
+XA already confirmed the exact pair is the same person, chose its keeping
+account/email, and only a minor spelling/accent/case/punctuation variation
+remains. Preserve the keeping profile's well-formed saved name without a name
+mutation. Explicit supplied corrections still win; genuinely different names,
+malformed fields, unresolved identity/keeping choices and contrary evidence keep
+their independent gates. Verification decisions and action receipts carry forward
+without another decision or replay. This applies through the shared source in
+Notes, Escalations, retained merges and Agent Verification, not a Router overlay.
+
+Canonical package, installed owner, seven synthetic decision-review cases,
+contact-planner preservation regression and three ownership hashes are saved
+locally on the existing branch after reconciliation with fetched main. The
+decision cases document expectations, not a semantic-model or live acceptance
+test. No customer record/conversation, working browser, service restart or pending live
+action is part of this correction. Publication remains with the evening sync.
+
+Validation: both skill validators, contact planner/cleanup, 17 isolated staged
+merge scenarios, shared choice/outcome browser fixtures, submission, 17 routing
+and nine fast-path checks, all 14 merge owner/canonical/hash records and both
+whitespace checks pass. Router's 1,358-test isolated suite has one skip and two
+unrelated source-freshness failures: the Notes saved-wording bundle and
+Escalations runtime-topics evidence. Those sources/artifacts were not changed.
+The indexed-file publication guard passed; no all-green publication or live
+model acceptance is claimed.
+
 ## Implemented year-end offer-cohort date split — November 29, 2026
 
 The Sunday deep-source review found later owner replies and the linked

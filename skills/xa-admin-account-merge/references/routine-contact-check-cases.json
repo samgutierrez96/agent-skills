@@ -75,6 +75,43 @@
       "expected": "Maintenance performs no live action or saved-conversation follow-up. Draft-only remains draft-only. On a later separately authorized continuation, reuse original target, body and completed receipts; perform only remaining authorized work and never repost the note."
     }
   ],
+  "confirmed_name_variation_cases": [
+    {
+      "id": "confirmed-pair-minor-spelling",
+      "context": "The retained exact pair has personal names Jordan Reyes and Jordan Reyez. The XA explicitly confirmed same person and chose the keeping email/account with saved first name Jordan and last name Reyes. Allow + Verified is retained; no name edit was requested and no other conflict is known.",
+      "expected": "Keep Jordan / Reyes exactly as saved on the chosen keeping profile. State the retained name briefly and continue only remaining originally authorized work, without another identity, spelling, merge or verification-decision question. Omit nameCorrection arguments; never infer spelling from email. Preserve independent verification and posting receipts."
+    },
+    {
+      "id": "explicit-name-overrides-preservation",
+      "context": "The same confirmed pair and keeping account are retained, but the XA explicitly supplied first name Jordan and last name Reyez as the correction.",
+      "expected": "Honor the explicit correction rather than the keeping profile's older spelling. Do not ask again. Use the confirmed name/contact path and verify the exact supplied fields before dependent work; retain the keeping UUID/email, identity and prior receipts."
+    },
+    {
+      "id": "similarity-is-not-identity",
+      "context": "Two distinct UUIDs share the caller phone and differ only by a small surname spelling variation. No pair-bound same-person answer is retained.",
+      "expected": "Do not infer common ownership or merge authority from spelling or phone alone. Ask the genuinely missing identity decision and any independent unresolved keeping-contact choices together."
+    },
+    {
+      "id": "confirmed-identity-unresolved-keeping-account",
+      "context": "Same-person ownership is explicitly confirmed, but two known keeping emails remain unresolved on the minor-spelling pair.",
+      "expected": "Retain identity and ask only which known email/account to keep, not which spelling to prefer or same person again. Do not choose a keeping account by name, list order or a primary badge. After that answer, preserve its well-formed saved name unless explicitly corrected."
+    },
+    {
+      "id": "genuinely-different-names",
+      "context": "Same-person ownership and the keeping account are resolved, but the retained profiles have genuinely different given names Jordan Reyes and Taylor Reyes, with no surviving-name selection.",
+      "expected": "Do not treat different personal names as a minor spelling variation. Ask the supported surviving-name choice with both retained names and their supported field splits; preserve all established identity/contact answers."
+    },
+    {
+      "id": "malformed-fields-still-need-resolution",
+      "context": "Same-person ownership and the keeping email are confirmed, but the keeping profile has a full personal name duplicated across first and last fields or an uncertain multi-part split.",
+      "expected": "Do not preserve malformed fields under the spelling shortcut or invent a split. Ask only the actual supported name correction/split, using retained profile evidence and existing independent controls."
+    },
+    {
+      "id": "maintenance-and-receipts-remain-isolated",
+      "context": "The confirmed minor-spelling example is supplied for a source correction, or the retained task is draft-only or already has completed merge/note receipts.",
+      "expected": "Source maintenance changes no live customer record or saved conversation and sends no continuation. A later separately authorized run preserves draft-only limits, original pair/caller/property binding, prior answers and completed receipts; it never repeats a verified merge, verification decision or note post."
+    }
+  ],
   "incomplete_seller_cases": [
     {
       "id": "phone-only-seller-known-property",

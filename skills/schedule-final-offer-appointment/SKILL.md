@@ -72,7 +72,7 @@ the advisor/expiry gate above; link-only and escalation paths stop before slots.
 3. Reuse the current directory-verified HSA scheduling URL, open it and choose the `Final offer call` event type. Do not bypass the advisor/expiry gate because an old booking URL is known. Prefer semantic link/button targets over coordinates.
 4. In Calendly, select the requested date and an available time. If no requested time is available, stop and ask the user whether to choose another slot; do not make an unrequested booking.
 5. Fill the Calendly booking form with the runtime customer name, email, phone, and property address. Review all fields and the date/time before selecting `Schedule Event`.
-6. Before the booking mutation, ensure the user has authorized scheduling for this customer. Select `Schedule Event` only after that confirmation is established. Verify that Calendly shows a confirmation page or equivalent booked state.
+6. Before the booking mutation, ensure the user has authorized scheduling for this customer. Select `Schedule Event` only after that confirmation is established. Verify that Calendly shows a confirmation page or equivalent booked state. Retain the confirmed calendar date, time/window and displayed time zone for this exact customer/event; a selected or requested slot alone is not a booking receipt.
 7. Return to the matching OpsHub customer record and prepare a note in this structure:
 
    ```text
@@ -82,12 +82,21 @@ the advisor/expiry gate above; link-only and escalation paths stop before slots.
 
    Customer Concerns: <concern>
 
-   Solution Offered: Scheduled an appointment for the seller to speak with the home sale advisor.
+   Solution Offered: Scheduled an appointment for the seller to speak with the home sale advisor, <verified advisor name>, on <confirmed calendar date> at <confirmed time and time zone>.
 
    Follow Up Link: <property record URL>
    ```
 
-   Adapt the solution wording if the user explicitly describes a different outcome. Keep the property URL as the follow-up link unless the user requests a different link.
+   Replace the schema tokens with this booking's verified facts; never emit
+   placeholders. Preserve a full time window when that is what was booked.
+   Use the same confirmed slot in the booking handoff and authorized OpsHub
+   note, not merely "scheduled an appointment." Reuse retained confirmation
+   evidence; if date/time is missing or conflicts, ask only for the missing
+   detail before finalizing/posting. Do not guess the zone, borrow a different
+   event, or repeat a booking to discover its schedule. Keep completed booking
+   and pending note outcomes separate. Adapt the solution wording if the user
+   explicitly describes a different outcome. Keep the property URL as the
+   follow-up link unless the user requests a different link.
 
 8. Paste the property address into the note, review the full note for the correct customer/property and absence of unrelated sensitive information, then select `Add` only after the user has authorized updating OpsHub. Verify that the new note is visible in the customer record.
 

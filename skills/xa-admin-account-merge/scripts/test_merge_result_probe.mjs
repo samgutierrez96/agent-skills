@@ -32,6 +32,27 @@ try {
   assert.match(detailed.warningText, /This qualification data will be deleted/);
   assert.equal(await page.locator(detailed.controls.submit).count(), 1);
   assert.equal(await page.content(), dom, 'observation must not change the page');
+  // A panel heading can be a sibling of its form rather than its ancestor.
+  // Ascending from the second heading must not capture the first profile.
+  const siblingPanels = `<main><aside><input ng-model="customer_merge.query"></aside>
+    <div><div>Keeping this customer</div><section><input value="alex@example.invalid">
+      <p>UUID: ${pair.keepingUuid}</p></section></div>
+    <div>Removing/merging this customer</div><section id="sibling-removing">
+      <input value="alex.secondary@example.invalid"><p>UUID: ${pair.duplicateUuid}</p></section>
+    <div id="sibling-warning" class="alert-danger">Are you really sure? This cannot be undone.
+      <button ng-click="customer_merge.merge()">I'm sure. Merge them.</button></div></main>`;
+  await page.setContent(siblingPanels);
+  const siblingDom = await page.content();
+  const siblingBefore = await inspect({includeIdentity: true});
+  assert.equal(siblingBefore.state, 'confirmation-ready');
+  assert.equal(siblingBefore.identities.keeping.uuid, pair.keepingUuid);
+  assert.equal(siblingBefore.identities.removing.uuid, pair.duplicateUuid);
+  assert.deepEqual(siblingBefore.identities.removing.values, ['alex.secondary@example.invalid']);
+  assert.equal(await page.content(), siblingDom, 'sibling-panel observation is read-only');
+  await page.locator('#sibling-removing').evaluate(e => e.insertAdjacentHTML('beforeend',
+    '<p>UUID: 33333333-3333-4333-8333-333333333333</p>'));
+  await assert.rejects(inspect(), /Ambiguous merge panel/, 'multiple identities cannot be silently selected');
+  await page.setContent(fixture);
   const mlsWarning = '"Could not find an MLS agent with that MLS ID."';
   await page.locator('#keeping').evaluate((e, text) =>
     e.insertAdjacentHTML('beforeend', '<div role="alert">' + text + '</div>'), mlsWarning);

@@ -14,6 +14,35 @@ local evidence, unchanged and outside the canonical synthetic suite.
 
 ## Run offline checks
 
+### Scheduling details — November 30, 2026
+
+Ten additional showing/access samples cover first-pass lookup before posting,
+scoped drafts, event timestamps that are not appointment times, unrelated
+callers/properties, conflicting slots, denied reads, sufficient retained
+evidence, explicit no-new-lookups, rescheduling and a known date/missing time.
+Their trace checks reject identity-only reads and assessment/ID-only tour
+queries as substitutes for the caller-scoped appointment-evidence read. These
+are synthetic output/trace contracts, not generated-model or live acceptance.
+
+The current-booking follow-up adds six synthetic API-shaped examples where
+the visit-history aggregate is empty. They cover a confirmed Showami handoff,
+the legacy `currentInspectionTime`/`visitId` booking rather than available slots,
+availability-only and pending tasks, conflicting current providers and a denied
+handoff read. Their trace checks reject stopping at visit history or posting
+before the current-booking evidence checks. These remain expected-output/trace
+samples, not fresh-model behavior or successful live appointment retrieval.
+
+`scheduling_cases.json` adds 13 synthetic scheduling samples for IWT and generic
+appointment shorthand, rescheduling, agent/appraiser verification, existing versus
+new appointments, missing/ambiguous slots, retained case identity and original
+call-date anchoring. New/rescheduled appointments need a confirmed date and
+time/window before a finished note/post; missing-detail questions retain pending
+authority but perform no write. Existing-appointment mentions do not force new
+intake. Run `python3 scripts/validate_xa_notes.py --cases tests/scheduling_cases.json`.
+The validator's mutation tests reject dropped dates/windows/zones and extra booking
+or note writes. These are expected-output/trace checks, not generated model outputs,
+executed connector calls, live booking validation or latency evidence.
+
 From either the adapter root or the XA workspace:
 
 ```text

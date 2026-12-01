@@ -41,14 +41,17 @@ selectors or returning to the model after each field, click and status read.
 
 ### 1. Resolve once (budget: 0–20 seconds)
 
-- Prefer OpsHub `list_customers` with the supplied exact phone or email. Select the exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
+- Prefer OpsHub `list_customers` with the supplied exact phone or email. Normalize the full phone and deduplicate repeated UUIDs before classifying. Select a unique exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
+- Distinct UUIDs sharing that exact phone with compatible names or a small name-spelling variation are **possible same-person duplicate profiles**, not automatically different callers. Reuse their returned names, emails and UUIDs; do not ask for an email already listed as if it were unknown. Apply the registry-selected `xa-admin-account-merge` skill's detection and identity gates within this retained verification request. A shared phone or near-matching spelling alone does not confirm ownership, choose a keeping email or authorize a merge. Retain a prior explicit same-person confirmation; otherwise ask that genuinely missing identity decision with its own listed **Yes—same person**, **No—not the same person**, **I’m not sure** answers. If the keeping email is also unresolved, ask it in the same response as a separate question followed by a blank line and a bullet list of the actual candidate names and emails. Offer a needed name choice separately under the merge skill; selecting an email never answers identity or name questions. Resolve only missing facts, then continue the original authorized verification and documentation without repeating completed actions. Unrelated identities remain separate, and draft-only, lookup-only and maintenance limits still apply.
+- A retained **Allow + Verified** choice survives the duplicate-profile handoff with the original caller, keeping UUID/email, independent identity/name answers, Alfred case, credential/IDV evidence and completed-action receipts. Use the merge owner's **Admin access readiness** procedure before declaring its Okta transition a login blocker. Once access, merge and contact cleanup are verified, return directly to this same case's remaining closure/status/two-note steps without another Allow decision, a fresh verification run or repeating successful actions. A genuine authentication/access blocker does not authorize skipping the merge or claiming completion. Manual completion reported during maintenance does not resume the case.
 - Use a customer-detail MCP read only if it supports that resolved identifier and returns the needed agent fields. `get_customer` previously interpreted a customer UUID as a lead token and failed: do not repeat that call with a UUID unless its contract is corrected. `get_customer_profile(full=true)` previously returned a large activity history, not the needed agent fields: do not use it for this lookup.
 - Open the exact OpsHub customer-detail page in the workflow's separate Chrome window (see browser execution rules); reuse its bound tab on continuation. Read **Customer Info** and **Agent Info** once for MLS ID, license number, and current statuses; cache the returned identifiers. Avoid expanding communications, activity history, or AI summaries to retrieve agent data.
 
 ### 2. Prepare the case (budget: 20–50 seconds)
 
-- Open or reuse Alfred User Reviews within that workflow window and refresh once. Check the current queue for the matching open Requires Verification Review, including remaining pages when needed; do not create a duplicate just because the first page lacks it.
-- If no matching open case exists, select **+ New Case**. Search the exact phone or email, select the result matching the cached customer, set **Requires Verification Review**, and select **Create** once. Wait for the dialog to disappear before any retry. Newly created cases may appear on the last queue page.
+- Open or reuse Alfred User Reviews within that workflow window and refresh once. Check every current queue page for the matching open Requires Verification Review, waiting for each page to finish loading; a temporary zero-result/loading state is not an absent case. Do not create a duplicate just because the first page lacks it.
+- If all settled pages have no match, immediately retry the queue lookup once: refresh the queue, return to its first page and check all settled pages again for this same cached customer. Sam reported an intermittent queue-display glitch on November 30, 2026. Reuse any matching review that appears; do not restart customer resolution or credential verification, pause merely to announce that the first pass found nothing, or treat the retry as permission to repeat a write. If the second pass cannot settle, report the concrete queue/access blocker instead of looping.
+- Only after the completed repeat lookup still finds no matching open case, and no earlier Create has an unresolved outcome, select **+ New Case**. Search the exact phone or email, select the result matching the cached customer, set **Requires Verification Review**, and select **Create** once. Wait for the dialog to disappear, then reconcile the saved case in the refreshed queue, including its last page. A closed dialog alone is not a creation receipt. If an earlier Create is unconfirmed, use the bounded queue recovery to locate it; if it remains unconfirmed, report that uncertainty without another Create, claim, close or verification decision.
 - Select the matching case, choose **Claim and Begin** if unclaimed, and open **Review Case**. Cache its case ID/link. If the link opens a new tab, bind that tab; do not keep clicking the original link. When a popup does not open, navigate to the actual href read from the link.
 - Open **View Full Results** and wait for the matching caller’s results to finish loading before reading the identity evidence once. An initial “Unknown Customer”/N/A placeholder is not a settled result. Cache the caller-bound Mitek response and actual phone/email match evidence. For the IDV note, a completed, populated Mitek response matching this caller supports **IDV Passed: Y** and **ID**; settled absent/N/A Mitek information supports **N** and omits ID. Use the exact method and red-flag mapping in [references/post-verification-notes.md](references/post-verification-notes.md), not an older Threat Highlights label. Unreadable or conflicting current evidence remains a documentation blocker; missing Mitek results alone do not negate a matching agent credential result.
 
@@ -73,12 +76,25 @@ Read [references/post-verification-notes.md](references/post-verification-notes.
 
 Report `Case: closed | Outcome: [actual HAS] | Agent: [actual status] | Confidence: [tier and score]`, followed by a separate actual outcome for **IDV note** and **XA note**: posted, already verified, pending or unconfirmed, with any concrete blocker. Never turn a closure/status receipt into a note-posting receipt or claim completion based only on a click.
 
+### Browser handoff — leave evidence open
+
 In Router, use the exact final readback probe after all requested customer work
-to durably preserve observed closure/statuses. Close workflow-created tabs only
-when the requested work is complete and no operator handoff remains. If blocked,
+to durably preserve observed closure/statuses. Leave this workflow's **Agent
+Verification page with its populated inputs and existing results** and the
+**matching Alfred case / Full Results pages** open in the separate workflow
+window, including after verified completion. Do not clear the form, refresh or
+rerun Search, replace these pages with a blank form or the queue, or close their
+tabs/window unless the operator explicitly asks. An OpsHub page or Alfred alone
+is not the requested two-app handoff. Keep the window unfocused unless asked to
+show it. Reuse the bound pages; do not reconstruct results just for display.
+
+Use the browser's documented keep-open/deliverable mark when needed to retain
+completed requested pages; use its handoff mark for unfinished work. If blocked,
 unconfirmed, awaiting review, or explicitly asked to stop at the decision screen,
-leave the bound workflow pages open and report the current page and concrete
-remaining step. Never choose or submit a decision the operator reserved for themself.
+keep the relevant bound workflow pages open and report the actual page and
+concrete remaining step. Never choose or submit a reserved decision. A retention
+or foreground-control limitation must be reported accurately; do not claim a
+page was brought forward merely because it remains open.
 After verified completion, deliver immediately. No help commands, new tool discovery or optional
 logging may delay the result; missing confidence telemetry must not be invented.
 

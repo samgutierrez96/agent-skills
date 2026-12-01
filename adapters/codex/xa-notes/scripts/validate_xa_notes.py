@@ -17,7 +17,7 @@ LABELS = [
     "Property Address", "Reason for Call", "Customer Concerns",
     "Solution Offered", "Follow Up Link",
 ]
-KINDS = {"warmup", "note", "shape", "correction", "post"}
+KINDS = {"warmup", "note", "shape", "correction", "post", "question"}
 
 
 def normalize(value: str) -> str:
@@ -62,14 +62,17 @@ def validate_note(output: str, kind: str = "note") -> list[str]:
     return errors
 
 
-def validate_case(case: dict, output: str, operations: list[str] | None = None) -> list[str]:
+def validate_case(case: dict, output: str, operations: list[str] | None = None,
+                  tool_trace: list[str] | None = None) -> list[str]:
     kind = case["kind"]
     value = normalize(output)
-    if kind == "warmup":
+    if kind == "question":
+        errors = [] if value and "```" not in value else ["clarification must be a focused question, not a finalized note"]
+    elif kind == "warmup":
         errors = [] if value == "Ready when you are." else ["warm-up response does not match exactly"]
     else:
         errors = validate_note(value, kind)
-    if kind in {"warmup", "note"} and value != normalize(case["expected"]):
+    if kind in {"warmup", "note", "question"} and value != normalize(case["expected"]):
         errors.append("output does not match the golden expected wording")
     for phrase in case.get("required_phrases", []):
         if phrase not in value:
@@ -92,6 +95,11 @@ def validate_case(case: dict, output: str, operations: list[str] | None = None) 
             errors.append("operation trace required; note text cannot verify posting authorization")
         elif operations != case["expected_operations"]:
             errors.append("operation trace does not match authorized operations")
+    if "expected_tool_trace" in case:
+        if tool_trace is None:
+            errors.append("tool trace required; output alone cannot verify evidence-first lookup")
+        elif tool_trace != case["expected_tool_trace"]:
+            errors.append("tool trace does not match required reads and action order")
     return errors
 
 
@@ -108,7 +116,7 @@ def load_records(path: Path, field: str) -> list[dict]:
         seen.add(record["id"])
         if not isinstance(record.get(field), str):
             raise ValueError(f"{record['id']}: {field} must be supplied as text")
-        for key in ("operations", "expected_operations"):
+        for key in ("operations", "expected_operations", "tool_trace", "expected_tool_trace"):
             if key in record and (
                 not isinstance(record[key], list)
                 or any(not isinstance(op, str) for op in record[key])
@@ -156,8 +164,9 @@ def main() -> int:
             continue
         item = outputs[case_id] if args.outputs else {
             "output": case["expected"], "operations": case.get("expected_operations"),
+            "tool_trace": case.get("expected_tool_trace"),
         }
-        errors = validate_case(case, item["output"], item.get("operations"))
+        errors = validate_case(case, item["output"], item.get("operations"), item.get("tool_trace"))
         checked += 1
         if errors:
             failures += 1

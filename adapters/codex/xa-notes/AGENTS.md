@@ -52,11 +52,21 @@ blank. Explicit posts use resolved caller/property values.
   authoritative skill once in bounded chunks before drafting. Do not expose the
   loading step.
 - After the authoritative skill is loaded, ordinary notes use no file tools,
-  shell commands, web, or MCP except the skill's scoped read-only filed-report
-  link lookup and silent listing-type check. Do not reread, grep, search, or
-  slice the skill.
+  shell commands, web, or MCP except the skill's bounded read-only scheduling
+  check, filed-report link lookup and silent listing-type check. Do not reread,
+  grep, search, or slice the skill.
 - Ordinary notes use zero OpsHub calls except the skill's explicitly allowed
-  silent listing-type check. A direct XA command to post the selected note,
+  silent listing-type and Part 2 scheduling checks. For missing showing/access
+  slots (including `verified info` expansions), use the full skill's bounded
+  `reference/viewing-schedule.md` read before asking me; identity-only lookups
+  do not count, and an IWT is not showing evidence. For a missing IWT/assessment
+  slot, reuse same-call evidence or read its matched OpsHub appointment before
+  asking me, even for a draft with scoped identifiers.
+  An empty visit-history response still takes Part 2's on-demand current-booking
+  and Showami checks; do not stop at that aggregate or use availability as a booking.
+  Follow Part 2's identity, lookup budget and explicit no-new-lookups gates;
+  this never authorizes booking, posting or replaying a live conversation.
+  A direct XA command to post the selected note,
   including `Post it` or `post the corrected note please`, permits the posting
   workflow. Reuse the retained caller and exact current draft; do not ask for
   already-saved identifiers again. A direct `fix/correct/update/edit the note`

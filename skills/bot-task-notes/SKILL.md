@@ -41,20 +41,33 @@ Before posting, resolve and verify the actual target.
   times, offer amounts, guidance, messages, or escalations.
 - An expired offer that was refreshed belongs in the note as a refresh, not
   merely "offer expired." A scheduled Assessment is not a completed Assessment.
+- Whenever the completed task includes scheduling/rescheduling anything, record
+  the appointment type, confirmed calendar date, time/full window and known
+  time zone, including `scheduled iwt` or `scheduled appt` shorthand. Reuse the
+  operator's same-task facts or retained verified booking evidence. If date or
+  time/window is missing, ambiguous or conflicting, ask only for that detail
+  before finalizing/posting, retaining the task, draft and original authority.
+  Resolve relative dates only from the original task/call's unambiguous date;
+  never invent a slot/zone, assume a generic appointment is an IWT, or borrow
+  another task's appointment. Do not add record/browser discovery just to fill
+  the note. Existing appointments preserve known slots without a new-booking
+  claim or mandatory new intake. Requested slots, links and uncertain bookings
+  retain their actual status; never book/rebook or replay a note for this check.
 - Use short, neutral sentences and no em dashes. Do not force XA's five labels,
   add an advisor timeline, or expand into policy advice.
 - "End Bot Task" is the template footer, not proof the OpsHub task was closed.
   Do not assert a task was claimed, closed, or marked complete without evidence.
 
 Synthetic example: seller requested a human, operator called, seller wanted an
-expired offer refreshed, operator refreshed it and scheduled an Assessment:
+expired offer refreshed, operator refreshed it and scheduled an Assessment for
+December 2, 2026, from 12 to 4 p.m. CT:
 
 ```text
 Bot Task
 
 123 Example St, Example City, TX 75000
 
-Called the seller after they requested to speak with a human. Seller wanted to refresh their expired offer. Refreshed the offer and scheduled an Assessment.
+Called the seller after they requested to speak with a human. Seller wanted to refresh their expired offer. Refreshed the offer and scheduled an Assessment for December 2, 2026, from 12 to 4 p.m. CT.
 
 End Bot Task
 ```
