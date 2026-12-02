@@ -19,7 +19,7 @@ function fixture(overrides = {}) {
   const calls = []; let saved = clone(customer);
   const options = {operationId: 'synthetic-request', mode: 'repeated-phone',
     customerUuid: customer.uuid, callerPhone: '+12025550123', identityVerified: true,
-    cleanupAuthorized: true, accountConflict: false, planner,
+    cleanupAuthorized: true, accountConflict: false, repeatedPhoneCleanupRequested: true, planner,
     readSavedContacts: async ({phase, customerUuid}) => {
       calls.push(['read', phase, customerUuid]); return envelope(saved);
     },
@@ -70,8 +70,38 @@ for (const [key, value] of [['persisted', false], ['contactsComplete', false]]) 
 }
 {
   const f = fixture(); f.setSaved(cleaned);
-  assert.equal((await fresh().run(f.options)).state, 'verified');
+  const result = await fresh().run(f.options);
+  assert.equal(result.state, 'not-needed'); assert.equal(result.reason, 'already-correct');
+  assert.equal(result.writeAttempted, false);
   assert.deepEqual(f.calls.map(c => c[0]), ['read'], 'already clean skips update and second verification');
+}
+// The same normalized number is not an automatic cleanup job in any containing
+// workflow, even with typed saved rows and generic post/cleanup authority.
+for (const workflow of ['xa-notes', 'xa-quick-slack', 'xa-admin-account-merge', 'agent-verification']) {
+  for (const requested of [undefined, false, 'true']) {
+    const f = fixture({operationId: workflow + ':synthetic-routine-post',
+      repeatedPhoneCleanupRequested: requested});
+    const result = await fresh().run(f.options);
+    assert.equal(result.state, 'not-needed');
+    assert.equal(result.reason, 'repeated-phone-cleanup-not-requested');
+    assert.equal(result.writeAttempted, false);
+    assert.equal(f.calls.length, 0, 'no read, browser reader, update or after-read without an explicit request');
+  }
+}
+{
+  const f = fixture({repeatedPhoneCleanupRequested: false, priorWriteUncertain: true});
+  assert.equal((await fresh().run(f.options)).state, 'blocked',
+    'a non-issue does not clear an uncertain previous write');
+  assert.equal(f.calls.length, 0);
+}
+{
+  const sole = clone(cleaned); sole.otherEmails = []; sole.otherPhoneNumbers = [];
+  const f = fixture({mode: 'consolidate', detectionComplete: true,
+    repeatedPhoneCleanupRequested: false, primaryEmail: 'alex@example.invalid'});
+  f.setSaved(sole);
+  const result = await fresh().run(f.options);
+  assert.equal(result.state, 'not-needed'); assert.equal(result.reason, 'already-correct');
+  assert.deepEqual(f.calls.map(c => c[0]), ['read'], 'already-correct survivor needs no edit or second read');
 }
 {
   const f = fixture({readSavedContacts: async () => envelope({...customer, uuid: 'wrong'})});

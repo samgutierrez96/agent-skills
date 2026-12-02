@@ -127,7 +127,8 @@ Load `zendesk-voice-and-rules.md`. In short:
 - One paragraph. Often one sentence. Cut, then cut again.
 - Answer only what was asked. Volunteer nothing.
 - Pair any refusal with `What we recommend is…`
-- `thru`, `anymore`, `3-5 business`, hyphens not em dashes, no bullets
+- `thru`, `anymore`, `3-5 business`, no bullets. Follow the punctuation rule in
+  `AGENTS.md`; a spaced hyphen is not a substitute for an em-dash aside.
 - Unknown values → `[NEEDS: ...]`, never a guess
 - **No claimed internal actions** (`I have passed this along`, `I've flagged this with the team`) unless the operator knows the route and will do it. Forward intentions (`I'll make sure it gets to the right team`) are fine; completed actions are not.
 - **No implied states** — clauses like *before any work is scheduled* assert something unverified. Cut them.
@@ -156,6 +157,8 @@ Mechanical check, every time, after drafting and before sending:
 1. List every factual claim in the draft — every state, date, action, entity, relationship.
 2. Match each one to a line in the appendix.
 3. Anything unmatched gets **cut**, or becomes `[NEEDS: ]`. Not softened, not hedged. Cut.
+4. After all wording edits, run the `AGENTS.md` punctuation final pass on both
+   copy boxes. Keep verified facts, action status and literal identifiers intact.
 
 Special attention to claims the customer supplied. A customer saying they have a showing tonight is not a record that they do. Repeating their claim back as confirmation makes it look verified.
 

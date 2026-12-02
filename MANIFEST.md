@@ -1,5 +1,145 @@
 # Skill manifest
 
+## Skip unrequested same-number cleanup — December 1, 2026
+
+The shared account-merge owner no longer turns the same normalized phone in
+primary/secondary fields, compact summaries or differently typed saved rows into
+an automatic cleanup job during an otherwise resolved note/escalation. Those
+requests continue without cleanup discovery, type/completeness reads, browser
+setup, edits, cleanup statuses or a contact-cleanup posting hold. Actual distinct
+contacts/accounts and required survivor consolidation after a verified Admin
+merge retain their existing identity, choice, verification and no-replay gates.
+
+The repeated-phone runner now requires the retained explicit repeated-entry
+cleanup request in addition to generic authority, stopping before any read when
+it is absent. Already-correct contacts return not-needed, not a verified-cleanup
+receipt, with no save or second read. Start/completion wording requires an actual
+nonempty edit. The canonical package, installed runtime, execution reference,
+six new synthetic decision-review cases and six ownership hashes are reconciled
+locally on codex/zendesk-current-refresh against fetched main. No Router rule
+overlay, live customer/chat change, browser attachment, service restart, commit
+or push is part of this maintenance. Publication remains with the evening task.
+
+Provider-free runner/planner, isolated intercepted-browser cleanup, 24 Admin
+readiness scenarios, 17 staged merge scenarios/result probes, both skill
+validators, Router submission, 17 routing/nine fast-path cases, all 16 merge
+owner/mirror/hash records and both whitespace checks pass. The focused 133-test
+Router run retains the previously documented unrelated Escalations runtime-topics
+source-evidence fingerprint failure. The full 1,417-test isolated Router suite has
+one skip and two previously documented source-freshness failures: that runtime
+topics fingerprint and the untouched Notes saved-wording bundle. Neither source
+was modified for this correction. No all-green, semantic-model or live acceptance
+claim is made. Publication validation remains with the evening sync.
+
+## HOA Accounts Payable contact discovery — December 1, 2026
+
+Sam reconfirmed the existing HOA payment contact. Its explicit contact heading,
+scope and provenance remain in the registered local-only payment reference;
+the shared KB topic map and maintenance index now make that contact discoverable.
+Active Zendesk, XA Notes and Escalations payment passages already agree and were
+left unchanged. Canonical/installed KB indexes and affected ownership hashes are
+reconciled locally on codex/zendesk-current-refresh. No business-reference content
+was imported into this public package, and no live conversation was changed.
+GitHub publication remains with the existing 7 p.m. synchronization task.
+
+## Task-notification preference evidence routing — December 1, 2026
+
+The shared KB entry now discovers the maintained local task-notification
+evidence. Announcement-backed settings are separated from unresolved delivery/
+follower questions; the linked governing guide requires authenticated access.
+Business evidence and the existing candidate history stay local. No user
+preference, customer workflow, task, notification, chat or service was changed.
+One distribution pair and three local-only reference/index hashes are saved
+with the new local-only owner registered. Publication remains with the existing
+evening task; no commit, push or integration belongs to this review.
+
+## Composed-draft punctuation final pass — local, December 1, 2026
+
+Replaced the existing Zendesk AGENTS voice bullet with an actionable final
+punctuation pass for composed replies and internal notes. It uses periods/commas
+instead of sentence-separator dashes, without substituting spaced hyphens or
+damaging compound words, identifiers, links, ranges, quotes or verbatim macros.
+The optional drafting procedure now points to that same owner rather than
+recommending hyphens as a prose substitute. VERIFICATION adds synthetic fresh/
+revision/literal-preservation and already-sent-message boundary cases.
+
+Three active/canonical source pairs and their inventory hashes agree; all 53
+Zendesk inventory records verify. Both skill validators, 135 isolated source/
+ownership/revision/contract checks and whitespace checks pass. A fresh tool-free
+Composer 2.5 correction worker returned three punctuation/literal-retention
+samples without sentence-separator dashes. That focused writing check is not
+native Router model, whole-draft semantic or live-customer acceptance. No change
+to Router's production model/configuration was made for the evaluation.
+
+Saved locally on the existing branch after fetched-main/content reconciliation,
+preserving unrelated edits. Next draft requests use the existing source-revision
+refresh path. No live customer conversation, already-sent email, ticket or saved
+draft was regenerated or changed, and no service restart/send/post was performed.
+Publication remains with the 7 p.m. America/New_York synchronization task.
+
+## Optional observed property-stage tag colors — local, December 1, 2026
+
+Full-integration follow-up: Zendesk's inventory-selected output owner now retains
+the source namespace (Properties versus acquisition header) and exact process/PE
+type for context-qualified display. Shared opshub-context now rejects physical-
+details-only tool coverage and stale indexed/filter/previous-flip statuses as
+current-stage proof. These preserve existing lookup/identity/action limits.
+The 61-combination/eight-profile and acquisition-header presentation dictionaries
+remain owned by Skill Router, not duplicated here. Active/canonical sources and
+inventory hashes are reconciled locally; publication remains with the nightly task.
+
+The Zendesk project adapter may emit observed tag foreground/background and
+optional border values, bound to the exact same verified property URL, stage
+label and check timestamp. Reuse available metadata or an already-required
+property-page check; no new decorative browser lookup or action/verification
+inference from color. Sam subsequently authorized direct header inspection;
+the loaded OpsHub header definitions verify Estimated violet, Sent sky,
+Finalizing and Accepted both amber, and Final emerald. Router owns those narrow
+theme-aware defaults; earlier provisional/screenshot-picked pairs are superseded.
+Other stages stay neutral without observed color metadata. Active adapter,
+canonical mirror and inventory hash
+match locally. Live palette inspection is verified; synthetic rendering/transport
+checks do not prove model metadata capture. Existing branches and nightly
+publication policy are unchanged. No customer record or conversation was edited.
+
+## Current property process side and exact stage — local, December 1, 2026
+
+The shared opshub-context owner and inventory-selected Zendesk Lifecycle stage,
+fast index and project adapter require current process side and exact stage for
+record-grounded property/status work, independently of caller role. This replaces
+the narrower buyer-specific correction. Use matched current qualified property
+and transaction evidence, acquisition/resale detail tools only for missing facts,
+and the exact supported stage rather than generic ACTIVE, old deals or caller
+wording. Retain intervening/completed lifecycle states and concrete missing or
+conflicting facts. Relevant historical deals are not current property status.
+Sufficient evidence retains its original source/time; no-lookup note drafts,
+no-new-lookups, confidentiality and action limits are unchanged.
+
+Active sources, canonical copies and inventory hashes agree locally on the
+existing branch after reconciliation with fetched main, preserving unrelated
+accepted changes. Router's presentation and synthetic source-delivery checks live
+in its separate repository. No live lookup, customer-conversation turn, draft
+rewrite, restart, send or post. Local save only; scheduled evening publication
+remains pending. The legacy standalone Zendesk remote could not be fetched;
+the inventoried agent-skills distribution is locally verified, not remotely synced.
+Generalization follow-up validation: 173 isolated Router ownership/source-refresh/
+transport/contract checks and three skill validators pass. No live/model stage
+acceptance or customer workflow continuation was performed.
+
+## MLS-verified appraiser/inspector ShowingTime option — December 1, 2026
+
+The official XA reshare and its complete linked original establish an optional
+ShowingTime appointment/access-information route for appraisers and inspectors
+with active MLS membership that ShowingTime can verify, available November 13.
+Non-MLS/unverifiable professionals retain Opendoor verification and scheduling.
+No appointment, code delivery, app-IDV waiver or universal touring-agent fallback
+is inferred. Actual-call referral examples and operator directions remain intact.
+
+Notes, Zendesk professional intake/touring card, compact/detailed Escalations and
+applicable older globals are reconciled with four local distribution pairs and
+three local-only hashes. Evidence/history remains local; no customer or service
+action. Existing evening synchronization owns publication, not this source save.
+
 ## Showing/access evidence before operator intake — November 30, 2026
 
 The registered Notes owner now extends its evidence-first schedule check to

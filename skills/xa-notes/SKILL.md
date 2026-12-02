@@ -873,8 +873,15 @@ invent an action or put words in the caller's mouth.
 never appears without the ones before it. No verification means no access wording
 and no appointment, on any row.
 
-**A third party verifies by calling in.** Being named by the customer is not
-verification.
+**For Opendoor-handled third-party verification, the professional calls in.**
+Being named by the customer is not verification. Separately, appraisers and
+inspectors with active MLS membership that ShowingTime can verify may optionally
+schedule on Opendoor listings and receive access information there (available
+November 13; reshared December 1). Those not MLS affiliated or not verifiable by
+ShowingTime retain Opendoor's verification/scheduling process. This does not
+prove a booking, code delivery or completed visit. Preserve actual-call referral
+wording below; do not invent new guidance/actions or add ordinary-note research.
+Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1796131166633509.
 
 ## Inspection scheduler referral
 

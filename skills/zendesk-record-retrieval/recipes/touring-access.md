@@ -33,6 +33,17 @@ read the matching full-playbook section before drafting; this card is the first 
   not authorize assistant calls or bypass identity/Trust/access gates. Document
   actual attempts only. Source:
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795462285205729.
+- **Professional appointment option (November 13; reshared December 1):**
+  For unresolved appraisal/inspection scheduling:
+  Appraisers and inspectors with active MLS membership that ShowingTime can verify
+  may optionally schedule appointments on Opendoor listings directly through
+  ShowingTime and receive access information there (available November 13;
+  official XA reshare December 1). If ShowingTime cannot verify them or they are
+  not MLS affiliated, retain Opendoor's verification and scheduling process.
+  This does not establish a booking/access result or authorize codes in a draft.
+  Keep applicable property/appointment and access safeguards; a professional
+  visit is not automatically a buyer viewing. Do not extend touring-agent-only
+  fallbacks to all professionals. Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1796131166633509.
 - **Unresolved touring/access:** Zendesk MCP → property listing stage and any
   existing appointment's booking/confirmation timing. Honor a viewing already
   scheduled or confirmed before the home went under contract; do not honor one

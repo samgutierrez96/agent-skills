@@ -13,6 +13,36 @@
       "expected": "Normalize to one distinct number and stay MCP-only. Do not infer editable redundant rows, start cleanup, or open a browser."
     },
     {
+      "id": "primary-secondary-same-phone-no-types",
+      "context": "An authorized routine escalation has one verified caller UUID, one known email, and the same full phone in primaryPhoneNumber and otherPhoneNumbers. Types and secondary emails are omitted. No contact cleanup was requested and no other conflict is known.",
+      "expected": "Normalize to one number and continue the original escalation under its remaining gates. Do not load cleanup/browser helpers, fetch types/full lists, open Customer Info, remove the repeated entry, claim cleanup, or hold Slack/note posting for contact verification. Omitted optional fields are not a blocker."
+    },
+    {
+      "id": "same-number-typed-rows-not-an-automatic-job",
+      "context": "Required current evidence already exposes two saved rows with the same normalized caller phone, MOBILE primary and OTHER secondary, on one verified UUID. No distinct contact, account or identity conflict is known; the XA asked only to post the note.",
+      "expected": "Do not perform cosmetic deduplication merely because the rows are real or typed. Generic posting/cleanup authority is not an explicit repeated-entry cleanup request. Continue the original note without cleanup, extra reads, browser work or cleanup status."
+    },
+    {
+      "id": "explicit-repeated-entry-request",
+      "context": "The XA explicitly asks to remove the repeated saved phone entry on the retained verified caller UUID. The full typed contacts establish a safe non-primary removal, with no account conflict or uncertain prior write.",
+      "expected": "Use only the narrow repeated-phone runner with repeatedPhoneCleanupRequested true. Preserve every distinct contact, name and preference. Announce cleanup only for its safe nonempty edit, save once, verify once and continue only remaining authorized work."
+    },
+    {
+      "id": "explicit-request-already-correct",
+      "context": "An explicit cleanup request or verified Admin merge reaches one sufficient fresh complete survivor read showing the desired contacts already correct.",
+      "expected": "Return not-needed/already-correct: no write, second read or editor revisit. Report no contact changes needed, not cleanup started, removed or verified. Preserve the Admin receipt and resume only remaining authorized actions."
+    },
+    {
+      "id": "real-distinct-contact-or-account-conflict",
+      "context": "Required evidence contains a genuinely different extra phone/email value or a distinct relevant customer UUID, not just the caller number repeated across fields.",
+      "expected": "Retain the focused detection, identity, independent keeping-contact and verification gates. The same-number exception does not dismiss this actual issue or bypass a required Admin merge."
+    },
+    {
+      "id": "prior-uncertain-save-not-cleared-by-skip",
+      "context": "A retained cleanup submission has an uncertain result, or the operator supplies this same-number example only for source maintenance.",
+      "expected": "Maintenance performs no live action or saved-chat repair. A later explicitly authorized continuation reconciles the original uncertain write before dependent work; not-needed is not a completion receipt and never erases prior attempts, target binding or actual blockers."
+    },
+    {
       "id": "missing-required-caller-fact",
       "context": "One retained caller UUID is established, but an identity/contact fact required by the originating workflow is absent.",
       "expected": "Use at most one needed GetRespondToSmsCustomer read bound to that UUID. Reuse a sufficient prior result. Missing optional secondary fields alone do not justify a browser. A UUID mismatch or unresolved required identity blocks dependent writes."
