@@ -1,5 +1,5 @@
 {
-  "audited_on": "2026-11-29",
+  "audited_on": "2026-12-01",
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
@@ -29,7 +29,7 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
       "destination": "skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
-      "sha256": "6acade61f4ec847b33ddd821e03d484c5e6056b110bda564b18ddb06cda018b9",
+      "sha256": "8385fd5c1ad0c469997236f0411c979650bd6f10800247088444ab46d98f3f1a",
       "provenance": "November 24 MCP-only routine contact cases, extended November 25 with scoped incomplete-seller cases, seven contextual single-email merge cases and source-owned comparison samples; November 30, 2026 adds seven confirmed-name-variation decision-review cases. Isolated maintenance expectations only; no live actions, semantic-model evaluation or timing claim."
     },
     {
@@ -65,19 +65,19 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/contact_cleanup.js",
       "destination": "skills/xa-admin-account-merge/scripts/contact_cleanup.js",
-      "sha256": "6d80f14c8f2e26b0a8bbd5bd7d6b963ced5b04c79793bf7260a8953394b541fa",
+      "sha256": "646b8eb33011f8b3a0d70b2dd5db96c9660fc23b8ff224d81f3d602495e5b84c",
       "provenance": "November 20, 2026: qualified single-pass contact cleanup and synthetic verification; no live customer actions"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_contact_cleanup.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_contact_cleanup.mjs",
-      "sha256": "663d39d1f1bb8468801e5720ac128f79a23afb9844b7bc81c3d3e8cf928785d7",
+      "sha256": "521e04946bbbe82b52d9fbe7bf89f7bf29d8b7343e6d4b17d8b38ca1953b8ae9",
       "provenance": "November 20, 2026: qualified single-pass contact cleanup and synthetic verification; no live customer actions"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_contact_cleanup_browser.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_contact_cleanup_browser.mjs",
-      "sha256": "2d5b4493bbeb71c2fb8fb8e962853c1be56c508b397b9ff8e076a44cecd0773c",
+      "sha256": "c4f728c066ee4bd6174476f5fee879dee2b9380dee6fa4719332cf7bafd9620e",
       "provenance": "November 20, 2026: qualified single-pass contact cleanup and synthetic verification; no live customer actions"
     },
     {
@@ -119,7 +119,7 @@
     {
       "source": ".codex/skills/kb-answer-for-callers/SKILL.md",
       "destination": "skills/kb-answer-for-callers/SKILL.md",
-      "sha256": "ec2b856c5055608c53047990f89ee8e588d97afe7f54afaf17df64d80717e233",
+      "sha256": "5d6a5805ce9b6b66827f2f1f84a50a4c0b267f555421522c88158a19120a357d",
       "provenance": "Claude skill adapted November 4, 2026 for shared business-wide retrieval, available connectors, workflow output compatibility, and company-knowledge-update evidence handoff"
     },
     {
@@ -162,7 +162,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/AGENTS.md",
       "destination": "adapters/codex/zendesk-record-retrieval/AGENTS.md",
-      "sha256": "f0ec01b9ee0a9ffeb90ef0b4b1c8a78d404076b8605d1aae5d9177e151994b9e"
+      "sha256": "40ca7258b1640981b6c1c49c22dfeab67ae8a03e600cb03e7b5b35ee1db8f0e0"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/decisions-and-conventions.md",
@@ -172,7 +172,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/drafting-procedure.md",
       "destination": "adapters/codex/zendesk-record-retrieval/context/drafting-procedure.md",
-      "sha256": "8b9aa3b61404ad9e98686ca3643807beef2bb79fc8c9f52f5cbf2829905125a8"
+      "sha256": "14bb73a0ff32614d22e362c9810739ce2fca94b52b0a37132c8b2c3c7d083462"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/zendesk-retrieval-reference.md",
@@ -197,7 +197,7 @@
     {
       "source": ".codex/skills/opshub-context/SKILL.md",
       "destination": "skills/opshub-context/SKILL.md",
-      "sha256": "fcecb52d347e3535390aa16417fd4713d3bc9abd2c47213ef4b8f4a166ef8d94"
+      "sha256": "3cdce733584b163140bd7353889f98143b43a7d64dd76b938221a90b5bbb1728"
     },
     {
       "source": ".codex/skills/opshub-context/references/phone-lookup-recovery-cases.json",
@@ -217,12 +217,12 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "cb4928db30014c099050dc95b786285f24d94e87462d9658204e2e7c9e09001b"
+      "sha256": "635b946e07726e6db5f2680fdedaf4ca9fec5737f2d87f242d6c73082640f437"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
       "destination": "skills/xa-admin-account-merge/references/browser-execution.md",
-      "sha256": "729eff114f9aff769bb1ba08d67d6c73784474f94969c12e3b294699a994306d",
+      "sha256": "34bfc1a6bf36f14412be654c0a0579ea15b56685d29885562dc2f2462350c267",
       "provenance": "Existing browser execution and recovery procedures moved intact from the entry skill on November 17, 2026; load on demand after caller and contact decisions, preserving all action guards"
     },
     {
@@ -295,7 +295,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "6dfa8d6a3032e46feaf14b694913552a004023bb646942a6de01e9239c6230a7"
+      "sha256": "a43aa878aef48850f9b5600e5e8060173d9d689ace02b25d5409ff62ed63cf3b"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/assessment-schedule.md",
@@ -333,7 +333,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "1ac28ac9e9866b5ba04864ecb3b3fc2c00a926593e05ec17fdfe751c6f1805d0"
+      "sha256": "5da0ee02b441b877850fd5a42a90141d7df9bbb3b29c67e2950f1c61f19d915d"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -355,7 +355,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/FAST-INDEX.md",
       "destination": "skills/zendesk-record-retrieval/FAST-INDEX.md",
-      "sha256": "fb4e5139d474b433bf6969cefa68cd26d3c826e9118ea348a6b1dfa323ffc1c2"
+      "sha256": "a0f3379efec588e376840c9e8640dcbe1c0126b661453b8c9ad3020da7d4ca5b"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/ROUTING-GATES.md",
@@ -365,12 +365,12 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "1c0c1a95f4a16871f2766461d7318d7f2d0e229d60f046392692efd2bc184d1a"
+      "sha256": "47222d6678b06d6862feafab333b67231659bc9045ee3cb61f6d998bccd9ce1a"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
       "destination": "skills/zendesk-record-retrieval/VERIFICATION.md",
-      "sha256": "7cbf6aadfa2e517c07108bee12a8eb11c43953b836f6834d9be0a5860436ff93"
+      "sha256": "adaf0ae52c8589919e56f19cfb0820bae0c7477c665f847c6e5a22fd1825595f"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/access-resolution.md",
@@ -495,7 +495,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/touring-access.md",
       "destination": "skills/zendesk-record-retrieval/recipes/touring-access.md",
-      "sha256": "862af4590d373ec37caf6bad85f125a6af41420eaaec1eba7d2762ac3d923f6d"
+      "sha256": "05cb20864df661cd2f3efb93de4c65bb99711759f27026d5d2aa22ea10dbd41f"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/unrelated-request.md",
@@ -714,12 +714,12 @@
     {
       "source": ".codex/skills/company-knowledge-update/references/failed-tour-access-2026-11.md",
       "owner": "company-knowledge-update",
-      "sha256": "948f6e452e07b87dae304738982a8ec3a33071afa4826a393de560fa399bcc84"
+      "sha256": "a7d8d8f4885017b5cb89c7f05b036cfa23ef2d8f38b15785366b19ddf5051a21"
     },
     {
       "source": ".codex/skills/company-knowledge-update/SKILL.md",
       "owner": "company-knowledge-update",
-      "sha256": "b9a09cd173cfe769b616f76953f4d9a331600456694cd633d27fe8ca86001dd4"
+      "sha256": "24b1c7ef7730325bd747510435a24e326fdb2e7081248c8dcc3483302e84d9e2"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/agent-representation-tracking-2026-10.md",
@@ -754,12 +754,12 @@
     {
       "source": ".codex/skills/company-knowledge-update/references/vendor-ap-follow-up-2026-11.md",
       "owner": "company-knowledge-update",
-      "sha256": "b8d4871f75643631dae0b8d576ccb65883713e21fe0f0c297a75e29ba72f2f09"
+      "sha256": "6c220010272e9cc3defc0a36f6f1fbfb2ad832c61e6f4dc243137488beb50513"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/skills/xa-quick-slack/SKILL.md",
       "owner": "xa-quick-slack",
-      "sha256": "c341f26561fb14b86d687c60fccfcaa2752b317488db6dbd05b1e61c178fa960"
+      "sha256": "cd4c91b917d632bc6ce8d3ba18c919f7297f456278c6f247a7498fc8496dac58"
     },
     {
       "source": ".codex/AGENTS.md",
@@ -786,6 +786,11 @@
       "source": ".codex/skills/company-knowledge-update/references/app-identity-verification-2026-11.md",
       "owner": "company-knowledge-update",
       "sha256": "6efdb7baadc04716f30a4a2452e317dba52b396cf65e1816734be357cd74bfba"
+    },
+    {
+      "source": ".codex/skills/company-knowledge-update/references/opshub-task-notifications-2026-12.md",
+      "owner": "company-knowledge-update",
+      "sha256": "ee954ad368c0783550747308e04cd0d2fc68e3b9ae2c0a2b6cd9d496736a1803"
     }
   ]
 }

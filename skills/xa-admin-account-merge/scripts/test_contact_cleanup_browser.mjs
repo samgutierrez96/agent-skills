@@ -91,8 +91,8 @@ try {
     const oldUpdates = updates, oldNavigations = navigations;
     let savedContactCheck;
     if (scenario.prechecked) {
-      // A unique compact hit conceals a saved secondary email and duplicate row.
-      // The entry check must read the real lists, never mutate or pick an email.
+      // An explicit repeated-entry cleanup request qualified this read. A
+      // routine compact hit alone must never open this editor or pick an email.
       const compact = {uuid: 'synthetic-caller', email: 'alex@example.invalid',
         phone_numbers: '202-555-0123 / (202) 555-0123'};
       savedContactCheck = await reader({phase: 'before', customerUuid: compact.uuid});
@@ -111,7 +111,7 @@ try {
     }
     const options = {operationId: 'synthetic-request', mode: scenario.mode || 'repeated-phone',
       customerUuid: 'synthetic-caller', callerPhone: '+12025550123', identityVerified: true,
-      cleanupAuthorized: true, accountConflict: false, planner,
+      cleanupAuthorized: true, accountConflict: false, repeatedPhoneCleanupRequested: true, planner,
       readSavedContacts: args => savedContactCheck && args.phase === 'before'
         ? savedContactCheck : reader(args),
       ...(scenario.mode === 'consolidate' ? {detectionComplete: true,
@@ -148,7 +148,7 @@ try {
     };
     const result = await cleanup.run(options);
     tools.mcp__browser_mcp__browser_navigate = originalNavigate;
-    assert.equal(result.state, scenario.unchanged || scenario.damaged ? 'unconfirmed' : 'verified',
+    assert.equal(result.state, scenario.unchanged || scenario.damaged ? 'unconfirmed' : scenario.noop ? 'not-needed' : 'verified',
       JSON.stringify({scenario, failure: result.failure}));
     assert.equal(updates - oldUpdates, scenario.noop ? 0 : 1);
     assert.equal(navigations - oldNavigations, scenario.noop ? 0 : 1, 'at most one persisted-state revisit');
@@ -197,7 +197,7 @@ try {
   let blockedWrites = 0;
   const blockedOptions = {operationId: 'synthetic-blocked', mode: 'repeated-phone',
     customerUuid: 'synthetic-caller', callerPhone: '+12025550123', identityVerified: true,
-    cleanupAuthorized: true, accountConflict: false, planner,
+    cleanupAuthorized: true, accountConflict: false, repeatedPhoneCleanupRequested: true, planner,
     readSavedContacts: cleanup.agent360Reader({tools, guard, probeSource, expectedUrl, pristineTaskWindow: true}),
     updateCustomer: async () => {blockedWrites++;}};
   const blocked = await cleanup.run(blockedOptions);
@@ -220,7 +220,7 @@ try {
     };
     const options = {operationId: 'synthetic-' + scenario, mode: 'repeated-phone',
       customerUuid: 'synthetic-caller', callerPhone: '+12025550123', identityVerified: true,
-      cleanupAuthorized: true, accountConflict: false, planner,
+      cleanupAuthorized: true, accountConflict: false, repeatedPhoneCleanupRequested: true, planner,
       readSavedContacts: bounded.agent360Reader({tools, guard, probeSource, expectedUrl, pristineTaskWindow: true}),
       updateCustomer: async () => {writes++;}};
     const result = await bounded.run(options);

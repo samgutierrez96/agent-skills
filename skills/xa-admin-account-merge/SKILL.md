@@ -16,7 +16,7 @@ background-window and authorization gates.
 
 Target **under two minutes of execution for the Admin merge and verified OpsHub contact cleanup**, starting once the primary email and caller identity are confirmed, when Admin and OpsHub respond normally. Ask for any required details together before starting; user response time is outside this execution target. Resume the original note/escalation immediately after verification; separate Slack routing or posting work adds its own time. This is a performance target, never a reason to skip checks or claim success early. Prioritize few tool round trips, small outputs, and reuse of verified context.
 
-Merge verified same-person duplicates in **Admin** (`admin.opendoor.com`); then clean contacts in **OpsHub**, verify, and post the original XA note/escalation. Routine contact checks use OpsHub MCP evidence and do not require a browser audit. Established distinct repeated-phone contact rows on one verified profile take the narrow OpsHub fast path below, not account-merge discovery; repetition in a compact summary alone proves neither extra saved rows nor contact completeness. Other observed extra contacts require the duplicate-detection check before choosing single-profile cleanup. Unrelated-person matches take the separate phone-cleanup path, never a merge. Never substitute an OpsHub contact edit for a required Admin merge.
+Merge verified same-person duplicates in **Admin** (`admin.opendoor.com`); then clean contacts in **OpsHub** only as needed, verify, and post the original XA note/escalation. Routine contact checks use OpsHub MCP evidence and do not require a browser audit. Repetition of the same normalized phone is not an automatic cleanup trigger, including primary/secondary fields or differently typed saved rows. The repeated-phone fast path requires an explicit XA request to remove those repeated entries; an ordinary post/escalation request is not that request. Distinct extra contact values require the duplicate-detection check before choosing single-profile cleanup. Unrelated-person matches take the separate phone-cleanup path, never a merge. Never substitute an OpsHub contact edit for a required Admin merge.
 
 The complete current source attached by the runtime counts as loaded; apply it
 without rereading this file. The containing workflow's required caller/property
@@ -59,10 +59,17 @@ types; that limitation alone does not trigger browser work or block a routine
 post. Do not repeat a sufficient read. An activity-only `get_customer_profile`
 is not saved-contact evidence; do not scan event history or guess a query.
 
-An XA-reported duplicate/contact problem, observed distinct extra contacts,
-relevant distinct UUIDs, identity conflict or independently established redundant
-saved rows enters the applicable detection/cleanup path below. A repeated compact
-phone string alone does not. For a genuine issue, complete saved lists and types
+An XA-reported duplicate/contact problem, observed distinct extra contact values,
+relevant distinct UUIDs or identity conflict enters the applicable detection/cleanup
+path below. The same normalized phone in `primaryPhoneNumber` and
+`otherPhoneNumbers`, a compact string or even differently typed saved rows does
+not trigger cleanup on an otherwise resolved routine post/escalation. Normalize
+and compare values, not array lengths or field labels. Without another genuine
+issue or an explicit repeated-entry cleanup request, continue the original task:
+no cleanup announcement, helper/reference loading, phone-type/completeness read,
+browser/editor, contact write or cleanup-dependent posting hold. Do not turn
+unavailable optional row/type evidence into a blocker for this non-issue.
+For a genuine issue, complete saved lists and types
 remain required before contact edits and for their persisted verification. Reuse
 complete evidence or one documented sufficient exact-UUID MCP read; load browser
 guidance and use the separate unfocused Customer Info/editor fallback only when
@@ -164,7 +171,7 @@ Maintenance acceptance cases: [routine contact checks](references/routine-contac
 Use only in isolated tests/reviews, never as an extra live-call read.
 
 - Use the applicable XA caller verification. Reuse verification already completed in this workflow.
-- **Entry gate:** routine authorized posts/escalations use the MCP-only contact check above, not a mandatory complete-list/browser audit. Discovery starts from an XA-reported duplicate/contact problem, a concrete signal in required reads, or the narrow incomplete-seller/property check above; discovery alone never authorizes a mutation. Otherwise a unique verified caller with no observed conflict returns directly to the originating post without browser setup, broader searches or Admin, without claiming complete contact lists. Missing target identity still requires clarification, never a guessed post. Once a real signal exists, retain all classification, same-person, primary-choice and verification gates below.
+- **Entry gate:** routine authorized posts/escalations use the MCP-only contact check above, not a mandatory complete-list/browser audit. Discovery starts from an XA-reported duplicate/contact problem, a distinct extra contact value/account or identity conflict in required reads, or the narrow incomplete-seller/property check above; discovery alone never authorizes a mutation. Same-number repetition is not such a signal and is not an instruction to clean contacts. Otherwise a unique verified caller with no observed conflict returns directly to the originating post without browser setup, broader searches or Admin, without claiming complete contact lists. Missing target identity still requires clarification, never a guessed post. Once a real signal exists, retain all classification, same-person, primary-choice and verification gates below.
 - **Split phone/email seller profiles:** when required caller/property reads or the scoped incomplete-seller check expose distinct caller-phone and property-seller UUIDs, compare their retained identities and show the Profile comparison above. Do not add property/contact discovery outside that scoped exception solely to search for a hypothetical split on an otherwise resolved routine post. An email-only seller profile on that property plus a distinct caller-phone profile is a duplicate candidate even without a shared phone, matching email, multiple phone-search hits, or a Potential Duplicates entry. Missing phone on the property profile and missing email/name on the caller profile do not dismiss the pair as stubs. Retain both exact UUIDs, displayed identities, known emails, original caller number and property relationship.
   Complementary contacts or a shared property alone do not prove the same person. If the caller's ownership of the email-only seller profile is not already verified, explain the split and ask whether both profiles belong to this seller, using the separate identity answers below. Ask for the keeping email in that same turn only if it is genuinely unconfirmed, listing the known email(s); one listed email alone is not an operator confirmation. Apply the narrow contextual merge instruction below before asking again. Email selection never answers the identity question. Reuse prior explicit confirmations and do not ask again when both facts are established. Keep the original send/post pending until identity, keeping email, Admin merge and cleanup verification are complete. Do not silently choose one UUID, post to both as different people, or just add the phone/email to bypass an actual merge. Once verified, keep the confirmed email profile and merge the retained distinct phone profile in Admin under the existing authorization; inspect the exact candidate even if Admin did not suggest it automatically. A different person, uncertain ownership, same UUID returned twice, or a single email-only profile with no separate phone account is not an authorized two-account merge; clarify only missing facts and never create a duplicate to merge.
   **Contextual merge instruction — one known email:** after this exact pair has been shown, an XA instruction such as “it's the same person, merge them” confirms common ownership and selects the existing email-only seller profile as the keeping account when it has the only known valid saved email, the verified caller-phone profile has no email, and no competing seller candidate, contact choice or identity conflict remains. Retain that email and the original caller phone without a separate one-option email question, another same-person/merge approval or a missing-name question. State the retained email/phone briefly outside the note, then continue the original authorized merge, cleanup, verification and remaining posting steps. Missing phone on the seller profile is not contrary ownership evidence; do not require a shared phone or research whether the seller previously called or worked through email. Do not assert that communication history without evidence. A bare same-person answer, one displayed email without this pair-bound merge instruction, an unrelated “merge them,” multiple known emails, conflicting evidence, or unknown rather than confirmed blank caller-email data does not take this shortcut: ask only the genuinely unresolved independent questions together. Do not infer a different keeping email or overwrite an earlier explicit choice. If required pre-submit inspection exposes a new conflict, stop for that fact before submitting; do not broaden discovery merely to qualify for the shortcut. All exact-target, name/email-format, action-authority, draft-only, uncertain-outcome and no-replay guards remain. Source maintenance never continues the live case.
@@ -323,24 +330,23 @@ reopened or repeated, and no fresh Post it/merge confirmation is required when
 the original authority remains. Preserve draft-only limits and real blockers;
 maintenance never resumes or edits a customer task.
 
-## Repeated-number-only cleanup — OpsHub fast path
+## Repeated-number-only cleanup — explicit-request OpsHub fast path
 
-Classify immediately from the required caller/property reads. If one verified
-customer UUID has independently established distinct saved rows for the original
-caller number (including different phone types), and those reads expose no
-distinct-account or identity conflict, this is **contact cleanup, not an account
-merge**. An explicit XA request to remove repeated saved entries can also enter
-this path, subject to the complete-contact and safe-targeting gates below.
-Same-UUID rows are not separate people. Normalize compact search summaries
-before classifying: `WebCustomer.phone_numbers` can be a slash-separated String
-or a legacy list. Repetitions of the same normalized number alone establish
-neither distinct saved rows nor their types. With a unique verified caller and
-no other conflict, return directly to the originating MCP posting path without
-loading browser guidance or auditing complete lists for display repetition.
-Do not announce cleanup, open Admin, or search for duplicates merely because the
-compact display repeats a number; actual cleanup requires complete saved lists.
-This does not dismiss different normalized contacts, distinct relevant UUIDs,
-an XA-reported contact problem or an already-established saved-row conflict.
+Enter this path only when the XA explicitly requests removing repeated saved
+entries on the retained caller profile. This is **contact cleanup, not an account
+merge**. A general post/escalation request does not authorize this cosmetic
+deduplication, even if complete evidence already shows differently typed rows
+with the same normalized number. Same-UUID rows are not separate people.
+Normalize `WebCustomer.phone_numbers` (slash-separated String or legacy list)
+and primary/secondary number values before classifying. Their repetition alone
+does not establish extra distinct contact information or a need for cleanup.
+With a unique verified caller and no other conflict, return directly to the
+originating MCP posting path. Do not load cleanup helpers/browser guidance,
+audit complete lists/types, open an editor, announce cleanup or delay posting.
+Different normalized contacts, distinct relevant UUIDs, an XA-reported contact
+problem and required survivor consolidation after a verified Admin merge retain
+their own gates; this exception never hides those issues or reconciles an
+uncertain prior write.
 Do not open Admin, search every email, or audit unrelated contacts to prove no
 other account exists. A known distinct relevant UUID or unresolved identity
 conflict instead takes the detection/merge gates below; never ignore it.
@@ -358,8 +364,10 @@ non-primary row is safely identifiable, never an unsafe delta.
 Prefer the supported connector-only `UpdateCustomer` contact delta described in
 the execution reference, even when names are valid. Its pure planner's
 `planRepeatedPhone` path preserves all unrelated contacts and requires the
-verified caller, full contacts, original cleanup authority and no account
-conflict. Read only that reference section/helper if execution needs it, not
+verified caller, full contacts, explicit repeated-entry cleanup request and no
+account conflict. Pass `repeatedPhoneCleanupRequested: true` only for that
+retained explicit request, never derive it from `cleanupAuthorized` or posting
+intent. Read only that reference section/helper if execution needs it, not
 browser setup. Use a background OpsHub editor only if complete saved contact
 evidence is unavailable through the connector, or it cannot safely target the edit.
 Use the tested `scripts/contact_cleanup.js` runner from the execution reference:
@@ -373,8 +381,14 @@ blocker, then finish the original authorized note/escalation once; continue post
 in that same tool call when its retained body and target are ready. Reconcile an
 uncertain save before another write. Draft-only and maintenance authorize no edit.
 
-Use `OpsHub contact cleanup started — no account merge needed`, then the verified
-cleanup result or exact blocker outside the note. Latency, token efficiency and
+Announce `OpsHub contact cleanup started — no account merge needed` only after
+the explicit request and a current safe nonempty removal plan are established,
+not while investigating whether there is anything to remove. A `not-needed`
+runner result or `noop` plan is not a cleanup receipt: skip the write and fresh
+read, report `No contact changes needed` only if a result was requested, and
+continue the original task. Never say removed, cleaned up or cleanup verified
+without a verified nonempty edit. Return a real blocker only for remaining
+required work. Latency, token efficiency and
 output quality are joint priorities: reuse context, return only relevant fields,
 batch independent reads and ready sequential steps, and avoid repeated source
 loads or note generation. Aim for a short read/edit/verify sequence, not the
@@ -382,11 +396,13 @@ two-minute Admin-merge budget; report measured times without promising a target.
 
 ## Extra contacts and repeated customer links — detect before classifying
 
-Except for the repeated-number-only fast path above, during an authorized post/escalation, inspect the selected customer's complete
-email/phone lists and the customer links exposed by the required matched-property
-read. Multiple emails, multiple phones, or repeated compatible customer entries
-are a duplicate-detection signal even when the original caller-number search
-returned one account. Do not wait for the XA to mention duplicates. First flag
+During an authorized post/escalation, enter this detection path only when the
+required reads already expose distinct extra email/phone values or distinct
+relevant customer UUIDs; do not fetch full lists to hunt for a signal. Repeated
+representations of the same number or UUID are not that signal. Once qualified,
+inspect the selected customer's complete email/phone lists and the customer
+links exposed by the required matched-property read. Do not wait for the XA to
+mention genuinely distinct extras. First flag
 the observed issue outside the note, for example `This OpsHub profile has multiple
 emails and phone numbers — checking for separate customer accounts before
 posting.` Mention only the contact types/links actually observed; this is not
@@ -438,14 +454,17 @@ list order, a primary badge or email spelling. Missing email alone does not
 authorize inventing one or block an otherwise valid phone-only caller under the
 containing workflow.
 
-Once identity and necessary keeping-contact facts are established, the original
-authorized post/escalation includes cleanup without another removal, merge or
-posting approval question. Send `OpsHub profile cleanup started — no merge needed`,
+Once a real extra-contact issue, identity and necessary keeping-contact facts
+are established, the original authorized post/escalation includes that cleanup
+without another removal, merge or posting approval question. Same-number-only
+repetition does not qualify. Establish a safe nonempty edit before sending
+`OpsHub profile cleanup started — no merge needed`,
 skip steps 1–5 and enter steps 6–7 on the same retained customer UUID without
 the Admin-verified status. Use the same supported contact-only update/scoped editor,
 preserve unrelated fields, save once and verify the full persisted lists before
 step 8 continues the original authorized task. If already correct, reuse the
-fresh complete read and skip the write. Preserve draft-only/paste-only limits;
+fresh complete read, skip the write and second read, and report no changes needed,
+not cleanup started/completed/verified. Preserve draft-only/paste-only limits;
 maintenance never authorizes live cleanup.
 
 For consolidation, use the same tested runner in `consolidate` mode after
@@ -549,7 +568,7 @@ a gate for either OpsHub cleanup-only path.
 4. Open the primary-email record (the **keeping** customer), then reach **Links → Merge** using the state-based navigation below. If already on this customer’s Links page, skip the Links click; if already on its merge page, skip navigation entirely. Select the qualifying duplicate immediately; opening its details is inspection and does not submit a merge. Check the displayed keeping customer and primary email, review the irreversible warning, then click **I'm sure. Merge them.** under the existing workflow authorization. The agent handles this Admin confirmation; do not turn it into a new XA approval.
 5. Immediately after the final click, send `Merge submitted — checking Admin result`. Inspect the automatically updated merge screen once, tied to the retained keeping/duplicate pair. **Admin completion does not require a lasting banner or empty Potential Duplicates list.** Either a new `Merged customers` success toast for this submission, an explicit completed-merge receipt, or the settled post-submit transition from the inspected duplicate details + final warning to the same verified keeping account with the removing/merging details and warning cleared establishes completion. The last state is Admin's normal completion even if the old duplicate remains in the sidebar or the toast was missed. Require a ready, non-loading merge screen and the exact pre-submit pair; a blank initial page, generic green keeping checkmark, matching contact details, click acknowledgement, spinner or timeout is not completion. Use the read-only pair-bound result probe in the execution reference to capture this transition, not repeated screenshots or demands for another success indicator. Retain the verified pair's receipt and exclude it from subsequent merge actions even if it is still suggested. Inspect only genuinely remaining distinct qualifying accounts and perform their reviewed sequence once each; never reselect a completed pair to see whether it merged. For a genuinely uncertain submission, use one bounded result wait and, only if still ambiguous, one exact-account read-only recovery from the reference; never repeat the final click. If recovery cannot establish completion, report `Merge submitted; result unverified` with the actual missing evidence/access blocker and keep dependent work pending. Verify results yourself, never ask the XA to watch Admin or certify success. Once all required pairs are verified, leave Admin and continue steps 6–8 immediately; no refresh loop, event-history audit or second completion check.
 6. After verifying the Admin merge, send `Admin merge verified — checking contact cleanup`. Open the surviving OpsHub customer at `https://opshub.apps.opendoor.com/customers/<retained-UUID>` (plural `customers`, never `/customer/`) and inspect the **full email and phone lists**. Prefer an already-verified exact customer URL when retained. A 404 is a wrong route, not evidence that the customer disappeared: inspect the current URL immediately rather than waiting for Customer Info or returning through Admin. Keep only the confirmed primary email. If the XA lookup supplied a phone, keep that exact number as the sole primary phone and remove all others; otherwise preserve the existing phone list. Prefer the source-verified `UpdateCustomer` delta runner in the execution reference for qualified consolidation, including an explicitly selected first/last pair. Resolve any email-format review above before another write; then the runner preserves unchanged unknown-name fields without silently dropping a confirmed name correction. An unresolved name choice still blocks. Preserve unknown names unless the rare fallback is actually required. It requires complete saved contact evidence, exact number/type targeting, and fresh verification; deltas are not replacement lists. Otherwise use the scoped customer editor, remove extra contacts in one pass, and save once with its exact form-associated Save. A generic `edit_customer.fields` object does not establish list support; never guess keys or try speculative writes. If Save is disabled, use the read-only full-form probe and the supported contact-only path before reporting the precise blocker, not another request to do the same edit manually. Preserve unrelated fields and communication preferences. If already correct, skip the write.
-7. Perform **one fresh read** of the surviving OpsHub profile after cleanup; verify the complete lists show only the primary email and, when supplied, only the original phone with the same number. If a corrected name was selected, or the rare authorized temporary-name fallback was required, save its exact first/last fields with the contact cleanup in step 6 and verify those fields in this same read, preserving roles and all unrelated fields. If the fresh complete step-6 read already proves every desired field is correct and no write is needed, it satisfies this check. A fresh authoritative read tool suffices only if it exposes the full saved lists; otherwise reopen the scoped editor once after the save, not once per field. This is persisted-save verification, not another edit. Use `get_customer_profile(customer_uuid=...)` only if its documented response supplies the missing fields; `get_customer` takes a lead/address token, not a customer UUID. Extract only the relevant fields from a large response, never dump event history. Compact `list_customers` results, a primary-email-only response, and Admin's merge confirmation are insufficient. Retain the successful read and immediately send `Contact cleanup verified — continuing the original task`; do not recheck contacts during posting. An unchanged verification editor may stay open while a connector posts the note; do not cancel it and probe Customer Info again just to post. If UI posting requires it closed, use the observed Cancel once only when there are no unsaved changes. Note read-back never requires reopening contact editing. If the editor/read fails, allow one state-based recovery with a readiness wait up to 10 seconds; if still unavailable, report the exact unverified fields and stop rather than cycle through selectors, reloads and alternate tools.
+7. Perform **one fresh read** of the surviving OpsHub profile after cleanup; verify the complete lists show only the primary email and, when supplied, only the original phone with the same number. If a corrected name was selected, or the rare authorized temporary-name fallback was required, save its exact first/last fields with the contact cleanup in step 6 and verify those fields in this same read, preserving roles and all unrelated fields. If the fresh complete step-6 read already proves every desired field is correct and no write is needed, it satisfies this check. A fresh authoritative read tool suffices only if it exposes the full saved lists; otherwise reopen the scoped editor once after the save, not once per field. This is persisted-save verification, not another edit. Use `get_customer_profile(customer_uuid=...)` only if its documented response supplies the missing fields; `get_customer` takes a lead/address token, not a customer UUID. Extract only the relevant fields from a large response, never dump event history. Compact `list_customers` results, a primary-email-only response, and Admin's merge confirmation are insufficient. Retain the successful read and immediately continue the original task. Say `Contact cleanup verified — continuing the original task` only after a nonempty edit was verified; when the fresh complete read already showed the desired contacts, say `Contacts already correct — no contact changes needed` instead. Do not recheck contacts during posting. An unchanged verification editor may stay open while a connector posts the note; do not cancel it and probe Customer Info again just to post. If UI posting requires it closed, use the observed Cancel once only when there are no unsaved changes. Note read-back never requires reopening contact editing. If the editor/read fails, allow one state-based recovery with a readiness wait up to 10 seconds; if still unavailable, report the exact unverified fields and stop rather than cycle through selectors, reloads and alternate tools.
 8. After verification, including required unrelated-profile phone cleanup above, immediately resume the original authorized XA workflow, not a new draft-only task. A current escalation request such as `escalate to [person/team]` authorizes sending Slack and posting the CONTACT note: complete the escalation's routing/thread/coverage gates, send once, capture its verified permalink, then post the five-field note once to the surviving caller UUID. Do not ask whether to create a draft or send/post, and do not require another `send and post it` or `Post it`. Preserve an explicit draft-only/paste-only or do-not-send/post choice instead. For an authorized note-only task, post only that note. Reuse an already-successful Slack receipt and finish only the pending note; inspect uncertain outcomes before retrying. If this is a resumed run and the note is already confirmed posted, do not post it again. Send `Account merge completed — primary email and phone verified` outside the note only after the required cleanup and note posting succeed. Close the task window/tabs when done.
 
 ## Execution detail and reuse

@@ -28,6 +28,12 @@ unrelated tool catalogs or raw connector payloads beside the source packet.
 
 - Match requester, exact property and current **Qualified flips** before private
   status/next-step claims. Unqualified denial/primary/recency is not qualification.
+- For record-grounded property work, verify current process side (Acquisition or
+  Resale) and the exact OpsHub stage independently of caller role; see SKILL.md →
+  `Lifecycle stage`. Use matched current property/transaction evidence, not old
+  deals, caller wording or generic `ACTIVE`. A disputed side/stage requires its
+  missing check, not a label-only correction. Reuse sufficient evidence and
+  preserve explicit no-new-lookups limits and existing fast paths/action boundaries.
 - Preserve recent same-concern resolution, related-ticket chronology, association,
   Flags/stage, assessment/photo/presentation distinctions, confidentiality and
   Trust & Safety. Missing fields are unknown; no false absence or resolution.

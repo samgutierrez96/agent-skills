@@ -15,6 +15,24 @@ state only if observable. Do not introduce automatic warm-up requests.
 
 ## Representative checks
 
+### Natural punctuation in composed drafts — December 1, 2026
+
+Use synthetic text only. Check fresh drafts and wording revisions in both copy
+boxes; this is not authority to revisit or rewrite an already-sent message.
+
+- A follow-up uses an em dash to join two ordinary clauses: recast it with a
+  period or comma, not an en dash, double hyphen or spaced-hyphen aside.
+- Preserve meaningful hyphens in `follow-up`, an exact reference `REF-A-104`,
+  a supplied `example.invalid/help-desk` URL and a stated `3-5` range. This is a
+  prose check, not blanket character deletion or a change to the stated facts.
+- Preserve quoted evidence and required verbatim macros. Do not use those
+  exceptions to add dash-separated narration around them.
+- A blocked payment or unconfirmed action stays blocked or unconfirmed after
+  the style edit. Do not invent a payment date, completed contact or resolution.
+- The operator already sent the email and asks to save their writing preference:
+  save only the reusable guidance in its owner; no live regeneration, resend,
+  ticket change or historical draft rewrite.
+
 ### Known-address links and wording revisions — November 30, 2026
 
 Synthetic expected-behavior scenarios, not generated-model or live acceptance:

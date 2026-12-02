@@ -1310,6 +1310,16 @@ the shape, the record wins, see "Stage gates the playbook".
   handler in the internal note. A WebCustomer UUID failing the sell-direct
   `get_customer` lookup does not establish that no visits exist; use the customer
   search UI to verify Home Visits when structured reads do not expose them.
+  Appraisers and inspectors with active MLS membership that ShowingTime can verify
+  may optionally schedule appointments on Opendoor listings directly through
+  ShowingTime and receive access information there (available November 13;
+  official XA reshare December 1). If ShowingTime cannot verify them or they are
+  not MLS affiliated, retain Opendoor's verification and scheduling process.
+  This does not establish a booking/access result or authorize codes in a draft.
+  Keep applicable property/appointment and access safeguards; a professional
+  visit is not automatically a buyer viewing. Do not extend touring-agent-only
+  fallbacks to all professionals. Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1796131166633509.
+  The following manual steps apply when Opendoor handles the request.
   Do **not** use the
   unsolicited-vendor recipe off an Opencomm mint or a leftover “Hi [name],”. The
   sender is often the inspection or appraisal scheduler, so do not require the
@@ -2347,7 +2357,39 @@ matches or unavailable qualification are unresolved, not denial/no offer; report
 the specific gap and do not substitute an unqualified record. Keep flip-selection
 details internal. This applies to all property-specific recipes and fallbacks.
 
-Stage lives in `property_engagements.domain_state` on the **CUSTOMER** record, not
+**Current process side and exact stage (Sam, December 1, 2026):** For
+record-grounded property work, establish both which process the property is in
+(Acquisition or Resale, as supported by OpsHub) and its exact current stage before
+choosing the reply. Retain the verified caller's role separately; a buyer,
+seller or agent label does not establish process side. Reuse sufficient current
+same-property evidence; otherwise read `get_property(address_token=...)` using
+the verified address token. Match the applicable qualified current transaction
+and chronology, not the former seller's acquisition, the caller's unrelated
+sell-direct record or the newest unrelated flip. A relevant historical deal can
+answer a historical question without becoming the property's current stage.
+
+When the property summary lacks needed details, use the verified current flip
+with `get_acquisition_transaction` and only required panels for acquisition,
+or `get_resale_transaction` with the verified `flip_token` or `listing_offer_id`
+for resale/closing. Do not pass a customer UUID or address token as either
+transaction identifier. Preserve the exact supported stage and relevant
+completion/closing evidence rather than stopping at `ACTIVE`, an email subject,
+a URL tab or a broad offer/touring label. Retain an intervening renovation/hold
+state when that is what OpsHub actually shows. Confirmed Sold/closed resale is
+Sold for post-purchase help, not an active tour or seller offer. A bare historical
+listing state, old Sold At, terminated acquisition or customer claim alone does
+not establish the current stage.
+
+If structured evidence still omits or contradicts a required process/stage fact,
+name the gap and inspect the exact property's applicable status/transaction
+header through the configured browser fallback. Do not ask the operator for a
+stage OpsHub can supply or infer a value to fill the banner. Keep the actual
+check time/source; reopening or a wording-only revision is not a fresh check.
+Preserve explicit no-new-lookups and documented no-research fast paths. This
+check grants no code disclosure, access, send/post or record change.
+
+For **seller/acquisition** work, stage lives in
+`property_engagements.domain_state` on the **CUSTOMER** record, not
 on listing state. Read it first from OpsHub `get_customer` /
 `get_customer_profile`. If that structured result omits the engagement field, fall
 back to the CUSTOMER index filtered on `id` with the customer UUID.

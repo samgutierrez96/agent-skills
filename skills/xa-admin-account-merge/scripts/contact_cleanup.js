@@ -162,7 +162,8 @@
     const {operationId, mode, customerUuid, primaryEmail, callerPhone, identityVerified,
       cleanupAuthorized, accountConflict, detectionComplete, nameCorrectionPending = false,
       nameCorrection, nameCorrectionConfirmed = false,
-      priorWriteUncertain = false, planner, readSavedContacts, updateCustomer} = options;
+      priorWriteUncertain = false, repeatedPhoneCleanupRequested = false,
+      planner, readSavedContacts, updateCustomer} = options;
     if (!operationId || typeof operationId !== 'string' || !customerUuid
         || !['repeated-phone', 'consolidate'].includes(mode)) return Promise.resolve(stopped('missing-bound-operation'));
     // Decisions come from the owning skill and retained original request.
@@ -176,10 +177,15 @@
         || (mode === 'consolidate' && detectionComplete !== true)) {
       return Promise.resolve(stopped('unresolved-identity-authority-detection-or-prior-write'));
     }
-    const signature = JSON.stringify([mode, customerUuid, primaryEmail, callerPhone,
+    const signature = JSON.stringify([mode, customerUuid, primaryEmail, callerPhone, repeatedPhoneCleanupRequested,
       hasName ? [nameCorrection.firstName, nameCorrection.lastName] : null]);
     const previous = attempts.get(operationId);
     if (previous) return previous.signature === signature ? previous.promise : Promise.resolve(stopped('operation-scope-mismatch'));
+    // A routine post's cleanup authority is not a request for cosmetic phone
+    // deduplication. Stop before the reader can open a browser or fetch types.
+    if (mode === 'repeated-phone' && repeatedPhoneCleanupRequested !== true) {
+      return Promise.resolve({state: 'not-needed', reason: 'repeated-phone-cleanup-not-requested', writeAttempted: false});
+    }
     if (mode === 'consolidate') {
       const emailFormatReview = planner?.reviewEmailFormat?.(primaryEmail);
       if (emailFormatReview) return Promise.resolve({
@@ -204,7 +210,7 @@
         };
         if (plan.state === 'noop') {
           return planner.verify(plan, before.customer, true)
-            ? {state: 'verified', customerUuid, writeAttempted: false, plan}
+            ? {state: 'not-needed', reason: 'already-correct', customerUuid, writeAttempted: false, plan}
             : stopped('noop-verification-failed');
         }
         attempted = true; // Even a lost response might have applied the edit.

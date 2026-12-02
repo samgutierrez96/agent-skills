@@ -1301,6 +1301,13 @@ Rules:
   the five-field note or proof a report/vendor dispatch occurred. Sources:
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795550961051789 and
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795554332314589.
+- Appraiser/inspector scheduling: active MLS membership that ShowingTime
+  can verify permits optional direct ShowingTime scheduling/access information
+  on Opendoor listings (available November 13; reshared December 1). Otherwise
+  retain Opendoor's verification/scheduling process. Routine scheduling alone
+  is not an escalation; an actual escalated blocker keeps its verified owner
+  and action gates. Do not infer a booking, access waiver or extend touring-
+  agent fallbacks universally. Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1796131166633509.
 - Code works but key fails: for ShowingTime touring agents, continued failure
   after the verified live-agent access fallbacks uses the usual HQI Triage under
   the property address, not the older generic incident default. Keep ShowingTime

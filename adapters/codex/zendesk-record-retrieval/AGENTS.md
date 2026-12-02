@@ -123,6 +123,7 @@ its own narrowly scoped operation and verification reads.
 | Customer by phone/email | OpsHub `list_customers`, then follow the selected recipe's narrowest read: use `get_customer` for sell-direct identity/engagement facts, `get_customer_profile(full:false)` only for cross-deal or assigned-advisor facts, and never broaden from a failed call without a recipe-required field |
 | SMS, calls, notes, activity | OpsHub `get_thread` or `get_activity` |
 | Property / assessment visit | OpsHub `get_property` or `get_assessment_visits`; acquisition status/tasks via `get_acquisition_transaction` with only the needed panels |
+| Buyer/resale or post-purchase stage | OpsHub `get_property` for the matched current flip; `get_resale_transaction` for missing resale/closing/participant facts using that verified flip token or listing-offer ID |
 | Sent offer status | OpsHub `get_sent_offer`; never surface the amount unless the playbook explicitly permits it |
 | Address ID / listing pin | OpsHub `list_properties` or `pds_search_by_address`; `resolveAddress` only when ambiguous |
 | Index fallback | `search_indextrious` only when OpsHub lacks a required customer, offer, or task fact |
@@ -259,6 +260,39 @@ appendix after both copy boxes: `OpsHub customer: [Verified name](verified URL)`
 Use the record's actual customer/property links and retained authoritative
 stage evidence plus the actual check time/time zone. These are internal display
 context, not customer-reply text or a fresh check when old work is reopened.
+Retain the status namespace for Router's tag matching: after both copy boxes,
+include `Stage tag scope: acquisition-header` for the acquisition header's offer
+state/progress labels, or `Stage tag scope: properties` plus `Stage PE type: ...`
+for a verified Properties/engagement domain state. Use its actual process type:
+Direct Offer, Inventory, Resale Buyer Offer, Inventory Listing, External Listing,
+Assessment, Digital Checkout or Home Access Monitoring (the returned enum is also
+valid). Do not choose the namespace from caller role, merge process types or
+translate one record's status into another's. Preserve the exact current label
+or code supplied by the matched source. Reuse sufficient evidence; omit unknown
+metadata and retain the actual gap instead of adding decorative lookups. Router
+owns the palette, not business-stage inference. A saved namespace/check retains
+its original version/time; a changed or disputed stage needs its existing check.
+For the Router's optional property-stage tag color, reuse actual tag presentation
+metadata returned with this verified stage, or capture its computed background,
+text and optional border colors if the required property check already needs the
+page. After both copy boxes, add a single plain `Stage tag: {JSON}` line with
+`label` exactly equal to Current stage, `property_url` exactly equal to the
+verified OpsHub property link, `checked_at` exactly equal to Stage checked, and
+`background`, `foreground` and optional `border` as observed six-digit hex colors.
+Omit this optional line when those colors are unavailable. The actual OpsHub
+Acquisition header definitions were checked on December 1, 2026: Estimated uses
+violet, Sent uses sky, Finalizing and Accepted both use amber, and Final uses
+emerald. Router owns those exact theme-aware presentation defaults. Do not
+manufacture Stage tag JSON from those families or infer stage/offer outcomes from
+color. Keep the header's offer state (such as Sent or Accepted) separate from
+its offer progress (Estimated, Finalizing or Final); neither Sent nor Accepted
+alone proves finalized-offer readiness. Do not guess other colors from another badge or general
+design guidance; do not open a browser
+or repeat a property read solely for decoration. Keep prior tag data only with
+its identical property/stage/check binding; omit it on unresolved or changed
+stage checks. These colors are display metadata, never evidence of stage,
+identity, posting or another completed action. Router may use neutral styling
+when a supplied pair is invalid or unreadable; do not alter facts to force color.
 A known case address is a lookup key, not a reason to stop with “link unverified.”
 For a record-grounded reply, reuse verified IDs/links already retained; otherwise
 resolve the exact address through the narrow OpsHub lookup and verify the ticket
@@ -278,6 +312,22 @@ complete only the missing narrow read unless new lookups are explicitly forbidde
 Keep a known name/address visible even while its link remains unverified; a
 missing link is not a missing address. An actual changed requester/property needs
 its own identity check. These reads authorize no send, post, assignment or merge.
+
+For record-grounded property work, establish the actual current process side
+(Acquisition or Resale, as supported by OpsHub) and exact property stage before
+choosing the reply; this is not a buyer-only exception. Keep the caller's role
+independent: a buyer/seller/agent label does not determine the property's process
+side or stage. Use the matched current qualified property/transaction evidence
+under `Lifecycle stage`, preserving any intervening or completed lifecycle state
+OpsHub actually displays instead of defaulting to offer, touring or generic
+`ACTIVE`. An operator correction disputing process side or stage requires the
+missing scoped check, not merely a relabeling or wording-only edit. Reuse
+sufficient authoritative evidence and respect explicit no-new-lookups limits.
+Keep `Transaction side` and `Current stage` concise and record-backed; put
+concrete evidence in `Stage evidence`, not retained-page/operator-confirmation
+commentary. Retained checks keep their original time; unavailable, stale or
+conflicting process/stage evidence keeps its specific gap. A relevant historical
+transaction must not be presented as the property's current lifecycle.
 
 Read the sender/agency, subject, customer-written body and relevant prior exchange
 together before choosing a business route. A fire-station sender and fire-investigation
@@ -442,7 +492,12 @@ The Opendoor Team
 - When a Spanish-speaking agent says they want to “ver” or “verla” without
   making clear whether they mean a buyer showing or an appraisal/inspection,
   ask which type of visit they need before giving access or scheduling guidance.
-- No bullets, em dashes, or long explanations of *why*. Macros emit **verbatim**.
+- No bullets or long explanations of *why*. In composed customer replies and
+  internal notes, use periods or commas instead of em dashes or dash-separated
+  asides. Before returning either copy box, scan its final wording and recast
+  sentence-separator dashes; do not just substitute a spaced hyphen. Preserve
+  normal hyphens in compound words, literal quotes, identifiers, URLs and number
+  ranges. Required macros still emit **verbatim**.
 - When the reply is already assisting the customer and you include support phone `(888) 352-7075`, use `You can also contact us at (888) 352-7075.` Do not lead with `If you need assistance` or similar; the message is already help.
 - For final-offer timing, use only the relative wording “3–5 business days after
   the assessment is completed.” Never calculate or include a calendar-date
@@ -470,8 +525,10 @@ The Opendoor Team
   exact property's qualified section; primary/recency/`ACTIVE` alone is not proof.
   Missing or ambiguous qualification means unresolved status, not denial/no offer.
   Keep flip details internal; see the full playbook's `Lifecycle stage` gate.
-- **Stage gates the playbook** — the qualified flip's `domain_state` wins over customer wording; do not
-  invent next steps the stage rules out.
+- **Stage gates the playbook** — use the matched transaction side's authoritative
+  stage: qualified acquisition evidence for seller work, current resale/closing
+  property evidence for buyer/post-purchase work. Do not invent next steps the
+  stage rules out or substitute an old acquisition for a completed resale.
 - **Never assert** unverified actions, offer amounts, access paths, or email bodies
   (OpsHub email rows = subject only).
 - **Transaction confidentiality:** Before sharing nonpublic offer, contract, or

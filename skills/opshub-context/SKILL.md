@@ -62,6 +62,45 @@ This is a record-reading gate, not permission to perform lookups for an ordinary
 note draft or to send, post, book or change records. Source: Sam's November 5,
 2026 operational correction; no independent policy-change claim is made.
 
+## Current process side and exact property stage
+
+When the consuming workflow needs property status, lifecycle or stage-based next
+steps, resolve both the property's current process side and its exact OpsHub
+stage. Keep these separate from the caller's role: being a seller, buyer or agent
+does not establish Acquisition, Resale or a stage. Reuse sufficient same-property
+current evidence; otherwise read `get_property(address_token=...)` using the
+verified address token and the qualified-record gate above. Match the current
+transaction and chronology rather than choosing an old acquisition, a convenient
+search hit or the newest unrelated flip.
+
+Inspect actual response coverage, not the tool name: a `get_property` result may
+contain only physical home characteristics and cannot then establish lifecycle,
+flips, qualification or absence of an offer. Reuse verified transaction IDs for
+the needed narrow read below, or follow the existing focused page fallback when
+qualification/current-state evidence is missing. Properties search can match a
+previous flip or an old indexed domain state; retain its process/PE type and
+distinguish `Now ...`, `Index out of date` and `Previous flip` markers. Search
+filter text or a `Go to ...` candidate is not proof of the current stage. Verify
+the matched current record rather than copying a stale row into case context.
+
+For missing acquisition detail use `get_acquisition_transaction` with the verified
+flip token and only required panels; for missing resale/closing detail use
+`get_resale_transaction` with the verified flip token or listing-offer ID. Preserve
+the exact supported stage, including any renovation/hold or completed-sale state
+OpsHub actually shows, rather than forcing it into an offer/touring label.
+`ACTIVE`, a URL tab, caller wording and a historical Sold At alone do not establish
+the current process/stage. If the records omit or contradict a required fact,
+use the owning workflow's focused page fallback or return that concrete gap;
+do not ask the operator for a stage the available records can supply.
+
+Retain process side, exact stage, matched record/source and actual check time in
+the engagement context, with unavailable facts null. A historical transaction
+may answer the caller's question but is not the property's current stage. A
+saved/reopened draft is not a fresh check, and wording-only edits retain original
+evidence/time. This requirement applies when lifecycle is needed, not as extra
+research for a no-lookup note draft or every banner render. Preserve explicit
+no-new-lookups limits, caller identity and all downstream action permissions.
+
 ## Empty phone lookup recovery
 
 A successful empty search is not proof that the customer record does not exist:

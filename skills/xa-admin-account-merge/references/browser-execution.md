@@ -246,8 +246,8 @@ evidence means no dependent contact save or posting.
 
 ## Connector-first contact-only update
 
-For repeated-number-only cleanup, prefer this supported operation with valid or
-unknown names; no browser is needed when complete saved contact evidence and the
+For explicitly requested repeated-number-only cleanup, prefer this supported
+operation with valid or unknown names; no browser is needed when complete saved contact evidence and the
 operation are already available. Load this section, the planner and the tested
 `scripts/contact_cleanup.js` runner only,
 not the Admin/browser procedures. Call `planRepeatedPhone({customer,
@@ -255,8 +255,12 @@ customerUuid, callerPhone, identityVerified, cleanupAuthorized, contactsComplete
 accountConflict: false})` under the entry skill's narrow gates. It removes only
 non-primary copies of the verified primary caller number and preserves all email
 and distinct-phone entries and primary states; no keeping-email answer is needed.
-Use the returned `ready` request once and one complete persisted read with
-`verify`; `noop` skips the write. A conflict or ambiguous/missing target returns
+Same-number primary/secondary fields alone never qualify a routine post for this
+path, a completeness/type read or browser setup. The runner additionally requires
+`repeatedPhoneCleanupRequested: true` from the original explicit XA request;
+general posting/cleanup authority is insufficient. Use the returned `ready`
+request once and one complete persisted read with `verify`; `noop` skips the
+write and second read and is not a cleanup receipt. A conflict or ambiguous/missing target returns
 `blocked`, never broader cleanup. Preserve draft-only and uncertain-write guards.
 
 The broader `plan` path below is for authorized consolidation to confirmed sole
@@ -270,6 +274,8 @@ code across model turns. Evaluate the exact trusted helper and
 `run` accepts `operationId` bound to the originating caller/request, `mode`
 (`repeated-phone` or `consolidate`), retained `customerUuid`, `callerPhone`,
 `identityVerified: true`, `cleanupAuthorized: true`, `accountConflict: false`,
+and, only in `repeated-phone` mode, `repeatedPhoneCleanupRequested: true` from
+the retained explicit repeated-entry cleanup request,
 the `planner`, and documented `readSavedContacts` / `updateCustomer` callbacks.
 Consolidation also requires `detectionComplete: true` and the confirmed
 `primaryEmail`. These values come from the entry skill's completed gates, not
@@ -304,14 +310,22 @@ const readSavedContacts = cleanup.agent360Reader({tools, guard, probeSource,
 const outcome = await cleanup.run({operationId: retainedRequestId,
   mode: 'repeated-phone', customerUuid: retainedCustomerUuid,
   callerPhone: verifiedOriginalPhone, identityVerified: true,
-  cleanupAuthorized: true, accountConflict: false, planner, readSavedContacts,
-  updateCustomer: request => tools.mcp__opshub__call_operation(request)});
+  cleanupAuthorized: true, accountConflict: false,
+  repeatedPhoneCleanupRequested: retainedExplicitRepeatedEntryCleanupRequest,
+  planner, readSavedContacts,
+  updateCustomer: request => {
+    text('OpsHub contact cleanup started — no account merge needed');
+    return tools.mcp__opshub__call_operation(request);
+  }});
 store('contactCleanupOutcome', outcome);
 text({state: outcome.state, reason: outcome.reason,
   writeAttempted: outcome.writeAttempted, failure: outcome.failure,
   emailFormatReview: outcome.emailFormatReview});
 ```
 
+Establish the explicit repeated-entry request before constructing the browser
+reader or opening any task window; the callback's start status runs only after
+the runner has a safe nonempty plan. This example is not a routine-post audit.
 Use the runtime's already-bound documented operation tool; the shown name is
 the Router OpsHub binding, not permission to invent an absent tool. The reader
 requires no host `URL` global. Its read-only state observation handles collapsed
@@ -332,7 +346,13 @@ original result; this does not replace the containing workflow's durable
 request/receipt guards. Retain the helper instance and outcome, not a fresh
 evaluation to retry it. Blocked/unconfirmed is not permission to post.
 
-For `verified`, retain the evidence and immediately continue the original
+`not-needed` with `repeated-phone-cleanup-not-requested` means no read/edit is
+required; it must not block the original task or trigger browser discovery.
+`not-needed` with `already-correct` retains the sufficient fresh read and skips
+the save and second read. Neither is a cleanup receipt: do not announce removal
+or cleanup verified. Report no contact changes needed only when useful for the
+operator's explicit request. `verified` requires a nonempty edit and persisted
+read-back; describe only the fields actually changed. Retain that evidence and immediately continue the original
 authorized note/escalation; when its exact retained body and target are ready,
 do its connector post in this same orchestration call, retaining the real note
 receipt. This runner never generates or posts a note, performs an Admin merge,
