@@ -1,5 +1,73 @@
 # Skill manifest
 
+## XA call-quality reference discovery — December 2, 2026
+
+Added shared discovery of the official human-call QA announcement and complete
+linked agent-reference text. Business/coaching evidence stays local-only. Human
+review expectations do not become assistant permissions, output-format changes,
+invented completed call steps, automated employee grading or a new schedule.
+Selected customer-workflow sources contain no conflicting QA-cadence rule.
+One KB distribution pair and two local-only hashes, including new registration,
+are reconciled locally on the preserved branch. No customer or employee record,
+spreadsheet, message, call review or service is changed; evening sync owns publishing.
+
+## Shared appointment evidence before operator intake — December 2, 2026
+
+Promoted the existing assessment/Showami and showing/access read procedures to
+the shared opshub-context owner. Notes retains compatibility pointers instead of
+another copy; the compact Escalations owner and inventoried detailed maintainer
+now require supported MCP evidence before asking for a slot. Current handoff
+tasks remain distinct from visit history, availability and agent assignment.
+Other appointment types use actual receipts/documented reads where supported;
+unknown or inaccessible calendars remain explicit gaps, not invented tools.
+
+After retrieval, retain the resolved facts and original unfinished action scope.
+A separate remaining blocker receives an explicit question with finite answers
+and entry for unknown values. An explicitly requested but unfound Slack thread
+offers permalink entry or Keep pending, never an unsolicited new post. Read-only
+turns, original case identity, no-new-lookups and successful action receipts keep
+their existing boundaries. Router owns only presentation/transport and refresh.
+
+Canonical/active sources, two new shared references, Notes pointers and affected
+ownership hashes are saved locally on the preserved branch after fetched-main
+reconciliation. Isolated source/transport/browser checks do not claim fresh-model
+or live retrieval acceptance. No completed customer work, live chat, browser,
+service, send or post was changed. Publication remains with the 7 p.m. sync.
+
+## Exact transaction headers and acquisition Accepted — December 2, 2026
+
+The inventoried Zendesk output owner, Lifecycle stage/report-intake guidance and
+shared OpsHub context now distinguish a broad flip label from the applicable
+Acquisition/Resale transaction header. Retrieve only missing same-qualified-
+transaction facts, reuse structured equivalents, and preserve both displayed
+state/progress badges. Sent with Estimated is preliminary; Offered alone is not
+offer progress. Keep flip-header labels out of DIRECT_OFFER domain-state scope.
+Sam clarified acquisition Accepted as final-offer availability/reception rather
+than seller contract acceptance/signature. Actual delivery and contract execution
+retain independent evidence requirements; no extra progress badge is demanded.
+
+Four active/canonical source pairs and their inventory hashes are reconciled
+locally on the preserved branch. Router owns the display colors and synthetic
+rendering tests; no color/business rule overlay is added to Router. Unknowns,
+qualified-flip/requester matching, no-new-lookups and all action boundaries are
+preserved. No customer conversation, draft, ticket, record or workflow action
+was changed or replayed. Publication remains with the 7 p.m. synchronization.
+
+## CNML pricing and uncertain second-payout scope — December 2, 2026
+
+The owner announcement and official XA reshare establish current proceeds-
+expectation guidance and a narrower initial-price cap. Zendesk selling-options
+and its policy card, Notes, compact/detailed Escalations and applicable globals
+now distinguish an asking-price illustration from an actual sale and uncertain
+second payment. Actual-call templates, separate contact routes, existing-contract
+checks and fee/disclosure/action gates remain. No caller disclosure or repricing
+is invented from the new guidance. Full business evidence remains local-only.
+
+Five required distribution pairs and three local-only hashes, including the new
+reference registration, are saved locally on the preserved branch after fetched-
+main/content reconciliation. No customer, offer, contract, price, chat, task,
+message, reaction or service is changed; evening synchronization owns publishing.
+
 ## Skip unrequested same-number cleanup — December 1, 2026
 
 The shared account-merge owner no longer turns the same normalized phone in
@@ -1390,9 +1458,12 @@ preserved `codex/zendesk-current-refresh` branch; no Router app code changed.
 
 The Escalations runtime now treats an explicit profile recheck as read-only:
 reread only affected retained CONTACT records, reevaluate independent questions
-and stop with explicit answer lists (or a specific read blocker). If evidence
-resolves all blockers, offer Continue with checked records / Keep pending rather
-than automatically sending/posting. Generic go/proceed is not a factual answer.
+and stop with explicit answer lists (or a specific read blocker). Updated
+December 2: when no factual question remains, return the concise checked outcome
+and any concrete remaining workflow step, without a generic continue/keep-pending
+choice or reconfirming matching supplied contacts. No duplicate/conflict evidence
+means no merge/contact decision. The check remains read-only; generic go/proceed
+is not an answer to an actual unresolved fact.
 Original action scope and receipts remain for the later answer; ordinary cases
 gain no recheck round or extra output. The Router separately owns bullet-question
 recovery, shared buttons and current-source refresh in the same saved session.

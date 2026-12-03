@@ -1495,6 +1495,17 @@ requests to the general HOA contact or invent another payment path.
 
 ## Cash Now, More Later second-half offer/process (cnml, 2nd half)
 
+For a current CNML pricing/payout explanation, the December 2 owner guidance
+uses Opendoor's recommended resale price as the proceeds basis; a higher seller
+list price is hypothetical, and the second payout can be $0 after actual sale
+and agreement costs. Initial-price cap: 110% of the recommendation rounded down
+to the nearest $5,000; above-recommendation pricing takes the Listing alternative
+and conditional 2–4-week market-test/reduction explanation. Do not promise a
+payout, sale or price adjustment, assume existing agreements changed, or invent
+that the XA gave this explanation. Record actual call guidance/actions only;
+retain the existing inbox referral and ordinary-note research limits below.
+Source: https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
+
 CNML closed-home questions and anything regarding the second half of the Cash Now, More Later offer or process go to cashnowmorelater@opendoor.com, not just payment questions.
 
 Scope clarified by Sam, November 3, 2026. Preserve the caller's stated concern;

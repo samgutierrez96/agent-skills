@@ -179,14 +179,17 @@ remaining authorized steps once actual blockers are resolved. Do not require
 another send/post command. An uncertain prior mutation still requires outcome
 reconciliation before any retry; a link alone does not settle it.
 
-If the reread itself resolves all blockers without a subsequent factual answer,
-ask `How would you like to continue?` followed by the explicit answers
-`Continue with checked records` and `Keep pending`, each as a separate bullet.
-Do not return a bare action list without its question. Stop this read-only turn;
-the XA's later continuation retains the original posting authority, not a new
-draft-only workflow. An incomplete read or uncertain prior action remains its
-specific blocker. Never imply an unperformed send/post succeeded. This exception
-adds no reads or output to ordinary cases.
+If the reread leaves no unresolved factual question, return the concise check
+result and only a concrete remaining workflow blocker or next step. Do not ask
+`How would you like to continue?`, offer `Continue with checked records` /
+`Keep pending`, or ask the XA to reconfirm matching details already supplied.
+A matching retained CONTACT with the supplied phone/email and no duplicate or
+conflict evidence needs no merge or identity/contact choice. This check remains
+read-only: report a real manual-form step or unconfirmed action as such, not as a
+contact decision. A later explicit workflow continuation retains the original
+action limits and receipts; do not reset it to draft-only. An incomplete read or
+uncertain prior mutation remains its specific blocker. Never imply an unperformed
+send/post succeeded. This exception adds no reads or output to ordinary cases.
 
 ## Retained-draft Post it completion — November 17, 2026
 
@@ -396,7 +399,9 @@ Before displaying a note, creating a Slack draft, or posting a CONTACT note:
   section before drafting; never reconstruct labels from memory.
 
 This is the single hot-path skill. Do not read another skill or reference for a
-routine note, named-target paste, or named-target draft. The detailed editable
+routine note, named-target paste, or named-target draft with sufficient facts.
+The required shared appointment-evidence read below is an on-demand exception
+when a needed slot is missing; it is not another preparation pass. The detailed editable
 source is `../../../skills/xa-quick-slack/SKILL.md`; consult it only for an
 uncovered process question or maintenance.
 
@@ -1153,14 +1158,42 @@ Rules:
   an IWT. Reuse the operator's same-call facts or retained verified booking
   evidence. Resolve relative dates only with an unambiguous original call-date
   anchor, including during later recovery; never guess a zone or use another
-  caller's/old/canceled appointment. If date or time/window is missing or
-  conflicting, ask only for that missing detail before finalizing/sending/posting,
-  retaining the original caller, pending authorization, draft and completed
-  receipts. Do not add browser/history lookups just to fill the note, repeat a
-  booking or resend completed Slack work. Existing appointments preserve known
+  caller's/old/canceled appointment. Before asking for missing slot details,
+  follow the shared `opshub-context` skill's **Appointment evidence before
+  operator intake** and its on-demand assessment/viewing reference. This required
+  bounded MCP read applies to escalations and scoped drafts, overrides routine
+  lookup-budget shortcuts, and does not stop at empty assessment visit history
+  when current Showami handoff evidence is still needed. Only after the supported
+  read leaves a fact missing, conflicting or unavailable ask for that fact and
+  name the actual gap, retaining the original caller, pending authorization,
+  draft and completed receipts. Do not add browser/history lookups just to fill
+  the note, repeat a booking or resend completed Slack work. Existing appointments preserve known
   details without being claimed as new bookings or forcing new slot intake.
   Requested slots, link handoffs and unconfirmed bookings keep their actual
   status; a slot answer is not booking or additional send/post authorization.
+
+### Remaining blockers after fact retrieval
+
+Retain the resolved appointment and all independent completed receipts. Continue
+the original authorized unfinished steps once their blockers are resolved; do
+not stop at a lookup acknowledgement or request the slot/permission again.
+If another required fact remains, end with an explicit question and separately
+listed finite answers, not only a statement that something is unresolved.
+Unknown details need entry, not invented choices. For an explicitly requested
+existing Slack thread that the bounded searches cannot locate, ask:
+
+How would you like to continue?
+
+- Paste the existing Slack thread permalink
+- Keep pending
+
+The permalink option needs its actual value and the parent/reply verification
+before continuing this same case. Keep pending performs no external action.
+Never choose a new top-level post or another thread on the XA's behalf. A read
+failure, unsent work and an uncertain prior write retain their distinct actual
+blockers; reconcile uncertain writes before retrying and never replay completed
+Slack/note actions. A verification-only request keeps its existing read-only
+boundary and continuation choices.
 
 ## Note patterns and routing
 
@@ -1260,6 +1293,14 @@ Rules:
   (`admin.opendoor.com`). If unresolved after Opendoor wired, route to title.
   Note only actions stated: reviewed status, or reviewed and escalated. Never
   invent wire status.
+- CNML pricing/payout guidance: use the recommended resale price, not a higher
+  seller list price, as the proceeds basis. A second payout can be $0 after
+  actual sale/agreement costs. The December 2 initial cap is 110% of the
+  recommendation rounded down to $5,000; above-recommendation starts require
+  the Listing alternative and conditional 2–4-week market test/reduction,
+  potentially to the recommendation or below. No payout/sale promise, assumed
+  contract amendment or invented past-call explanation. Source:
+  https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 - Cash Now More Later closed-home questions and anything about the second-half offer/process, not just payment: advise
   `cashnowmorelater@opendoor.com`; no Slack channel and never closed homes.
   Only genuinely urgent cases may be drafted to Katie Wright

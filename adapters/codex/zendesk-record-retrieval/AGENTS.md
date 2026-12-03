@@ -251,7 +251,10 @@ route from the word “appraisal” or stop at a generic thank-you. Read the
 for report intake. A seller-side acquisition is not a buyer's appraisal of an
 Opendoor resale. Reuse sufficient current evidence; retrieve only missing facts.
 Keep confirmed final-offer readiness distinct from assessment completion,
-Finalizing, a bare SENT/Accepted label, an email subject or an open call task.
+Finalizing, a bare SENT label, an email subject or an open call task. Read the
+specific Acquisition/Resale transaction header, not just the broad property
+summary; the Lifecycle stage guidance distinguishes preliminary, finalizing,
+final-offer availability and actual seller contract acceptance.
 
 For each record-grounded draft, put these plain labeled lines in the operator
 appendix after both copy boxes: `OpsHub customer: [Verified name](verified URL)`,
@@ -262,12 +265,18 @@ stage evidence plus the actual check time/time zone. These are internal display
 context, not customer-reply text or a fresh check when old work is reopened.
 Retain the status namespace for Router's tag matching: after both copy boxes,
 include `Stage tag scope: acquisition-header` for the acquisition header's offer
-state/progress labels, or `Stage tag scope: properties` plus `Stage PE type: ...`
+state/progress labels, `Stage tag scope: flip` for a broad property flip-header
+status, or `Stage tag scope: properties` plus `Stage PE type: ...`
 for a verified Properties/engagement domain state. Use its actual process type:
 Direct Offer, Inventory, Resale Buyer Offer, Inventory Listing, External Listing,
 Assessment, Digital Checkout or Home Access Monitoring (the returned enum is also
 valid). Do not choose the namespace from caller role, merge process types or
-translate one record's status into another's. Preserve the exact current label
+translate one record's status into another's. In particular, property-header
+`Offered` and `Contingencies Released` are flip labels, not DIRECT_OFFER domain
+states. Prefer the matched transaction header's specific status when available;
+retain both displayed Acquisition badges as, for example,
+`Current stage: Sent · Estimated` with `Stage tag scope: acquisition-header`.
+Preserve the exact current label
 or code supplied by the matched source. Reuse sufficient evidence; omit unknown
 metadata and retain the actual gap instead of adding decorative lookups. Router
 owns the palette, not business-stage inference. A saved namespace/check retains
@@ -285,8 +294,13 @@ violet, Sent uses sky, Finalizing and Accepted both use amber, and Final uses
 emerald. Router owns those exact theme-aware presentation defaults. Do not
 manufacture Stage tag JSON from those families or infer stage/offer outcomes from
 color. Keep the header's offer state (such as Sent or Accepted) separate from
-its offer progress (Estimated, Finalizing or Final); neither Sent nor Accepted
-alone proves finalized-offer readiness. Do not guess other colors from another badge or general
+its offer progress (Estimated, Finalizing or Final). Sent alone does not identify
+preliminary versus final. Per Sam's December 2 clarification, Acquisition
+`Accepted` is the final-offer available/received stage, not proof that the seller
+accepted or signed the purchase agreement. Preserve that literal header label;
+do not demand a second progress badge OpsHub does not show for Accepted. Actual
+message delivery and an executed contract still require their own evidence.
+Do not guess other colors from another badge or general
 design guidance; do not open a browser
 or repeat a property read solely for decoration. Keep prior tag data only with
 its identical property/stage/check binding; omit it on unresolved or changed
