@@ -2380,6 +2380,28 @@ Sold for post-purchase help, not an active tour or seller offer. A bare historic
 listing state, old Sold At, terminated acquisition or customer claim alone does
 not establish the current stage.
 
+**Specific transaction header (Sam, December 2, 2026):** A broad property flip
+status such as `Offered` does not distinguish preliminary from final. Use the
+matched current qualified transaction's Acquisition tab, or its Resale tab for
+resale work, for the exact stage. Reuse structured evidence exposing those same
+header facts; otherwise retrieve the missing acquisition offer/finalization
+fields with the verified flip and required panels, then use the focused tab
+fallback only if the required facts remain absent. This is stage verification,
+not an extra browser visit to collect colors. Retain every displayed header
+badge: `Sent · Estimated` is a preliminary estimated offer; `Sent · Finalizing`
+is still finalizing; `Sent · Final` has final numbers ready. Neither broad
+`Offered`, bare `Sent`, completed assessment nor a stale engagement determines
+offer progress. Per Sam's operational clarification, the Acquisition header's
+`Accepted` identifies the final-offer available/received stage, not the seller
+accepting or signing the purchase agreement. Keep the literal `Accepted` state;
+do not require a progress badge OpsHub does not display for it or invent a
+`Sent · Final` pair. Actual message delivery and contract execution retain their
+independent evidence requirements. Record these precise header facts/source in
+the operator appendix using the namespace contract in AGENTS.md; never label a
+flip-header value as a DIRECT_OFFER domain state or promote a saved broad label
+to preliminary/final without a matching transaction check. Preserve unknowns,
+explicit no-new-lookups and all action boundaries.
+
 If structured evidence still omits or contradicts a required process/stage fact,
 name the gap and inspect the exact property's applicable status/transaction
 header through the configured browser fallback. Do not ask the operator for a
@@ -2615,6 +2637,8 @@ required photos live at the home. Existing photos cannot be uploaded separately.
 Check the `is_agent` tag and the requester's role before naming a surface in a draft. If the site will not accept the address a seller or agent enters, that is itself the ineligibility result, there is no separate submission path to point them to. When a customer-facing reply explains that a property, entrance setup, or similar factor does not meet Opendoor's purchase criteria, also tell them they can still enter the address at `https://www.opendoor.com` to request an offer, and state that eligibility and an offer are not guaranteed.
 
 **Buying-criteria message after a completed offer request:** When the requester says they already completed the online offer-request process and received a buying-criteria or similar ineligibility message—especially when explaining it to clients—treat that message as meaning the home falls outside Opendoor's current buying criteria (buybox/range). Explain that plainly and courteously; do not ask for city, state, ZIP, or other address details merely to identify the property, and do not repeat getting-started or submission steps they already finished. Do not research or state a specific exclusion reason unless verified. End with the warm offer-denial close in [offer-denial closing](guides/case-wording.md#offer-denial-closing) when appropriate.
+
+**Agent — cannot proceed with an offer on the named property:** When the operator confirms or verified evidence establishes that Opendoor cannot proceed with an offer on the identified client property—including when intake never started a qualified offer path, the address is not accepted, or there is no viable qualified transaction to support an offer—state that plainly in the customer reply: Support cannot proceed with an offer on that property at the moment. Do not substitute indefinite “still reviewing” or manager-routing placeholders when this outcome is already established. Do not invent a specific buybox or exclusion reason unless verified. Direct a listing agent to `https://www.opendoor.com/agent` if they would like to try getting started there, and do not guarantee eligibility or an offer. Use the normal channel-appropriate greeting and sign-off. In the internal note, the operator may record that OpsHub can show property-related context without a successfully started qualified offer process when that explains the situation; keep unverified internal mechanics out of the customer reply.
 
 ## Address lookups
 
@@ -3462,6 +3486,23 @@ responds within 1 business day.
 Cash Plus is also called **Cash Now, More Later**. Availability is
 market-dependent, so confirm the market before offering it as an option.
 
+**CNML pricing and second-payout expectations — December 2, 2026.** Base
+expected proceeds on Opendoor's recommended resale price, not a seller-selected
+higher list price; higher-price examples are hypothetical. The second payout
+can be $0 and depends on actual sale price and agreement costs, including holding
+and selling costs. Overpricing can reduce early buyer interest, extend time on
+market and lead to reductions that reduce the later payout; higher asking does
+not ensure higher sale price or payment. The announced maximum initial list price
+is 110% of the recommendation, rounded down to the nearest $5,000, replacing
+130%. For any above-recommendation starting price, recommend Listing as the
+alternative for the desired higher-price outcome, subject to verified availability;
+explain the 2–4-week market test and reduction if demand is insufficient, possibly
+to the recommendation or below. Do not promise a sale, payout or price-change
+result, calculate from an unverified recommendation, change a listing/contract,
+or assume retroactive amendment of an existing agreement. Product changes were
+reported shipped the prior night; verify actual customer terms/options. Fee and
+buyback percentage restrictions remain separate. Source: https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
+
 - Cash: assessment, then final offer, presented as a **net proceeds** figure after
   closing costs. Highest and best, non-negotiable, no counteroffers. An HSA can
   request a pricing re-review only if material information was missed, and the
@@ -3502,8 +3543,9 @@ market-dependent, so confirm the market before offering it as an option.
   or marketed anywhere while under contract, and an active listing must come down
   on signing.
 - Cash Plus: upfront cash at the first closing (CP1). The seller moves at that
-  closing. Opendoor then lists the home (CP2) and the seller receives upside if it
-  resells above the target price. Upside window is **1 year** as of early 2026, up
+  closing. Opendoor then lists the home (CP2). Any second payment is uncertain,
+  can be $0 and depends on the actual sale price and agreement costs, including
+  holding and selling costs; it is not guaranteed by the seller's asking price. Upside window is **1 year** as of early 2026, up
   from 120 days. Cancel any time before CP1 closes, per the addendum. After CP1 and
   before the resale goes under contract, the seller can buy the home back by
   repaying the upfront cash plus a processing fee.

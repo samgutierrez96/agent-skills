@@ -93,6 +93,18 @@ the current process/stage. If the records omit or contradict a required fact,
 use the owning workflow's focused page fallback or return that concrete gap;
 do not ask the operator for a stage the available records can supply.
 
+For exact transaction stage, use the matched Acquisition or Resale tab's header
+facts, not only the property's broad flip status. In acquisition, `Offered`
+does not distinguish `Sent · Estimated`, `Sent · Finalizing` or `Sent · Final`.
+Retain both displayed offer-state/progress badges and their source namespace;
+reuse sufficient structured equivalents before the focused page fallback.
+Per Sam's December 2, 2026 clarification, Acquisition `Accepted` is the
+final-offer available/received stage, not evidence of seller contract acceptance
+or signature. Do not invent a missing progress badge, a delivery receipt or an
+executed contract. A broad flip-header label is not a DIRECT_OFFER domain state.
+Unknown detail stays unknown; this does not add decorative lookups or authorize
+changing saved cases or repeating actions.
+
 Retain process side, exact stage, matched record/source and actual check time in
 the engagement context, with unavailable facts null. A historical transaction
 may answer the caller's question but is not the property's current stage. A
@@ -100,6 +112,41 @@ saved/reopened draft is not a fresh check, and wording-only edits retain origina
 evidence/time. This requirement applies when lifecycle is needed, not as extra
 research for a no-lookup note draft or every banner render. Preserve explicit
 no-new-lookups limits, caller identity and all downstream action permissions.
+
+## Appointment evidence before operator intake
+
+When an owning workflow needs the date, time/window, zone or provider status of
+an appointment the XA says was scheduled/rescheduled, reuse sufficient verified
+same-call evidence first. Otherwise perform the supported bounded OpsHub read
+for the retained caller/property before asking the XA, including scoped drafts
+and escalations. Identity/participant reads alone are not a schedule check.
+
+- IWT/assessment or Showami: follow [assessment schedule](references/assessment-schedule.md).
+  An empty visit-history aggregate does not cover current Showami handoff tasks.
+- Showing or buyer/agent/appraiser/inspector access visit: follow
+  [viewing schedule](references/viewing-schedule.md); assessment evidence cannot
+  substitute for a different appointment type.
+- Other appointments: reuse their actual booking receipt or a documented,
+  caller/property-matched connector read when available. If no supported read
+  exists, state that limitation and ask only for the remaining required fact;
+  do not invent an operation or claim that every calendar is exposed by MCP.
+
+Use the original request's identity and call-date anchor, not the currently
+open record or operator time zone. Reject canceled/replaced/unrelated bookings,
+availability and requested-only slots. Preserve known dates/windows/zones and
+distinguish a confirmed provider handoff from an assigned agent. A failed read
+is an access/evidence gap, not proof that no appointment exists. Explicit
+no-new-lookups still wins. These reads override tool-budget shortcuts only for
+needed facts; they never book/rebook, send, post or resume a completed case.
+
+After a read resolves the missing fact, retain it and continue only the original
+authorized unfinished workflow. Do not ask for the slot or send/post permission
+again. If a different blocker remains, state it and ask an explicit actionable
+question, listing finite answers separately while unknown values retain text
+entry. An explicitly lookup-only or verification-only turn remains read-only;
+offer the owning workflow's continuation choices instead of resuming writes.
+A lookup result is not a delivery/post receipt, and maintenance never continues
+live work.
 
 ## Empty phone lookup recovery
 

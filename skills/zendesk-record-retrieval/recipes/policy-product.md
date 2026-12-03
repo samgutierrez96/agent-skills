@@ -18,6 +18,14 @@ read the matching full-playbook section before drafting; this card is the first 
   directly. Inspect current source content and stop on sufficient evidence;
   historical customer sends alone are not policy authority. Do not classify
   this seller inquiry as a rental scam.
+- **Cash Now, More Later pricing/second payout:** read “Selling options, Cash
+  and Cash Plus” and the current shared CNML reference. Use the recommended
+  resale price as the basis; higher-price proceeds are hypothetical and the
+  second payout can be $0 after actual sale/agreement costs. Apply the December 2
+  110%-rounded-down-to-$5,000 initial-cap guidance, Listing alternative and
+  conditional 2–4-week market test without inventing customer eligibility,
+  payout, price change or retroactive agreement amendment. Source:
+  https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 - **Seller closing-date availability:** read the full Closing bullet and verify
   the actual offer's cohort/calendar/fees. The later November 19, 5 p.m. Pacific
   split restores normal dates plus extension to post-cutoff Final Offers, with

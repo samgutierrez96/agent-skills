@@ -12,8 +12,13 @@ question mark. Before a generic acknowledgment or proposed handoff:
   OpsHub records; the shared browser skill handles genuinely missing page facts.
   Reconcile older engagement/stage stamps with newer authoritative workflow
   progress. Keep completion separate from issuance: completed assessment alone,
-  pricing totals, a bare SENT/Accepted state, an email subject and an open Final
+  pricing totals, a bare SENT state, an email subject and an open Final
   Offer Call task do not prove a viewable final offer.
+- Use the matched Acquisition header's exact state/progress, not broad Offered.
+  Sent with Estimated is preliminary. Per Sam's December 2 clarification,
+  acquisition Accepted identifies final-offer availability/reception, not the
+  seller accepting/signing a purchase agreement. Do not require a second progress
+  badge for Accepted or infer actual message delivery/contract execution from it.
 - On the same verified acquisition, a presented/viewed final offer, or completed
   finalization with the completed `send_final_offer_ready_email` workflow step,
   supports saying the final offer is ready to review in the dashboard. Give that
