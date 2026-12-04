@@ -1206,14 +1206,15 @@ boundary and continuation choices.
   both in Solution Offered.
   For a presented-offer discussion, apply Sam's November 25 advisor/expiry split:
   a regular HSA listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
-  uses their verified `Final offer call` link for seller self-scheduling or a
-  separately authorized booking, not an automatic escalation. An Agent HSA,
+  with expiration more than one day away uses their verified `Final offer call`
+  link in the reply plus an offer of scheduling help; booking needs separate
+  authority. This is not an automatic escalation. An Agent HSA,
   including a verified assigned HSA absent from a complete successful current-
   directory check, takes an outreach escalation to that assigned advisor.
   A failed/partial read, ambiguous name, blank link or ON LEAVE row is not
-  verified absence. An offer expiring soon, including today, takes urgent
-  advisor escalation instead of routine future scheduling; no invented numeric
-  cutoff, callback deadline or extension promise. Already-expired offers retain
+  verified absence. An offer expiring today or tomorrow (one day out) takes
+  urgent advisor escalation instead of routine future scheduling; do not promise
+  a callback deadline or extension. Already-expired offers retain
   their refresh/unexpire route. Preserve an explicitly authorized/named escalation,
   existing thread/coverage gates and actual completed handling; never infer a
   send, booking or note from policy or a shared link. Source maintenance performs
@@ -1443,11 +1444,16 @@ the ticket submitter or an arbitrary property contact for the caller. If caller
 identity truly was never resolved, ask only for the missing identifier, retain
 this note-only posting request, then continue the remaining steps after its
 required identity/contact gates. Do not ask for Post it again.
-When the XA says the workflow ticket was already filed or says `post it`, do
-search for that submitted ticket as a related Slack artifact and include its
-verified permalink in the OpsHub note, alongside a separate main escalation
-link only when one actually exists. A workflow ticket can be the sole Slack
-artifact. Already-filed plus a request to post the note is note-only: do not
+For any already-filed OpsHub ticket/task/report, including incidents and HQI,
+follow shared `opshub-context/references/filed-record-links.md` (installed at
+`~/.codex/skills/opshub-context/references/filed-record-links.md`) before Slack.
+Reuse sufficient verified direct evidence; do not wait for a notification or
+replace it with Slack unless that permalink is explicitly needed. Retain any
+separate existing Slack receipt. For a Slack-only workflow ticket or a concrete
+direct-record gap, use the existing bounded submitted-ticket Slack lookup and
+include its verified permalink in the note, alongside a separate main escalation
+link only when one actually exists. A workflow ticket can be the sole artifact.
+Already-filed plus a request to post the note is note-only: do not
 send Slack, create a draft, refile the ticket, or require the form again.
 For a ticket not yet filed, use the form-specific field pack above. Fill only
 facts and identifiers actually supplied or resolved; never invent a flip token,

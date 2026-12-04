@@ -287,7 +287,9 @@ is in the paste.
 After warm-up, do not Read, grep, search, or slice this file for a normal note
 or post — including grepping for a heading, a template, or Part 11. Additional
 routine note-only post-time skill reads are limited to Part 2's applicable
-on-demand schedule reference, the exact shared `opshub-context/SKILL.md`
+on-demand schedule reference, Part 11's shared
+`opshub-context/references/filed-record-links.md` for existing OpsHub work,
+the exact shared `opshub-context/SKILL.md`
 required by Part 11 after an empty phone lookup, or missing account-merge content
 and its on-demand execution reference for a real profile conflict. Reuse full
 current attachments and already-loaded references; none of these exceptions
@@ -1731,14 +1733,15 @@ Only write an escalation when the XA says they escalated.
 
 **Presented Final Offer discussion — Sam, November 25, 2026:** A regular HSA
 listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
-uses their verified Final offer call link: send it for seller self-scheduling,
-or book only when separately authorized. An Agent HSA takes an escalation to
+with expiration more than one day away uses their verified Final offer call
+link for self-scheduling and an offer of scheduling help; book only when
+separately authorized. An Agent HSA takes an escalation to
 that assigned advisor to contact the seller. A verified assigned HSA absent
 from a complete successful current-directory check takes the Agent-HSA path;
 no advisor assigned, a failed/partial read, a blank link and an ON LEAVE row
-are different facts. An offer expiring soon, including today, takes urgent
-advisor escalation rather than routine future scheduling; no numeric cutoff
-for “soon” or callback/extension promise is supplied. Already-expired offers
+are different facts. An offer expiring today or tomorrow (one day out) takes
+urgent advisor escalation rather than routine future scheduling; do not promise
+a callback deadline or extension. Already-expired offers
 keep their refresh/unexpire path. In notes, record only the XA's actual action:
 offered/sent a link, booked a confirmed appointment, or escalated. Never turn
 one into another, perform a lookup/action merely because this rule exists, or
@@ -1774,7 +1777,7 @@ office." **Out of office is not the same as no advisor assigned.**
 | Situation | Goes to |
 |---|---|
 | Final Offer delayed or stuck in queue | Status/queue checks stay in OpsHub; Pricing only for a separate eligible valuation or unexpire review, not delay alone |
-| Discuss a Final Offer **already issued** | Listed regular HSA: Final offer call scheduling/link; Agent HSA / verified directory absence: outreach escalation to assigned advisor; expiring soon: urgent advisor escalation. Record only actual actions; separate valuation disputes keep their existing review route. |
+| Discuss a Final Offer **already issued** | Listed regular HSA, expiration more than one day away: verified Final offer call link plus offer of scheduling help; Agent HSA / verified directory absence: outreach escalation to assigned advisor; expires today or tomorrow (one day out): urgent advisor escalation. Record only actual actions; separate valuation disputes keep their existing review route. |
 | Seller simply waiting on a Final Offer after assessment | **No escalation.** Give the 3 to 5 business day timeline. |
 | Closing-side: close of escrow changes, late checkout, closing documents | Sales support, not the HSA |
 | Cash Now, More Later second-half offer/process | **No escalation.** Use the confirmed line in Part 6. |
@@ -3132,8 +3135,18 @@ document, sending Slack, or posting the note. Document only actions the XA state
 or a successful action receipt verifies; a link does not prove an attachment was
 uploaded or an escalation was delivered.
 
-Reuse a supplied URL or an already verified matching receipt first. Otherwise,
-use connected read-only Slack, ticket, or document tools with the supplied
+Reuse a supplied URL or an already verified matching receipt first. For an
+OpsHub-filed ticket/task, incident, HQI/Home Feedback or other OpsHub report,
+read the shared `opshub-context/references/filed-record-links.md` procedure
+(installed at `~/.codex/skills/opshub-context/references/filed-record-links.md`)
+on demand and check OpsHub MCP before Slack. Its captured property/time-scoped
+reads cover existing work even when the automatic Slack notification is not yet
+visible. A sufficient direct reference ends the lookup; do not require or wait
+for Slack unless its permalink was explicitly requested. This exception permits
+the procedure's focused OpsHub reads during drafts as well as authorized posts,
+not report creation or an unrequested note post. No filed item means no new read.
+For Slack-only work or a concrete direct-record gap, use the bounded read-only
+Slack fallback below; other tickets/documents use their supported record tools with the supplied
 property address, exact ticket/report reference, or verified retained context for
 this same call. A named Slack channel plus the current call's issue or filing
 window is identifying context: "I filed something in #channel", "I filed a ticket
@@ -3180,7 +3193,8 @@ Slack message's author.
 
 When no channel was named, reuse the verified same-call channel/reference or the
 scoped lookup above. For a just-filed home issue/HQI report without a stated
-channel, the known source is public `#hqi-feedback` (`C0B345SKN77`).
+channel, public `#hqi-feedback` (`C0B345SKN77`) is fallback after direct OpsHub,
+not the first lookup or a required notification to wait for.
 The named channel takes precedence; do not route every completed Slack item to
 HQI or tech support. Channel resolution permits metadata for that channel only,
 not additional report searches. Keep the shared budget of one initial content
@@ -3219,8 +3233,10 @@ the OpsHub-only posting boundary, not permission for any additional mutation.
 **The supporting link is a posting prerequisite, not a best-effort extra.** Before
 `CreateCustomerNote` or an authorized `UpdateCustomerNote`, inspect the exact
 outgoing five-field body: every stated completed item that requires a link must
-have its verified matching URL in that body. The property URL and the words
-"Filed a home issue report" do not satisfy this check. This applies to new notes,
+have its verified matching URL in that body. For an incident with no exposed
+direct route, the shared procedure's verified report token plus labelled matching
+property link is sufficient; never invent a report URL. A property URL alone and
+the words "Filed a home issue report" do not satisfy this check. This applies to new notes,
 corrections and retained continuations, not just one trigger phrase.
 
 If the connector is unavailable, context is insufficient, or no unique match is

@@ -63,6 +63,18 @@ automatically; keep the internal note accurate about the actual handoff or unsen
 status. Email tickets have no OpsHub call note. Estimated/expired offers without a final offer
 or contract do not trigger HSA escalation.
 
+## Existing OpsHub filed-record references
+
+When this ticket needs an already-filed OpsHub ticket/task/report link, including
+incidents and HQI/Home Feedback, use shared
+`~/.codex/skills/opshub-context/references/filed-record-links.md` on demand.
+Reuse verified same-case receipts, then read OpsHub before Slack; a sufficient
+direct reference needs no notification. Use Slack only for a direct-record gap
+or an explicit Slack-permalink need. Keep internal links in the internal note,
+retain the original requester/property and honor no-new-lookups/read-only limits.
+This lookup never authorizes filing, sending or posting; the action recipe below
+still owns any separately requested report/note action.
+
 ## Customer acknowledgment after an escalation
 
 For an explicit same-ticket property-report or related CONTACT-note action,
@@ -83,6 +95,20 @@ posts, reassigns, closes or repeats the escalation. Preserve no-contact,
 spam/phishing and verified already-resolved handling, and do not duplicate an
 acknowledgment already present in the verified public thread. See AGENTS.md's
 Output order and Hard gates for the governing reply and disposition rules.
+
+**Carry the escalation reference into the internal note (Sam, December 3, 2026):**
+When generating or revising drafts after this same case was escalated, put the
+exact sent Slack message/thread permalink and any filed escalation ticket/report
+URL or reference in the second copy box, alongside its verified destination,
+purpose and actual status. Include both when both exist; retain them in later
+draft revisions, not just an appendix or saved context. Reuse sufficient saved
+same-case receipts without repeating the escalation or searching for a new link.
+If a filed item has an ID but no verified URL, include the ID; never invent a
+link. An operator-reported action stays attributed until verified. Prepared
+drafts/forms and incidental search hits are not sent/filed receipts. If the
+outcome or reference is unavailable, say exactly what is unconfirmed or missing
+instead of claiming completion. Keep these internal references out of the
+customer-facing reply. This adds no send, filing, posting or retry authority.
 
 ## Related-ticket consolidation
 
@@ -473,7 +499,7 @@ generic status: they may determine different next steps and wording.
   `get_customer_profile` only when the stage, address, or flip cannot otherwise
   be established. No Chrome.
 - **Seller email “when is the all-cash / final offer?” quoting an expiry / Book walkthrough campaign:** Glean already has street + campaign. `list_properties` on that street, then `get_sent_offer`. If `PRELIM_OFFER_SENT` and no inspection, point at the campaign walkthrough. No Chrome, no dual profile dumps, not a final-offer wait.
-- **Seller wants to speak about a presented final offer:** Verify the assigned Home Sale Advisor and expiry on the matching qualified acquisition. A regular HSA listed in the directory uses their verified Final offer call link; an Agent HSA, including a verified assigned HSA absent from the fully checked directory, uses an outreach escalation to that advisor. An offer expiring soon takes urgent advisor escalation rather than routine future scheduling. See the per-type recipe; do not redirect to (888) 352-7075.
+- **Seller wants to speak about a presented final offer:** Verify the assigned Home Sale Advisor and expiry on the matching qualified acquisition. When a final offer is already available, advise the customer to discuss valuation, fee, property-detail, or revised-offer concerns with their Home Sale Advisor rather than submitting the issue to Pricing. For expiration more than one day away, include the listed regular HSA’s verified Final offer call link in the reply and also offer help scheduling; do not substitute a generic invitation to connect; an Agent HSA, including a verified assigned HSA absent from the fully checked directory, uses an outreach escalation to that advisor. An offer expiring today or tomorrow (one day out), takes urgent advisor escalation rather than routine future scheduling. See the per-type recipe; do not redirect to (888) 352-7075.
 - **Touring/access:** Glean → CUSTOMER, then read the property Flags before
   offering any path. Add only the browser pages the detailed recipe requires.
   **Exception:** a same-day keypad / lockbox SMS is the already-handled
@@ -1725,13 +1751,15 @@ the shape, the record wins, see "Stage gates the playbook".
   Slack).
 - **Seller wants to speak with someone about their final offer** (`FINAL_OFFER_SENT`,
   including “I missed a call” / “I would like to speak to someone about our home”).
-  **Advisor type and expiry choose the path (Sam, November 25, 2026).** Reuse
+  **Advisor type and expiry choose the path (Sam, updated December 3, 2026).** Reuse
   verified ticket/customer context and the narrow assigned-advisor read for the
   caller-matched current qualified acquisition. Look up that exact assigned name
   in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371).
-  A regular HSA listed there uses **that HSA’s verified Calendly link** for a
-  `Final offer call`: offer to send the link for seller self-scheduling, or book
-  only when separately authorized with the required slot details. Do not use a
+  When expiration is more than one day away, include **that listed regular
+  HSA’s verified Calendly link** for a `Final offer call` directly in the
+  customer reply and also offer help scheduling the call. A generic “reply
+  here and we can help connect you” is not a substitute for the verified link.
+  Book only when separately authorized with the required slot details. Do not use a
   `15 Minute Meeting`, another advisor's calendar, a Google Calendar app link,
   or the internal spreadsheet as the seller's scheduling link.
   **Agent HSA:** escalate to the assigned Agent HSA to contact the seller rather
@@ -1740,13 +1768,19 @@ the shape, the record wins, see "Stage gates the playbook".
   Agent-HSA escalation path. A failed/partial sheet read, ambiguous assigned name,
   blank link or `ON LEAVE` row is not proof of absence or Agent-HSA status; use
   the existing verification/coverage gates and retain the exact blocker.
-  **Expiring soon:** do not use routine future scheduling as the resolution;
-  flag the verified expiry and escalate urgently to the assigned advisor under
-  the existing action-handoff permissions. Today is included, but Sam supplied
-  no numeric cutoff for “soon”; do not invent one or promise contact before
-  expiry, an extension, or preserved offer terms. Keep any separately applicable
+  **Expiring today or tomorrow (one day out):** do not use routine future
+  scheduling as the resolution; flag the verified expiry and escalate urgently
+  to the assigned advisor under the existing action-handoff permissions. Resolve
+  unknown expiry before choosing routine scheduling. Do not promise contact
+  before expiry, an extension, or preserved offer terms. Keep any separately applicable
   signing/contract guidance verified and distinct; it does not replace this
   urgent handoff. Already-expired offers retain the refresh/unexpire recipe.
+  Do not ask the customer whether they want the link or want their advisor to
+  reach out: the request to discuss the offer already establishes that need.
+  Provide the verified link directly on the regular-HSA path; on an escalation
+  path, use existing operator/action authority without another customer opt-in.
+  Keep an optional scheduling-help statement, not a permission question. Missing
+  booking details and actual action-authority gaps still require their own gates.
   Name the assigned advisor, distinguish a prepared escalation from a sent one,
   and never claim a shared link is a booked appointment. Do **not** redirect this
   ask to (888) 352-7075 or promise an XA callback. A signed-contract follow-up
@@ -2189,9 +2223,11 @@ assessment).
   appointment, Trust and Safety and access gates. Source:
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795462285205729.
 - **Presented final-offer discussion.** Use the per-type advisor/expiry split:
-  listed regular HSA → verified Final offer call link or authorized booking;
-  Agent HSA / verified directory absence → assigned-advisor outreach escalation;
-  expiring soon → urgent advisor escalation instead of routine scheduling.
+  listed regular HSA with expiration more than one day away → include the
+  verified Final offer call link and also offer scheduling help; booking needs
+  separate authority. Agent HSA / verified directory absence → assigned-advisor
+  outreach escalation. Expiring today or tomorrow (one day out) → urgent advisor
+  escalation instead of routine scheduling.
   A missed outbound call does not change the split. This is not an XA callback
   promise or a reason to substitute (888) 352-7075.
 - **Pre–final-offer contact (Sam, November 10, 2026):** When the seller is still
@@ -3349,6 +3385,29 @@ For email tickets, the origination is Zendesk/Written. Prepare the form for
 operator review and leave Submit untouched. Workflow-generated channel posts
 are a signal to inspect the channel's workflow before choosing a regular draft.
 
+**Summary of Communication History:** Write a short, plain-language handoff,
+not a transcript dump or a list of everything that is unverified. Lead with
+**why Privacy's help is needed now**, then connect the customer's requested
+outcome, the relevant response(s) Support already gave, the customer's continued
+objection or reported blocker, and the specific decision or help requested from
+Privacy. Include the Zendesk link. Usually three to five short sentences suffice;
+add only chronology or details that change the receiving team's next action.
+
+If the customer keeps requesting deletion after prior guidance, say that
+directly. Preserve operator-confirmed handling and distinguish it from retrieved
+comments; use an exact reply count or date only when supported. Do not silently
+shrink a known repeated exchange to the single reply visible in an incomplete
+read, invent missing replies, or turn one case's third contact into a universal
+escalation threshold. Describe a failed portal submission as customer-reported
+unless independently verified. Ask about request type or eligibility only when
+that is the actual unresolved decision, not as a generic substitute for the
+known escalation reason. Omit irrelevant template requests, speculative
+subscription/billing details and defensive caveats; keep a missing screenshot or
+other uncertainty only when material to the requested decision. Never imply
+deletion, suppression, filing or any other action is complete without evidence.
+This is internal summary guidance, not a change to approved customer macros,
+escalation eligibility or action permissions.
+
 **Customer-profile deletion versus property removal:** When the property is
 confirmed absent from Opendoor's directory, describe the deletion request as
 customer-profile deletion. Do not imply that deleting the profile removes
@@ -3557,8 +3616,10 @@ buyback percentage restrictions remain separate. Source: https://opendoor.slack.
 - A seller sending many questions at once is a Final Offer Call, not an email.
   Answer the load-bearing ones and keep it short. For an actual presented-final-
   offer discussion, apply the per-type advisor/expiry split: listed regular HSA
-  scheduling versus Agent-HSA outreach escalation, with urgent advisor escalation
-  when expiry is soon. Do not send Calendly universally or substitute the support
+  with expiration more than one day away gets the verified Final offer call link
+  plus an offer of scheduling help; Agent HSAs use outreach escalation. Expiration
+  today or tomorrow (one day out) takes urgent advisor escalation. Do not send
+  Calendly universally or substitute the support
   line. Many questions alone do not prove the final-offer stage.
 
 ## Known gap

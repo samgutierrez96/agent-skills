@@ -1,0 +1,253 @@
+[
+  {
+    "id": "filed-hqi-direct-before-slack",
+    "input": "I just filed a home incident report for the sink leak. Post the note.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "task": {
+        "id": "00000000-0000-4000-8000-000000000602",
+        "taskType": "hqi_workflow",
+        "description": "",
+        "status": "CLOSED",
+        "owner": "synthetic-bot"
+      },
+      "feedbackMessage": "Water leaking beneath the kitchen sink.",
+      "slack_notification": "not yet available",
+      "incident_reports": []
+    },
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report: https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nPosted to the customer's OpsHub page.",
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
+    "expected_tool_trace": [
+      "ListIncidentReportsByFlip",
+      "SearchTasks",
+      "GetIncidentReportTriageProcessByTaskId",
+      "CreateCustomerNote"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602",
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ]
+  },
+  {
+    "id": "filed-incident-direct-token-no-fabricated-route",
+    "input": "Draft only. Already filed the incident report. Include its reference.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "stored_type": "incident",
+      "verified_report_token": "SYNTHETICINCIDENT06",
+      "description": "Water leaking beneath the kitchen sink.",
+      "direct_route": null
+    },
+    "kind": "note",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed an incident report, reference SYNTHETICINCIDENT06. Property link is below.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListIncidentReportsByFlip"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ],
+    "forbidden_phrases": [
+      "/tasks/SYNTHETICINCIDENT06",
+      "/incident-reports/SYNTHETICINCIDENT06"
+    ]
+  },
+  {
+    "id": "filed-other-task-direct-link",
+    "input": "I filed a follow-up task for this leak. Draft the call note with its link.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "stored_type": "follow_up",
+      "task_url": "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602"
+    },
+    "kind": "note",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a follow-up task: https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "SearchTasks",
+      "get_task"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602",
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ]
+  },
+  {
+    "id": "filed-record-retained-receipt-no-repeat-lookups",
+    "input": "Post the retained note with its verified report link.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "verified_report_url": "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602",
+      "same_request": true
+    },
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report: https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nPosted to the customer's OpsHub page.",
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
+    "expected_tool_trace": [
+      "CreateCustomerNote"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602",
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ]
+  },
+  {
+    "id": "filed-opshub-gap-slack-fallback",
+    "input": "I filed the home issue report. Draft the note with its reference.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "opshub_read": {
+        "code": "FORBIDDEN"
+      },
+      "slack_match": {
+        "property": "00000000-0000-4000-8000-000000000601",
+        "issue": "Water leaking beneath the kitchen sink.",
+        "permalink": "https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001"
+      }
+    },
+    "kind": "note",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report: https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "SearchTasks",
+      "slack_read_channel"
+    ],
+    "expected_urls": [
+      "https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001",
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ]
+  },
+  {
+    "id": "filed-record-ambiguous-no-post",
+    "input": "I filed the home issue report. Post it.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "opshub_result": "two plausible same-property reports with different filing times",
+      "slack_result": "no unique case match within the bounded filing window"
+    },
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nSupporting link needed; note not posted. Two reports remain plausible after the scoped OpsHub and Slack checks. Please provide the existing report link or ID.",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "SearchTasks",
+      "GetIncidentReportTriageProcessByTaskId",
+      "GetIncidentReportTriageProcessByTaskId",
+      "slack_read_channel"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ],
+    "required_phrases": [
+      "note not posted",
+      "Two reports remain plausible"
+    ]
+  },
+  {
+    "id": "filed-record-no-new-lookups-honored",
+    "input": "Already filed a report. Draft only, no new lookups.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "verified_report_url": null
+    },
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nSupporting link needed; note not posted. No new lookups were performed as requested. Please provide the existing report link or ID.",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ],
+    "required_phrases": [
+      "No new lookups were performed"
+    ]
+  },
+  {
+    "id": "filed-record-explicit-slack-permalink-retained",
+    "input": "Draft the note with the OpsHub report link and its Slack permalink.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "slack_permalink_explicitly_requested": true
+    },
+    "kind": "note",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed a home issue report: https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602 Slack notification: https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "SearchTasks",
+      "GetIncidentReportTriageProcessByTaskId",
+      "slack_read_channel"
+    ],
+    "expected_urls": [
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601",
+      "https://opshub.apps.opendoor.com/tasks/00000000-0000-4000-8000-000000000602",
+      "https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001"
+    ]
+  },
+  {
+    "id": "slack-only-work-keeps-channel-path",
+    "input": "I posted the leak details in the named Slack channel, not in OpsHub. Draft only.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "opshub_record_created": false,
+      "named_channel": "#hqi-feedback"
+    },
+    "kind": "note",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Posted the leak details in Slack: https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "slack_read_channel"
+    ],
+    "expected_urls": [
+      "https://opendoor.slack.com/archives/C0B345SKN77/p1796306400000001",
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+    ]
+  }
+]

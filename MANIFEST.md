@@ -1,5 +1,180 @@
 # Skill manifest
 
+## Publication validation — December 4, 2026
+
+Reviewed the current local packages against fetched main without replacing the
+active authoring branches. All 284 registered source/distribution and local-only
+hash checks pass after the two documented packaging transformations; all 13
+skill packages validate. The 33 offline note-validator tests and 41 ordinary,
+44 scheduling, 12 HQI and nine filed-record expected-output fixtures pass.
+Added-line review found no credential patterns or non-synthetic UUIDs, and
+whitespace checks pass. These are source/fixture checks, not fresh-model or live
+customer acceptance. Customer records, private knowledge references, runtime
+state and generated observations remain excluded. Publication uses a separate
+reviewed branch; the active workspace and installed runtime are preserved.
+
+## Reason-first Privacy escalation summaries — December 3, 2026
+
+The existing Zendesk Privacy form guidance now leads communication history with
+why the escalation is needed, connects prior Support responses and the customer's
+continued request, and asks for the specific help required. Its follow-up recipe
+routes to that passage. Keep only decision-relevant detail, supported chronology
+and material uncertainty; no invented reply counts, fixed contact threshold or
+generic eligibility question replacing a known escalation reason. Approved
+customer macros, routing and action permissions are unchanged. Active/canonical
+copies and ownership hashes are reconciled locally; publication remains with the
+scheduled evening synchronization. No customer record or live thread is changed.
+
+## OpsHub contact role output — December 3, 2026
+
+Sam reported that the summary still showed Contact after the renderer change.
+The existing Zendesk output adapter now includes `Contact role` in record-grounded
+appendices and early snapshots, carrying the matched requester's established
+Seller/Agent/Vendor/Buyer role separately from Acquisition/Resale. Unknown stays
+explicitly unresolved; no label-only lookup, saved-chat regeneration or customer
+action is authorized. The active Zendesk AGENTS and canonical adapter match and
+the affected ownership hash is updated. Router separately handles older saved
+internal notes that already explicitly identify their opening caller subject.
+Saved locally on preserved branches; no commit, push or main integration.
+The 128 focused Router source/contract/preview tests, isolated context/preview
+browser suites, pure role regression, unchanged palette/link checks and scoped
+whitespace checks pass. This is not live-customer or fresh-model acceptance.
+
+## OpsHub-first filed-record references — December 3, 2026
+
+Sam requested direct OpsHub retrieval before waiting for Slack for any supported
+already-filed ticket/task/report, including incidents and HQI/Home Feedback.
+The shared opshub-context owner now carries an on-demand read-only procedure;
+Notes, compact/detailed Escalations and Zendesk route existing-record lookups to
+it. Reuse sufficient same-case receipts, otherwise use the verified property's
+scoped native read and necessary detail, then bounded Slack fallback only for
+a concrete direct-record gap or an explicit Slack-permalink need. Empty incident
+results do not cover informally named Home Feedback reports. No new filing,
+posting, sending, replay or blanket access authority is introduced.
+
+Canonical/active pairs and affected inventory hashes are reconciled on the
+preserved branch after fetched-main/content review; separate standalone global
+variants remain untouched. Nine synthetic acceptance contracts, 33 validator
+tests, 89 focused Router tests, isolated saved-note continuity, four skill
+validators, submission handlers, 17 routing/nine fast-path cases and whitespace
+checks pass. The full 1,499-test suite has one skip and the two already documented
+saved-wording/Escalations runtime-topics evidence failures; no all-green or
+fresh-model acceptance claim is made. Owner packages use local dependencies.
+
+Saved locally for the existing 7 p.m. synchronization. The next authorized
+request loads changed owner guidance through existing source-version checks;
+no Router restart, working-browser operation, live conversation edit, customer
+post or action replay was performed. No commit/push/main integration here.
+
+## Escalation references in Zendesk internal notes — December 3, 2026
+
+Sam requested that newly generated/revised Zendesk internal notes carry the
+sent Slack permalink and/or filed escalation ticket/report URL or ID after the
+same case is escalated. The existing acknowledgment passage and output adapter
+now require those references inside the note copy box, retaining both when
+available, destination/purpose/status and later-revision continuity. Internal
+links stay out of public replies. Missing references, operator-reported actions,
+prepared forms and incidental search hits never become verified filing receipts.
+No new send, filing, post, search or retry authority is introduced.
+
+Two canonical/active pairs and their inventory hashes agree after fetched-main/
+content reconciliation on the preserved `codex/zendesk-current-refresh` branch.
+The older standalone global is not this registered workflow's owner and was not
+overwritten. Router separately carries bound child outcomes and structured
+same-ticket report receipts into later drafts and invalidates stale draft reuse.
+All 265 focused isolated Python tests, ten new transport/receipt/reuse regressions
+included, submission handlers, 17 routing/nine fast-path cases, skill validation
+and whitespace checks pass. This is not fresh-model or live-ticket acceptance.
+Saved locally for the existing 7 p.m. synchronization. No commit/push/integration,
+live chat/customer action, browser use or service restart; Router backend
+activation remains separately authorized idle work.
+
+Activation follow-up: Sam explicitly approved the idle Router restart. The exact
+service was gracefully replaced only after two final all-idle checks, preserving
+launch settings and the tested application sources. Health passed and all 8,789
+checked non-log saved-state files are unchanged (volatile pacing files excluded).
+The backend handoff is active; no browser refresh, customer/chat edit, model turn,
+workflow continuation, send/post or action replay. Publication remains queued
+for the existing evening synchronization.
+
+## Final-offer link inclusion and one-day urgency — December 3, 2026
+
+Sam clarified that a presented-offer discussion with a listed regular HSA and
+expiration more than one day away must include that assigned advisor's verified
+Final offer call link in the reply plus an offer of scheduling help. Expiration
+today or tomorrow (one day out) takes urgent advisor escalation. Agent HSAs do
+not appear in the regular roster and retain assigned-advisor outreach escalation;
+an old advisor's link, partial directory read or unusable listed link is not a
+substitute. Booking, sending, escalation and note posting keep separate authority
+and receipts. Unknown expiry remains unresolved, not routine scheduling.
+
+Zendesk's existing owning passages/index and synthetic acceptance specifications,
+Notes, compact/detailed Escalations, scheduling skill, independent active global
+variants and local-only knowledge reference were reconciled. Existing provenance
+hashes and distribution mirrors agree locally on the preserved branch after a
+fetched-main/content check. No Router business-rule overlay or customer facts
+were added. Existing loaded outputs are not fresh-run behavioral validation.
+Publication and main integration remain with the scheduled evening sync.
+
+## Early Zendesk record-context display — December 3, 2026
+
+The existing inventoried Zendesk output owner now emits already-verified banner
+fields in public commentary while drafting, then a complete updated snapshot
+when a required stage read resolves. Exact ticket scope, matched requester/home,
+original evidence/check times, unknown facts and all existing action gates remain
+intact. This adds no lookup, tool call or separate model turn. The final two-box
+reply/internal-note contract and its appendix are unchanged; progress metadata
+is neither a completed draft nor an action/posting receipt.
+
+Active project AGENTS and canonical adapter were reconciled against fetched
+history on the preserved branch; their content and ownership hash agree. The
+older global skill is intentionally not overwritten. Router owns the separate
+request-bound progress transport and existing banner renderer. Focused isolated
+source/transport/HTTP/UI checks pass without live customer work or model calls.
+Saved locally; publication and main integration await the existing evening sync.
+
+## Shared QA evidence clarification — December 3, 2026
+
+Reviewed a later official-owner reply and reconciled its narrowly supported
+clarification in the existing local-only topic reference and shared index. No
+customer-workflow source, output contract, tool permission or Router overlay
+changed. Both local-only ownership hashes are reconciled; business evidence and
+policy-history migrations remain outside this public distribution. Existing
+unrelated local work and branch are preserved. Local validation is separate from
+live-model behavior and existing-chat refresh; publication remains with the
+existing evening synchronization.
+
+## Home Visits fallback before schedule intake — December 2, 2026
+
+The shared opshub-context showing/access procedure no longer stops at an
+incomplete caller event feed. Before asking for an omitted slot, it requires a
+focused read of the verified property's Home Visits and only the linked candidate
+detail needed to resolve identity/status/slot. Sufficient same-call evidence
+skips browsing. The shared browser owner retains runtime selection, separate
+background-window/focus protection and private timing. Actual permission and
+authentication restrictions, explicit no-new-lookups, unresolved caller identity,
+conflicting/canceled/replaced visits and original action limits remain intact.
+A Tour label needs matched participant/context; a Due date alone is not a slot.
+
+Seven synthetic scheduling acceptance cases and three corrected event-only
+expectations specify the fallback, drafts, confirmed replacement, wrong callers,
+conflicts and unavailable background browsing. Synthetic browser trace labels
+are UI-read milestones, not new MCP operations. Validator regressions reject an
+events-only early stop, omitted necessary detail reads and unrequested mutations.
+They test acceptance specifications, not model decision quality or live retrieval.
+
+Four canonical/active pairs and ownership hashes agree after fetched-main/content
+review on the preserved branch. Both skill validators, 31 note-validator tests,
+41 ordinary golden fixtures, 141 focused Router tests, submission handlers,
+17 routing/nine fast-path cases and whitespace checks pass. Router checks cover
+source-revision invalidation for both shared appointment references in Notes and
+Escalations without eagerly preloading their bodies. Full/publication validation
+and GitHub integration remain with the scheduled sync; no commit or push here.
+Existing sessions receive changed sources through their normal next authorized
+run/recheck, never maintenance prompts or automatic workflow continuation.
+No live customer, saved chat, posted note, browser, service or external action
+was changed/replayed. No fresh-model or live appointment acceptance claim is made.
+
 ## XA call-quality reference discovery — December 2, 2026
 
 Added shared discovery of the official human-call QA announcement and complete

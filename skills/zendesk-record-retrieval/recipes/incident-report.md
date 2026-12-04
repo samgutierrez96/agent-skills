@@ -34,9 +34,14 @@ schema. Match description, property and timing, not just a search title. An
 uncertain previous create requires read-only reconciliation, never another
 create or a fallback resubmission.
 
-Retrieve the existing report's supporting evidence without asking the operator
-to fetch its link. Reuse same-case report tokens, retained links and successful
-receipts, then verify the exact property's report as above. If a Slack permalink
+Retrieve existing filed-record references through the shared
+`opshub-context/references/filed-record-links.md` procedure (installed at
+`~/.codex/skills/opshub-context/references/filed-record-links.md`): reuse same-case
+receipts, then read OpsHub before Slack for incidents, HQI/Home Feedback and
+other filed OpsHub records. Its scoped task search and detail read cover an
+HQI without a retained ID, even before Slack announces it. Do not wait for Slack
+after sufficient direct verification or require the operator to fetch the link.
+Retain any separate existing Slack receipt. If a Slack permalink
 is needed and none is retained, use the note owner's bounded completed-work
 link lookup, including report-bot messages and a current read of the verified
 report channel when search misses a recent report. Ask for a link only after
