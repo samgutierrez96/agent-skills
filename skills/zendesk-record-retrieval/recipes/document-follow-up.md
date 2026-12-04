@@ -46,6 +46,12 @@ Apply AGENTS.md, [same-ticket follow-up](same-ticket-follow-up.md) and the manda
 [document-handoff guide](../guides/document-handoffs.md) when selecting an owner or
 preparing a handoff note. The current playbook remains authoritative.
 
+- When the inbound document is a compressed archive (for example a ZIP file) that
+  Opendoor must review (such as a listing agreement), tell the customer Opendoor
+  cannot accept ZIP files and ask them to resend the document as a PDF attachment.
+  Use the ticket channel’s voice (concise on SMS). You may still confirm receipt
+  when verified; do not treat a ZIP as review-ready or substitute another format
+  without stating the PDF requirement.
 - Read the specific preceding request, latest supplied documents/status and any
   later substantive answer. Reuse sufficient verified ticket evidence; obtain
   current comments for a latest-reply check. A greeting, acknowledgment, solved

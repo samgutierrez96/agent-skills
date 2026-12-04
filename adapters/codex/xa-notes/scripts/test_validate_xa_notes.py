@@ -17,9 +17,34 @@ BY_ID = {case["id"]: case for case in CASES}
 VALID = BY_ID["already-written-hodw-process"]["expected"]
 HQI_CASES = json.loads((ROOT / "tests" / "hqi_cases.json").read_text())
 SCHEDULING_CASES = json.loads((ROOT / "tests" / "scheduling_cases.json").read_text())
+FILED_RECORD_CASES = json.loads((ROOT / "tests" / "filed_record_cases.json").read_text())
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_filed_record_contract_rejects_slack_first_missing_detail_and_new_writes(self):
+        # Synthetic acceptance specifications, not fresh-model/live retrieval.
+        for case in FILED_RECORD_CASES:
+            trace, operations = case['expected_tool_trace'], case['expected_operations']
+            with self.subTest(case=case['id']):
+                self.assertEqual(API['validate_case'](case, case['expected'], operations, trace), [])
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    ['slack_search_public', *trace]))
+                for action in ('StartTriageProcess', 'ReportIncident', 'slack_send_message',
+                               'UpdateCustomerNote', 'CreateCustomerNote'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        [*operations, action], trace))
+                if trace:
+                    self.assertTrue(API['validate_case'](case, case['expected'], operations, trace[1:]))
+                    self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                        [*trace, 'SearchTasks']))
+
+    def test_filed_record_contract_preserves_each_reference_once(self):
+        for case in FILED_RECORD_CASES:
+            for url in case['expected_urls']:
+                with self.subTest(case=case['id'], url=url):
+                    self.assertTrue(API['validate_case'](case, case['expected'].replace(url, ''),
+                        case['expected_operations'], case['expected_tool_trace']))
+
     def test_showing_trace_rejects_identity_only_or_wrong_appointment_reads(self):
         cases = [case for case in SCHEDULING_CASES
                  if 'ListEventsForCustomers' in case.get('operation_responses', {})]
@@ -33,6 +58,31 @@ class ValidatorTests(unittest.TestCase):
                                     ['CreateCustomerNote', 'ListEventsForCustomers']):
                     self.assertTrue(API['validate_case'](case, case['expected'],
                         case['expected_operations'], wrong_trace))
+
+    def test_home_visits_trace_rejects_event_only_stop_and_unrequested_writes(self):
+        # browser:* labels are synthetic UI-read milestones, not invented MCP
+        # operations. These test the acceptance validator, not model behavior.
+        cases = [case for case in SCHEDULING_CASES if 'ui_evidence' in case]
+        self.assertGreaterEqual(len(cases), 10)
+        for case in cases:
+            trace = case['expected_tool_trace']
+            operations = case['expected_operations']
+            with self.subTest(case=case['id']):
+                self.assertEqual(API['validate_case'](case, case['expected'], operations, trace), [])
+                event_only = [step for step in trace if not step.startswith('browser:')]
+                self.assertTrue(API['validate_case'](case, case['expected'], operations, event_only))
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    ['get_assessment_visits', *trace[1:]]))
+                for action in ('ScheduleAppointment', 'UpdateVisit', 'CheckInVisit'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        [*operations, action], trace))
+                if case['kind'] != 'post':
+                    self.assertEqual(operations, [])
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        ['CreateCustomerNote'], trace))
+                if 'browser:matched_visit' in trace:
+                    self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                        [step for step in trace if step != 'browser:matched_visit']))
 
     def test_empty_visit_fallback_requires_current_sources_before_post_or_question(self):
         cases = [case for case in SCHEDULING_CASES

@@ -24,7 +24,11 @@ eligibility is genuinely unresolved, and name that specific question.
 
 If escalation is warranted, follow the existing Privacy Request Escalations
 workflow/form and [action handoffs](../guides/action-handoffs.md), not a regular
-channel-message draft. Prepare only within the operator's authorization; explicit
+channel-message draft. Apply the Privacy section's **Summary of Communication
+History** guidance: lead with why escalation is needed now, connect prior Support
+guidance to the customer's continued request, and state the specific help needed.
+Do not replace that reason with generic eligibility questions or a transcript dump.
+Prepare only within the operator's authorization; explicit
 draft-only permits copyable recommendations, not Slack drafts or form mutation.
 Keep Submit untouched. Verified recipients/links/options must not be invented.
 A saved draft/prepared form is not a submitted escalation or completed deletion.

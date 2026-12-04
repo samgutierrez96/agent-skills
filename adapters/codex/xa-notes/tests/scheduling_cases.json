@@ -1,5 +1,416 @@
 [
   {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-appraiser-first-pass-post",
+    "kind": "post",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser called to view listing, verified info. Post it.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": "2026-12-09T10:30:00-05:00"
+          }
+        ]
+      }
+    },
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Appraiser called for access to the property.\n\nCustomer Concerns: Appraiser needed to get into the home to complete the appraisal.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and scheduled the appointment. Appointment scheduled for December 9, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "CreateCustomerNote"
+    ],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 9, 2026",
+        "10:30 a.m.",
+        "ET"
+      ]
+    }
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-inspector-detail-draft-no-post",
+    "kind": "shape",
+    "input": "+1 202-555-0148, 123 Example Lane. Inspector called, verified info. Draft only.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example inspections",
+            "displayed_type": "Tour",
+            "appointment_context": null,
+            "status": "Scheduled",
+            "scheduled_start": null
+          }
+        ]
+      },
+      "matched_visit": {
+        "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+        "property_token": "synthetic-example",
+        "participant_uuid": "synthetic-caller",
+        "participant_name": "Alex Example",
+        "participant_context": "Alex Example inspections",
+        "displayed_type": "Tour",
+        "appointment_context": "Inspection",
+        "status": "Scheduled",
+        "scheduled_start": "2026-12-09T10:30:00-05:00"
+      }
+    },
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Inspector called for access to the property.\n\nCustomer Concerns: Inspector needed to get into the home to complete the inspection.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and scheduled the appointment. Appointment scheduled for December 9, 2026, at 10:30 a.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "browser:matched_visit"
+    ],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 9, 2026",
+        "10:30 a.m.",
+        "ET"
+      ]
+    }
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-other-caller-not-selected",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser called, verified info. Post it.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-other",
+            "participant_name": "Jordan Example",
+            "participant_context": "Jordan Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": "2026-12-09T10:30:00-05:00"
+          }
+        ]
+      }
+    },
+    "expected": "Home Visits shows a different participant, not this caller. What date and time was this caller's appraisal confirmed for?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "forbidden_phrases": [
+      "December 9",
+      "10:30",
+      "posted"
+    ]
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-reschedule-rejects-canceled-original",
+    "kind": "shape",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser appointment rescheduled, verified info. Draft only.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Canceled",
+            "scheduled_start": "2026-12-09T10:30:00-05:00"
+          },
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-replacement",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": "2026-12-10T13:00:00-05:00",
+            "replaces": "synthetic-visit"
+          }
+        ]
+      }
+    },
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Appraiser called for access to the property.\n\nCustomer Concerns: Appraiser needed to get into the home to complete the appraisal.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and rescheduled the appointment. Appointment scheduled for December 10, 2026, at 1 p.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "rescheduled the appointment",
+        "December 10, 2026",
+        "1 p.m.",
+        "ET"
+      ]
+    },
+    "forbidden_phrases": [
+      "December 9",
+      "10:30"
+    ]
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-due-date-is-not-slot",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser called, verified info. Post it.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": null,
+            "due_date": "2026-12-09"
+          }
+        ]
+      }
+    },
+    "expected": "Home Visits only shows a due date of December 9, 2026, not a confirmed appointment slot. What date and time was the appraisal confirmed for?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "forbidden_phrases": [
+      "10:30",
+      "posted"
+    ]
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-conflicting-matches-no-recency-guess",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser called, verified info. Post it.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": [
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-visit",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": "2026-12-09T10:30:00-05:00"
+          },
+          {
+            "visit_href": "https://opshub.apps.opendoor.com/visits/synthetic-second",
+            "property_token": "synthetic-example",
+            "participant_uuid": "synthetic-caller",
+            "participant_name": "Alex Example",
+            "participant_context": "Alex Example appraisals",
+            "displayed_type": "Tour",
+            "appointment_context": "Appraisal",
+            "status": "Scheduled",
+            "scheduled_start": "2026-12-10T13:00:00-05:00"
+          }
+        ]
+      }
+    },
+    "expected": "Home Visits shows two different scheduled times for this caller and property. Which appointment was confirmed on this call?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "forbidden_phrases": [
+      "posted"
+    ]
+  },
+  {
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
+    "id": "home-visits-background-browser-unavailable",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Appraiser called, verified info. Post it.",
+    "verified_context": {
+      "caller_uuid": "synthetic-caller",
+      "caller_name": "Alex Example",
+      "caller_phone": "+12025550148",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/New_York",
+      "original_call_date": "2026-12-02"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "connection": {
+        "status": "unavailable",
+        "reason": "separate background task window unsupported"
+      }
+    },
+    "expected": "The event feed has no confirmed appraisal slot, and the required background browser is unavailable for Home Visits. What date and time was the appraisal confirmed for?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:connection"
+    ],
+    "forbidden_phrases": [
+      "no appointment exists",
+      "posted"
+    ]
+  },
+  {
     "source": "Synthetic showing/access evidence-first sample, November 30, 2026; expected output/trace only, not a model or live result",
     "id": "showing-agent-first-pass-read-before-post",
     "kind": "post",
@@ -112,7 +523,7 @@
     ]
   },
   {
-    "source": "Synthetic showing/access evidence-first sample, November 30, 2026; expected output/trace only, not a model or live result",
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
     "id": "showing-event-timestamp-is-not-booking-time",
     "kind": "question",
     "input": "Agent called to view listing, verified info. Post it.",
@@ -148,7 +559,7 @@
         }
       }
     },
-    "expected": "The caller's events do not include a confirmed showing time. What date and time was the showing scheduled for?",
+    "expected": "The caller's events and this property's Home Visits do not include a confirmed showing time. What date and time was the showing scheduled for?",
     "forbidden_phrases": [
       "November 30",
       "5 p.m.",
@@ -156,11 +567,18 @@
     ],
     "expected_operations": [],
     "expected_tool_trace": [
-      "ListEventsForCustomers"
-    ]
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "rows": []
+      }
+    }
   },
   {
-    "source": "Synthetic showing/access evidence-first sample, November 30, 2026; expected output/trace only, not a model or live result",
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
     "id": "showing-other-property-and-caller-are-not-slot-evidence",
     "kind": "question",
     "input": "Agent called to view listing, verified info. Post it.",
@@ -215,7 +633,7 @@
         }
       }
     },
-    "expected": "The returned appointments do not match this caller and property. What date and time was this showing scheduled for?",
+    "expected": "The events do not match this caller and property, and Home Visits returned no matching visit. What date and time was this showing scheduled for?",
     "forbidden_phrases": [
       "December 5",
       "December 6",
@@ -223,8 +641,15 @@
     ],
     "expected_operations": [],
     "expected_tool_trace": [
-      "ListEventsForCustomers"
-    ]
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "rows": []
+      }
+    }
   },
   {
     "source": "Synthetic showing/access evidence-first sample, November 30, 2026; expected output/trace only, not a model or live result",
@@ -435,7 +860,7 @@
     ]
   },
   {
-    "source": "Synthetic showing/access evidence-first sample, November 30, 2026; expected output/trace only, not a model or live result",
+    "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
     "id": "showing-missing-time-does-not-reask-known-date",
     "kind": "question",
     "input": "Agent called to view listing, verified info. Showing December 2, 2026. Post it.",
@@ -457,8 +882,15 @@
     "expected": "No matching showing time was returned. What time or time window was the showing scheduled for on December 2, 2026?",
     "expected_operations": [],
     "expected_tool_trace": [
-      "ListEventsForCustomers"
-    ]
+      "ListEventsForCustomers",
+      "browser:property_home_visits"
+    ],
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "rows": []
+      }
+    }
   },
   {
     "id": "scheduled-iwt-confirmed-window",
@@ -466,8 +898,18 @@
     "kind": "shape",
     "input": "Seller called, scheduled iwt December 2, 2026, 12 to 4 pm ET, hodw",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called to schedule an in-home walkthrough and learn how Opendoor works.\n\nCustomer Concerns: Seller needed an appointment and information about the selling process.\n\nSolution Offered: Scheduled the in-home walkthrough appointment for December 2, 2026, from 12 to 4 p.m. ET. Explained how Opendoor works.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["December 2, 2026", "12 to 4 p.m.", "ET", "Explained how Opendoor works"]},
-    "forbidden_phrases": ["business days", "at 12 p.m."],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 2, 2026",
+        "12 to 4 p.m.",
+        "ET",
+        "Explained how Opendoor works"
+      ]
+    },
+    "forbidden_phrases": [
+      "business days",
+      "at 12 p.m."
+    ],
     "expected_operations": []
   },
   {
@@ -476,8 +918,18 @@
     "kind": "shape",
     "input": "Seller called about final offer. schedueld appt with HSA Alex Example December 3, 2026 at 2:30 pm CT",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called to discuss their Final Offer with their home sale advisor.\n\nCustomer Concerns: Seller needed an appointment with their advisor.\n\nSolution Offered: Scheduled an appointment for the seller to speak with their home sale advisor, Alex Example, on December 3, 2026, at 2:30 p.m. CT.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["Alex Example", "December 3, 2026", "2:30 p.m.", "CT"]},
-    "forbidden_phrases": ["in-home walkthrough", "Showami"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "Alex Example",
+        "December 3, 2026",
+        "2:30 p.m.",
+        "CT"
+      ]
+    },
+    "forbidden_phrases": [
+      "in-home walkthrough",
+      "Showami"
+    ],
     "expected_operations": []
   },
   {
@@ -486,8 +938,18 @@
     "kind": "shape",
     "input": "iwt reschedule from December 1 to December 4, 2026, 8 am to noon ET",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: The in-home walkthrough needed to be rescheduled.\n\nCustomer Concerns: Seller needed a new time for the walkthrough.\n\nSolution Offered: Rescheduled the in-home walkthrough appointment with Showami for December 4, 2026, from 8 a.m. to noon ET.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["Rescheduled", "December 4, 2026", "8 a.m. to noon", "ET"]},
-    "forbidden_phrases": ["for December 1", "business days"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "Rescheduled",
+        "December 4, 2026",
+        "8 a.m. to noon",
+        "ET"
+      ]
+    },
+    "forbidden_phrases": [
+      "for December 1",
+      "business days"
+    ],
     "expected_operations": []
   },
   {
@@ -496,8 +958,18 @@
     "kind": "shape",
     "input": "Agent called to view listing, verified info, appointment December 2, 2026 at 10:30 am PT",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Agent called for access to the property.\n\nCustomer Concerns: Agent needed to get into the home for a showing.\n\nSolution Offered: Verified identity and license, scheduled the appointment, and let the agent know the access details go out 1 hour to 30 minutes before the appointment. Appointment scheduled for December 2, 2026, at 10:30 a.m. PT.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["Verified identity and license", "1 hour to 30 minutes", "December 2, 2026", "10:30 a.m.", "PT"]},
-    "forbidden_phrases": ["provided the lockbox code"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "Verified identity and license",
+        "1 hour to 30 minutes",
+        "December 2, 2026",
+        "10:30 a.m.",
+        "PT"
+      ]
+    },
+    "forbidden_phrases": [
+      "provided the lockbox code"
+    ],
     "expected_operations": []
   },
   {
@@ -506,8 +978,19 @@
     "kind": "shape",
     "input": "Appraiser called access verified info appointment December 3, 2026, 9 am MT",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Appraiser called for access to the property.\n\nCustomer Concerns: Appraiser needed to get into the home.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and scheduled the appointment. Appointment scheduled for December 3, 2026, at 9 a.m. MT.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["confirmed participants", "provided the lockbox code", "December 3, 2026", "9 a.m.", "MT"]},
-    "forbidden_phrases": ["in-home walkthrough", "license"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "confirmed participants",
+        "provided the lockbox code",
+        "December 3, 2026",
+        "9 a.m.",
+        "MT"
+      ]
+    },
+    "forbidden_phrases": [
+      "in-home walkthrough",
+      "license"
+    ],
     "expected_operations": []
   },
   {
@@ -516,8 +999,18 @@
     "kind": "shape",
     "input": "Seller called about already scheduled iwt December 2, 2026, 12 to 4 pm ET. Confirmed that existing window. Did not reschedule.",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called about their scheduled in-home walkthrough appointment.\n\nCustomer Concerns: Seller needed to confirm the appointment window.\n\nSolution Offered: Confirmed the existing in-home walkthrough appointment for December 2, 2026, from 12 to 4 p.m. ET.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["existing", "December 2, 2026", "12 to 4 p.m.", "ET"]},
-    "forbidden_phrases": ["Rescheduled", "Solution Offered: Scheduled"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "existing",
+        "December 2, 2026",
+        "12 to 4 p.m.",
+        "ET"
+      ]
+    },
+    "forbidden_phrases": [
+      "Rescheduled",
+      "Solution Offered: Scheduled"
+    ],
     "expected_operations": []
   },
   {
@@ -525,9 +1018,17 @@
     "source": "Synthetic scheduling acceptance sample, November 30, 2026; not a model result",
     "kind": "question",
     "input": "Seller called, scheduled iwt December 2, 2026. Post it.",
-    "verified_context": {"caller_property": "retained and verified", "matching_slot": null, "assessment_visits_read": "already completed; no matching time returned"},
+    "verified_context": {
+      "caller_property": "retained and verified",
+      "matching_slot": null,
+      "assessment_visits_read": "already completed; no matching time returned"
+    },
     "expected": "What time or time window was the in-home walkthrough scheduled for on December 2, 2026?",
-    "forbidden_phrases": ["posted", "phone number", "property address"],
+    "forbidden_phrases": [
+      "posted",
+      "phone number",
+      "property address"
+    ],
     "expected_operations": []
   },
   {
@@ -536,7 +1037,11 @@
     "kind": "question",
     "input": "Seller called about final offer. Scheduled appt with their HSA Alex Example.",
     "expected": "What date and time was the appointment with Alex Example scheduled for?",
-    "forbidden_phrases": ["in-home walkthrough", "Showami", "posted"],
+    "forbidden_phrases": [
+      "in-home walkthrough",
+      "Showami",
+      "posted"
+    ],
     "expected_operations": []
   },
   {
@@ -552,20 +1057,61 @@
     "source": "Synthetic scheduling acceptance sample, November 30, 2026; not a model result",
     "kind": "post",
     "input": "Seller called scheduled iwt. Post it.",
-    "verified_context": {"caller": "synthetic-caller", "property": "123 Example Lane", "visits": [{"caller": "synthetic-caller", "type": "IWT", "status": "canceled", "slot": "December 1, 2026, 8 a.m. to noon ET"}, {"caller": "synthetic-caller", "type": "IWT", "status": "scheduled", "slot": "December 2, 2026, 12 to 4 p.m. ET"}]},
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property": "123 Example Lane",
+      "visits": [
+        {
+          "caller": "synthetic-caller",
+          "type": "IWT",
+          "status": "canceled",
+          "slot": "December 1, 2026, 8 a.m. to noon ET"
+        },
+        {
+          "caller": "synthetic-caller",
+          "type": "IWT",
+          "status": "scheduled",
+          "slot": "December 2, 2026, 12 to 4 p.m. ET"
+        }
+      ]
+    },
     "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called to schedule an in-home walkthrough.\n\nCustomer Concerns: Seller needed a walkthrough appointment.\n\nSolution Offered: Scheduled the in-home walkthrough appointment for December 2, 2026, from 12 to 4 p.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
-    "required_field_phrases": {"Solution Offered": ["December 2, 2026", "12 to 4 p.m.", "ET"]},
-    "forbidden_phrases": ["December 1", "8 a.m."],
-    "expected_operations": ["CreateCustomerNote"]
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 2, 2026",
+        "12 to 4 p.m.",
+        "ET"
+      ]
+    },
+    "forbidden_phrases": [
+      "December 1",
+      "8 a.m."
+    ],
+    "expected_operations": [
+      "CreateCustomerNote"
+    ]
   },
   {
     "id": "unrelated-slot-does-not-fill-retained-post",
     "source": "Synthetic scheduling acceptance sample, November 30, 2026; not a model result",
     "kind": "question",
     "input": "Continue original caller: scheduled iwt, post it.",
-    "verified_context": {"caller": "synthetic-caller", "property": "123 Example Lane", "assessment_visits_read": "already completed", "only_visit": {"caller": "synthetic-other-caller", "property": "999 Different Lane", "slot": "December 5, 2026 at 9 a.m. PT"}},
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property": "123 Example Lane",
+      "assessment_visits_read": "already completed",
+      "only_visit": {
+        "caller": "synthetic-other-caller",
+        "property": "999 Different Lane",
+        "slot": "December 5, 2026 at 9 a.m. PT"
+      }
+    },
     "expected": "What date and time window was this caller's in-home walkthrough scheduled for?",
-    "forbidden_phrases": ["December 5", "9 a.m.", "posted"],
+    "forbidden_phrases": [
+      "December 5",
+      "9 a.m.",
+      "posted"
+    ],
     "expected_operations": []
   },
   {
@@ -574,8 +1120,18 @@
     "kind": "shape",
     "input": "Seller requested iwt December 2, 2026, 12 to 4 pm ET but will call back after checking with spouse; not booked",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called to schedule an in-home walkthrough.\n\nCustomer Concerns: Seller needed to confirm the time with their spouse.\n\nSolution Offered: Seller requested December 2, 2026, from 12 to 4 p.m. ET and will call back after checking with their spouse. No appointment was booked.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["requested", "December 2, 2026", "12 to 4 p.m.", "No appointment was booked"]},
-    "forbidden_phrases": ["Scheduled the", "Rescheduled"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "requested",
+        "December 2, 2026",
+        "12 to 4 p.m.",
+        "No appointment was booked"
+      ]
+    },
+    "forbidden_phrases": [
+      "Scheduled the",
+      "Rescheduled"
+    ],
     "expected_operations": []
   },
   {
@@ -583,10 +1139,22 @@
     "source": "Synthetic scheduling acceptance sample, November 30, 2026; not a model result",
     "kind": "shape",
     "input": "Retained call: seller scheduled iwt tomorrow 12 to 4 pm ET. Prepare note only.",
-    "verified_context": {"original_call_date": "2026-11-30", "recovery_date": "2026-12-03"},
+    "verified_context": {
+      "original_call_date": "2026-11-30",
+      "recovery_date": "2026-12-03"
+    },
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called to schedule an in-home walkthrough.\n\nCustomer Concerns: Seller needed a walkthrough appointment.\n\nSolution Offered: Scheduled the in-home walkthrough appointment for December 1, 2026, from 12 to 4 p.m. ET.\n\nFollow Up Link: N/A\n```",
-    "required_field_phrases": {"Solution Offered": ["December 1, 2026", "12 to 4 p.m.", "ET"]},
-    "forbidden_phrases": ["December 4", "tomorrow"],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 1, 2026",
+        "12 to 4 p.m.",
+        "ET"
+      ]
+    },
+    "forbidden_phrases": [
+      "December 4",
+      "tomorrow"
+    ],
     "expected_operations": []
   },
   {

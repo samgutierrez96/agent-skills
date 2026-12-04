@@ -15,8 +15,15 @@ to write a note, draft an escalation, or otherwise act on a customer/property.
 
 ## Boundary
 
-Capture and resolve context only. Do not choose an escalation target, send
+Capture and resolve context and scoped read-only evidence only. Do not choose an escalation target, send
 Slack, post a note, or invent a relationship between a customer and property.
+
+## Existing filed-record links
+
+When a consumer needs an already-filed OpsHub ticket, task, incident or HQI/Home
+Feedback reference, follow [filed-record links](references/filed-record-links.md)
+on demand: reuse verified same-case receipts, then read OpsHub before Slack.
+This does not trigger discovery on ordinary notes or authorize filing/posting.
 
 ## Resolution order
 
@@ -124,7 +131,9 @@ and escalations. Identity/participant reads alone are not a schedule check.
 - IWT/assessment or Showami: follow [assessment schedule](references/assessment-schedule.md).
   An empty visit-history aggregate does not cover current Showami handoff tasks.
 - Showing or buyer/agent/appraiser/inspector access visit: follow
-  [viewing schedule](references/viewing-schedule.md); assessment evidence cannot
+  [viewing schedule](references/viewing-schedule.md): insufficient caller events
+  require the focused Home Visits fallback before operator intake. Reuse a
+  sufficient matched record without browsing; assessment evidence cannot
   substitute for a different appointment type.
 - Other appointments: reuse their actual booking receipt or a documented,
   caller/property-matched connector read when available. If no supported read

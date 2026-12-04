@@ -31,19 +31,20 @@ on the caller/property-matched current qualified acquisition and
 Read the live directory through a sufficient connector before browser fallback;
 do not hard-code its roster or infer absence from a partial/failed read.
 
-- Listed regular HSA: use that advisor's actual Calendly link and `Final offer
-  call` event. Offer to send the link so the seller can schedule, or book only
-  under explicit booking authority and the required time preference. Do not use
+- Listed regular HSA, expiration more than one day away: include that advisor's
+  actual Calendly `Final offer call` link in the customer reply and also offer
+  help scheduling. Do not replace the link with only an invitation to connect.
+  Book only under explicit booking authority and the required time preference. Do not use
   `15 Minute Meeting`, another HSA's link or the internal sheet as the seller link.
 - Agent HSA: escalate to that assigned advisor to contact the seller rather than
   defaulting to booking. A verified assigned HSA absent from a complete successful
   current-directory check takes this Agent-HSA path. A listed ON LEAVE advisor,
   blank/broken link, unknown assignee or name mismatch is a coverage/verification
   gap, not proof of an Agent HSA. Preserve existing escalation/coverage permissions.
-- Expiring soon, including today: use urgent assigned-advisor escalation rather
-  than routine future scheduling. Verify and retain the expiry; do not invent a
-  numeric cutoff for “soon”, callback deadline, extension or preserved offer terms.
-  If urgency cannot be determined, resolve it before booking. Already-expired
+- Expiring today or tomorrow (one day out): use urgent assigned-advisor
+  escalation rather than routine future scheduling. Verify and retain the expiry;
+  do not promise a callback deadline, extension or preserved offer terms.
+  If expiry cannot be determined, resolve it before choosing routine scheduling. Already-expired
   offers keep their refresh/unexpire path; expiry alone does not prove readiness.
 
 The September 18 process-thread owner replies, read November 25, support the
@@ -53,6 +54,11 @@ This save authorizes no contact, booking, escalation or note. Use the active
 escalation workflow when that path is required, within its existing permissions.
 
 ## Link-only handoff
+
+For an existing request to discuss the offer, provide the verified link directly;
+do not ask whether the customer wants it. Agent-HSA and urgent-expiry routes do
+not add a customer opt-in question before escalation. Existing operator action
+authority, booking details and verified-outcome gates remain unchanged.
 
 When the operator chooses to send the scheduling link, verify the assigned HSA
 and actual Final offer call URL, then prepare it in the permitted customer reply

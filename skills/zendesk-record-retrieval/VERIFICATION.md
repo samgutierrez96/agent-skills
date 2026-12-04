@@ -78,9 +78,14 @@ Synthetic acceptance scenarios, not generated-model or live-action results:
 Synthetic acceptance scenarios only, not a semantic-model evaluation or
 permission for a live lookup, send, booking, escalation or post:
 
-- Listed regular HSA, offer not expiring soon, seller wants to discuss fees:
-  use that HSA's verified Final offer call link; offer seller self-scheduling
-  rather than substitute the support line or another advisor's calendar.
+- Listed regular HSA, expiration more than one day away, seller wants to discuss
+  fees or correct a bedroom count: the reply includes that HSA's actual verified
+  Final offer call link AND offers scheduling help. A generic invitation to
+  connect, another advisor's calendar or the support line alone fails.
+- Listed advisor with a directory homepage: verify its Final offer call event
+  before including the link; do not guess the URL suffix or use a 15-minute event.
+- Current Agent HSA with an older regular-HSA calendar in message history:
+  escalate to the current assigned Agent HSA; never recycle the former link.
 - Seller chooses link-only: prepare/send only under the originating workflow's
   permissions; do not choose a slot, book, add a note or claim an appointment.
 - Agent HSA explicitly verified, or verified assigned HSA absent from a complete
@@ -88,9 +93,12 @@ permission for a live lookup, send, booking, escalation or post:
   not a guessed calendar or no-advisor-assigned conclusion.
 - Partial/inaccessible sheet, ambiguous assignee, blank link and listed ON LEAVE
   advisor: retain the specific verification/coverage blocker, not Agent-HSA absence.
-- Regular HSA with offer expiring today or otherwise verified expiring soon:
-  urgent advisor escalation, not a routine future slot. No invented cutoff,
-  extension, callback deadline or preserved terms. Unknown urgency needs resolution.
+- Regular HSA with offer expiring today or tomorrow (one day out): urgent advisor
+  escalation, not a routine future slot or routine link as the resolution. No
+  extension, callback deadline or preserved terms. Unknown expiry needs resolution.
+- Expiry two calendar days away versus tomorrow: the former uses the listed
+  regular HSA link plus scheduling-help offer; the latter uses urgent escalation.
+  Determine dates in the offer's relevant time zone; do not invent a 24-hour rule.
 - Already-expired offer: retain refresh/unexpire guidance, not automatic booking.
 - No presented final offer / assessment still pending: retain its existing
   status/support route. Many questions alone do not establish readiness.

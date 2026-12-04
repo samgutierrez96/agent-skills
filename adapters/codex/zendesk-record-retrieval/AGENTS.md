@@ -122,6 +122,7 @@ its own narrowly scoped operation and verification reads.
 | Linked Slack thread / policy context | Slack MCP search/read tools first; browser only if the connector cannot retrieve the needed thread |
 | Customer by phone/email | OpsHub `list_customers`, then follow the selected recipe's narrowest read: use `get_customer` for sell-direct identity/engagement facts, `get_customer_profile(full:false)` only for cross-deal or assigned-advisor facts, and never broaden from a failed call without a recipe-required field |
 | SMS, calls, notes, activity | OpsHub `get_thread` or `get_activity` |
+| Existing filed OpsHub ticket/task/report reference | Reuse a verified same-case receipt, then shared `opshub-context/references/filed-record-links.md` direct OpsHub reads before Slack; preserve the type-specific read-only and case-match gates |
 | Property / assessment visit | OpsHub `get_property` or `get_assessment_visits`; acquisition status/tasks via `get_acquisition_transaction` with only the needed panels |
 | Buyer/resale or post-purchase stage | OpsHub `get_property` for the matched current flip; `get_resale_transaction` for missing resale/closing/participant facts using that verified flip token or listing-offer ID |
 | Sent offer status | OpsHub `get_sent_offer`; never surface the amount unless the playbook explicitly permits it |
@@ -258,11 +259,56 @@ final-offer availability and actual seller contract acceptance.
 
 For each record-grounded draft, put these plain labeled lines in the operator
 appendix after both copy boxes: `OpsHub customer: [Verified name](verified URL)`,
-`OpsHub property: [Full matched address](verified URL)`, `Transaction side: ...`,
+`OpsHub property: [Full matched address](verified URL)`, `Contact role: ...`, `Transaction side: ...`,
 `Current stage: ...`, `Stage checked: ...`, and `Stage evidence: ...`.
 Use the record's actual customer/property links and retained authoritative
 stage evidence plus the actual check time/time zone. These are internal display
 context, not customer-reply text or a fresh check when old work is reopened.
+
+For `Contact role`, carry the matched requester's already-established business
+role as `Seller`, `Agent`, `Vendor`, or `Buyer`; use `Unknown` only when that role
+is genuinely unresolved. Keep this field in both the final appendix and early
+record-context snapshots once known. An agent representing a seller is `Agent`,
+not `Seller`; Acquisition/Resale belongs in Transaction side, never a substitute
+for caller role. Reuse the verified ticket exchange, operator-confirmed identity
+and required record reads; do not add a lookup solely for the label or infer the
+requester's role from property stage, an old engagement or a linked third party.
+Wording-only revisions retain that same requester's established role. This output
+correction does not authorize regenerating saved chats or any customer action.
+
+**Known-case context on no-reply tickets (Sam, December 3, 2026):** A STOP,
+unsubscribe or already-handled/no-reply decision does not discard the ticket's
+OpsHub context. Resolve the requester independently of whether the draft names
+the property, using the ticket's requester-bound customer ID/current contacts.
+Reuse the exact case address/verified property link from the ticket or retained
+same-case evidence; an address-headed subject is a lookup key, not a verified
+match or stage. When a property is identified, include both matched links and
+verify its current process/exact transaction-header stage under `Lifecycle stage`,
+with the original check time and palette namespace. The STOP ticket-only shortcut
+does not waive this scoped context check; unrelated history/research stays skipped.
+Keep the no-reply disposition and do not perform contact suppression, send, post,
+reopen or regenerate old work to populate the display. A customer record alone
+does not identify a property or prove the caller's role. Missing/ambiguous records,
+unavailable stage fields and explicit no-new-lookups retain their concrete gaps;
+do not report an unattempted lookup as failed or erase verified links.
+
+**Early record-context display (December 3, 2026):** While drafting for an exact
+Zendesk ticket, publish the available verified banner fields as soon as the
+requester's matching customer/property identity is established, without waiting
+for the reply or internal note. Use one public assistant commentary message
+whose entire body is `<opshub-record-context ticket="TICKET_ID">`, a newline,
+the same plain labeled appendix fields defined here, a newline and
+`</opshub-record-context>`; replace TICKET_ID with the verified numeric ticket ID.
+Include only available matched fields, at least one verified customer/property
+link; omit an unverified record or unknown stage instead of borrowing a candidate
+or another ticket's facts. When a required stage read later resolves, publish
+one updated complete snapshot with its actual check time/evidence and applicable
+namespace. Retained evidence keeps its original time. Do not add lookups, tool
+calls or a new turn for this display, and do not delay the draft. These messages
+are display metadata, not draft-ready, action-completion or posting receipts.
+This is a commentary-only exception to the final output's no-preamble rule;
+keep the final reply/note copy boxes and their required appendix unchanged.
+
 Retain the status namespace for Router's tag matching: after both copy boxes,
 include `Stage tag scope: acquisition-header` for the acquisition header's offer
 state/progress labels, `Stage tag scope: flip` for a broad property flip-header
@@ -464,6 +510,15 @@ These are review suggestions only, never permission to send, post, solve or mark
 
 1. Customer reply in its own plain triple-backtick fence, with nothing above it. The internal note must be in a separate plain triple-backtick fence immediately after it. On a supported no-send disposition, fence `[No reply recommended. Close ticket.]` Unsolicited listing / marketing email: fence `[No reply recommended. Mark as spam and close.]` Put spam/close only in that fence, not in the internal note or appendix. Internal assignment, escalation or waiting for another team is not by itself a no-reply reason: acknowledge a legitimate, unacknowledged customer question and give its verified current status even when the answer is not yet available. A confirmed escalation should produce that customer-facing update plus the separate internal note, not a placeholder telling the operator to wait for an answer. Do not send a duplicate acknowledgment already present in the verified public thread; preserve explicit no-contact, spam/phishing and verified already-resolved handling. Keep an unresolved request open for follow-up rather than presenting the escalation as resolution. Do not save customer-specific names as generic rules; use the verified owner from the applicable recipe or handoff guidance. The internal note in the second fence should state the verified handoff target, purpose and actual status, for example `Assigned to [full name], [role], for [purpose].` Use completed-action wording only for a verified completed action; otherwise describe the pending action or unsent draft. Match ranked-assignment handoff note shape when a verified individual owner exists; use the verified queue or team when no individual is selectable.
 2. A Zendesk internal note in its own fenced copy box, with enough detail to explain what the record shows and what the operator needs to do next. When a customer supplies information a team member requested, connect it to the original purpose and explicitly state the supported next action: the specific OpsHub update or escalation and its verified destination, as applicable. For example, requested listing-agent contact details now supplied → “Add the listing agent to the property in OpsHub using the supplied contact details.” Do not stop at acknowledging receipt or hedge a clear action with “review and add as appropriate.” Keep required identity/property checks and authorization gates; distinguish a pending action or unsent Slack draft from a completed update or sent escalation. This instruction does not authorize OpsHub writes or external sends. Do not repeat the routine assigned agent's name; name the receiving person and role when documenting a document handoff or reassignment. It may use multiple sentences or lines when the timeline or evidence needs explanation. Spell out acronyms (`buyer's agent`, not `BA`). Do not start it with `No outbound`. Because the note is added inside the ticket, never repeat the current ticket number or include drafting/process commentary in it. When referencing a different verified Zendesk ticket, include its full URL in the internal note so the conversations can be connected; a ticket number or “the email thread” alone is not enough.
+   After a same-case escalation, include the actual sent Slack permalink and/or
+   filed escalation ticket/report URL or ID in this internal-note copy box,
+   with destination, purpose and verified status. Keep both references when both
+   exist and retain them in later draft revisions; an appendix/context link alone
+   is insufficient. Reuse sufficient saved receipts, never a guessed URL or an
+   incidental search hit. Attribute operator-reported actions and state missing
+   references/unconfirmed outcomes honestly; a prepared draft/form is not filed.
+   Keep internal links out of the customer reply. See the skill's Customer
+   acknowledgment after an escalation section; no additional action is authorized.
 3. Optional short operator appendix below (gaps, trust deny, unverified claims, confidence).
    Completed ranked-assignment handoffs use the completed-action note format above,
    not a "Next action" section. Ranking, paste-time prerequisites and verification
@@ -592,7 +647,7 @@ The Opendoor Team
   name. Do not imply that completion is uncertain or mention the missing name in the
   customer reply.
 - **One property → one offer outward** — never mention multiple offer records/flips.
-- Callback routing is stage-sensitive. When an agent Home Sale Advisor is assigned and the deal is past the accepted final offer, including when contingencies are released, offer to have that advisor reach out: “Did you want us to have [assigned representative] reach out to you?” If the customer confirms, escalate internally to that advisor. For a presented-final-offer discussion, use the per-type recipe's advisor/expiry split: regular HSA listed in the HSA directory → verified Final offer call link or authorized booking; Agent HSA, including a verified assigned HSA absent from a complete successful directory check → outreach escalation to that advisor. An offer expiring soon, including today, takes urgent advisor escalation rather than routine scheduling; no invented numeric cutoff or callback/extension promise. A failed directory read or listed HSA with no usable link is not directory absence. Existing draft/send/booking permissions remain unchanged. When a customer says they have questions but does not include them, invite them to reply with the questions so Support can answer them in the ticket.
+- Callback routing is stage-sensitive. When an agent Home Sale Advisor is assigned and the deal is past the accepted final offer, including when contingencies are released, offer to have that advisor reach out: “Did you want us to have [assigned representative] reach out to you?” If the customer confirms, escalate internally to that advisor. For a presented-final-offer discussion, use the per-type recipe's advisor/expiry split: regular HSA listed in the HSA directory, with expiration more than one day away → include their verified Final offer call link in the reply and also offer scheduling help; book only when separately authorized; Agent HSA, including a verified assigned HSA absent from a complete successful directory check → outreach escalation to that advisor. An offer expiring today or tomorrow (one day out) takes urgent advisor escalation rather than routine scheduling; no callback/extension promise. A failed directory read or listed HSA with no usable link is not directory absence. Existing draft/send/booking permissions remain unchanged. When a customer says they have questions but does not include them, invite them to reply with the questions so Support can answer them in the ticket.
 - **Trust deny / viewing verification** → check the property's actual Home Access
   self-tourability and listing stage before choosing the verification path.
   A self-tourable home can be accessed by any eligible requester after the required

@@ -120,12 +120,17 @@ asks. Read a linked detailed section only for the condition named on that line.
   also reads [refresh boundary](ROUTING-DETAILS.md#offer-refresh-trouble).
   Expired offer with ongoing pricing or reconsideration questions →
   [expired-offer refresh wording](guides/case-wording.md#expired-offer-refresh-wording).
-- Presented-final-offer discussion / fee questions for the advisor → SKILL.md →
-  Per-type recipes → `Seller wants to speak with someone about their final offer`.
-  Verify assigned advisor and expiry: listed regular HSA uses their Final offer
-  call link; Agent HSA / verified absence from the complete current directory uses
-  outreach escalation to that advisor. Expiring soon takes urgent advisor escalation,
-  not routine scheduling. A failed sheet read is not absence; draft-only stays draft-only.
+- Presented-final-offer discussion / fee questions for the advisor, or
+  property-detail correction / revised-offer request when a final offer is already
+  available → SKILL.md → Per-type recipes → `Seller wants to speak with someone
+  about their final offer`. Advise discussion with the Home Sale Advisor; do not
+  default to a Pricing submission. Verify assigned advisor and expiry: listed
+  regular HSA with expiration more than one day away → include their verified
+  Final offer call link in the reply and also offer help scheduling. Agent HSA /
+  verified absence from the complete current directory uses outreach escalation
+  to that advisor. Expiring today or tomorrow (one day out) takes urgent advisor
+  escalation, not routine scheduling. A failed sheet read is not absence;
+  draft-only stays draft-only.
 - Offer denial → [ticket/qualified-denial stop](ROUTING-DETAILS.md#ticket-and-newest-intent)
   and [denial closing](guides/case-wording.md#offer-denial-closing); no specific reason.
 - Low-offer complaint → SKILL.md → Offer complaints, plus
@@ -203,4 +208,7 @@ Discover exact recipe-required schemas once; no whole connector catalogs.
 No appendix-only research, automatic warm-up or skipped safety check for speed.
 Resolving a known case address and its ticket requester to OpsHub links is case
 verification, not appendix decoration; do it once, then cache the result.
+Known-property STOP/no-reply tickets retain that scoped identity and current-stage
+check under AGENTS.md's `Known-case context on no-reply tickets`; the no-reply
+decision does not remove the record appendix. No broad history research or action.
 [Under-25-second measurement target](VERIFICATION.md) is not a verified claim.

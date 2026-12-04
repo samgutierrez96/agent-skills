@@ -67,7 +67,11 @@ skill is present, do not read this summary; the first caller reuses that source.
   scheduling check, silent listing-type check and completed-work link lookup. When the XA reports
   completed work in their own words, reuse its verified URL or retrieve the
   matching Slack, ticket, report or document link under Part 11 and include it
-  once. Anything filed/reported/posted/sent in a named Slack channel uses that
+  once. For OpsHub-filed records, including incidents and HQI, use the shared
+  `opshub-context/references/filed-record-links.md` procedure before Slack;
+  a sufficient direct reference needs no Slack notification. Its verified
+  incident-token/property-link exception applies when no report route is exposed.
+  Slack-only work or a concrete direct-record gap in a named Slack channel uses that
   channel's bounded current-message read before asking for a link; this is not
   limited to HQI or tech support. Preserve Part 11's case-match, access and lookup
   limits. An unresolved required link keeps the draft unposted with a concrete

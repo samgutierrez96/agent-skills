@@ -14,6 +14,18 @@ local evidence, unchanged and outside the canonical synthetic suite.
 
 ## Run offline checks
 
+### OpsHub-first filed-record references — December 3, 2026
+
+`tests/filed_record_cases.json` contains nine synthetic output/trace contracts:
+direct HQI before Slack, incident token plus labelled property link, another
+task type, retained receipts, a concrete OpsHub gap with Slack fallback,
+ambiguous matches, no-new-lookups, an explicit Slack-permalink need and Slack-only
+work. Run `python3 scripts/validate_xa_notes.py --cases tests/filed_record_cases.json`.
+The validator tests reject Slack-first traces, omitted detail reads, repeated
+lookups, lost links and unrequested/duplicate writes. These are acceptance
+specifications, not fresh-model behavior or executed connector calls. Mirror
+this fixture and the validator tests under the existing inventory contract.
+
 ### Scheduling details — November 30, 2026
 
 Ten additional showing/access samples cover first-pass lookup before posting,

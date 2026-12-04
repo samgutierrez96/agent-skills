@@ -56,7 +56,11 @@ blank. Explicit posts use resolved caller/property values.
   check, filed-report link lookup and silent listing-type check. Do not reread,
   grep, search, or slice the skill.
 - Ordinary notes use zero OpsHub calls except the skill's explicitly allowed
-  silent listing-type and Part 2 scheduling checks. For missing showing/access
+  silent listing-type, Part 2 scheduling and completed-work filed-record checks.
+  For an existing OpsHub ticket/report, follow Part 11's shared direct-record
+  procedure before Slack; reuse a sufficient verified reference without waiting
+  for its Slack notification. This does not authorize filing or posting.
+  For missing showing/access
   slots (including `verified info` expansions), use the full skill's bounded
   `reference/viewing-schedule.md` read before asking me; identity-only lookups
   do not count, and an IWT is not showing evidence. For a missing IWT/assessment
