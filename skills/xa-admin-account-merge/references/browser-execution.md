@@ -133,14 +133,75 @@ uncertain mutations and reuse verified receipts under their existing guards.
 
 Use these selectors observed in the October 22 run as starting points, validating them against the current page. Rediscover only if absent, ambiguous, or changed. Keep the Customers-first search sequence above unchanged.
 
-- **Admin navigation:** use the current URL, keeping UUID, and visible controls as the state. A customer can open directly on `/links`; do not reopen the record or click Links again in that state. A ready merge form for that customer ends navigation immediately. Otherwise, click the visible Links control only when Links is still needed, then click the visible Merge control. Before either click, if that target is hidden, open the visible `button[uib-tooltip="Switch tabs"]` **once and wait until the target itself is visible** before clicking. A successful menu-button click does not prove the menu has rendered. Links can close the menu; re-check Merge visibility before reopening it. Do not toggle a menu when the intended target is already visible.
+- **Admin navigation:** for an already-retained exact pair on Agent 360, use `scripts/admin_merge_navigation.js` below rather than improvising selectors and separate click/wait calls. It groups the current customer page → visible Links/menu controls → Merge → focused candidate list in one orchestration, with a shared ten-second readiness ceiling that returns early. A customer can open directly on `/links`; skip Links in that state and all navigation on a ready merge page. Hidden target markup is never a click target: open the visible `button[uib-tooltip="Switch tabs"]` once for the required target and wait for that target itself. Links can close the menu; resolve Merge visibility again without toggling an already-visible target. Other supported surfaces and newly discovered candidates retain the same state-based rules and review boundaries.
 - **Collapsed details and hidden matches:** if Switch tabs and the intended link are both hidden, allow a short readiness wait (up to 3 seconds). In the October 26 run, `info_outline` was the visible details control while navigation was collapsed; the generic `button[ng-click="$emit($ctrl.eventName)"]` matched a hidden button and failed. Inspect only that control and its surrounding customer header. If a unique visible details toggle is identified there, open it once, then wait for visible navigation. Never click the generic `$emit` selector or an unrelated info button. If the control cannot be identified safely, report that specific blocker.
 - **Visible target selection:** inspect all matches with `querySelectorAll` and select the unique visible, enabled match in the current customer pane. Check dimensions and computed visibility; do not assume `querySelector` returns the visible match. If duplicate hidden markup precedes the visible element, use a documented locator scoped to the verified visible element; native evaluation must not mutate the DOM. Do not force-click hidden elements. Re-query after each navigation change; stale element references and mere DOM existence are not readiness checks.
 - **Bounded menu recovery:** if the intended target remains hidden after opening the menu, read its state once and allow one recovery based on that evidence. Stop and report a navigation blocker if it still fails. Do not cycle through Switch tabs → Links → Switch tabs repeatedly. Never wait for the merge form after a rejected Merge-link click; repair navigation first.
-- **Candidate selection is the next action:** when the keeping customer and a qualifying candidate are already visible, select that candidate in the same guarded orchestration call as the focused candidate read. Do not wait for a Merge button before selecting a candidate; selection reveals it. Read the selected customer’s identity and the visible warning-button state together. If a missing surname or Agent label is the only new information, proceed under the qualification rule above without another user question. A true placeholder without independent compatible identity or verified matching phone can remain in the sidebar; missing email alone is never a reason to skip a named matching-phone candidate.
+- **Candidate selection is the next action:** when the keeping customer and a qualifying candidate are already visible, use the helper's `select` in the same guarded orchestration call as the fresh target read. Pass the reviewed candidate descriptor unchanged; it re-resolves a unique matching label/href and uses its current observed plain-CSS selector. Never invent `a.media:text(...)`, retype a structural path, select by list order, or wait for a Merge button before selecting the candidate; selection reveals it. Read the selected customer’s full identity and warning-button state together, then reuse that `selected` result for `runner.review` without another link/HTML inventory. A brief heading-before-fields render settles in the original read-only observation, not another model recovery. If a missing surname or Agent label is the only new information, proceed under the qualification rule above without another user question. A true placeholder without independent compatible identity or verified matching phone can remain in the sidebar; missing email alone is never a reason to skip a named matching-phone candidate.
 - **Merge-page readiness:** wait for `input[ng-model="customer_merge.query"]`, not a guessed heading. Read the keeping identity and candidate once; select the exact qualifying candidate, then inspect its full identity and visible `button[ng-click="customer_merge.warned = true"]`. Review the irreversible warning and exact final `button[ng-click="customer_merge.merge()"]`; if already at that warning, do not repeat the first button. Capture the pair-bound pre-submit observation described below, submit once, and immediately read the result in that guarded call. Stop waiting as soon as the toast or settled cleared-panel transition proves completion. Only a still-loading or ambiguous result gets a readiness wait, up to 10 seconds, followed by one focused result read; exact-account recovery is reserved for a result that remains ambiguous. Neither a warning, background timeout nor a retained sidebar entry authorizes another merge. Preserve identity and irreversible-warning review boundaries; no extra discovery after review.
 - **OpsHub contact-editor fast path:** after Admin verification, navigate once to the retained OpsHub customer UUID. Use the read-only probe in `scripts/contact_editor_probe.js` below to resolve the unique visible, enabled **Customer Info → Edit**, not Agent Info's Edit. If the editor is already open, read the full contacts without clicking again. Do not target Edit by styling classes (including `button[class*="hover:bg-[var(--hover-bg)]"]`): the saved trace repeated that ineffective selector, while a text-targeted Edit opened the editor despite the same background-timeout warning. Do not infer OpsHub is broken from that warning. Only use visible Details if Customer Info is actually collapsed. Group ready-state resolution → one documented click → input-ready check → full contact read in one guarded orchestration call. Read every `input[name^="emails."]` and `input[name^="phones."]` with its value, primary state and associated remove control; observed controls are `button[title="Remove email"]`, `button[title="Remove phone"]` and `button[aria-pressed]`. Do not probe an empty dialog or dump the full page.
 - Remove only the inspected non-primary contacts using their current rows, highest indexes first to handle renumbering; re-query after each removal. Execute those known removals sequentially in one orchestration call, stopping on failure. Read the desired full lists once and save once, then use one fresh authoritative saved-list read; reopen the editor only if that is the supported way to expose all persisted contacts. Do not separately inspect the saved page and then repeat the same verification in the editor. After this check, keep the unchanged verification editor open for connector posting when possible; if UI posting requires it closed, use the observed Cancel once with no unsaved changes, without another contact probe. Read back the created note once; do not reopen contacts after posting.
+
+### Guarded customer-to-Merge navigation
+
+Load the current `scripts/admin_merge_navigation.js`, `scripts/merge_actions.js`,
+`scripts/merge_result_probe.js` and shared guard together in the first necessary
+setup call, without printing their source or a tool catalog. Keep their source
+strings in runtime storage; evaluate locally on reuse instead of rereading or
+regenerating browser plumbing. Establish the workflow's separate unfocused task
+window first. This helper uses only read-only DOM observations and documented
+UI clicks; it never navigates directly to a guessed merge URL, changes focus,
+opens a warning, submits, edits contacts, or authorizes a merge.
+
+After opening the verified keeping record, with the exact retained pair:
+
+```javascript
+const nav = eval(load('adminNavigationSource'));
+const navigationOptions = {operationId: retainedNavigationRequestId, pair,
+  keepingEmail: confirmedPrimaryEmail, identityVerified: true,
+  mergeAuthorized: true, pristineTaskTab: true, priorWriteUncertain: false,
+  journal: load('adminMergeJournal') || [],
+  io: nav.agent360({tools, guard, mergeProbeSource: load('mergeProbeSource')})};
+const prepared = await nav.open(navigationOptions);
+store('adminNavigation', prepared);
+text(prepared);
+```
+
+The flags require the original workflow's actual verified facts and authority,
+not a new approval or assumed clean tab. Reuse the original submission journal
+and reconcile uncertain actions before navigating; never substitute an empty
+journal on recovery. A verified pair returns `already-verified` with no browser
+work. `candidate-selected` reuses its full selected identity observation without
+clicking again. `merge-ready` carries only the current candidate descriptors,
+not an identity/merge decision. Qualify under SKILL.md; do not choose between
+identical rows by position or use a caller-supplied selector. Once a descriptor
+is reviewed (already-retained qualification can continue in the same call):
+
+```javascript
+const selection = await nav.select({...navigationOptions,
+  prepared, candidate: reviewedCandidateDescriptor});
+store('mergeSelected', selection.selected);
+text(selection);
+```
+
+Inspect `selection.selected`'s full exact pair before `runner.review`, and inspect
+that runner's returned irreversible warning before `runner.submit`. Neither is
+skipped by navigation or earlier same-person confirmation. The helper freshly
+checks the original route, keeper email/UUID and candidate descriptor; stale,
+ambiguous or changed targets stop before further action. A hard click failure
+starts no destination wait or dependent click. A `maybe_landed` reply permits
+only its read-only postcondition; no click is repeated. Keep its concrete blocker
+pending rather than issuing manual selector variants or asking again for known
+identity. A genuinely new candidate, collapsed header or unavailable control
+uses only the focused inspection/recovery above, never a hidden click or guessed
+identity. This helper's `writeAttempted: false` refers to customer writes: it can
+change the inspected page/tab selection, never the saved customer.
+
+Run `node scripts/test_admin_merge_navigation.mjs` with the existing Playwright
+dependency on `NODE_PATH`. Intercepted synthetic pages cover ready/hidden/delayed
+navigation, stale/ambiguous candidates, hard/uncertain click replies and retained
+receipts. They assert bounded tool counts and no warning/submission clicks;
+they do not establish a live end-to-end duration or authorize a customer run.
 
 ## Pair-bound completion, then ambiguous-result recovery
 

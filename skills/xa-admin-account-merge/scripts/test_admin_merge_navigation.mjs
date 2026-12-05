@@ -1,0 +1,230 @@
+// New isolated browser; synthetic DOM only. Never attaches to working Chrome.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const {chromium} = createRequire(import.meta.url)('playwright');
+const navigation = eval(fs.readFileSync(new URL('./admin_merge_navigation.js', import.meta.url), 'utf8'));
+const mergeProbeSource = fs.readFileSync(new URL('./merge_result_probe.js', import.meta.url), 'utf8');
+const guard = eval(fs.readFileSync(new URL('../../browser-navigation/scripts/agent360_guard.js', import.meta.url), 'utf8'));
+const pair = {keepingAdminId: '1001', keepingUuid: '11111111-1111-4111-8111-111111111111',
+  duplicateUuid: '22222222-2222-4222-8222-222222222222'};
+const mcp = value => ({content: [{type: 'text', text: JSON.stringify(value)}]});
+const browser = await chromium.launch({headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  ? {executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {})});
+let checks = 0;
+try {
+  const context = await browser.newContext();
+  await context.route('**/*', route => route.fulfill({contentType: 'text/html', body: '<main></main>'}));
+  const page = await context.newPage();
+  let clicks, rejected, uncertain, wrongSelection, changedRoute, io;
+  const tools = {
+    async mcp__browser_mcp__browser_execute_script({code}) {
+      const before = await page.content();
+      const result = await page.evaluate(code);
+      // Static observations never inject markers or use DOM actions; fixture timers alone may change content.
+      if (!await page.evaluate('window.delayed')) assert.equal(await page.content(), before);
+      return mcp({result});
+    },
+    async mcp__browser_mcp__browser_click({selector}) {
+      const control = page.locator(selector);
+      assert.equal(await control.count(), 1, 'exactly one current observed plain-CSS target');
+      assert.equal(await control.isVisible(), true, 'never click hidden duplicate markup');
+      const label = (await control.innerText()).trim();
+      clicks.push(label);
+      assert.ok(!/I'm sure|^Merge$/.test(label), 'navigation never opens a warning or submits a merge');
+      if (rejected) return mcp({ok: false, found: false, error: 'synthetic-click-rejected'});
+      await control.click({timeout: 1000});
+      if (wrongSelection && label.startsWith('Alex')) {
+        await page.locator('#removing p').evaluate(e => {e.textContent = 'UUID: 33333333-3333-4333-8333-333333333333';});
+      }
+      if (changedRoute) await page.evaluate(() => history.replaceState({}, '', '/admin/customers/9999/links'));
+      return mcp(uncertain ? {ok: false, landed: false, maybe_landed: true} : {ok: true, landed: true});
+    },
+  };
+  const options = () => ({operationId: 'synthetic-request:navigation', pair, keepingEmail: 'alex@example.invalid',
+    identityVerified: true, mergeAuthorized: true, pristineTaskTab: true, priorWriteUncertain: false, journal: [], io});
+  async function fixture({section = 'links', direct = false, delay = 0, incomplete = false,
+    ambiguous = false, selected = false, wrongEmail = false} = {}) {
+    clicks = []; rejected = false; uncertain = false; wrongSelection = false; changedRoute = false;
+    await page.goto('https://admin.opendoor.com/admin/customers/1001/' + section);
+    const target = '/admin/customers/1001/';
+    await page.setContent('<header><button uib-tooltip="Switch tabs">Switch tabs</button><nav hidden>'
+      + '<a href="' + target + 'links">Links</a><a href="' + target + 'merge">Merge customer</a></nav></header>'
+      + '<div id="content"></div><a style="display:none" href="' + target + 'merge">Hidden Merge</a>');
+    await page.evaluate(({section, direct, delay, incomplete, ambiguous, selected, wrongEmail, pair}) => {
+      window.delayed = Boolean(delay || incomplete);
+      const nav = document.querySelector('nav');
+      const content = document.querySelector('#content');
+      const keeping = '<section id="keeping"><h3>Keeping this customer</h3><input value="Alex">'
+        + '<input value="Morgan"><input value="' + (wrongEmail ? 'other@example.invalid' : 'alex@example.invalid')
+        + '"><p>UUID: ' + pair.keepingUuid + '</p></section>';
+      const render = () => {
+        content.innerHTML = '<aside><h4>Potential Duplicates</h4><input ng-model="customer_merge.query">'
+          + '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>'
+          + (ambiguous ? '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>' : '')
+          + '<a class="media" href="#candidate-2002">Different Person other@example.invalid (202) 555-0199</a></aside>'
+          + keeping;
+        const select = () => {
+          if (document.querySelector('#removing')) return;
+          const panel = document.createElement('section'); panel.id = 'removing';
+          const fill = () => {
+            panel.innerHTML = '<h3>Removing/merging this customer</h3><input value="Alex"><input value="Morgan">'
+              + '<input value="alex.secondary@example.invalid"><p>UUID: ' + pair.duplicateUuid + '</p>';
+            content.insertAdjacentHTML('beforeend', '<button ng-click="customer_merge.warned = true">Merge</button>');
+          };
+          content.append(panel);
+          if (incomplete) {
+            panel.innerHTML = '<h3>Removing/merging this customer</h3><p>Loading...</p>';
+            setTimeout(fill, 20);
+          } else fill();
+        };
+        content.querySelector('a.media').addEventListener('click', event => {event.preventDefault(); select();});
+        if (selected) select();
+      };
+      const install = name => {
+        history.replaceState({}, '', '/admin/customers/1001/' + name);
+        nav.hidden = !direct;
+        if (name === 'merge') render(); else content.innerHTML = '<p>Customer ' + name + '</p>';
+      };
+      document.querySelector('button').addEventListener('click', () => {
+        if (delay) setTimeout(() => {nav.hidden = false;}, delay); else nav.hidden = false;
+      });
+      for (const link of nav.querySelectorAll('a')) link.addEventListener('click', event => {
+        event.preventDefault(); install(link.textContent === 'Links' ? 'links' : 'merge');
+      });
+      install(section);
+    }, {section, direct, delay, incomplete, ambiguous, selected, wrongEmail, pair});
+    io = navigation.agent360({tools, guard, mergeProbeSource, timeoutMs: 100});
+  }
+  const open = overrides => navigation.open({...options(), ...overrides});
+  const select = (prepared, overrides) => navigation.select({...options(), prepared,
+    candidate: prepared.candidates?.[0], ...overrides});
+
+  await fixture();
+  let prepared = await open();
+  assert.equal(prepared.state, 'merge-ready');
+  assert.deepEqual(clicks, ['Switch tabs', 'Merge customer']);
+  assert.equal(io.counts.reads, 3, 'Links to Merge is one host call, three focused reads and two visible clicks');
+  let result = await select(prepared);
+  assert.equal(result.state, 'candidate-selected');
+  assert.equal(result.selected.snapshot.duplicateUuid, pair.duplicateUuid);
+  assert.equal(result.selected.state, 'selection-ready');
+  assert.equal(io.counts.reads, 5, 'selection adds only fresh targeting and the identity postcondition');
+  assert.equal(clicks.length, 3, 'one candidate click, no warning or final merge');
+  assert.equal((await select(prepared)).state, 'candidate-selected');
+  assert.equal(clicks.length, 3, 'an already-selected pair is not selected twice');
+  checks++;
+
+  await fixture({section: 'data'});
+  assert.equal((await open()).state, 'merge-ready');
+  assert.deepEqual(clicks, ['Switch tabs', 'Links', 'Switch tabs', 'Merge customer']);
+  checks++;
+
+  for (const config of [{direct: true}, {section: 'merge'}, {delay: 15}, {section: 'merge', selected: true}]) {
+    await fixture(config);
+    result = await open();
+    assert.equal(result.state, config.selected ? 'candidate-selected' : 'merge-ready');
+    if (config.section === 'merge') assert.equal(clicks.length, 0, 'ready merge screen skips navigation');
+    else if (config.direct) assert.deepEqual(clicks, ['Merge customer'], 'visible link never toggles its menu');
+    checks++;
+  }
+
+  await fixture(); rejected = true;
+  result = await open();
+  assert.equal(result.state, 'blocked');
+  assert.equal(io.counts.reads, 1, 'hard click failure never starts a destination wait or dependent read');
+  assert.equal(clicks.length, 1);
+  checks++;
+
+  await fixture(); uncertain = true;
+  assert.equal((await open()).state, 'merge-ready', 'maybe-landed is settled with read-only state');
+  assert.equal(clicks.length, 2, 'no replay of either uncertain menu/navigation click');
+  checks++;
+
+  await fixture({section: 'merge'}); prepared = await open(); rejected = true;
+  const failedSelectionReads = io.counts.reads;
+  assert.equal((await select(prepared)).state, 'blocked');
+  assert.equal(io.counts.reads, failedSelectionReads + 1, 'rejected candidate click starts no profile wait');
+  assert.equal(clicks.length, 1);
+  checks++;
+
+  await fixture();
+  await page.locator('nav a').last().evaluate(e => {
+    const duplicate = e.cloneNode(true);
+    document.body.append(duplicate);
+    document.querySelector('nav').hidden = false;
+  });
+  assert.equal((await open()).reason, 'ambiguous-visible-navigation');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  await fixture();
+  await page.locator('button[uib-tooltip]').evaluate(e => {e.remove();});
+  result = await open();
+  assert.equal(result.state, 'blocked');
+  assert.equal(clicks.length, 0, 'a missing navigation control is never force-clicked or guessed');
+  assert.equal(io.counts.reads, 1, 'one bounded observation, not repeated tool polling');
+  checks++;
+
+  await fixture({section: 'merge', incomplete: true});
+  prepared = await open();
+  result = await select(prepared);
+  assert.equal(result.state, 'candidate-selected', 'partial profile rendering settles within the original observation');
+  assert.equal(io.counts.reads, 3);
+  assert.equal(clicks.length, 1);
+  checks++;
+
+  await fixture({section: 'merge', ambiguous: true});
+  prepared = await open();
+  assert.equal((await select(prepared)).reason, 'candidate-changed-or-ambiguous');
+  assert.equal(clicks.length, 0, 'identical candidates are never selected by list order');
+  checks++;
+
+  await fixture({section: 'merge'}); prepared = await open();
+  await page.locator('a.media').first().evaluate(e => {e.textContent = 'Changed identity';});
+  assert.equal((await select(prepared)).reason, 'candidate-changed-or-ambiguous');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  await fixture({section: 'merge'}); prepared = await open(); wrongSelection = true;
+  assert.equal((await select(prepared)).state, 'blocked', 'a different full selected UUID never reaches warning review');
+  assert.equal(clicks.length, 1);
+  checks++;
+
+  await fixture({section: 'merge', wrongEmail: true});
+  assert.equal((await open()).reason, 'keeping-email-changed');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  await fixture(); changedRoute = true;
+  assert.equal((await open()).state, 'blocked', 'target drift after a click stops all subsequent navigation');
+  assert.equal(clicks.length, 1);
+  checks++;
+
+  await fixture();
+  for (const override of [{identityVerified: false}, {mergeAuthorized: false}, {pristineTaskTab: false},
+    {priorWriteUncertain: true}, {operationId: ''}, {journal: undefined},
+    {journal: [{pair, state: 'submitted'}]}, {journal: [{pair, state: 'unconfirmed'}]}]) {
+    assert.equal((await open(override)).state, 'blocked');
+  }
+  assert.equal(io.counts.reads, 0, 'missing gates and uncertain writes stop before the browser');
+  result = await open({journal: [{pair, state: 'verified', outcome: {state: 'verified'}}]});
+  assert.equal(result.state, 'already-verified');
+  assert.equal(io.counts.reads, 0, 'completed-pair receipts bypass navigation entirely');
+  checks++;
+
+  await fixture({section: 'merge'}); prepared = await open();
+  const before = io.counts.reads;
+  for (const override of [{prepared: {...prepared, operationId: 'another-request'}},
+    {prepared: {...prepared, pair: {...pair, keepingUuid: pair.duplicateUuid}}},
+    {candidate: {...prepared.candidates[0], label: 'invented selector'}}]) {
+    assert.equal((await select(prepared, override)).state, 'blocked');
+  }
+  assert.equal(io.counts.reads, before, 'a stale or rebound preparation cannot operate the browser');
+  assert.equal(clicks.length, 0);
+  checks++;
+  console.log('Admin merge navigation: ' + checks + ' synthetic scenarios passed; hidden/visible menus, ready screens,'
+    + ' delayed rendering, failed/uncertain clicks, stale/ambiguous targets and no-replay guards.'
+    + ' Ready Links path: 3 reads + 2 clicks in one orchestration, then 2 reads + 1 candidate click.'
+    + ' No live timing claim or customer actions.');
+} finally { await browser.close(); }

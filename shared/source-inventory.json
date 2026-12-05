@@ -1,5 +1,5 @@
 {
-  "audited_on": "2026-12-03",
+  "audited_on": "2026-12-04",
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
@@ -35,13 +35,13 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_actions.js",
       "destination": "skills/xa-admin-account-merge/scripts/merge_actions.js",
-      "sha256": "73fb1f4c0fc34a7e5e31364331d4ddaf10908452c3088eb4b5f24d5cf179e522",
+      "sha256": "898b46c9d81fd516ee53f78dc7fb47163ad0d8b8f8f89e677a7c758a1c858ad2",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
-      "sha256": "2dd97827fe10898a7d9e0b6d46bfd6f0efc7a299c51da07efbcb508c91aa29bb",
+      "sha256": "e9a4b57faeefee809eb473e83d2b19621e8e825102d76b2f66013bc6c94091dc",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
@@ -119,7 +119,7 @@
     {
       "source": ".codex/skills/kb-answer-for-callers/SKILL.md",
       "destination": "skills/kb-answer-for-callers/SKILL.md",
-      "sha256": "eca06cb4a3d2bc423e46aaa9fe5af0cd8f694f9c8620cf6302cf3c8600bb0beb",
+      "sha256": "4cb10749c356f03d6d5057edc9e3edc3229340c147bac6f480f8c4babfd4a48c",
       "provenance": "Claude skill adapted November 4, 2026 for shared business-wide retrieval, available connectors, workflow output compatibility, and company-knowledge-update evidence handoff"
     },
     {
@@ -229,12 +229,12 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "635b946e07726e6db5f2680fdedaf4ca9fec5737f2d87f242d6c73082640f437"
+      "sha256": "d06f0324df6dfe52d461539f6523098c2af7154f3288def3c020f5db68c556f6"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
       "destination": "skills/xa-admin-account-merge/references/browser-execution.md",
-      "sha256": "34bfc1a6bf36f14412be654c0a0579ea15b56685d29885562dc2f2462350c267",
+      "sha256": "93fb6fd66264a6c2c69fb70b71852bed4c1251cfb042cce5dbf74b3f78ccc065",
       "provenance": "Existing browser execution and recovery procedures moved intact from the entry skill on November 17, 2026; load on demand after caller and contact decisions, preserving all action guards"
     },
     {
@@ -345,7 +345,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "9509b2804c9a22764e5e1de5bdfad1aee19aaf61012dc230abeed15694504daf"
+      "sha256": "b6b9cdb98d0d449ce2112be1c49920f44f2354c167027763f6da596224a04e95"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -712,9 +712,26 @@
       "destination": "adapters/codex/xa-notes/tests/filed_record_cases.json",
       "sha256": "d87257d4258be4b9c88ac2dd1e8b01ed3a558345703b55dcee16be312ab9ad29",
       "provenance": "December 3, 2026: nine synthetic OpsHub-first existing-record output/read-trace contracts. Canonical adapter and identical workspace mirror; not fresh-model or live acceptance."
+    },
+    {
+      "source": ".codex/skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
+      "destination": "skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
+      "sha256": "d82fe127d6b00a56312386a547052f0fa8dab85e85e0ea450b901e7c08dc9093",
+      "provenance": "December 4, 2026: guarded customer-to-Merge navigation and exact reviewed candidate selection, with synthetic isolated headless tests; preserves identity/warning review, original workflow binding and no-replay receipts. No customer data, live actions or measured live speed claim."
+    },
+    {
+      "source": ".codex/skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
+      "destination": "skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
+      "sha256": "a1a67a1dc0126a69a52e5a6691492ffc8fa4afeaa9835395c94228bddd38d969",
+      "provenance": "December 4, 2026: guarded customer-to-Merge navigation and exact reviewed candidate selection, with synthetic isolated headless tests; preserves identity/warning review, original workflow binding and no-replay receipts. No customer data, live actions or measured live speed claim."
     }
   ],
   "local_files": [
+    {
+      "source": ".codex/skills/company-knowledge-update/references/acquisition-offer-communications-2026-12.md",
+      "owner": "company-knowledge-update",
+      "sha256": "232d913ff8f5119aa75951454057061cd606135c80bb9ae7c71a35bcd05ef208"
+    },
     {
       "source": ".codex/skills/company-knowledge-update/references/year-end-closing-dates-2026-11.md",
       "owner": "company-knowledge-update",
@@ -743,7 +760,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/SKILL.md",
       "owner": "company-knowledge-update",
-      "sha256": "9c3d73428b26ce4bef4771e7370c2709a9caeb53ac06984c14fe02f32620ef22"
+      "sha256": "106b31c0025fce05350f108f2b857af5e6b3738c57cd085e1a68faf835521176"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/agent-representation-tracking-2026-10.md",
@@ -783,7 +800,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/skills/xa-quick-slack/SKILL.md",
       "owner": "xa-quick-slack",
-      "sha256": "e23243daea9ee6fca93075c346b0c22a398078124d19cfd129d2529caf722eee"
+      "sha256": "3984c41b3c695b06be7810b9eb16b8e6620006e8a83705812e5d388618da2195"
     },
     {
       "source": ".codex/AGENTS.md",

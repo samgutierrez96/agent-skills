@@ -11,7 +11,14 @@
   // One read-only browser call waits for actual DOM changes, returning immediately when ready.
   function observe(probe, options, states, timeoutMs) {
     const read = () => {
-      const p = probe(options);
+      let p;
+      try { p = probe(options); }
+      catch (error) {
+        // The heading can render before its fields after candidate selection.
+        // Observe that one known loading state, not another tool/model recovery.
+        if (error?.message === 'Incomplete merge panel') return null;
+        throw error;
+      }
       const s = p.snapshot;
       if (p.errors?.length || (s.keepingUuid && s.keepingUuid !== options.keepingUuid)
           || (s.duplicateUuid && s.duplicateUuid !== options.duplicateUuid)) return p;

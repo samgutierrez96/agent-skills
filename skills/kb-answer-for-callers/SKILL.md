@@ -142,6 +142,8 @@ The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
 - Privacy/deletion: `privacy-deletion-2026-10.md`.
+- Acquisition offer communications (Maddie estimate and pending terminology):
+  `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
 - Vendor payments and HOA Accounts Payable contact: `vendor-ap-follow-up-2026-11.md`.
 - Cash Now, More Later pricing, initial-price cap and uncertain second payout:
