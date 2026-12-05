@@ -424,14 +424,16 @@ complete:
   target, and one draft. Named individuals always require an OOO/coverage
   check before drafting; skip the profile only for a directory usergroup.
 - Allow at most one fallback search per lookup, including the shorter street-name
-  retry in Property resolution fallback. Never repeat a phone, address, channel, or
-  user search after a reliable ID is available.
+  retry in Property resolution fallback, except the bounded **Slack identity
+  recovery** below. Never repeat a phone, address, channel, or user search after
+  its required reliable ID is available.
   The single alternate-format retry after an empty phone result below is part
   of caller resolution, not a new broad-search budget. Complete it before asking.
-- Stop once a reliable customer ID, property ID, assigned-person ID, or Slack
-  permalink is available. If the single fallback also fails, use the facts
-  already resolved, name the missing field, and do not launch another broad
-  search or browser round.
+- Stop each lookup once its required reliable ID is available. A verified
+  OpsHub participant is not yet a Slack member ID; finish **Slack identity
+  recovery** when that mapping is missing. If the applicable recovery budget
+  also fails, use the facts already resolved, name the specific missing field,
+  and do not launch another broad search or browser round.
 - Reuse stable channel IDs, user IDs, role groups, and session data already in
   this file or the current chat.
 - Canonical channel mapping: `#support-listing-partner-escalations` is
@@ -965,8 +967,9 @@ Never conclude that the message was not sent merely because search missed it.
    also select the matching live flip and fetch its `participants` panel from
    `get_acquisition_transaction`; that participant record is authoritative for
    the assigned HSA / Agent Home Sale Advisor. Validate the XA-stated name
-   against that participant before tagging anyone. Do not choose a Slack user
-   by name or title when the property participant record is available. If the
+   against that participant before tagging anyone. Slack name searches may map
+   that verified participant to a missing member ID under **Slack identity
+   recovery**; they must not choose the property's assigned person by title. If the
    participant and stated name conflict, apply **Participant/record mismatch**
    and stop automatic send/post pending resolution, not silent substitution.
    Skip profile when the named target is a directory
@@ -1797,6 +1800,37 @@ is actually out and no named cover is available. Tag the named person too.
 
 ## Fast tool paths
 
+### Slack identity recovery — verified person, missing member ID
+
+Do not ask the XA for an exact Slack name, handle or profile link merely because
+the directory or an initial search missed a person whose identity is already
+verified. Map that same person to Slack; never replace them or choose an assigned
+advisor by a search result's job title. Reuse a verified U/W member ID first.
+
+- If the ID is missing, use `slack_search_users` with separate name keywords,
+  for example `keywords: ["Morgan", "Ellis"]`. This works without knowing the
+  handle. An email search or quoted full-name miss does not establish absence;
+  run this split-name search before asking the XA.
+- On a successful empty result, broaden to the distinctive last name, then a
+  handle-shaped search term such as `morgan.ellis`, or a verified email/handle
+  not already tried. These are search terms only, never invented identities,
+  email addresses or usable mentions. Allow at most three distinct searches in
+  this recovery, counting any earlier searches for this person. If earlier
+  attempts used email/quoted names, prioritize the split-name query within that
+  budget. Do not repeat an empty query or scan unrelated channels/profiles.
+- Stop at one candidate whose returned full name and available email/identity
+  evidence match the verified person. A broader result set is not ambiguous if
+  only one candidate actually matches; conflicting identity evidence or multiple
+  plausible same-name people still require the unresolved choice. Never choose
+  by title alone. Read the resolved person's profile for the existing mandatory
+  OOO/coverage check; a search result alone does not satisfy that check.
+- Complete the permitted recovery in this turn, without requiring "look again"
+  or a new action command. Ask for a distinguishing fact or profile link only
+  after these targeted searches fail, genuine ambiguity remains, or the tool
+  is unavailable/denied. State the actual remaining blocker, not that the XA
+  supplied an inexact name. Tool errors are not empty searches; do not cycle
+  queries to bypass access failures. Preserve action limits and prior receipts.
+
 ### Known named target, paste
 
 For a seller-side acquisition with an address, verify the named target against
@@ -1822,8 +1856,9 @@ names only when compatible with those roles; a conflicting identity invokes
 Use **Silent draft sequence** above. Do not restate the four tool homes here.
 For a seller-side acquisition with an address, use the matching flip's
 participants panel to resolve and validate the assigned target; do not use
-`slack_search_users` to guess by name or title. Use the runtime directory only
-  to map the verified participant to a Slack mention. Call
+`slack_search_users` to guess the assignment by name or title. Map only that
+  verified participant to Slack: reuse the runtime directory ID, or complete
+  **Slack identity recovery** if missing, not another assignment decision. Call
   `slack_read_user_profile` for every named individual before drafting, even
   when the participant is already verified and the XA says nothing about
   appointment availability or OOO status. Use the profile's OOO/cover status

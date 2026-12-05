@@ -99,6 +99,17 @@ try {
     warningReviewed: true, journal, checkpoint, ...overrides});
 
   await fixture();
+  await page.evaluate(() => {
+    const panel = document.querySelector('#removing');
+    const contents = panel.innerHTML;
+    panel.innerHTML = '<div>Removing/merging this customer</div><p>Loading...</p>';
+    setTimeout(() => { panel.innerHTML = contents; }, 20);
+  });
+  assert.equal((await io.read({...pair, includeIdentity: true})).state, 'selection-ready');
+  assert.equal(reads, 1, 'transient incomplete identity renders settle inside one read, without another tool call');
+  checks++;
+
+  await fixture();
   let reviewed = await review();
   let result = await submit(reviewed);
   assert.equal(result.state, 'verified');

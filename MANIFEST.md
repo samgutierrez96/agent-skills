@@ -1,5 +1,58 @@
 # Skill manifest
 
+## Guarded Admin merge navigation — December 4, 2026
+
+The existing account-merge owner now supplies a tested customer-to-Merge
+navigation helper rather than improvised menu/link selectors. It skips ready
+pages and selected pairs, resolves visible plain-CSS controls, freshly checks
+the keeping identity and reviewed candidate, and groups routine navigation in
+one orchestration. Hard click failures start no destination wait; uncertain
+replies allow only a read-only postcondition. A known heading-before-fields
+render settles in the original bounded observation instead of another model
+recovery. The entry and on-demand reference reuse loaded helpers and the
+selected-identity result while retaining separate identity/warning reviews.
+
+Original caller/workflow binding, authorization, uncertain-write reconciliation
+and completed-pair receipts remain required. The navigation helper never opens
+a warning, submits a merge, edits contacts, steals focus or resumes a saved case.
+The under-two-minute merge/cleanup target is unchanged, not a live timing claim.
+
+All 19 isolated navigation scenarios and 18 staged merge-action scenarios pass,
+as do existing Admin access/result/contact planner/cleanup/editor fixtures. The
+1,512-test isolated Router suite passes with one skip, plus submission handlers,
+17 routing/nine fast-path regressions, both skill validators, indexed-file
+publication guard and whitespace checks. All 18 active/canonical package files
+and inventory hashes agree after fetched-main/content reconciliation on the
+preserved branch. Tests use configured local packages, not a clean hosted or
+live customer environment. Saved locally for the existing 7 p.m. sync; no
+commit, push, main integration, service restart or working-browser operation.
+
+## Verified-person Slack identity recovery — December 4, 2026
+
+The registered compact Escalations skill now maps an already-verified person to
+Slack with separate first/last-name keywords before treating an email or quoted
+full-name miss as a blocker. Missing directory entries receive bounded targeted
+name/handle recovery, not an immediate request for the XA's exact Slack spelling
+or profile link. The lookup budget distinguishes an OpsHub participant from a
+Slack member ID. Genuine ambiguity, identity conflicts, access failures, OOO/
+coverage checks, typed mentions and all existing action/receipt gates remain.
+No person-specific directory entry or observed customer case is retained.
+
+Fetched-main content matched the pre-edit runtime owner and canonical copy;
+accepted working changes and the existing branch are preserved. The active
+runtime, canonical distribution, local detailed maintainer passage and their
+two inventory hashes are reconciled locally. The separate global legacy skill
+is not Router's registered owner and is unchanged. This is source maintenance,
+not permission to resume any saved escalation, send/post, edit a conversation,
+operate the working browser or restart the service. New authorized requests use
+the existing source-version checks. Publication remains with the 7 p.m. sync.
+
+Validation: both runtime skill validators, 186 isolated ownership, source-refresh,
+mention, caller-binding and recovery tests, submission handlers, 17 routing/nine
+fast-path cases and both whitespace checks pass using the configured local
+authoritative packages. These are source/transport checks, not fresh-model or
+live-customer acceptance. Full publication validation remains with evening sync.
+
 ## Publication validation — December 4, 2026
 
 Reviewed the current local packages against fetched main without replacing the
@@ -3037,3 +3090,15 @@ missing. Missing fields alone do not make it a stub or require a name question.
 Ambiguous/conflicting matches and duplicate-profile handling retain their gates.
 The active XA notes runtime and canonical package match locally; the inventory
 hash is updated. GitHub publication remains queued for the existing daily sync.
+
+## Shared acquisition-offer evidence — December 4, 2026
+
+The shared KB discovery owner and its canonical distribution now route to one
+new local-only acquisition-offer communications reference. The maintained
+reference distinguishes current, explicitly replaced and future-effective
+scopes, with source links and dependent-workflow outcomes. Its business contents
+and immutable policy-history migration remain outside this public repository;
+the inventory registers ownership and hashes only. Existing customer-workflow
+instructions and action gates are unchanged. Local source/mirror/scope checks
+are not live-model, deployment or existing-chat verification. Publication remains
+with the existing 7 p.m. synchronization task; no customer action or restart.
