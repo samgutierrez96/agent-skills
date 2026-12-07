@@ -44,6 +44,12 @@ read the matching full-playbook section before drafting; this card is the first 
   Keep applicable property/appointment and access safeguards; a professional
   visit is not automatically a buyer viewing. Do not extend touring-agent-only
   fallbacks to all professionals. Source: https://opendoor.slack.com/archives/C02K6JVSNUF/p1796131166633509.
+- **Texas Buy with Opendoor MLS-tour flow (December 5):** read the shared
+  `buy-with-opendoor-texas-2026-12.md` reference/current announcement for the
+  listing/step/error intake and reported prequalification-to-TurboHome path.
+  Require booking confirmation before saying scheduled; the in-house version
+  is still being built. This does not replace existing Opendoor inventory,
+  IDV/Trust, appointment/stage or code-sharing safeguards.
 - **Unresolved touring/access:** Zendesk MCP → property listing stage and any
   existing appointment's booking/confirmation timing. Honor a viewing already
   scheduled or confirmed before the home went under contract; do not honor one

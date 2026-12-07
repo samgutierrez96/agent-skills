@@ -14,6 +14,14 @@ read the matching full-playbook section before drafting; this card is the first 
   for current Help Center, owner-maintained policy or applicable announcements,
   not a duplicate exact-ticket read. Do not open OpsHub unless separate record
   facts are needed; current-comment/freshness checks still apply.
+- **Texas Buy with Opendoor / MLS tours or cashback:** use the shared
+  `buy-with-opendoor-texas-2026-12.md` evidence and current announcement. Capture
+  the listing, blocked step/error and actual confirmation; verify credit details
+  before quoting. Keep the reported TurboHome flow separate from the in-house
+  version still being built. No universal prequalification or access waiver.
+- **OSN privacy-policy/request question:** use the OSN-specific passage in
+  the full Privacy section and shared privacy reference, not the generic
+  Opendoor customer-profile deletion portal.
 - **Existing tenants/vacancy at closing:** use [tenant occupancy](tenant-occupancy.md)
   directly. Inspect current source content and stop on sufficient evidence;
   historical customer sends alone are not policy authority. Do not classify
@@ -26,15 +34,13 @@ read the matching full-playbook section before drafting; this card is the first 
   conditional 2–4-week market test without inventing customer eligibility,
   payout, price change or retroactive agreement amendment. Source:
   https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
-- **Seller closing-date availability:** read the full Closing bullet and verify
-  the actual offer's cohort/calendar/fees. The later November 19, 5 p.m. Pacific
-  split restores normal dates plus extension to post-cutoff Final Offers, with
-  an earlier-date fee; December may be possible. Pre-cutoff offers are described
-  as January 1 to February 1. Existing contracts remain separate. Preserve the
-  standard seller-type baselines, not a universal January floor, grandfathering
-  or fee waiver. HSA option review is not an executed contract change. Sources:
-  https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179 and
-  https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
+- **Seller closing-date availability:** read the full Closing bullet and shared
+  year-end reference's December 6 evidence hold. A December 4 governing-thread
+  reply reports normal defaults from December 5, conflicting with the saved
+  November cohort rule. Owner/rollout and fee-window anchor remain unverified.
+  Verify actual offer/calendar/charges and signed terms; do not promise either
+  formula, a date, fee or waiver. Preserve baseline ranges and action/routing
+  guards. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
 - **Home Loans / mortgage licensing or lender referral:** read the full
   playbook's named-listing seller-finance recipe under “Per-type recipes” and
   check [ODHL Disclosures and Licenses](https://www.opendoor.com/homeloans/licenses).

@@ -2967,6 +2967,16 @@ incidental prose in the description; do not recite competing figures or expose
 Opendoor source discrepancies to the customer. For 2437 Lynn Rd SE, the verified
 listing details show a 1,840 sq ft home and a 9,409 sq ft lot.
 
+**Texas Buy with Opendoor MLS tours/cashback (December 5):** Use the shared
+`company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md` evidence
+and current announcement for this distinct flow. Capture the listing, blocked
+step/error and actual booking confirmation; verify missing/uncertain credit
+information before quoting. The reported prequalification-to-TurboHome flow
+is not a universal Opendoor self-tour requirement; the Showami/AI/central-LP
+version is still being built. Existing identity, Trust, property/appointment,
+listing-stage and code-sharing gates remain. No guaranteed cashback, lender
+match, booking, wider-market rollout or new escalation destination is inferred.
+
 List price on an Opendoor-owned listed home is public and shareable. Do **not**
 volunteer the "Buy with Opendoor" incentive price unless asked. Do not volunteer the
 price at all when they did not ask about it.
@@ -3372,6 +3382,14 @@ operator-appendix only.
 
 ## Privacy and deletion requests
 
+**OSN privacy questions are separate.** If the question concerns the OSN
+Privacy Policy or an OSN privacy request, direct the individual to
+`https://osnational.com/privacy-policy`, as the current Privacy FAQ's
+“Note on OSN Privacy Requests” instructs (read December 6, 2026). Do not
+substitute Opendoor's customer-profile deletion portal or infer request
+submission, deletion, eligibility or a response time. Other applicable
+case-specific Privacy instructions and approved wording remain intact.
+
 These are owned by the privacy team in #privacy-escalations. Search that channel
 for the ticket link and read the latest thread instructions before drafting.
 
@@ -3578,21 +3596,17 @@ buyback percentage restrictions remain separate. Source: https://opendoor.slack.
 - For a post-contract repair or condition-change report, request photos of the
   damage when needed for review. Do not ask the customer for repair quotes unless
   the record or reviewing team specifically requires them.
-- Closing: verify the current Final Offer cohort, calendar and fees. The later
-  rollout splits at November 19, 2026, 5 p.m. Pacific and was confirmed back live
-  November 20 at 1 p.m. Pacific: post-cutoff Final Offers regain normal dates plus
-  extension, with a fee for the earlier portion; some can close in December.
-  Pre-cutoff offers are described as January 1 to February 1. Do not infer the
-  cohort from lead age/a refresh label or promise grandfathered active-offer dates.
-  Existing contracts remain separate. Retain Sam's standard 21–60 / homebuilder
-  21–120 day baselines, not a date guarantee. An HSA offer-options review is not
-  approval or execution of a contract change. The November 9 forced-January fee
-  safeguard is legacy-scoped, not a waiver of the later early-date fee. Do not
-  invent a fee, quote a universal percentage, compute an unstated 8-week anchor,
-  or claim a charge was removed. Verify actual options/charges and route questions
-  to the appropriate advisor/closing owner. Sources:
-  https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179 and
-  https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
+- Closing: The December 4 governing implementation-thread reply reports a return to normal
+  closing defaults from December 5, with 30 days free then a late-checkout fee
+  until the normal window closes. This materially conflicts with the saved
+  November 19 cohort split. Responsible-owner/rollout confirmation and the
+  fee-window anchor remain unverified; do not apply either calendar/fee formula
+  as a definitive universal current rule. Verify the actual current offer,
+  calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
+  21–120 day baselines separate from a case-specific availability promise.
+  Existing signed dates, legacy fee questions, advisor/closing-side routing and
+  contract-change authorization remain separate. No invented date, fee amount,
+  waiver, refund, repricing or completed change. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
   Lockbox arrives 7 days before close, digital checkout
   the day before. **Funds are released on the selected close-of-escrow date.** When
   an agent or seller asks to close and get paid (especially naming 21 days), say

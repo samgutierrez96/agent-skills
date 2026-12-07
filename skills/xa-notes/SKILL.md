@@ -917,6 +917,13 @@ buyer for access purposes. Never give them a lockbox code.
 
 ## Traditional listing vs Opendoor listing
 
+For a Texas Buy with Opendoor MLS-tour/cashback call, retain the actual
+listing, blocked step/error, advice and confirmed outcome supplied by the XA.
+A request or prequalification is not a confirmed booking. Do not add credit
+eligibility/amount, lender matching, completed handoffs or the planned in-house
+tour launch. The shared `buy-with-opendoor-texas-2026-12.md` reference owns the
+process evidence; ordinary shorthand drafting gains no live-research step.
+
 **Return with a licensed agent is traditional listings only.** Never default a
 buyer access call (including "how to get access," "I let them know how," or
 they will call back when ready) to that line.
@@ -1259,6 +1266,12 @@ alternatives.
 
 ## Account and customer-profile deletion
 
+For an explicitly OSN privacy-policy or OSN privacy-request call, record only
+an actually given referral to `https://osnational.com/privacy-policy`, not
+Opendoor's profile-deletion portal. The Privacy FAQ's OSN-specific passage
+was read December 6, 2026. Do not invent submission, deletion, eligibility,
+a response time or an escalation; this does not add research to ordinary notes.
+
 For a caller directed to a website to request account/customer-profile deletion,
 use `privacy.opendoor.com`, as corrected by Sam on November 6, 2026, not
 `opendoor.com/privacyrequest` or the privacy-policy page `opendoor.com/privacy`. Record only the
@@ -1352,24 +1365,19 @@ agent who is **not yet** attached.
 
 ## Close of escrow (coe)
 
-**Check the November 19 rollout cohort and current offer options first.** The
-later program splits Final Offers at November 19, 2026, 5 p.m. Pacific; engineering
-confirmed it back live November 20 at 1 p.m. Pacific. Post-cutoff Final Offers
-regain normal closing-date options plus extension, with an additional fee for
-the earlier portion; some can close in December. The rollout describes pre-
-cutoff offers as January 1 to February 1. Verify the actual Final Offer cohort,
-current calendar and charges rather than inferring dates from a lead/refresh
-label or assuming an earlier-active offer is grandfathered. Existing contracts
-remain separate and keep their actual contract/change-authorization gates.
-Sam's standard 21–60 / homebuilder 21–120 day baselines below remain; neither a
-baseline nor the original January announcement guarantees a case's availability.
-HSA review of offer/date options is not an approved date/amount or contract change.
-The November 9 forced-January fee safeguard is a limited legacy condition, not a
-waiver of the later optional-earlier-date fee or every charge. Do not invent an
-8-week anchor, fee percentage, adjusted amount or fee removal. Notes retain only
-what was actually discussed; ordinary drafting adds no research or action.
-Sources: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179
-and https://opendoor.slack.com/archives/C0A3J59CS67/p1795788514917179.
+**Closing-date default needs revalidation (December 6).** The December 4 governing implementation-thread reply reports a return to normal
+closing defaults from December 5, with 30 days free then a late-checkout fee
+until the normal window closes. This materially conflicts with the saved
+November 19 cohort split. Responsible-owner/rollout confirmation and the
+fee-window anchor remain unverified; do not apply either calendar/fee formula
+as a definitive universal current rule. Verify the actual current offer,
+calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
+21–120 day baselines separate from a case-specific availability promise.
+Existing signed dates, legacy fee questions, advisor/closing-side routing and
+contract-change authorization remain separate. No invented date, fee amount,
+waiver, refund, repricing or completed change. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
+Notes record only what the XA actually discussed; ordinary drafting adds no
+research or action. See the shared year-end reference for the evidence hold.
 
 **Baseline windows outside a verified temporary restriction depend on seller
 type and are not interchangeable.**
@@ -2298,10 +2306,9 @@ Follow Up Link: N/A
 
 The standard window remains 21 to 60 days for a non-homebuilder seller;
 Lennar/homebuilder partners retain the separate 21 to 120 day baseline in Part 6.
-Use the current offer's available closing options and Part 6's dated cohort
-guard. The later year-end rollout is cohort-specific: post-cutoff normal dates
-may be available with an additional earlier-date fee. January-only wording is
-not the default for all new offers or a replacement of the standard range.
+Use the actual current offer's options and Part 6's December 6 evidence hold,
+not the November cohort split or the newly reported fee window as a universal
+current rule. Do not default an unrelated call to January-only wording.
 
 Choose only the example that matches what the XA actually told the caller.
 Use the holiday example only when the XA stated the affected offer's January
@@ -2628,9 +2635,9 @@ uploaded for the digital checkout."
 13. Confirmed wording verbatim, **every address written out in full**, never
     described.
 14. Buyer's agent commission on the resale side is negotiated in the offer.
-15. **Close of escrow guidance matches the verified offer cohort/options and
-    seller type.** Apply the November 19 cohort split before baseline ranges;
-    never invent a 21-day availability promise, January-only case fact or 14 days.
+15. **Close of escrow guidance matches the verified current options and
+    seller type.** Respect Part 6's December 6 evidence hold; do not invent a
+    cohort/formula, availability promise, January-only case fact or 14 days.
 16. Every acronym spelled out, product names capitalized, HODW never about a
     dashboard.
 17. **A dashboard explanation lists close of escrow details only for a seller

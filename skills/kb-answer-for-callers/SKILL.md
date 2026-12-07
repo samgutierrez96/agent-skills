@@ -141,7 +141,9 @@ customer-record verification gates and existing permissions for sends or writes.
 The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
-- Privacy/deletion: `privacy-deletion-2026-10.md`.
+- Privacy/deletion and separate OSN privacy referrals: `privacy-deletion-2026-10.md`.
+- Buy with Opendoor Texas MLS tours/cashback intake and pending in-house flow:
+  `buy-with-opendoor-texas-2026-12.md`.
 - Acquisition offer communications (Maddie estimate and pending terminology):
   `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
