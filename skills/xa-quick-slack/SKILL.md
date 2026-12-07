@@ -1237,16 +1237,19 @@ boundary and continuation choices.
   partner even when its state is `CONTINGENCIES_RELEASED`.
 - Close date, late checkout, digital checkout, checkout photos, settlement
   statement, closing documents, or missing/incorrect contract documents:
-  Apply the later November 19, 5 p.m. Pacific cohort split, confirmed back live
-  November 20 at 1 p.m. Pacific. Post-cutoff Final Offers regain normal dates
-  plus extension with an earlier-date fee; December may be available. Pre-cutoff
-  offers are described as January 1 to February 1. Verify the live calendar and
-  charges, not a universal January default or active-offer grandfathering.
-  Existing contracts remain separate. A restricted-cohort exception inquiry is
-  an HSA offer-options review, not approval/execution of a contract-date change;
-  actual changes retain the closing-side/verified named-target routing below.
-  Do not promise a date/amount, compute an unstated fee anchor or waive charges.
-  Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1795137578374179.
+  Closing-date default needs revalidation (December 6). The December 4 governing implementation-thread reply reports a return to normal
+  closing defaults from December 5, with 30 days free then a late-checkout fee
+  until the normal window closes. This materially conflicts with the saved
+  November 19 cohort split. Responsible-owner/rollout confirmation and the
+  fee-window anchor remain unverified; do not apply either calendar/fee formula
+  as a definitive universal current rule. Verify the actual current offer,
+  calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
+  21–120 day baselines separate from a case-specific availability promise.
+  Existing signed dates, legacy fee questions, advisor/closing-side routing and
+  contract-change authorization remain separate. No invented date, fee amount,
+  waiver, refund, repricing or completed change. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
+  A still-restricted legacy offer's earlier-date question remains an HSA offer-options review,
+  not an approved date/amount or contract change; use the current advisor exceptions.
   Preserve the XA's explicit current and requested dates as the caller's
   request, not a completed/approved schedule change. Do not correct their
   explanation or ask them to reconfirm those dates merely because a relative

@@ -1,5 +1,25 @@
 # Skill manifest
 
+## Scoped buyer-flow and entity-specific referral evidence — December 6, 2026
+
+The Sunday shared-knowledge review added one local-only topic reference and
+refreshed a separately scoped referral in an existing local-only reference.
+Shared discovery, the owning Zendesk playbook/cards and actual-call Notes
+guidance are reconciled with their registered canonical distributions. Selected
+independent globals receive only the applicable referral distinction, not a
+project-runtime replacement. No competing policy KB or Router code overlay.
+
+Business evidence, reviewed migrations and the history database stay local;
+only source/discovery hooks and ownership hashes enter this distribution.
+Later linked-source evidence also exposed a material unresolved policy conflict.
+Affected runtime owners now carry an uncertainty guard. Fourteen prior-rule
+literal locators remain explicitly unresolved in the local history audit;
+no unsupported retirement, replacement or all-green usage claim is made.
+Existing branch, accepted edits, Notes' no-tools path and all action gates are
+preserved. Local structural/fixture/hash checks do not imply a live-model test,
+deployment or existing-chat refresh. Publication remains with the existing
+7 p.m. America/New_York task; no commit, push or integration in this run.
+
 ## Guarded Admin merge navigation — December 4, 2026
 
 The existing account-merge owner now supplies a tested customer-to-Merge
