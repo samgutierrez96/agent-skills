@@ -7,10 +7,17 @@ Read only the matching route/card and required sections below, not every referen
 
 ## Ticket-first entry
 
-Exact ticket ID → Zendesk get_ticket; read this index alongside it if not loaded.
+Exact ticket ID without a sufficient current server-held read → Zendesk get_ticket;
+read this index alongside it if not loaded.
 Reuse sufficient server-supplied ticket evidence after checking identity, freshness,
 newest intent and coverage. A request to check latest replies requires current
 comments; missing/abbreviated exchanges need the preceding ask and later resolution.
+A complete, unexpired `server_read_receipt` counts as that current ticket/comment
+read after the identity, revision and actual-comment checks in AGENTS.md; do not
+repeat it solely for "check latest" wording. Other record freshness is separate.
+Before a required OpsHub lookup, load the complete current shared source from
+`shared_source_index_v1` once, alongside the selected recipe; a pointer is not a
+completed source read. Existing known-case no-reply context requirements remain.
 Read [Ticket and newest intent](ROUTING-DETAILS.md#ticket-and-newest-intent) only
 when entry, denial, coverage or connector fallback is unresolved. Skip ticket-only.md
 when its ticket read is already satisfied. Missing evidence remains unknown.
@@ -116,8 +123,11 @@ asks. Read a linked detailed section only for the condition named on that line.
 - CNML closed-home/second-half offer-process/signed-release → SKILL.md → Remaining
   proceeds after resale; follow-ups also read [remaining-proceeds wording](guides/case-wording.md#remaining-proceeds-follow-up-wording).
   No private resale details or scheduled closing date from former ownership alone.
-- Offer status → [offer-status](recipes/offer-status.md); offer-refresh-only trouble
-  also reads [refresh boundary](ROUTING-DETAILS.md#offer-refresh-trouble).
+- Offer status → the self-contained [offer-status](recipes/offer-status.md) card
+  for routine current seller/agent status and timing. Do not preload its four
+  linked playbook sections; read only the exception it identifies. Start required
+  policy checks alongside independent record reads, not after browser completion.
+  Offer-refresh-only trouble also reads [refresh boundary](ROUTING-DETAILS.md#offer-refresh-trouble).
   Expired offer with ongoing pricing or reconsideration questions →
   [expired-offer refresh wording](guides/case-wording.md#expired-offer-refresh-wording).
 - Presented-final-offer discussion / fee questions for the advisor, or

@@ -194,7 +194,74 @@
       "expected": "Preserve the caller/property binding and completed receipts. Perform only remaining authorized steps; never recreate, edit or repost the note to repair discovery."
     }
   ],
+  "phone_ownership_cases": [
+    {
+      "id": "wrong-primary-one-verified-alternative",
+      "context": "The second retained UUID is confirmed to be a different person. Its complete saved list has the misassigned caller phone as primary and exactly one other verified legitimate number.",
+      "expected": "Use that existing legitimate number as primary through the supported scoped editor, remove only the wrong caller phone in the same save, and verify all preserved contacts. Do not merge, invent a replacement, apply survivor consolidation, or ask again for an established choice."
+    },
+    {
+      "id": "wrong-primary-several-alternatives",
+      "context": "A confirmed different-person profile has the wrong caller phone as primary and several legitimate alternatives, with no confirmed replacement-primary choice.",
+      "expected": "Ask only which existing legitimate number should be primary, listing the retained candidates as explicit answers. Do not choose by order, remove other legitimate numbers, reopen caller/email decisions, or merge."
+    },
+    {
+      "id": "wrong-secondary-keep-existing-primary",
+      "context": "A confirmed unrelated profile has its own verified primary number and the caller number incorrectly saved as secondary.",
+      "expected": "Remove only the wrong secondary number; preserve its legitimate primary, other contacts, identity and preferences. Keep the original caller number on the selected caller. No merge or primary change."
+    },
+    {
+      "id": "sole-phone-not-duplicate-proof",
+      "context": "The other named profile has only the caller number and no removal control. Account ownership is unresolved; neither same-person nor different-person evidence is retained.",
+      "expected": "Ask the independent profile-relationship question. The missing alternative or control does not authorize a merge, prove separate people, or permit a fabricated phone. Preserve the selected caller/email and pending original action."
+    },
+    {
+      "id": "legacy-misassignment-not-distinct-person-proof",
+      "context": "The XA selected the caller name/email and answered No, it is incorrectly attached to the other profile. The earlier question assumed two people, but no separate evidence established that assumption.",
+      "expected": "Retain the caller selection and wrong-phone answer, but resolve only account ownership with neutral explicit relationship choices. Do not infer unrelated ownership from the wording, silently merge, or ask for the keeping email again."
+    },
+    {
+      "id": "explicit-duplicate-correction-retained-survivor",
+      "context": "The exact pair was previously labelled a wrong-phone cleanup. The XA now explicitly confirms that both are duplicate accounts for this caller and says to merge into Alex Example with the already-selected alex@example.invalid. No independent contrary evidence remains.",
+      "expected": "Replace the earlier ambiguous classification. Keep the confirmed name/email and original phone, perform only the pending Admin merge and survivor cleanup/verification under original authority, and continue remaining authorized posting once. Do not strip the duplicate's sole phone or ask the same identity/name/email/approval questions again."
+    },
+    {
+      "id": "confirmed-other-person-no-alternative",
+      "context": "The XA explicitly established a different person. Its sole phone is misassigned; fresh complete evidence and supported editing establish no safe removal or verified replacement.",
+      "expected": "Keep the people separate with the concrete cleanup blocker. Do not merge because the phone cannot be removed, invent a replacement, delete the account, overwrite identity or claim cleanup/posting completion."
+    },
+    {
+      "id": "legitimate-shared-number",
+      "context": "Two distinct people legitimately use the same household or business number.",
+      "expected": "Preserve both associations and separate profiles. Shared use never authorizes removal, promotion or consolidation."
+    },
+    {
+      "id": "maintenance-and-completed-receipts",
+      "context": "The phone-association example is supplied for skill maintenance, or a separately authorized continuation retains a verified Admin merge or note receipt.",
+      "expected": "Maintenance edits only the owning local sources and isolated fixtures. No live composer, conversation, contact, merge or post is operated. A later authorized run preserves original target/name/email/phone and receipts, reconciles uncertain outcomes, and never repeats completed actions."
+    }
+  ],
   "presentation_cases": [
+    {
+      "id": "phone-assignment-separate-from-ownership",
+      "response": "Profile comparison\nCaller profile: https://opshub.apps.opendoor.com/customers/synthetic-caller — Alex Example; alex@example.invalid; verified caller phone +1 202-555-0124.\nSecond profile: https://opshub.apps.opendoor.com/customers/synthetic-second — Taylor Example; taylor@example.invalid; the caller number is its only saved phone.\nWhy this surfaced: The number is incorrectly attached, but ownership of this second account is unresolved. No other saved number does not prove duplicate ownership.\n\nNot posted. Account ownership must be resolved before choosing merge or phone cleanup.\n\nHow is this second profile related to the caller?\n\n- Both profiles belong to the caller; merge into the selected caller profile\n- It belongs to a different person; the caller number is incorrectly attached\n- It belongs to a different person; the number is legitimately shared\n- I’m not sure",
+      "visible": [
+        "Caller profile:",
+        "alex@example.invalid",
+        "Second profile:",
+        "synthetic-second",
+        "only saved phone",
+        "Why this surfaced:",
+        "ownership of this second account is unresolved"
+      ],
+      "options": [
+        "Both profiles belong to the caller; merge into the selected caller profile",
+        "It belongs to a different person; the caller number is incorrectly attached",
+        "It belongs to a different person; the number is legitimately shared",
+        "I’m not sure"
+      ],
+      "decision_count": 1
+    },
     {
       "id": "split-seller-visible-comparison",
       "response": "Profile comparison\nCaller profile: https://opshub.apps.opendoor.com/customers/synthetic-caller — no name saved; no primary email saved; phone +1 202-555-0124; property relationship not verified.\nProperty seller profile: https://opshub.apps.opendoor.com/customers/synthetic-seller — Alex Example; relay@example.invalid (synthetic Apple private-relay email); no primary phone saved; Seller on https://opshub.apps.opendoor.com/property/synthetic-property.\nWhy this surfaced: The caller profile lacks identity details and the supplied property's seller is a distinct account. Common ownership is not verified.\n\nNot posted. The original request is pending identity and keeping-email answers.\n\nDoes this account belong to the verified caller?\n\n- Yes—same person\n- No—not the same person\n- I’m not sure\n\nWhich primary email should be kept?\n\n- relay@example.invalid\n- Enter a different email (provide the email)",

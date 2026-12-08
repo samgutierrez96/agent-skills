@@ -1,5 +1,104 @@
 # Skill manifest
 
+## Phone assignment is separate from duplicate ownership — December 7, 2026
+
+The inventory-selected account-merge owner now asks neutral explicit relationship
+choices rather than inferring separate people from a wrong-phone answer. An
+explicit confirmed duplicate correction retains the selected caller/name/email
+and original phone through the existing Admin merge and survivor verification.
+A wrong primary on a confirmed unrelated profile uses its verified saved
+alternative before removing the wrong number; several unresolved alternatives
+require a focused choice. No alternative or removal control is not duplicate
+proof and never authorizes merging unrelated people or inventing a number.
+
+The active skill, canonical copy and inventory hashes agree. Nine new synthetic
+decision-review cases and one source-owned presentation case support isolated
+Router checks for answer controls, original workflow binding, instruction refresh
+and pending posting. These are not a live or generated-model acceptance claim.
+No customer records, saved chats or external actions were operated. Local save
+only on the preserved branch; publication remains with the existing 7 p.m. sync.
+
+## Approved Zendesk efficiency items 1–3 — December 7, 2026
+
+The owning Zendesk project now explicitly consumes a complete current server-held
+ticket read, uses the current shared record owner on demand and understands a
+same-native-session live-catalog reference. Router owns only the transport and
+verification bookkeeping. Full source/reference revision checks, live choice
+validation, original record freshness, known-case no-reply context and all action
+boundaries remain. Item 4's privacy/home-detail routing is not changed.
+
+The active rules/index/follow-up card and canonical copies are reconciled locally
+with their inventory hashes. VERIFICATION.md records the isolated acceptance
+checks and unverified live quality/latency/billing outcomes. The separate existing
+Escalations macro-evidence fingerprint failure is not bypassed. No customer case,
+browser, saved conversation or service was operated. Router activation awaits an
+authorized idle restart; publication remains with the standing 7 p.m. sync.
+
+## Routine offer-status source round trips — December 7, 2026
+
+The registered Zendesk offer-status card now supplies the routine current-status/
+timing path without preloading four larger playbook sections. Those sections
+remain authoritative conditional references for refresh/expiry/denial, old or
+overdue clocks, special programs and unresolved stage/qualification conflicts.
+The card preserves all existing case-specific branches and loaded project gates;
+independent current-policy reads begin alongside record checks rather than after
+browser completion. No policy, model, reasoning setting or action permission
+changed. No Router-authored business-rule overlay was added.
+
+Active/canonical sources and all six affected inventory hashes agree after
+fetched-main/content reconciliation on the existing branches. The complete card
+fits one existing bounded source read. The 186 focused isolated source-loading,
+revision, ownership, ticket and output-contract tests, submission handlers,
+17 routing/nine fast-path cases, both skill validators and whitespace checks pass.
+Full isolated discovery ran 1,517 tests with one optional skip and only the
+already-documented unrelated Escalations `runtime-topics` evidence-hash failure.
+These are source/transport checks, not a fresh-model latency comparison. No live
+ticket, browser, saved conversation, pending action or service was operated.
+Saved locally; GitHub publication remains with the existing 7 p.m.
+America/New_York sync.
+
+
+## First-pass access schedule freshness — December 7, 2026
+
+The shared viewing/access reference now covers a newly saved appointment arriving
+after the initial caller-events read and successful but insufficient Home Visits
+fallback. Before missing-slot intake, it requires one immediate fresh read for
+the same verified caller, within the original turn and a two-event-read budget.
+Sufficient evidence, genuine ambiguity, identity/access restrictions and explicit
+no-new-lookups keep their existing fast paths and blockers. No polling, browser
+replay, booking, posting or other write retry is introduced. Large event arrays
+are matched before compact output; generic scheduled-to-view notes can supply
+a caller/property-matched access slot without a literal specialty label.
+
+The shared entry, Notes Part 2 and compatibility summary, four new synthetic
+sequences and five corrected negative-fallback traces agree with their active
+sources and inventory hashes. Thirty-six validator tests and 52 scheduling
+output/trace samples pass, including wrong-caller and denied-refresh cases and
+mutation checks against omitted/third reads or repeated writes. These are offline
+specifications, not generated-model or live appointment/posting acceptance.
+Existing branches and earlier slot/provider-status work remain intact after
+fetched-main reconciliation. Saved locally for the existing 7 p.m. sync; no
+customer conversation, note, browser or service was changed by this maintenance.
+
+## Preserve known handoff slots separately from provider status — December 7, 2026
+
+The shared OpsHub assessment reference previously rejected an open/pending task's
+scheduled timestamp even when the XA explicitly reported scheduling. Its owning
+guidance now combines that reported action with the unique caller/property-matched
+current slot, preserving provider confirmation/assignment as independent facts.
+Notes' Part 2 and compatibility summary agree. Explicit UTC/offset evidence needs
+no invented local zone or redundant intake. Without a completed-action report,
+requested work stays requested; genuine conflicts offer the known alternatives.
+Same-slot answers reuse evidence, not new bookings, repeated reads or duplicate notes.
+
+The active sources and canonical distribution matched fetched main before this
+edit. Existing branches and unrelated work are preserved. Four new synthetic
+scheduling contracts, the corrected pending-task contract and validator mutation
+checks cover the distinction. These are offline specifications, not a fresh-model
+or live appointment/posting acceptance. Canonical/active copies and inventory
+hashes are reconciled locally. Publication remains with the existing 7 p.m.
+America/New_York sync; no live conversation, service or browser was operated.
+
 ## Scoped buyer-flow and entity-specific referral evidence — December 6, 2026
 
 The Sunday shared-knowledge review added one local-only topic reference and

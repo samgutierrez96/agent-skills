@@ -132,7 +132,10 @@ and escalations. Identity/participant reads alone are not a schedule check.
   An empty visit-history aggregate does not cover current Showami handoff tasks.
 - Showing or buyer/agent/appraiser/inspector access visit: follow
   [viewing schedule](references/viewing-schedule.md): insufficient caller events
-  require the focused Home Visits fallback before operator intake. Reuse a
+  require the focused Home Visits fallback and its one final caller-event refresh
+  after a successful but insufficient fallback, in the original turn before
+  operator intake. This catches newly saved schedule evidence without waiting
+  for `check again`; it never retries a write or bypasses an access blocker. Reuse a
   sufficient matched record without browsing; assessment evidence cannot
   substitute for a different appointment type.
 - Other appointments: reuse their actual booking receipt or a documented,
@@ -141,10 +144,15 @@ and escalations. Identity/participant reads alone are not a schedule check.
   do not invent an operation or claim that every calendar is exposed by MCP.
 
 Use the original request's identity and call-date anchor, not the currently
-open record or operator time zone. Reject canceled/replaced/unrelated bookings,
-availability and requested-only slots. Preserve known dates/windows/zones and
-distinguish a confirmed provider handoff from an assigned agent. A failed read
-is an access/evidence gap, not proof that no appointment exists. Explicit
+open record or operator time zone. Reject canceled/replaced/unrelated bookings
+and availability. Keep slot evidence separate from provider status: an explicit
+XA report of scheduling plus a unique matching current handoff timestamp can
+resolve the slot even while the provider task is open/pending. Without that
+completed-action report, a requested-only slot stays requested. Preserve known
+dates/windows/zones; do not ask for them again merely because provider confirmation
+or assignment is missing. Distinguish a confirmed provider handoff from an
+assigned agent. A failed read is an access/evidence gap, not proof that no
+appointment exists. Explicit
 no-new-lookups still wins. These reads override tool-budget shortcuts only for
 needed facts; they never book/rebook, send, post or resume a completed case.
 

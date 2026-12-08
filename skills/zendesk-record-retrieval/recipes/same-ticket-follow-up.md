@@ -7,6 +7,10 @@ read the matching full-playbook section before drafting; this card is the first 
 
 - **Same-ticket follow-up:** reuse facts and schemas already in the chat. Do not
   restart customer/property lookups unless the new reply needs a missing fact.
+  A complete current server-held ticket/comment packet with AGENTS.md's verified
+  receipt satisfies a latest-reply check; read the actual exchange and do not
+  fetch the identical ticket/comments again. Missing/expired/partial evidence
+  retains the narrow required read. Do not reread loaded output-format rules.
   Preserve the selected case's known name/address and verified OpsHub links in
   wording-only revisions, with their original evidence/check time. Follow
   AGENTS.md's record-context gate when a known address still lacks the required

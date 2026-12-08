@@ -21,6 +21,54 @@ FILED_RECORD_CASES = json.loads((ROOT / "tests" / "filed_record_cases.json").rea
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_first_pass_schedule_freshness_is_bounded_and_never_retries_a_write(self):
+        cases = [case for case in SCHEDULING_CASES if case.get('freshness_check')]
+        self.assertGreaterEqual(len(cases), 9)
+        for case in cases:
+            trace, operations = case['expected_tool_trace'], case['expected_operations']
+            with self.subTest(case=case['id']):
+                self.assertEqual(trace.count('ListEventsForCustomers'), 2)
+                self.assertEqual(API['validate_case'](case, case['expected'], operations, trace), [])
+                last = len(trace) - 1 - trace[::-1].index('ListEventsForCustomers')
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    trace[:last] + trace[last + 1:]))
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    [*trace, 'ListEventsForCustomers']))
+                for write in ('ScheduleAppointment', 'UpdateVisit', 'CreateCustomerNote', 'UpdateCustomerNote'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        [*operations, write], trace))
+                self.assertTrue(API['validate_case'](case, VALID, operations, trace))
+
+    def test_known_handoff_slot_does_not_require_reentry_or_provider_confirmation(self):
+        ids = {'pending-handoff-slot-with-xa-completed-scheduling',
+               'open-handoff-known-utc-zone-no-local-zone-question',
+               'same-slot-answer-reuses-retained-evidence-without-new-reads'}
+        cases = [case for case in SCHEDULING_CASES if case['id'] in ids]
+        self.assertEqual(len(cases), len(ids))
+        for case in cases:
+            operations, trace = case['expected_operations'], case['expected_tool_trace']
+            with self.subTest(case=case['id']):
+                self.assertEqual(API['validate_case'](case, case['expected'], operations, trace), [])
+                for suffix in ('What date and time did you schedule?',
+                               'What time zone was it?', 'The provider confirmed the booking.',
+                               'The agent assigned to the appointment is confirmed.'):
+                    self.assertTrue(API['validate_case'](case,
+                        case['expected'] + '\n\n' + suffix, operations, trace))
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    [*trace, 'GetAssessmentHandoffTasks']))
+                self.assertTrue(API['validate_case'](case, case['expected'],
+                    [*operations, 'CreateCustomerNote'], trace))
+
+    def test_pending_slot_without_completed_action_cannot_be_promoted_to_booked(self):
+        case = next(case for case in SCHEDULING_CASES
+                    if case['id'] == 'pending-handoff-without-completed-action-stays-planned')
+        for output in (case['expected'].replace('requested', 'booked'),
+                       case['expected'].replace('Booking remains unconfirmed.', 'Scheduled the appointment.'),
+                       case['expected'].replace('unconfirmed', 'confirmed')):
+            self.assertTrue(API['validate_case'](case, output, [], case['expected_tool_trace']))
+        self.assertTrue(API['validate_case'](case, case['expected'], ['CreateCustomerNote'],
+                                           case['expected_tool_trace']))
+
     def test_filed_record_contract_rejects_slack_first_missing_detail_and_new_writes(self):
         # Synthetic acceptance specifications, not fresh-model/live retrieval.
         for case in FILED_RECORD_CASES:
@@ -129,8 +177,13 @@ class ValidatorTests(unittest.TestCase):
                 self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"],
                     [*trace, "get_assessment_visits"]))
                 if len(trace) > 1:
+                    # Event -> Home Visits -> event is palindromic. Reversing
+                    # identical operation names does not change that trace.
+                    wrong_order = trace[::-1]
+                    if wrong_order == trace:
+                        wrong_order = trace[1:] + trace[:1]
                     self.assertTrue(API["validate_case"](case, case["expected"], case["expected_operations"],
-                        trace[::-1]))
+                        wrong_order))
 
     def test_sufficient_evidence_and_no_lookup_requests_do_not_allow_extra_reads(self):
         cases = [case for case in SCHEDULING_CASES if case.get("expected_tool_trace") == []]

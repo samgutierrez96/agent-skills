@@ -1,5 +1,49 @@
 # Zendesk — end-to-end speed and quality check
 
+## Approved efficiency items 1–3 — December 7, 2026
+
+Sam approved only audit items 1–3, including the owning Skill Router changes.
+Item 4's privacy/home-detail recipes and full-playbook changes are deferred;
+the newer offer-status work and instruction-queue protections remain intact.
+
+- Item 1: retained the already-added plain-text-label normalizer. Isolated
+  integration now verifies that a text-labeled no-reply result becomes the same
+  two plain boxes, unchanged inside, and can use the existing zero-model path.
+  Missing/malformed/other-language boxes retain their rejection checks.
+- Item 2: Router supplies inventory-owned shared-source paths/current hashes,
+  not every shared record instruction body, to the Zendesk native project.
+  AGENTS.md requires the complete current owner before its record lookups, and
+  relevant reference changes invalidate the shared revision. Other workflows
+  retain full-source delivery. Every disposition preparation still checks the
+  live schema: only an identical full catalog already delivered to the same
+  ticket/native thread/instruction revision is omitted from later handoffs.
+  Current field values are supplied each time; unknown roles keep all branches.
+  Changed/missing catalogs, unconfirmed delivery and restarts get the full set.
+- Item 3: an exact-requester/incoming-ID, unexpired complete server-held read
+  can satisfy the ticket and latest-comment checks. Partial/truncated, stale,
+  mismatched or unavailable evidence is not certified. A processing-pool wait
+  beyond the existing receipt lifetime removes certification before submission,
+  without restamping facts; the owner still requires the narrow fresh read.
+  Neither receipt nor unchanged-draft reuse refreshes other record evidence.
+  Existing 30-second preview and 60-second original-record limits are unchanged;
+  shared-owner/reference revision changes also invalidate zero-model reuse.
+
+Tests are isolated in `Skill Router/scripts/test_zendesk_evidence_transport.py`
+and the existing contract, review, reuse, native-adapter and ownership suites.
+No live ticket/browser/provider work, source-learning promotion or service
+restart is part of verification. Static/fixture checks do not prove live model
+quality parity, billed-token savings or under-25-second end-to-end completion.
+Those outcomes remain **Not verified** until naturally authorized work is observed.
+The broader Router suite has a separately documented, unrelated Escalations
+`runtime-topics` macro-evidence fingerprint failure; do not report all-green
+publication acceptance or alter that evidence merely to pass this change.
+
+Active sources and the registered local canonical distribution are saved together;
+GitHub publication remains with the existing 7 p.m. America/New_York task.
+Router backend activation requires a separately authorized idle restart. Do not
+restart, refresh an active composer, re-draft old cases or replay customer actions
+to test or activate this maintenance.
+
 ## Acceptance target
 
 Under 25 seconds from the operator submitting a ticket request until the complete
@@ -14,6 +58,35 @@ other. A fresh chat is not proof of a cold provider process: record process/cach
 state only if observable. Do not introduce automatic warm-up requests.
 
 ## Representative checks
+
+### Routine offer-status round trips — December 7, 2026
+
+Use synthetic cases only; source/transport checks do not prove model behavior or
+live timing. Measure the next independently authorized ordinary request without
+replaying a customer case for an A/B test. Record total/native/tool time, queue
+wait, tool counts and the number of sequential source/research rounds separately.
+Time outside tools is not all proven reasoning time; do not label it that way.
+
+- A newly completed assessment, same requester/property, current qualified
+  Acquisition, known required Flags and exact Sent · Finalizing header uses the
+  routine offer card and current policy evidence, not four preliminary full
+  sections or a broad cross-deal profile. Both complete draft boxes are required.
+- Bare Sent, broad Offered, missing Flags, unverified association, ambiguous
+  qualification or contradictory stage cannot pass as that routine state.
+  Retrieve the specific missing fact or preserve the concrete blocker.
+- Old assessment plus refresh, an elapsed/uncertain timing window, special
+  program, denial, resale, photo/access or another substantive ask takes the
+  card's explicit detailed exception, not the routine timing shortcut.
+- When governing-source and announcement targets are independently known,
+  retrieve them alongside independent record checks. Inspect their bodies,
+  replies, effective date and scope before drafting; uncertainty is not proof
+  that saved guidance is current. Refine only for a remaining material condition.
+- Sufficient current MCP header/Flags/assessment facts require no browser repeat.
+  Missing page-only facts retain the focused browser and identity gates.
+- A recipe-only change invalidates retained native/source revisions. Opening old
+  work, measuring latency or saving this correction never submits another turn,
+  rewrites history, repeats an action or restarts the live service.
+
 
 ### Natural punctuation in composed drafts — December 1, 2026
 

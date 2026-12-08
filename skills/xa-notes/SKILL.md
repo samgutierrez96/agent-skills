@@ -691,7 +691,11 @@ Otherwise use the bounded [showing/access schedule read](reference/viewing-sched
 for this caller and property before asking the XA, including draft-only notes
 with scoped identifiers. Customer/property identity lookups alone are not a
 schedule check. Do not require the operator to say "check again" or repeat
-their posting command. An IWT record is not showing/access evidence.
+their posting command. After a successful but insufficient Home Visits check,
+the shared reference requires one final fresh caller-event read in this same
+turn before missing-slot intake; newly saved appointment evidence can arrive
+after the first read. This is bounded read-only freshness, never a booking or
+posting retry. An IWT record is not showing/access evidence.
 
 **IWT/assessment: OpsHub before operator intake.** If a newly scheduled or
 rescheduled IWT/assessment lacks its date, time/window or a necessary zone,
@@ -709,11 +713,17 @@ Do not call `whoami` for a draft, browse, inspect unrelated history, book/rebook
 or post merely to retrieve a slot. Missing/ambiguous case identity needs only
 its identifying question, never a guess from the currently open record.
 
-Use only a unique confirmed appointment on the verified caller/property's
-applicable qualified engagement, matching the appointment type and stated action.
+Use a unique matching appointment on the verified caller/property's applicable
+qualified engagement. An explicit XA report that they scheduled/rescheduled plus
+the current handoff's scheduled timestamp resolves the slot even if the provider
+task is open/pending; provider confirmation or agent assignment is a separate fact,
+not a prerequisite to documenting the XA's reported action. Do not claim either
+without evidence or ask the XA to repeat that known date/time/zone. Follow the
+shared assessment reference when completion itself is genuinely unresolved.
 Reuse the seller/property association; a Showami service agent is not a different
-seller. Reject old, canceled, superseded, requested-only or unrelated visits;
-a reschedule needs the confirmed replacement slot, not its canceled original.
+seller. Reject old, canceled, superseded, availability-only or unrelated visits;
+a requested-only slot without an XA completed-action report stays requested.
+A reschedule needs the replacement slot, not its canceled original.
 Do not choose a conflicting slot by recency alone. Preserve the returned full
 window and explicit zone, or convert an offset timestamp using a verified
 property time zone with the appointment date's daylight-saving offset. The
@@ -738,8 +748,9 @@ An **already scheduled** appointment stays existing, not scheduled on this call;
 preserve any known slot in the relevant field without forcing new slot intake
 for a call merely referring to it. A requested slot, availability, scheduling
 link, referral, blocked booking or uncertain write stays requested/offered/
-unconfirmed, never a completed booking. An explicitly reported completed
-booking remains completed work even if its note is waiting for slot details.
+unconfirmed, never a completed booking based on that evidence alone. An explicitly
+reported completed booking remains completed work even if its note is waiting
+for slot details.
 Never repeat a booking or post just to obtain or display its schedule.
 
 ## Other accuracy rules

@@ -2,14 +2,58 @@
 
 Apply the packaged entry contract and project rules before this recipe.
 The full playbook remains authoritative: [Stage gates the playbook, not the customer's wording](../SKILL.md#stage-gates-the-playbook-not-the-customers-wording); [Lifecycle stage](../SKILL.md#lifecycle-stage); [Offers](../SKILL.md#offers); [Timing answers](../SKILL.md#timing-answers).
-Read the four exact linked full-playbook sections together in one targeted block
-before drafting; do not run a separate heading search for each. Use `ROUTING-GATES.md`
-→ `Targeted playbook reads` for bounded extraction, and reuse sections already in
-context. This card is the first lookup path; stage, photo and identity gates remain
-required. For agent SMS, use the requester thread early for the full address/property
-token; reserve the single normalized address retry until that evidence is available.
-A verified property token avoids a broad cross-deal profile lookup. Never pass a
+
+## Routine path: use this card, not four preliminary section reads
+
+This card plus the loaded project rules is self-contained for an ordinary seller
+or seller-agent asking the current offer status or timing. Do not preload all four
+linked sections before inspecting the record. They remain authoritative exception
+references: read only `Offers` for refresh/expiry/denial or offer-history questions;
+`Timing answers` and the matching recipe for an overdue window, an old assessment
+followed by a refresh, or special-program timing; `Lifecycle stage` for unresolved
+process/qualification/stage conflicts; and `Stage gates the playbook, not the
+customer's wording` for a stage-incompatible requested next step. A missing
+record fact still needs its scoped read, not more general instructions.
+
+Use the ticket's requester/contact and exact supplied address to batch independent
+customer and property searches. A property-linked contact is not automatically
+the requester. Dependent customer/flip reads wait for the verified IDs. Check
+recent same-concern resolution and required related-ticket evidence; reuse
+sufficient supplied ticket/comments evidence instead of fetching it again.
+For agent SMS, read the requester thread early when it can supply the missing
+address/token; reserve the one normalized address retry until then. Do not pull a
+cross-deal profile merely to identify an already-known property, or pass a
 WebCustomer UUID to sell-direct `get_customer`.
+
+Once the timing question is known, load the shared KB skill and its matching
+topic reference alongside independent record reads, not after the browser work.
+Batch independent governing-source and targeted announcement checks when their
+schemas/targets are known. Read the relevant source bodies/replies and resolve
+scope/effective-date conflicts; saved wording alone is not a freshness check.
+Refine only for a named material condition still missing, not another synonym for
+an already-supported answer. This changes scheduling, not the policy standard.
+
+Before drafting, require requester association, the exact property's current
+qualified Acquisition transaction, applicable Flags/restrictions, assessment
+state and the specific transaction header. Preserve both displayed badges:
+`Sent · Estimated`, `Sent · Finalizing`, or `Sent · Final`; bare `Sent`,
+`Offered`, an email subject or assessment completion is insufficient. The literal
+header `Accepted` means final-offer available/received, not a signed contract.
+Use only the missing MCP panels, then one focused page path for facts still
+absent or contradictory; no duplicate browser check of sufficient MCP evidence.
+A resale, unresolved qualified match, conflicting stage, unknown required Flag or
+unverified association cannot use the routine answer. Preserve its specific gap
+or follow the applicable exception instead of guessing. Photo/access, historical
+offer, dispute and separate substantive asks retain their own recipes.
+
+For the routine newly completed assessment with a verified Finalizing header,
+answer that the final offer is being finalized, with the supported relative
+assessment-completion window below. Do not redirect to a preliminary offer, ask
+for another assessment, calculate calendar endpoints, or imply delivery/contract
+execution. A refreshed offer uses its verified refresh clock; a possibly elapsed
+window or unclear clock takes the timing exception rather than this shortcut.
+Stop when these facts, current policy and the required gates support both draft
+boxes. Do not add history, assessor-name or display-only reads.
 
 - **Qualified flip selection first:** Use only the requester/property-matched
   current flip in **Qualified flips**, never **Unqualified flips**. Verify

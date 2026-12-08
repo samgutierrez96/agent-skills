@@ -40,12 +40,17 @@ skill is present, do not read this summary; the first caller reuses that source.
   by default. For missing showing/access slots, including `verified info`
   expansions, reuse same-call evidence or perform the caller/property-matched
   read in `reference/viewing-schedule.md` before asking, even for scoped drafts.
+  Its negative Home Visits path includes one final caller-event refresh in the
+  original turn, not a wait for `check again` or any repeated booking/post.
   Identity-only reads do not check a schedule; an IWT is not showing evidence.
   For a missing IWT/assessment slot, reuse same-call evidence or
   perform Part 2's required bounded OpsHub appointment read before asking, even
   for a draft with scoped identifiers. An empty visit aggregate still needs its
   scoped current booking/Showami checks in `reference/assessment-schedule.md`;
-  availability is not a booked slot. Explicit no-new-lookups still wins. Ask
+  availability is not a booked slot. A reported completed scheduling action and
+  its unique matched handoff timestamp resolve the slot despite open/pending
+  provider status; never ask for that known date/time/zone again or invent
+  provider confirmation. Explicit no-new-lookups still wins. Ask
   only about unresolved details and name the concrete gap. Retain this caller
   and existing authority without booking/reposting. Preserve existing-appointment
   wording and known details without claiming a new booking.
