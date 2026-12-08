@@ -680,6 +680,9 @@ also unverified. Preserve all evidence and safety gates.
   record. Never borrow another profile's stage or assessment from a shared address.
 - Select the smallest matching recipe before declaring a ticket ambiguous. For
   appraisal/inspection utility readiness use `recipes/appraisal-utilities.md`.
+  Routine seller/agent offer status and timing use the self-contained
+  `recipes/offer-status.md` path, not a preliminary read of four full sections.
+  Its exception triggers retain the applicable detailed rules.
   Load a targeted full-playbook section only for a genuinely missing rule; use
   the complete playbook only for unresolved hard, ambiguous or multi-record cases,
   in the explicitly bounded chunks defined above.

@@ -247,6 +247,8 @@ The four public offer states are the vocabulary: *no active offers* / *seller is
 
 **Do not imply an unverifiable state.** `…so they have the requirements before any work is scheduled` quietly claims no work has started. Watch for clauses that smuggle in a state: *before any work begins*, *while there's still time*, *since nothing has been done yet*.
 
+Do not apologize for or agree with a reported access-code, garage, or lockbox failure as if Support had previously confirmed it when the thread only shows location or finder guidance (for example, that additional keys or garage door openers may be in the kitchen or lockbox). Relay verified guidance; do not invent a prior statement that the code did not work.
+
 Forward-looking intentions the operator controls are fine: `I'll make sure it gets to the right team.` Claimed completed actions are not.
 
 After cutting a paragraph, re-read for orphaned connectors (`also`, `additionally`, `as mentioned`) that no longer refer to anything.

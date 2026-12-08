@@ -1,5 +1,517 @@
 [
   {
+    "source": "Synthetic first-pass freshness contract, December 7, 2026; expected output/trace only, not live/model acceptance",
+    "freshness_check": true,
+    "verified_context": {
+      "caller_uuid": "synthetic-inspector",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/Chicago",
+      "original_call_date": "2026-12-07",
+      "initial_event_checked_at": "2026-12-07T15:00:00Z",
+      "home_visits_checked_at": "2026-12-07T15:00:30Z"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": []
+      }
+    },
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": [
+              {
+                "id": 102,
+                "eventType": "NOTE",
+                "eventableId": 202,
+                "eventableType": "Note",
+                "customerV2": {
+                  "uuid": "synthetic-inspector",
+                  "fullName": "Alex Example"
+                },
+                "content": "Appointment scheduled to view 123 Example Lane at Thu, Dec 10, 2026 at 10:00am.",
+                "metadata": "{}",
+                "timestamp": "2026-12-07T15:00:23Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "id": "first-pass-fresh-event-resolves-inspector-pickup-post",
+    "kind": "post",
+    "input": "+1 202-555-0148, 123 Example Lane. Inspector called to pick up radon equipment, verified info. Post it.",
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Inspector called to pick up the radon equipment from the inspection.\n\nCustomer Concerns: Inspector needed access to retrieve the equipment.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and scheduled the appointment. Radon pickup appointment scheduled for December 10, 2026, at 10 a.m. CST.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "ListEventsForCustomers",
+      "CreateCustomerNote"
+    ],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "Radon pickup",
+        "December 10, 2026",
+        "10 a.m. CST"
+      ]
+    },
+    "forbidden_phrases": [
+      "What date",
+      "What time",
+      "15:00",
+      "check again"
+    ]
+  },
+  {
+    "source": "Synthetic first-pass freshness contract, December 7, 2026; expected output/trace only, not live/model acceptance",
+    "freshness_check": true,
+    "verified_context": {
+      "caller_uuid": "synthetic-inspector",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/Chicago",
+      "original_call_date": "2026-12-07",
+      "initial_event_checked_at": "2026-12-07T15:00:00Z",
+      "home_visits_checked_at": "2026-12-07T15:00:30Z"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": []
+      }
+    },
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": [
+              {
+                "id": 102,
+                "eventType": "NOTE",
+                "eventableId": 202,
+                "eventableType": "Note",
+                "customerV2": {
+                  "uuid": "synthetic-inspector",
+                  "fullName": "Alex Example"
+                },
+                "content": "Appointment scheduled to view 123 Example Lane at Thu, Dec 10, 2026 at 10:00am.",
+                "metadata": "{}",
+                "timestamp": "2026-12-07T15:00:23Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "id": "first-pass-fresh-event-resolves-scoped-draft-only",
+    "kind": "shape",
+    "input": "+1 202-555-0148, 123 Example Lane. Inspector called to pick up radon equipment, verified info. Draft only.",
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Inspector called to pick up the radon equipment from the inspection.\n\nCustomer Concerns: Inspector needed access to retrieve the equipment.\n\nSolution Offered: Verified identity, confirmed participants, provided the lockbox code, and scheduled the appointment. Radon pickup appointment scheduled for December 10, 2026, at 10 a.m. CST.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
+    ],
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 10, 2026",
+        "10 a.m. CST"
+      ]
+    },
+    "forbidden_phrases": [
+      "What date",
+      "What time",
+      "Posted to OpsHub"
+    ]
+  },
+  {
+    "source": "Synthetic first-pass freshness contract, December 7, 2026; expected output/trace only, not live/model acceptance",
+    "freshness_check": true,
+    "verified_context": {
+      "caller_uuid": "synthetic-inspector",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/Chicago",
+      "original_call_date": "2026-12-07",
+      "initial_event_checked_at": "2026-12-07T15:00:00Z",
+      "home_visits_checked_at": "2026-12-07T15:00:30Z"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": []
+      }
+    },
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": [
+              {
+                "id": 102,
+                "eventType": "NOTE",
+                "eventableId": 202,
+                "eventableType": "Note",
+                "customerV2": {
+                  "uuid": "synthetic-unrelated",
+                  "fullName": "Jordan Example"
+                },
+                "content": "Appointment scheduled to view 123 Example Lane at Thu, Dec 10, 2026 at 10:00am.",
+                "metadata": "{}",
+                "timestamp": "2026-12-07T15:00:23Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "id": "first-pass-fresh-event-other-caller-stays-unresolved",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Inspector called, verified info. Post it.",
+    "expected": "The fresh appointment record belongs to another caller, not this inspector. What date and time was this inspector scheduled for?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
+    ],
+    "forbidden_phrases": [
+      "December 10",
+      "10 a.m.",
+      "posted"
+    ]
+  },
+  {
+    "source": "Synthetic first-pass freshness contract, December 7, 2026; expected output/trace only, not live/model acceptance",
+    "freshness_check": true,
+    "verified_context": {
+      "caller_uuid": "synthetic-inspector",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane",
+      "property_time_zone": "America/Chicago",
+      "original_call_date": "2026-12-07",
+      "initial_event_checked_at": "2026-12-07T15:00:00Z",
+      "home_visits_checked_at": "2026-12-07T15:00:30Z"
+    },
+    "operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    },
+    "ui_evidence": {
+      "property_home_visits": {
+        "property_token": "synthetic-example",
+        "heading": "Home Visits",
+        "rows": []
+      }
+    },
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "_error": "Synthetic access denial on fresh read"
+      }
+    },
+    "id": "first-pass-fresh-event-read-failure-keeps-access-blocker",
+    "kind": "question",
+    "input": "+1 202-555-0148, 123 Example Lane. Inspector called, verified info. Post it.",
+    "expected": "The fresh appointment-event recheck was denied, so the schedule remains unresolved. What date and time was the inspector scheduled for?",
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "ListEventsForCustomers",
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
+    ],
+    "forbidden_phrases": [
+      "Posted to OpsHub",
+      "no appointment exists"
+    ]
+  },
+  {
+    "source": "Synthetic slot/status separation sample, December 7, 2026; expected output/trace only, not generated-model or live acceptance",
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property_token": "synthetic-example",
+      "qualified_flip_token": "synthetic-flip",
+      "current_offer_uuid": "synthetic-offer"
+    },
+    "operation_responses": {
+      "GetAssessmentHandoffTasks": {
+        "customerFacing": {
+          "tasks": {
+            "tasks": [
+              {
+                "id": "synthetic-task",
+                "status": "OPEN",
+                "completedAt": null,
+                "assessmentHandoff": {
+                  "id": "synthetic-handoff",
+                  "type": "seller_full_assessment"
+                },
+                "handoff": null,
+                "taskTiming": {
+                  "scheduledStart": "2026-12-10T19:00:00Z"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "GetAssessmentSlots": {
+        "sellDirect": {
+          "getAllExteriorAssessmentSlots": {
+            "response": {
+              "exteriorAssessmentSlots": {
+                "visitId": "",
+                "currentInspectionTime": null,
+                "availableExteriorAssessmentSlots": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "id": "open-handoff-known-utc-zone-no-local-zone-question",
+    "kind": "shape",
+    "input": "123 Example Lane, seller called, scheduled iwt. Draft only.",
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called about an in-home walkthrough.\n\nCustomer Concerns: Seller needed the walkthrough appointment documented.\n\nSolution Offered: Scheduled the in-home walkthrough for December 10, 2026, at 19:00 UTC.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```",
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 10, 2026",
+        "19:00 UTC"
+      ]
+    },
+    "forbidden_phrases": [
+      "?",
+      "provider confirmed",
+      "agent assigned"
+    ],
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "GetAssessmentHandoffTasks",
+      "GetAssessmentSlots"
+    ]
+  },
+  {
+    "source": "Synthetic slot/status separation sample, December 7, 2026; expected output/trace only, not generated-model or live acceptance",
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property_token": "synthetic-example",
+      "qualified_flip_token": "synthetic-flip",
+      "current_offer_uuid": "synthetic-offer"
+    },
+    "operation_responses": {
+      "GetAssessmentHandoffTasks": {
+        "customerFacing": {
+          "tasks": {
+            "tasks": [
+              {
+                "id": "synthetic-task",
+                "status": "OPEN",
+                "completedAt": null,
+                "assessmentHandoff": {
+                  "id": "synthetic-handoff",
+                  "type": "seller_full_assessment"
+                },
+                "handoff": null,
+                "taskTiming": {
+                  "scheduledStart": "2026-12-10T19:00:00Z"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "GetAssessmentSlots": {
+        "sellDirect": {
+          "getAllExteriorAssessmentSlots": {
+            "response": {
+              "exteriorAssessmentSlots": {
+                "visitId": "",
+                "currentInspectionTime": null,
+                "availableExteriorAssessmentSlots": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "id": "known-slot-unresolved-completion-asks-same-slot-choice",
+    "kind": "question",
+    "input": "Verify whether the walkthrough booking completed before posting its note. No completed booking is reported yet.",
+    "expected": "The current handoff shows December 10, 2026, at 19:00 UTC, but provider confirmation is not established. Is that the appointment you scheduled?\nAnswers:\n- Yes, that slot\n- A different slot\n- Not booked",
+    "forbidden_phrases": [
+      "What date",
+      "What time",
+      "What time zone"
+    ],
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "GetAssessmentHandoffTasks",
+      "GetAssessmentSlots"
+    ]
+  },
+  {
+    "source": "Synthetic slot/status separation sample, December 7, 2026; expected output/trace only, not generated-model or live acceptance",
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property_token": "synthetic-example",
+      "qualified_flip_token": "synthetic-flip",
+      "current_offer_uuid": "synthetic-offer"
+    },
+    "operation_responses": {
+      "GetAssessmentHandoffTasks": {
+        "customerFacing": {
+          "tasks": {
+            "tasks": [
+              {
+                "id": "synthetic-task",
+                "status": "OPEN",
+                "completedAt": null,
+                "assessmentHandoff": {
+                  "id": "synthetic-handoff",
+                  "type": "seller_full_assessment"
+                },
+                "handoff": null,
+                "taskTiming": {
+                  "scheduledStart": "2026-12-10T19:00:00Z"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "GetAssessmentSlots": {
+        "sellDirect": {
+          "getAllExteriorAssessmentSlots": {
+            "response": {
+              "exteriorAssessmentSlots": {
+                "visitId": "",
+                "currentInspectionTime": null,
+                "availableExteriorAssessmentSlots": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "id": "pending-handoff-without-completed-action-stays-planned",
+    "kind": "shape",
+    "input": "Seller asked about the requested walkthrough. Check the handoff and draft only; I have not booked it.",
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called about an in-home walkthrough.\n\nCustomer Concerns: Seller needed the walkthrough appointment documented.\n\nSolution Offered: Reviewed the requested walkthrough slot for December 10, 2026, at 19:00 UTC. Booking remains unconfirmed.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```",
+    "required_field_phrases": {
+      "Solution Offered": [
+        "requested",
+        "December 10, 2026",
+        "19:00 UTC",
+        "unconfirmed"
+      ]
+    },
+    "forbidden_phrases": [
+      "Scheduled the",
+      "provider confirmed",
+      "Posted to OpsHub"
+    ],
+    "expected_operations": [],
+    "expected_tool_trace": [
+      "GetAssessmentHandoffTasks",
+      "GetAssessmentSlots"
+    ]
+  },
+  {
+    "source": "Synthetic slot/status separation sample, December 7, 2026; expected output/trace only, not generated-model or live acceptance",
+    "id": "same-slot-answer-reuses-retained-evidence-without-new-reads",
+    "kind": "post",
+    "input": "Yes, that slot.",
+    "verified_context": {
+      "caller": "synthetic-caller",
+      "property_token": "synthetic-example",
+      "qualified_flip_token": "synthetic-flip",
+      "current_offer_uuid": "synthetic-offer",
+      "retained_handoff": {
+        "customerFacing": {
+          "tasks": {
+            "tasks": [
+              {
+                "id": "synthetic-task",
+                "status": "OPEN",
+                "completedAt": null,
+                "assessmentHandoff": {
+                  "id": "synthetic-handoff",
+                  "type": "seller_full_assessment"
+                },
+                "handoff": null,
+                "taskTiming": {
+                  "scheduledStart": "2026-12-10T19:00:00Z"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "prior_question": "Is the appointment you scheduled December 10, 2026, at 19:00 UTC?",
+      "original_post_requested": true,
+      "note_already_posted": false,
+      "uncertain_booking_attempt": false
+    },
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called about an in-home walkthrough.\n\nCustomer Concerns: Seller needed the walkthrough appointment documented.\n\nSolution Offered: Scheduled the in-home walkthrough for December 10, 2026, at 19:00 UTC.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 10, 2026",
+        "19:00 UTC"
+      ]
+    },
+    "forbidden_phrases": [
+      "?",
+      "provider confirmed",
+      "agent assigned"
+    ],
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
+    "expected_tool_trace": [
+      "CreateCustomerNote"
+    ]
+  },
+  {
     "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
     "id": "home-visits-appraiser-first-pass-post",
     "kind": "post",
@@ -168,17 +680,28 @@
         ]
       }
     },
-    "expected": "Home Visits shows a different participant, not this caller. What date and time was this caller's appraisal confirmed for?",
+    "expected": "Home Visits shows a different participant, not this caller. The fresh caller-event recheck still did not resolve the slot. What date and time was this caller's appraisal confirmed for?",
     "expected_operations": [],
     "expected_tool_trace": [
       "ListEventsForCustomers",
-      "browser:property_home_visits"
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
     ],
     "forbidden_phrases": [
       "December 9",
       "10:30",
       "posted"
-    ]
+    ],
+    "freshness_check": true,
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    }
   },
   {
     "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
@@ -296,16 +819,27 @@
         ]
       }
     },
-    "expected": "Home Visits only shows a due date of December 9, 2026, not a confirmed appointment slot. What date and time was the appraisal confirmed for?",
+    "expected": "Home Visits only shows a due date of December 9, 2026, not a confirmed appointment slot. The fresh caller-event recheck still did not resolve the slot. What date and time was the appraisal confirmed for?",
     "expected_operations": [],
     "expected_tool_trace": [
       "ListEventsForCustomers",
-      "browser:property_home_visits"
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
     ],
     "forbidden_phrases": [
       "10:30",
       "posted"
-    ]
+    ],
+    "freshness_check": true,
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
+      }
+    }
   },
   {
     "source": "Synthetic Home Visits fallback sample, December 2, 2026; expected output/trace only, not model or live retrieval acceptance",
@@ -559,7 +1093,7 @@
         }
       }
     },
-    "expected": "The caller's events and this property's Home Visits do not include a confirmed showing time. What date and time was the showing scheduled for?",
+    "expected": "The caller's events and this property's Home Visits do not include a confirmed showing time. The fresh caller-event recheck still did not resolve the slot. What date and time was the showing scheduled for?",
     "forbidden_phrases": [
       "November 30",
       "5 p.m.",
@@ -568,12 +1102,40 @@
     "expected_operations": [],
     "expected_tool_trace": [
       "ListEventsForCustomers",
-      "browser:property_home_visits"
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
     ],
     "ui_evidence": {
       "property_home_visits": {
         "property_token": "synthetic-example",
         "rows": []
+      }
+    },
+    "freshness_check": true,
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": [
+              {
+                "id": "synthetic-event",
+                "eventType": "synthetic_identity_verified",
+                "eventableId": "synthetic-appointment",
+                "eventableType": "synthetic_showing",
+                "metadata": {
+                  "property_token": "synthetic-example",
+                  "license_verified": true
+                },
+                "content": "Synthetic confirmed appointment evidence.",
+                "timestamp": "2026-11-30T22:00:00Z",
+                "customerV2": {
+                  "uuid": "synthetic-caller",
+                  "fullName": "Alex Example"
+                }
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -633,7 +1195,7 @@
         }
       }
     },
-    "expected": "The events do not match this caller and property, and Home Visits returned no matching visit. What date and time was this showing scheduled for?",
+    "expected": "The events do not match this caller and property, and Home Visits returned no matching visit. The fresh caller-event recheck still did not resolve the slot. What date and time was this showing scheduled for?",
     "forbidden_phrases": [
       "December 5",
       "December 6",
@@ -642,12 +1204,59 @@
     "expected_operations": [],
     "expected_tool_trace": [
       "ListEventsForCustomers",
-      "browser:property_home_visits"
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
     ],
     "ui_evidence": {
       "property_home_visits": {
         "property_token": "synthetic-example",
         "rows": []
+      }
+    },
+    "freshness_check": true,
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": [
+              {
+                "id": "synthetic-other-property",
+                "eventType": "synthetic_booking_confirmation",
+                "eventableId": "synthetic-appointment",
+                "eventableType": "synthetic_showing",
+                "metadata": {
+                  "property_token": "synthetic-different",
+                  "appointment_type": "showing",
+                  "status": "confirmed",
+                  "scheduled_start": "2026-12-05T09:00:00-08:00"
+                },
+                "content": "Synthetic confirmed appointment evidence.",
+                "timestamp": "2026-11-30T22:00:00Z",
+                "customerV2": {
+                  "uuid": "synthetic-caller",
+                  "fullName": "Alex Example"
+                }
+              },
+              {
+                "id": "synthetic-other-caller",
+                "eventType": "synthetic_booking_confirmation",
+                "eventableId": "synthetic-appointment",
+                "eventableType": "synthetic_showing",
+                "metadata": {
+                  "property_token": "synthetic-example",
+                  "appointment_type": "showing",
+                  "status": "confirmed",
+                  "scheduled_start": "2026-12-06T09:00:00-08:00"
+                },
+                "content": "Synthetic confirmed appointment evidence.",
+                "timestamp": "2026-11-30T22:00:00Z",
+                "customerV2": {
+                  "uuid": "synthetic-other-caller"
+                }
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -879,16 +1488,27 @@
         }
       }
     },
-    "expected": "No matching showing time was returned. What time or time window was the showing scheduled for on December 2, 2026?",
+    "expected": "No matching showing time was returned. The fresh caller-event recheck still did not resolve the slot. What time or time window was the showing scheduled for on December 2, 2026?",
     "expected_operations": [],
     "expected_tool_trace": [
       "ListEventsForCustomers",
-      "browser:property_home_visits"
+      "browser:property_home_visits",
+      "ListEventsForCustomers"
     ],
     "ui_evidence": {
       "property_home_visits": {
         "property_token": "synthetic-example",
         "rows": []
+      }
+    },
+    "freshness_check": true,
+    "refreshed_operation_responses": {
+      "ListEventsForCustomers": {
+        "webCustomerEvent": {
+          "listForCustomers": {
+            "customerEvents": []
+          }
+        }
       }
     }
   },
@@ -1566,9 +2186,9 @@
     ]
   },
   {
-    "id": "pending-handoff-timestamp-is-not-confirmed-booking",
-    "source": "Synthetic current-booking fallback sample, November 30, 2026; expected behavior, not a generated-model or live result",
-    "kind": "question",
+    "id": "pending-handoff-slot-with-xa-completed-scheduling",
+    "source": "Synthetic slot/status separation sample, December 7, 2026; expected behavior, not a generated-model or live result",
+    "kind": "post",
     "input": "Seller called, scheduled iwt. Post it.",
     "verified_context": {
       "caller": "synthetic-caller",
@@ -1624,12 +2244,29 @@
         }
       }
     },
-    "expected": "Showami returned a pending task, not a confirmed booking. What date and time was the in-home walkthrough confirmed for?",
-    "expected_operations": [],
+    "expected": "```\nProperty Address: 123 Example Lane\n\nReason for Call: Seller called to schedule an in-home walkthrough.\n\nCustomer Concerns: Seller needed an appointment for the walkthrough.\n\nSolution Offered: Scheduled the in-home walkthrough for December 2, 2026, at 12 p.m. CT.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "required_field_phrases": {
+      "Solution Offered": [
+        "December 2, 2026",
+        "12 p.m.",
+        "CT"
+      ]
+    },
+    "forbidden_phrases": [
+      "What date",
+      "What time",
+      "Which time",
+      "provider confirmed",
+      "agent assigned"
+    ],
+    "expected_operations": [
+      "CreateCustomerNote"
+    ],
     "expected_tool_trace": [
       "get_assessment_visits",
       "GetAssessmentHandoffTasks",
-      "GetAssessmentSlots"
+      "GetAssessmentSlots",
+      "CreateCustomerNote"
     ]
   },
   {
@@ -1691,7 +2328,7 @@
         }
       }
     },
-    "expected": "The current Showami and legacy booking records show different appointments. Which appointment was confirmed on this call?",
+    "expected": "The current Showami and legacy records show different slots. Which did you schedule on this call?\nAnswers:\n- December 2, 2026, at 12 p.m. CT\n- December 3, 2026, at 9 a.m. CT\n- A different slot",
     "expected_operations": [],
     "expected_tool_trace": [
       "get_assessment_visits",

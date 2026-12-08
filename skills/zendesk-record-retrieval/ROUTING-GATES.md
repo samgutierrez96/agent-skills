@@ -50,8 +50,10 @@ line-number drift and repeated keyword searches. Examples:
 - Buyer condition: `Public listings`; the focused card carries the existing
   condition/systems stop rule. Read the matching `Per-type recipes` passage only
   for an exception the card does not cover.
-- Seller offer status: `Stage gates the playbook, not the customer's wording`,
-  `Lifecycle stage`, `Offers`, `Timing answers`.
+- Seller offer status: the self-contained `recipes/offer-status.md` card first.
+  Do not preload four sections for routine status/timing. Its explicit exception
+  triggers select `Stage gates the playbook, not the customer's wording`,
+  `Lifecycle stage`, `Offers`, or `Timing answers` only when needed.
 - Profile deletion, portal failure/objection, or property-only removal:
   `Privacy and deletion requests`; use the matching privacy/property-removal card
   and applicable FAQ/case thread, not a search of the whole playbook.

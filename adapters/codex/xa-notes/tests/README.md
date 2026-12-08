@@ -28,6 +28,23 @@ this fixture and the validator tests under the existing inventory contract.
 
 ### Scheduling details — November 30, 2026
 
+December 7's first-pass freshness follow-up adds four synthetic sequences where
+a newly saved access appointment appears only after the initial events read and
+Home Visits fallback, including radon pickup, draft-only, wrong-caller and denied
+fresh-read outcomes. Five existing negative-fallback samples now require that
+bounded second caller-event read before intake. The validator rejects stopping
+early, a third read, unrelated schedule substitution and any added/repeated write.
+This is a read-freshness contract, not automatic booking or posting retry logic.
+
+December 7's slot/status correction replaces the pending-handoff sample that
+incorrectly required date/time reentry despite the XA's completed-scheduling
+report. Four additional synthetic contracts cover an explicit UTC slot without
+a local zone, a same-slot completion choice, a requested-only slot that must
+remain unconfirmed, and a retained same-slot answer without repeated reads.
+Conflicting slots present their known alternatives. Mutation checks reject
+repeated intake, invented provider confirmation, duplicate notes and added
+lookups. These remain expected-output/trace contracts, not live/model acceptance.
+
 Ten additional showing/access samples cover first-pass lookup before posting,
 scoped drafts, event timestamps that are not appointment times, unrelated
 callers/properties, conflicting slots, denied reads, sufficient retained

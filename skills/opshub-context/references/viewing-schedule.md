@@ -28,6 +28,16 @@ Reuse an equivalent sufficient `get_customer_profile(customer_uuid)` events
 result; do not repeat it or add property-wide/customer-wide history scans.
 An event's recorded `timestamp` is not its appointment time.
 
+Filter the complete returned caller-event array inside the tool execution before
+printing it: retain same-caller/property appointment candidates and their full
+schedule-bearing content/metadata, event IDs/types and timestamps, with total and
+matched counts. Do not dump the full history, slice the first few events before
+matching, or interpret truncated/unparsed output as an empty result. An explicit
+`Appointment scheduled to view ...` note can carry the actual slot; match its
+caller/property and the retained appointment action rather than requiring a
+literal `radon`, `pickup`, `appraisal` or `inspection` label. Generic tour wording
+alone still does not identify the caller, property or appointment type.
+
 Accept only explicit confirmed booking evidence that matches this caller,
 verified property, appointment type and stated action. An access-code message,
 identity/license verification, a requested slot, availability, event label or
@@ -78,6 +88,29 @@ not the slot. Retain any already-known date/window/zone and ask only for what
 remains unresolved after this bounded check. Reuse sufficient list evidence;
 do not open every visit or repeat unchanged lookups on the XA's answer.
 
+## One final fresh read before a missing-slot question
+
+For a newly scheduled/rescheduled access appointment, including one asserted by
+`verified info`, an initial caller-event read and a successful Home Visits check
+can both precede the operator's newly saved appointment reaching those views.
+If that check found no sufficient slot, immediately refresh `ListEventsForCustomers`
+once for the same verified caller in this original turn, before asking the XA.
+Inspect the fresh compact caller/property matches, including newly arrived
+schedule notes, and use a unique sufficient slot to continue only the original
+authorized unfinished work. Do not wait for `check again` or a repeated post command.
+Retain the original call-date anchor and any verified property time zone; do not
+turn the event's creation time into the appointment time.
+
+This allows at most two caller-event reads for this first-pass lookup, not a
+polling loop, delay, repeated browser visit or another identity lookup. A known
+sufficient slot needs no refresh. Genuine conflicts, unresolved identity,
+explicit no-new-lookups and actual permission/authentication/tool-policy failures
+keep their existing focused blockers; do not retry around those restrictions.
+If the bounded fresh read is still insufficient, state that the recheck did not
+return the missing fact and ask only for that fact. Reuse this result on the XA's
+answer; do not restart the budget for every missing field. No schedule/reschedule,
+note create/update, Slack send or other write is retried by this freshness check.
+
 ## Decide once, then keep the result with this call
 
 Reject canceled, superseded, historical or unrelated bookings. For a reschedule,
@@ -87,8 +120,8 @@ explicit date, full time/window and zone; use the original call-date anchor
 for relative dates and never infer a zone from a phone number/operator location.
 Do not use the event's occurrence time as the slot.
 
-Only after sufficient direct evidence, the required Home Visits fallback, or a
-real ambiguity/access restriction establishes what remains unresolved, name
+Only after sufficient direct evidence, the required Home Visits/fresh-read path,
+or a real ambiguity/access restriction establishes what remains unresolved, name
 the actual gap and ask only for that fact. Do not ask for a schedule merely
 because events omitted it. Failed/empty reads do not prove no booking exists.
 Stop after this bounded check; never book/rebook or post merely to discover

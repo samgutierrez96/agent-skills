@@ -40,15 +40,16 @@ source maintenance, recordings and explicit read-only limits grant no writes.
 **SMS format rule:** When the ticket channel is SMS/text, keep the customer reply in concise text-message format. Do not use the full email sign-off (`Best, Sam, The Opendoor Team`) unless the message is an email.
 For the first outbound SMS from Sam on a ticket, include the greeting and sender introduction even when the customer has already sent multiple messages. Omit greetings on same-ticket follow-ups after Sam's initial outbound reply.
 The initial SMS greeting should identify the sender: `Hi [First], this is Sam with Opendoor.`
-When an SMS customer asks to call or requests phone support, include Opendoor's support number: `(888) 352-7075`.
+When the reply invites follow-up or offers continued help while an issue remains unresolved, let the customer know they can call us at `(888) 352-7075` as well. When an SMS customer asks to call or requests phone support, include Opendoor's support number: `(888) 352-7075`.
 
 ## Skill of record
 
 On any ticket paste (Zendesk id, customer message, SMS/email thread, address,
 phone, or email), if the fast index is **not already in this chat**, read
 `skills/zendesk-record-retrieval/FAST-INDEX.md` once in the first lookup block.
-For an exact ticket ID, read that index and retrieve Zendesk `get_ticket` in the
-same awaited parallel block when supported; inspect both results before routing.
+For an exact ticket ID without sufficient current server-held evidence, read that
+index and retrieve Zendesk `get_ticket` in the same awaited parallel block when
+supported; inspect both results before routing.
 For deferred tools, select the one exact required suffix in `ALL_TOOLS` (for
 example `__zendesk__get_ticket`); inspect that descriptor once. Never print
 search-tool catalogs or match names/descriptions across every connector to find
@@ -59,10 +60,29 @@ in one independent block when possible. Do not read `recipes/ticket-only.md` aft
 sections together by their exact headings, not repeated broad keyword searches;
 see `ROUTING-GATES.md` → `Targeted playbook reads`. Dependent record IDs still
 wait for verification; a missing or failed read is not a pass.
-The self-contained `recipes/agent-assessment-photos.md` card contains its complete
-narrow recipe; it replaces, rather than adds to, a broad full-playbook read for
-that branch. Reuse sufficient server-supplied Zendesk ticket/comment evidence,
+The self-contained `recipes/agent-assessment-photos.md` card and the routine
+current-status/timing path in `recipes/offer-status.md` contain their complete
+narrow recipes; they replace, rather than add to, broad full-playbook reads for
+those branches. The offer-status card names the exceptions requiring a specific
+full section and starts independent current-policy reads alongside record checks.
+Reuse sufficient server-supplied Zendesk ticket/comment evidence,
 inspecting its identity, freshness and coverage instead of repeating those reads.
+A server-held packet's `server_read_receipt` can satisfy both the ticket read and
+an explicit latest-comment check: match its ticket/requester/incoming ID, source
+revision, original check time and `valid_until`, then inspect the actual comments
+and every separate ask. Do not call `get_ticket` or `get_ticket_comments` again
+just because the task says "check latest" when that complete read is still current.
+Absent/expired receipts, omitted/truncated exchanges or a new unresolved fact keep
+their specific read; this receipt never refreshes OpsHub/property/policy evidence.
+
+Router may supply `shared_source_index_v1` with inventory-owned source paths and
+current hashes instead of attaching unrelated shared-record instructions. Before
+any OpsHub identity/property/engagement lookup or use of its record-context rules,
+read the complete indexed `opshub-context/SKILL.md` unless that exact revision is
+already loaded. Batch this independent source read with the matching recipe read.
+Changed hashes require the current source before use. Ticket-only work need not
+load it; known-case no-reply context below still triggers the same record checks.
+The index is source-location metadata, never proof that its body was read.
 For hard, ambiguous, or multi-record tickets, first read matching full-playbook
 sections with the bundled read-only source reader:
 `python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --section "Public listings"`.
@@ -450,6 +470,12 @@ Apply this guidance to both the draft-time `zendesk-disposition` hint and a
 standalone read-only disposition suggestion. Use only the supplied live field
 IDs, option values and dependency conditions; preserve explicit operator choices
 made in the current review, including their compatible parent branch.
+When `catalog_reused:true` is supplied, the server freshly verified that the full
+catalog with this `catalog_sha256` is unchanged and already delivered to this exact
+native ticket session under these instructions. Reuse all of its field IDs/options/
+conditions, but use the newly supplied `current_values` and current-review choices.
+A new session, changed form/schema/instructions or missing catalog gets the full
+catalog again; never guess a missing branch or substitute a saved static taxonomy.
 Point of Contact identifies the sender's business category, not a named person
 or Zendesk's generic `end-user` role. Prefer the specific category supported by
 the relevant ticket exchange and already-verified context.

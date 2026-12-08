@@ -11,7 +11,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/tests/scheduling_cases.json",
       "destination": "adapters/codex/xa-notes/tests/scheduling_cases.json",
-      "sha256": "bad9e47bec9267a024825e9217f69a30b0219bfee57e2130fd5e0c6249136763",
+      "sha256": "47479cc218972971700e7bf28debeeb59031e732f44d7e92f7e6ab362a61d22e",
       "provenance": "November 30, 2026: synthetic scheduling-detail acceptance samples; canonical maintenance source is this repository adapter with identical workspace mirror. Expected outputs and mutation traces only, not a model or live action evaluation."
     },
     {
@@ -29,8 +29,8 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
       "destination": "skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
-      "sha256": "8385fd5c1ad0c469997236f0411c979650bd6f10800247088444ab46d98f3f1a",
-      "provenance": "November 24 MCP-only routine contact cases, extended November 25 with scoped incomplete-seller cases, seven contextual single-email merge cases and source-owned comparison samples; November 30, 2026 adds seven confirmed-name-variation decision-review cases. Isolated maintenance expectations only; no live actions, semantic-model evaluation or timing claim."
+      "sha256": "7f72d3ba466c2a06dd2e3897d687cd2d731ac30ca662188590a2a3bce1ccff3c",
+      "provenance": "November 24 MCP-only routine contact cases, extended November 25 with scoped incomplete-seller cases, seven contextual single-email merge cases and source-owned comparison samples; November 30 adds seven confirmed-name-variation cases; December 7, 2026 adds nine phone-assignment/account-ownership cases and neutral relationship choices. Isolated maintenance expectations and synthetic presentation fixtures only; no live actions, semantic-model evaluation or timing claim."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_actions.js",
@@ -162,7 +162,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/AGENTS.md",
       "destination": "adapters/codex/zendesk-record-retrieval/AGENTS.md",
-      "sha256": "52acf84fbee9bb528bb11ed2bf1bd6f43dbd54dd0ac9eadbf21936b924bcd9c7"
+      "sha256": "5c6e96b4d4cf696777219aa384b72b7cc5ce9dcd5ccd9a8791ef28d977b8242e"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/decisions-and-conventions.md",
@@ -182,7 +182,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/zendesk-voice-and-rules.md",
       "destination": "adapters/codex/zendesk-record-retrieval/context/zendesk-voice-and-rules.md",
-      "sha256": "0f415fb4666b4807228efbb7d9e3e224435b0902439b0d75e130071c3f2da982"
+      "sha256": "d52edc1adb51b4d4626ff94dbbd86813782f57f1a1a54b13e43d857318110910"
     },
     {
       "source": ".codex/skills/agent-verification/SKILL.md",
@@ -197,18 +197,18 @@
     {
       "source": ".codex/skills/opshub-context/SKILL.md",
       "destination": "skills/opshub-context/SKILL.md",
-      "sha256": "d53bad7d57e9fa778ccc9f48958a33c20e83b97144f8783f04f19df8bee710a6"
+      "sha256": "8bff9da5eb8058a9f79c624fd0da64b534d705bd6724f1b139b48eb1ba12d7c8"
     },
     {
       "source": ".codex/skills/opshub-context/references/assessment-schedule.md",
       "destination": "skills/opshub-context/references/assessment-schedule.md",
-      "sha256": "aaf5d1d565d3128be6e1dcf5d7d43f372157349649e83cacd262cfc69b83f969",
+      "sha256": "ffb06e7fc3f7694513876a3c03456241c531fdd6f37c246a41ed5445eab2a9ca",
       "provenance": "December 2, 2026: existing bounded appointment-evidence reads promoted from Notes to shared OpsHub context for cross-workflow reuse. Synthetic maintenance only; no live appointment, send or post authorization."
     },
     {
       "source": ".codex/skills/opshub-context/references/viewing-schedule.md",
       "destination": "skills/opshub-context/references/viewing-schedule.md",
-      "sha256": "4c23352333c90b7e3f1075b2cc90101764c299f6c3a40036753b13e923214468",
+      "sha256": "c85f2613389a59b3aaee4fbf81acbb0976218ccdd73035f1525131eaa3937fe1",
       "provenance": "December 2, 2026: existing bounded appointment-evidence reads promoted from Notes to shared OpsHub context for cross-workflow reuse. Synthetic maintenance only; no live appointment, send or post authorization."
     },
     {
@@ -229,7 +229,7 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "d06f0324df6dfe52d461539f6523098c2af7154f3288def3c020f5db68c556f6"
+      "sha256": "b09a83060a994da7ac8d59afbddd6dfb28e60fdc8ded4caf001843f32578ce0b"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
@@ -270,7 +270,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/scripts/test_validate_xa_notes.py",
       "destination": "adapters/codex/xa-notes/scripts/test_validate_xa_notes.py",
-      "sha256": "ba945ee7a21cf0dab46c0eca8521b2b9f9d70e6fd176f91d1fe9d6ce826ea2fd",
+      "sha256": "a9cff104083056c4e4c98315fb03c3105936ffff78f2093f93d8bc912844d260",
       "provenance": "Approved efficiency audit item 3, November 17, 2026. Canonical maintenance source is this repository adapter; workspace is an identical test-only mirror. Not runtime context or evidence of live model/Router acceptance."
     },
     {
@@ -282,7 +282,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/tests/README.md",
       "destination": "adapters/codex/xa-notes/tests/README.md",
-      "sha256": "867fc228f7d3dfe464a0f311b58c18717a22f1ca7c9c38083a00a1c163d650ea",
+      "sha256": "8486c8cca69becfd552e72d6d68acaacc6f7dbbfade8e3ba1dcb7a306d14083b",
       "provenance": "Approved efficiency audit item 3, November 17, 2026. Canonical maintenance source is this repository adapter; workspace is an identical test-only mirror. Not runtime context or evidence of live model/Router acceptance."
     },
     {
@@ -302,12 +302,12 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/CORE.md",
       "destination": "skills/xa-notes/CORE.md",
-      "sha256": "ec3f3843df481244762220a6cb0e96666a75483e005dc3a935144961441992f7"
+      "sha256": "2a200cfe8a67dc2f9b8e4728f11b869fa38dc73768e6cdb36f0355a9e65cd268"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "7e86cb14e854a45ef41a61e47003b7b26804f446b3ebb4e9a26a33052f1970b6"
+      "sha256": "7d8e44cf46cf8d1efe3586ae80122230d0db67510d65d059698f60002d573796"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/assessment-schedule.md",
@@ -367,22 +367,22 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/FAST-INDEX.md",
       "destination": "skills/zendesk-record-retrieval/FAST-INDEX.md",
-      "sha256": "68ce3c6bedd561016ff178d339e2281a10070ec3172ac113e3598bf6bc9ecafe"
+      "sha256": "13f8f11f0bafedcbb296d438e0cc0371e6c1f260a51c9b6e8f891cfbb06aea24"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/ROUTING-GATES.md",
       "destination": "skills/zendesk-record-retrieval/ROUTING-GATES.md",
-      "sha256": "faefcfcd6b2339d634fb437ae128a88d6f74434aa3a554d6f8992163d35ee4e1"
+      "sha256": "4f860173b36d170da82dc47715cbf29951a06057a29c2c57f48d94522063cee9"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "7073744cc611d890fcb297546438ebe25ea26ae98440b894b1bce77492b54fe2"
+      "sha256": "66dce04b857ce4001500993b38b60f77fe7b25fe266d2b5f09144afc2fd3a81b"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
       "destination": "skills/zendesk-record-retrieval/VERIFICATION.md",
-      "sha256": "a547176225405b8e2577a726f083d7fa606272e26866f647ca3d10fc32538aad"
+      "sha256": "489ff3ffe2ba3ac2775f69e24792c5f6b4c183a3e5ee29f7d72aa2341c4af3af"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/access-resolution.md",
@@ -437,7 +437,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/offer-status.md",
       "destination": "skills/zendesk-record-retrieval/recipes/offer-status.md",
-      "sha256": "b12fa30a7d26e17884563b3e52a93315356c4eb48d2c5938b3234a7a0fdc48d0"
+      "sha256": "eccde988105e54c4e63818e1980adeec70687fd0837cb1bee73489bcc59d9b6e"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/open-house.md",
@@ -477,7 +477,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
       "destination": "skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
-      "sha256": "f354c6011c427dc2891e852722f8f01d6fd9c50750713025f255eb063f5e5c47"
+      "sha256": "829d41ced5217869744ba10dd376ad5572d177279f70209383ac10c934d933d2"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/ticket-merge.md",

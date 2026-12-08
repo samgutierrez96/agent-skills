@@ -492,15 +492,40 @@ unrelated profiles or legitimately shared numbers on other accounts.
 ## Unrelated-profile phone cleanup
 
 Classify each retained match separately using the verified caller and selected
-name/email. Merge only qualifying same-person duplicates. A concrete unresolved
-name/identity conflict requires the separate identity question above; an email
-selection alone never confirms identity or an incorrect phone assignment.
+name/email. Merge only qualifying same-person duplicates. Account ownership and
+phone assignment are separate facts: a different displayed name, selecting the
+caller email, or saying the number is incorrectly attached does not by itself
+prove that the second profile belongs to another person or to the caller. If
+ownership is unresolved, ask the relationship question below before choosing
+merge versus unrelated-profile cleanup; retain the selected caller/email.
+A concrete unresolved identity conflict still blocks dependent writes.
 Retain the existing compatible-identity rule for a missing surname, Agent role,
 or different email spelling. An unnamed, phone-only profile with the same
 normalized verified caller number qualifies for the unnamed-profile exception
 below; do not treat a missing name as a conflicting name. A profile displaying
 another person's name does not qualify for that exception and must not be merged
 on the strength of the shared number alone.
+
+For unresolved ownership, ask **How is this second profile related to the caller?**
+using independent explicit answers, with the retained profile identified outside
+the choices:
+
+- Both profiles belong to the caller; merge into the selected caller profile
+- It belongs to a different person; the caller number is incorrectly attached
+- It belongs to a different person; the number is legitimately shared
+- I’m not sure
+
+Do not phrase the question as though different people are already established.
+A legacy “incorrectly attached” answer resolves phone assignment only, unless
+separate retained evidence already established distinct people. An explicit
+correction that the exact retained profiles are duplicates for the caller
+supersedes that earlier ambiguous classification. Reuse its confirmed keeping
+name/email and original phone, resolve only genuinely missing facts, and take
+the Admin merge → survivor cleanup → verification → remaining authorized posting
+path. Do not ask for the same name/email, another merge approval, or pursue
+removal of the duplicate's sole phone instead. Keep independent contrary identity
+evidence unresolved rather than treating a merge command as permission to absorb
+another person. Source-maintenance examples never resume the live case.
 
 When the XA or verified record evidence confirms that a mismatched-name profile
 belongs to a different person and the caller’s number is misassigned there,
@@ -533,7 +558,26 @@ the normalized caller number and save once, preserving every other contact and
 unrelated field. Never apply the keeping-customer “sole primary phone/email”
 cleanup to an unrelated account. When other legitimate numbers are present,
 remove only the misassigned caller number and retain those numbers and their
-existing primary state. Do not stop merely because the profiles were already
+existing primary state. If the misassigned number is primary, use the other
+verified saved number as primary through the supported scoped editor, then remove
+only the wrong number in that same save. Reuse an already-confirmed replacement;
+when the complete list has exactly one verified legitimate alternative, no new
+choice is needed. With several possible alternatives and no established primary
+choice, ask only which existing number to use; list them as separate answers.
+Do not choose by row order, reuse the caller's number as a replacement, invent a
+number, overwrite a legitimate number, or remove other valid contacts. Verify the
+chosen primary and every preserved contact after saving. Do not use the survivor
+consolidation planner on this unrelated account.
+
+The absence of another saved number, a disabled removal control, or a rejected
+sole-phone removal does not establish duplicate ownership and never triggers a
+merge on its own. An unnamed phone-only duplicate still takes its existing exception; a named
+candidate needs qualifying identity or explicit same-person confirmation. If
+that is unresolved, ask the relationship question rather than declaring a merge
+or inventing a replacement. A confirmed different-person account stays separate
+and retains the concrete cleanup blocker if no supported removal is possible.
+
+Do not stop merely because the profiles were already
 merged or a compact tool omits a removal action: inspect the supported scoped
 editor before declaring removal unavailable. If a fresh complete read and the
 supported editor/schema establish that removal is unavailable, or an actual

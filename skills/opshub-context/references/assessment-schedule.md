@@ -29,8 +29,10 @@ OpsHub `call_operation` tool for these bounded queries, once per needed source:
   Read `customerFacing.tasks.tasks[]`. A current task with `status: "CONFIRMED"`,
   a nonempty `assessmentHandoff.id` or `handoff.id`, no completion, and
   `taskTiming.scheduledStart` identifies the confirmed Showami appointment.
-  A task ID/label, requested/pending/canceled/completed task or a menu of
-  available handoff slots does not establish a new booked appointment.
+  A task ID/label, pending status or a menu of available handoff slots alone
+  does not establish provider confirmation. A current handoff's actual
+  `taskTiming.scheduledStart` is still slot evidence; apply the distinction below
+  rather than discarding that date/time because the task is open or pending.
 - `operation_name: "GetAssessmentSlots"`,
   `variables: {offerId: <current offer UUID for that same qualified flip>}`.
   Read `sellDirect.getAllExteriorAssessmentSlots.response.exteriorAssessmentSlots`.
@@ -56,14 +58,33 @@ represent it as an empty result or probe guessed operations.
 
 ## Decide and retain the evidence
 
-Use a unique current booking for the verified engagement that matches the
-stated appointment/action. Reject canceled, replaced, completed/historical,
-unrelated or requested-only entries. Two incompatible current bookings remain
-a conflict, never a recency/provider guess. A reschedule uses its confirmed
-replacement, not its canceled original. Service-agent identity is not seller
-identity, and a handoff ID is not a visit ID.
+Keep the scheduled slot, the XA's reported completed action and provider
+confirmation separate. When the XA explicitly says they scheduled/rescheduled
+the appointment, a unique matching current handoff's `taskTiming.scheduledStart`
+can supply the missing slot even if its task is OPEN/PENDING or no service agent
+is assigned. Use that slot with the XA's reported action and continue the
+original unfinished workflow; do not require a provider-confirmed receipt merely
+to document what the XA did. Do not claim provider confirmation or assignment
+that the read did not establish. An explicit UTC/offset timestamp already supplies
+its date, time and zone; a missing local property zone is not a reason to ask again.
 
-Preserve an explicit full window when returned. A confirmed scheduled timestamp
+Without that explicit completed-action report, an open/pending handoff supplies
+only its known planned slot, not proof of a completed booking. If completion is
+actually required and unresolved, ask only whether that displayed slot is the
+appointment the XA scheduled, offering explicit answers such as Yes, that slot /
+Different slot / Not booked. Never ask the XA to retype the displayed date/time;
+request different details only after they indicate a different slot. Reuse a
+same-slot answer without another unchanged read or booking action.
+
+Reject canceled, replaced, completed/historical, unrelated or availability-only
+entries as evidence for a new appointment. A requested-only slot with no XA
+completed-action report stays requested. Two incompatible current slots remain
+a conflict: present the known alternatives and ask which belongs to this action,
+never choose by recency/provider or ask a generic date/time question. A reschedule
+uses the replacement, not its canceled original. Service-agent identity is not
+seller identity, and a handoff ID is not a visit ID.
+
+Preserve an explicit full window when returned. A matched scheduled timestamp
 can supply the exact date/time; do not invent a window/end time or reject that
 timestamp merely because the visit-history array is empty. Preserve its explicit
 zone/offset, or convert using an already-verified property IANA time zone and
