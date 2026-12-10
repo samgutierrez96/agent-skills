@@ -12,7 +12,34 @@ PLAYBOOK = Path(__file__).resolve().parents[1] / 'SKILL.md'
 MAX_CHARS = 6000
 DEFAULT_CHARS = 4000
 COLLECTIONS = {'Per-type recipes', 'Fast recipe index'}
+RECIPE_READS = {
+    'home-loans-application': ('Per-type recipes', 'Opendoor Home Loans application start / incomplete application'),
+    'assessment-alternative-upload': ('Per-type recipes', 'Assessment photo question framed as an alternative upload (including a video versus photo question)'),
+    'assessment-incomplete-sections': ('Per-type recipes', 'Incomplete sections blocking submission (Sam, November 11, 2026)'),
+    'assessment-wrong-sections': ('Per-type recipes', 'Photos captured in the wrong app sections (Sam, November 2026)'),
+    'dashboard-access': ('Dashboard links and account setup', None),
+}
 
+
+
+def load_playbook(path=None):
+    """Expand the one owned stage card; its content participates in the revision."""
+    path = PLAYBOOK if path is None else Path(path)
+    text = path.read_text()
+    marker = "<!-- include: recipes/current-stage.md -->"
+    if marker not in text:
+        return text
+    if text.count(marker) != 1:
+        raise ValueError("The stage-card reference is missing or ambiguous.")
+    card = (path.parent / "recipes" / "current-stage.md").read_text()
+    if not card.startswith("# Lifecycle stage\n"):
+        raise ValueError("The complete owned stage card is unavailable.")
+    expanded = "## Lifecycle stage\n" + card[len("# Lifecycle stage\n"):]
+    pattern = r"^## Lifecycle stage\n.*?(?=^## |\Z)"
+    matches = list(re.finditer(pattern, text, re.M | re.S))
+    if len(matches) != 1 or marker not in matches[0][0]:
+        raise ValueError("The stage-card reference is outside its section.")
+    return text[:matches[0].start()] + expanded + text[matches[0].end():]
 
 def select(text, headings, entry=None):
     """Keep whole named sections (including subordinate headings), in order."""
@@ -84,14 +111,22 @@ def packet(text, headings, *, entry=None, offset=0, revision=None, limit=DEFAULT
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--section', action='append', required=True)
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--section', action='append')
+    selection.add_argument('--recipe', choices=sorted(RECIPE_READS))
     parser.add_argument('--entry')
     parser.add_argument('--offset', type=int, default=0)
     parser.add_argument('--revision')
     parser.add_argument('--limit', type=int, default=DEFAULT_CHARS)
     args = parser.parse_args(argv)
     try:
-        result = packet(PLAYBOOK.read_text(), args.section, entry=args.entry,
+        sections, entry = args.section, args.entry
+        if args.recipe:
+            if entry is not None:
+                raise ValueError('Use --recipe alone, not with --entry or --section.')
+            section, entry = RECIPE_READS[args.recipe]
+            sections = [section]
+        result = packet(load_playbook(), sections, entry=entry,
                         offset=args.offset, revision=args.revision, limit=args.limit)
     except (OSError, UnicodeError, ValueError) as exc:
         print(json.dumps({'complete':False, 'error':str(exc)}))

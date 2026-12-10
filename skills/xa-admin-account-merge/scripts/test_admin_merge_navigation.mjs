@@ -44,14 +44,16 @@ try {
   const options = () => ({operationId: 'synthetic-request:navigation', pair, keepingEmail: 'alex@example.invalid',
     identityVerified: true, mergeAuthorized: true, pristineTaskTab: true, priorWriteUncertain: false, journal: [], io});
   async function fixture({section = 'links', direct = false, delay = 0, incomplete = false,
-    ambiguous = false, selected = false, wrongEmail = false} = {}) {
+    ambiguous = false, selected = false, wrongEmail = false,
+    candidateHeading = 'Potential Duplicates', nestedHeading = false} = {}) {
     clicks = []; rejected = false; uncertain = false; wrongSelection = false; changedRoute = false;
     await page.goto('https://admin.opendoor.com/admin/customers/1001/' + section);
     const target = '/admin/customers/1001/';
     await page.setContent('<header><button uib-tooltip="Switch tabs">Switch tabs</button><nav hidden>'
       + '<a href="' + target + 'links">Links</a><a href="' + target + 'merge">Merge customer</a></nav></header>'
       + '<div id="content"></div><a style="display:none" href="' + target + 'merge">Hidden Merge</a>');
-    await page.evaluate(({section, direct, delay, incomplete, ambiguous, selected, wrongEmail, pair}) => {
+    await page.evaluate(({section, direct, delay, incomplete, ambiguous, selected, wrongEmail,
+      candidateHeading, nestedHeading, pair}) => {
       window.delayed = Boolean(delay || incomplete);
       const nav = document.querySelector('nav');
       const content = document.querySelector('#content');
@@ -59,7 +61,8 @@ try {
         + '<input value="Morgan"><input value="' + (wrongEmail ? 'other@example.invalid' : 'alex@example.invalid')
         + '"><p>UUID: ' + pair.keepingUuid + '</p></section>';
       const render = () => {
-        content.innerHTML = '<aside><h4>Potential Duplicates</h4><input ng-model="customer_merge.query">'
+        content.innerHTML = '<aside><h4>' + (nestedHeading ? '<span>' + candidateHeading + '</span>' : candidateHeading)
+          + '</h4><input ng-model="customer_merge.query">'
           + '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>'
           + (ambiguous ? '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>' : '')
           + '<a class="media" href="#candidate-2002">Different Person other@example.invalid (202) 555-0199</a></aside>'
@@ -93,7 +96,7 @@ try {
         event.preventDefault(); install(link.textContent === 'Links' ? 'links' : 'merge');
       });
       install(section);
-    }, {section, direct, delay, incomplete, ambiguous, selected, wrongEmail, pair});
+    }, {section, direct, delay, incomplete, ambiguous, selected, wrongEmail, candidateHeading, nestedHeading, pair});
     io = navigation.agent360({tools, guard, mergeProbeSource, timeoutMs: 100});
   }
   const open = overrides => navigation.open({...options(), ...overrides});
@@ -113,6 +116,77 @@ try {
   assert.equal(clicks.length, 3, 'one candidate click, no warning or final merge');
   assert.equal((await select(prepared)).state, 'candidate-selected');
   assert.equal(clicks.length, 3, 'an already-selected pair is not selected twice');
+  checks++;
+
+  for (const candidateHeading of ['Potential Duplicates', 'Potenial Duplicates']) {
+    for (const nestedHeading of [false, true]) {
+      await fixture({section: 'merge', candidateHeading, nestedHeading});
+      prepared = await open();
+      assert.equal(prepared.state, 'merge-ready', 'both observed heading spellings identify the bounded candidate pane');
+      assert.equal(clicks.length, 0, 'observing a ready pane performs no clicks');
+      assert.equal((await select(prepared)).selected.snapshot.duplicateUuid, pair.duplicateUuid);
+      assert.equal(clicks.length, 1, 'exact candidate selection only, no warning or submission');
+      checks++;
+    }
+  }
+
+  for (const candidateHeading of ['', 'Other Duplicates', 'Potential Duplicates archive']) {
+    await fixture({section: 'merge', candidateHeading});
+    prepared = await open();
+    assert.equal(prepared.state, 'merge-ready', 'presentation wording is not an identity or readiness gate');
+    assert.equal(clicks.length, 0, 'a ready pane needs no recovery click');
+    assert.equal((await select(prepared)).selected.snapshot.duplicateUuid, pair.duplicateUuid);
+    assert.equal(clicks.length, 1, 'selection still checks the exact retained duplicate UUID');
+    checks++;
+  }
+
+  await fixture({section: 'merge', candidateHeading: 'Potenial Duplicates'});
+  await page.locator('aside').evaluate(e => {
+    e.insertAdjacentHTML('beforeend', '<h4>Potential Duplicates</h4>');
+  });
+  assert.equal((await open()).state, 'merge-ready');
+  assert.equal(clicks.length, 0, 'duplicate decorative headings are not duplicate customer targets');
+  checks++;
+
+  await fixture({section: 'merge'});
+  await page.locator('aside h4').evaluate(e => {e.remove();});
+  prepared = await open();
+  assert.equal(prepared.state, 'merge-ready', 'a unique scoped search and candidate list need no heading');
+  assert.equal((await select(prepared)).selected.snapshot.duplicateUuid, pair.duplicateUuid);
+  checks++;
+
+  await fixture({section: 'merge'});
+  await page.locator('aside input').evaluate(e => {e.after(e.cloneNode());});
+  assert.equal((await open()).reason, 'candidate-pane-ambiguous');
+  assert.equal(clicks.length, 0, 'multiple visible search controls still block');
+  checks++;
+
+  await fixture({section: 'merge'});
+  await page.locator('aside').evaluate(e => {
+    window.delayed = true;
+    const nodes = [...e.children].filter(child => child.tagName !== 'INPUT');
+    nodes.forEach(child => child.remove());
+    setTimeout(() => {e.prepend(...nodes);}, 20);
+  });
+  assert.equal((await open()).state, 'merge-ready', 'partial candidate rendering settles in the current attempt');
+  assert.equal(io.counts.reads, 1, 'one bounded read, no extra model round or navigation retry');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  await fixture({section: 'merge'});
+  await page.locator('aside').evaluate(e => {
+    window.delayed = true;
+    [...e.children].filter(child => child.tagName !== 'INPUT').forEach(child => child.remove());
+  });
+  assert.equal((await open()).reason, 'candidate-pane-loading', 'a genuinely missing pane has a concrete bounded blocker');
+  assert.equal(io.counts.reads, 1);
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  await fixture({section: 'merge', candidateHeading: 'Potenial Duplicates'});
+  await page.locator('aside input').evaluate(e => {document.body.append(e);});
+  assert.equal((await open()).reason, 'candidate-pane-ambiguous');
+  assert.equal(clicks.length, 0, 'heading and search must share a bounded pane outside the keeper');
   checks++;
 
   await fixture({section: 'data'});

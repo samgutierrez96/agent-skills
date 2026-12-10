@@ -307,6 +307,35 @@ even after a case is complete; it never authorizes replaying actions. Explicit
 requests to save reusable guidance use the existing owning-source correction
 workflow and verified-save rules, independently of customer action state.
 
+## XA homebuilder call follow-ups
+
+`#xa-homebuilder-team` is `C0CGLB49DU1`, separate from the
+`#homebuilder-escalations` intake workflow. For a requested call follow-up,
+verify and reply in the original request thread with what the XA actually did
+and the contact's stated next step. A completed call is outbound; do not turn it
+into an inbound agent call or infer that a referral was submitted. If the
+property search is unrelated, use the verified contact name/phone within the
+named channel for the bounded fallback. Keep referral-link guidance attributed
+to the call, not a new program eligibility or payment rule.
+
+Sam's channel-specific preference, December 8, 2026: include the property
+address as a verified OpsHub property link when a property is in scope, and
+link the actual caller/contact's name to that person's verified OpsHub customer
+page in every future post or thread reply to `#xa-homebuilder-team`. Keep the
+thread's concise style, but do not copy its omission of these identifiers or
+drop them because an earlier message includes them. Reuse verified case context
+and the existing bounded lookup gates. If no specific property is involved,
+say so rather than inventing one. Flag any unresolved address or caller/property
+link explicitly; never substitute the seller's customer link for the caller's.
+This preference does not authorize editing or replaying past messages or notes.
+
+When the XA asks for a checkmark reaction, use `slack_add_reaction` with
+`emoji: "white_check_mark"` on the verified original request message after the
+update succeeds. A reaction needs its own success receipt and never replaces
+the thread update or authorized CONTACT note. Do not add reactions by default,
+react to an unrelated same-address message, or replay completed actions during
+source maintenance. If unsupported, report the reaction separately.
+
 ## Existing-issue thread check — before a new escalation
 
 This gate applies to paste-ready Slack text, explicit drafts, and authorized
@@ -836,8 +865,10 @@ reinterpret a missing search result as evidence that the message is still a
 draft. Search each explicitly stated or clearly related submitted Slack
 artifact once using `slack_search_public_and_private`, with the exact channel
 ID in `filters` plus the address, customer name, phone, or distinctive
-situation text. Prefer short lexical keywords such as `earnest money` split
-into `earnest` and `money`; do not rely on a quoted multi-word phrase alone.
+situation text. Include `include_bots: true` for workflow tickets because the
+workflow bot, not the submitting XA, authors their channel posts. Prefer short
+lexical keywords such as `earnest money` split into `earnest` and `money`; do
+not rely on a quoted multi-word phrase alone.
 When the permalink or exact message timestamp may be needed, request
 `response_format: "detailed"` so the result can carry raw message metadata.
 When a draft was created in this chat, reuse its exact channel ID, customer
@@ -849,21 +880,26 @@ channel ID and the complete Slack message timestamp using Slack's canonical form
 Never derive a permalink from a human-readable display time or a Unix timestamp
 rounded to whole seconds. If Slack does not return the exact `message_ts`, stop
 the post-it path rather than guessing or posting an unverified link.
-If the channel-scoped search returns no result, make one fallback all-channel
-search with the same artifact facts and a shorter keyword set, still using
-`slack_search_public_and_private`; do not stop after a public-index miss. If
-both searches miss but the artifact was drafted in this chat, use one narrow
-recent channel-history read with the exact channel ID and draft facts before
-reporting a blocker; attached drafts may be visible in channel history even
-when they are absent from search indexes. Use a narrow channel read also when
-the timestamp is missing, the match is ambiguous, or the constructed link
-cannot be validated from the search result. Reuse a
-The narrow channel read must request `response_format: "detailed"`; concise
-history can omit `Message TS` and is not sufficient to construct a verified
-permalink. Reuse a
-verified `createdByToken` already obtained in the current chat; call `whoami`
-only when it is not available. If the XA supplied a link or the link is
-already present in the current note, preserve and use it.
+If the channel-scoped search returns no same-case result, make one fallback
+all-channel search with the same artifact facts and a shorter keyword set,
+still using `slack_search_public_and_private`. Unrelated hits are not a match.
+If both searches miss and this chat prepared the artifact, use one narrow
+recent `slack_read_channel` with the exact channel ID and retained case facts
+before asking the XA for a link. This includes workflow-ticket field packs
+filed manually by the XA; it does not require a Slack `draft_id`. Bot-authored
+workflow posts may be readable in channel history before search finds them.
+Use the same bounded read when the timestamp is missing, the match is ambiguous,
+or the constructed link cannot be validated. Request
+`response_format: "detailed"`; concise history can omit `Message TS` and cannot
+supply a verified permalink. Match the retained property/request details and
+submission timeframe, not merely the workflow title, submitter or street token.
+Only after this bounded lookup is exhausted, unavailable or still ambiguous,
+report that specific gap and ask for the missing permalink. Retain the original
+caller, contact answers and note-only posting authorization; do not ask for
+`Post it` again or send/refile anything to locate it. Reuse a verified
+`createdByToken` already obtained in the current chat; call `whoami` only when
+it is not available. If the XA supplied a link or the link is already present
+in the current note, preserve and use it.
 Include links in `Follow Up Link` in this order:
 main escalation permalink, related workflow-ticket permalink(s), any supplied
 Zendesk URL, then the associated property page link(s), each separated by a
@@ -1513,9 +1549,12 @@ does not turn an unverified explanation into a confirmed fact.
   Leave Agent Email blank when it is unavailable; use the verified property
   URL for OpsHub Link. This workflow overrides Shape A compose-box drafting,
   including when the XA says `draft it`. Do not create a regular Slack draft.
-- `#ext-showami-opendoor-support` — **Opendoor to Showami**:
+- `#ext-showami-opendoor-support` (`C0B1Y15613R`) — **Opendoor to Showami**:
   `Property Address`, `Request Details`. Keep customer detail minimal because
-  the channel is externally shared.
+  the channel is externally shared. For a filed-ticket `post it`, use this exact
+  channel ID, bot-inclusive detailed search and the bounded recent-history
+  fallback under **Authoritative meaning of `post it`**, including when this
+  chat prepared only the fields and the XA submitted the form manually.
 - `#pricing-on-call` — **Pricing Team Questions**:
   `Flip Token`, `Full Address`, `Admin Link`, and `Question`.
   Omit `Question Type` from the paste-ready output because it is a dropdown in
@@ -1588,11 +1627,28 @@ as a suggestion. Draft/post uses the stated channel as `channel_id`.
   The channel description is the source of truth for unnamed-target tags. If
   the XA provides a target name, use that named target and do not replace it
   with a channel-description tag unless the XA explicitly asks for both.
-- Known channel-description routing: `#utilities-support` (`C13LF642W`) uses
+- **Routine property lookups before HPM outreach (December 9, 2026):** For
+  otherwise unspecified routine routing, use Listed Work Order Bot for vendor
+  updates, ETAs or completion photos, only in `#lwo-support` (`C06GJQ94TGT`) or
+  `#brn-support` (`C02RX3D8815`); Utility Bot for utility status/provider/next
+  step in `#utilities-support` (`C13LF642W`); OpsHub for Pre-List blockers in
+  `#od-listings-team` (`C2ECYSH6J`). Use the existing property thread with the
+  verified OpsHub link or flip token. Missing/wrong answer or decision needed
+  goes to the HPM with findings and the remaining question. Urgent issues go
+  directly to the HPM without waiting for a bot. Do not silently change an
+  explicitly named operator target or replace a specialist incident/access/
+  post-close/payment workflow. Bot mentions can execute work: this routing
+  grants no send, provider-call, work-order or record-write authority. Retain
+  the originating workflow's draft-only/read-only limits and action receipts;
+  a bot answer is not proof of utility activation, repair or access resolution.
+  Evidence: `~/.codex/skills/company-knowledge-update/references/routine-property-bot-routing-2026-12.md`;
+  https://opendoor.slack.com/archives/C02K6JVSNUF/p1796825751944279.
+- Separate channel-description routing: `#utilities-support` (`C13LF642W`) uses
   `@utilities-team` (`SAVT92V2S`), serialized as
   `<!subteam^SAVT92V2S|@utilities-team>`, for stuck utility issues. This is a
-  usergroup, never `<@SAVT92V2S|utilities-team>`. Its other listed tags are
-  `@HPM Ops Bot` for lookup/status, `@Phone Bot` for provider calls,
+  usergroup, never `<@SAVT92V2S|utilities-team>`. Routine utility lookup/status
+  uses Utility Bot above, not the former generic HPM Ops Bot default. Other
+  separately listed tags remain `@Phone Bot` for provider calls,
   `@emergency-alert` for alerts, and `@feedback` for agent ideas; choose only
   the tag matching the request.
 - When the routing rule supplies a canonical channel, resolve that exact
@@ -1703,6 +1759,8 @@ Shape B:
   supplies that context. Do not infer a double lock or other symptom from peers.
 - Include the address/property link, caller/customer link, and verified mentions
   when needed to identify this case or reach the person handling the next step.
+  Apply the channel-specific identifier requirements under **XA homebuilder
+  call follow-ups** for `#xa-homebuilder-team` even when peers omit those links.
   Match the thread's style by default, but the XA's latest explicit content
   instruction for that thread takes precedence over stylistic omissions. If
   the XA reverses an earlier request to omit the customer name/link, include
@@ -2046,10 +2104,11 @@ guessing.
   permalink(s), then any XA-supplied Zendesk URL, then the property URL(s),
   each separated by a blank line, in Follow Up Link. If a search result has the
   matching message but omits its permalink, use the result timestamp and known
-  channel ID to construct the standard permalink. If the channel-scoped search
-  misses, make one shorter-keyword all-channel fallback before asking the XA
-  for a link; never report that the draft is unsent just because search missed
-  it. If no CONTACT/customer-note mutation is exposed, use the CONTACT page's
+  channel ID to construct the standard permalink. On a search miss, follow the
+  complete bounded search and recent-history path under **Authoritative meaning
+  of `post it`**, including manually filed workflow field packs, before asking
+  for a link. Never report a draft as unsent just because search missed it.
+  If no CONTACT/customer-note mutation is exposed, use the CONTACT page's
   Add a note control and verify the saved note. For the MCP path, the
   returned note ID confirms completion; only the UI fallback needs visible
   verification.

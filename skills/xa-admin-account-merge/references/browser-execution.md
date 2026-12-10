@@ -144,6 +144,15 @@ Use these selectors observed in the October 22 run as starting points, validatin
 
 ### Guarded customer-to-Merge navigation
 
+The candidate-pane probe anchors on Admin's unique visible merge-search control
+and its nearest bounded candidate container, never the wording or spelling of
+the sidebar heading. The container cannot include either customer identity form.
+Partial rendering settles within the existing read-only readiness wait, then
+continues this same attempt without another operator retry. Multiple search
+controls, an unbounded pane, changed keeper identity or a different selected
+UUID still block. Never bypass those checks or retry a merge to recover a
+navigation failure. Tests use isolated synthetic pages, not live cases.
+
 Load the current `scripts/admin_merge_navigation.js`, `scripts/merge_actions.js`,
 `scripts/merge_result_probe.js` and shared guard together in the first necessary
 setup call, without printing their source or a tool catalog. Keep their source

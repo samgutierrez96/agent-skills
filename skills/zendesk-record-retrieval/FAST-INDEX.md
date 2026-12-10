@@ -37,7 +37,8 @@ unrelated tool catalogs or raw connector payloads beside the source packet.
   status/next-step claims. Unqualified denial/primary/recency is not qualification.
 - For record-grounded property work, verify current process side (Acquisition or
   Resale) and the exact OpsHub stage independently of caller role; see SKILL.md →
-  `Lifecycle stage`. Use matched current property/transaction evidence, not old
+  [current-stage card](recipes/current-stage.md). It carries the complete shared,
+  Acquisition and Resale stage rule in one read. Use matched current evidence, not old
   deals, caller wording or generic `ACTIVE`. A disputed side/stage requires its
   missing check, not a label-only correction. Reuse sufficient evidence and
   preserve explicit no-new-lookups limits and existing fast paths/action boundaries.
@@ -189,6 +190,12 @@ asks. Read a linked detailed section only for the condition named on that line.
 - A later call resolved this concern → [resolved-call note](guides/case-wording.md#resolved-call-internal-note).
 
 ## Specialist guides — required only for their triggers
+
+- Property/address/listing lookup or a connector fallback not fully covered by its card → [tool routing](guides/tool-routing.md).
+- Current stage/qualification/header check → [complete stage card](recipes/current-stage.md), not repeated Lifecycle section packets.
+- Optional observed stage-color JSON → [stage display](guides/stage-display.md); no decorative lookup.
+- Callback/advisor/final-offer discussion → [advisor routing](guides/advisor-routing.md).
+- Policy/product/process, investigative intent or durable business correction → [policy and intent](guides/policy-intent.md).
 
 - Slack/Pricing escalation or permitted SMS composer entry →
   [action handoffs](guides/action-handoffs.md). Pricing uses its ticket form, not

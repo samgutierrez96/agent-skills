@@ -1,5 +1,133 @@
 # Skill manifest
 
+## Admin merge same-attempt navigation recovery, December 9, 2026
+
+The account-merge navigation helper now uses the unique visible merge-search
+control and bounded candidate container, not a heading's spelling or presence.
+Partial candidate rendering settles in the existing read-only readiness wait,
+without another user retry or model round. Exact keeper and selected-profile
+identities, warning review, original authority and no-replay guards remain.
+All 32 synthetic navigation scenarios pass, including changed/absent headings,
+delayed panes, multiple search controls and wrong-scope/identity rejection.
+This maintenance never resumes a customer merge, escalation or note.
+Canonical and installed copies are saved locally for the existing 7 p.m.
+America/New_York synchronization task; live acceptance remains unverified.
+
+## Routine property lookup routing, December 9, 2026
+
+The shared discovery owner, Escalations runtime and Zendesk handoff/utility
+sources now carry the newly verified routine lookup defaults and the direct
+urgent-HPM exception. Existing property threads, verified identifiers, explicit
+targets, specialist workflows and original draft/send permissions remain.
+Ordinary Notes retains its no-tools drafting path. Dependent source checks do
+not invoke a bot, create a customer draft or operate a production conversation.
+
+Active/canonical copies and inventory hashes are reconciled locally on the
+preserved branch. The single business-evidence reference and immutable history
+migration stay local-only; this repository registers their ownership, not their
+contents. Local source, regression and database checks do not verify live-model
+behavior or existing-chat refresh. Publication remains with the existing daily
+7 p.m. America/New_York synchronization task.
+
+## Submitted workflow-ticket lookup, December 8, 2026
+
+The registered Escalations runtime now carries Showami's existing channel ID
+and bot-inclusive detailed search. Its bounded recent-channel-history fallback
+explicitly includes manually filed workflow field packs without a draft ID.
+Search misses and unrelated hits do not prove an absent ticket. Genuine access,
+ambiguity and exhausted-lookup gaps remain specific blockers; caller/contact
+answers, note-only posting authorization and uncertain-action safeguards remain.
+The local maintainer source points to the complete runtime lookup path.
+
+Active/canonical skill copies and affected inventory hashes are reconciled on
+the preserved branch. Source/attachment checks and isolated Router reply tests
+cover source availability and safe display, not live-model search acceptance.
+The full isolated Router suite ran 1,597 tests with one optional skip and only
+the previously documented unrelated runtime-topics macro-evidence hash failure;
+the focused source/workflow checks and four synthetic browser suites pass.
+No customer conversation, browser, send, post, cleanup or restart was operated.
+Saved locally; publication remains with the scheduled 7 p.m. synchronization.
+
+## Homebuilder follow-up identifiers, December 8, 2026
+
+Sam's channel-specific preference for #xa-homebuilder-team now preserves the
+property address/property link when a property is in scope and the verified
+caller/contact's customer link in future posts and replies, even when prior
+thread messages omit them. General inquiries never acquire an invented property;
+unresolved identifiers remain explicit. Other channels retain their existing
+thread-style rules. This changes future output only, not live action authority.
+
+The active runtime, canonical skill and project adapter, local maintainer source
+and inventory hashes are reconciled on the preserved working branch. Existing
+customer conversations and unsent work are untouched. Both skill validators,
+the four-source ownership/hash snapshot, 123 isolated source/preflight tests
+and whitespace checks pass. These are not live-model behavior verification.
+Saved locally for the
+existing 7 p.m. America/New_York synchronization task, not yet published.
+
+## Scoped checkout capture source reconciliation, December 8, 2026
+
+The shared discovery owner and active Zendesk guidance now route the newly
+verified enrolled-seller checkout process through one local-only evidence
+reference. The owning playbook replaces two overly broad legacy-upload
+exceptions; its focused routing card and canonical copies agree. Separate
+audiences, reported versus confirmed outcomes and all action gates remain.
+Other dependent note/escalation/helper workflows were checked and need no new
+independent rule. Ordinary Notes keeps its existing no-tools drafting path.
+
+Business evidence and immutable history migrations remain local. Inventory
+hashes register ownership without publishing the evidence file's contents.
+Source/mirror, scoped regression, history and literal-usage checks are local
+verification, not a live-model, deployment or existing-chat-refresh claim.
+The preserved branch retains unrelated accepted edits. No customer action,
+service restart or publication occurred; the existing 7 p.m. synchronization
+task owns GitHub validation and integration.
+
+## Verified-caller sole-phone recovery, December 8, 2026
+
+Sam explicitly changed the shared account-merge decision: a selected verified
+caller, confirmed wrong attachment and complete other-profile phone list with
+only the original caller number qualify for an Admin merge into the selected
+caller, even with a different name/email or retained different-person answer.
+The selected caller name/email/phone survive; verify them after survivor contact
+cleanup. Another distinct saved phone retains the separate OpsHub phone-cleanup
+path. Incomplete lists, unknown assignment, legitimate shared use, original
+action scope and uncertain/completed-action guards remain enforced.
+
+The active owner and canonical skill/case copies are reconciled with their
+inventory hashes. Synthetic decision cases cover sole-phone recovery, changed
+phone evidence, selected-name restoration and no-replay boundaries. A read-only
+independent forward review covers seven synthetic scenarios. Sixty-five focused
+isolated source/Notes/retained-workflow tests, the contact planner/cleanup tests,
+18 synthetic merge-action scenarios, 18 profile-comparison presentations across
+Notes/Merge/Escalations, source snapshots, skill validation and whitespace checks
+pass. The full isolated Router suite ran 1,588 tests with one optional skip and
+one previously documented, unrelated Escalations runtime-topics macro-evidence
+hash failure. That source and evidence were not changed. Submission checks and
+all 17 routing/nine fast-path regressions pass. Publication validation remains
+with the scheduled evening task. Presentation expectations also remove stale property/relationship labels
+already excluded by the existing comparison rule. This is source maintenance
+only, not authority to resume a saved customer case. Local save on the preserved
+branch; GitHub publication remains with the existing 7 p.m. America/New_York
+synchronization task.
+
+## Call Notes instruction inventory reconciliation, December 8, 2026
+
+Reconciled the registered local-only global-instruction fingerprint and the
+Notes project adapter with Sam's approved personal wording instructions. The
+preference remains in personal/project instructions, not the shared note skill
+or a team template. Also refreshed the stale fingerprint for the already
+identical active/canonical Notes skill without changing that skill's content.
+Existing ownership, source-integrity and posting-authorization checks remain.
+
+The exact Call Notes instruction-revision check, shared runtime snapshots and
+all five workflow-source snapshots pass. Seven focused isolated ownership and
+preflight-recovery tests pass, including rejection of unreviewed source drift
+and preservation of original caller/posting intent. No customer conversation,
+posting action, browser or running service was operated for this repair.
+Saved locally on the preserved branch; publication awaits the existing 7 p.m.
+America/New_York synchronization task.
+
 ## Phone assignment is separate from duplicate ownership — December 7, 2026
 
 The inventory-selected account-merge owner now asks neutral explicit relationship
@@ -3221,3 +3349,17 @@ the inventory registers ownership and hashes only. Existing customer-workflow
 instructions and action gates are unchanged. Local source/mirror/scope checks
 are not live-model, deployment or existing-chat verification. Publication remains
 with the existing 7 p.m. synchronization task; no customer action or restart.
+
+## Zendesk efficiency items 1, 2 and 3: December 8, 2026
+
+The active Zendesk package and canonical local distribution now route conditional
+tool, stage-display, policy, advisor and cross-channel detail on demand. The
+complete stage rule is owned by skills/zendesk-record-retrieval/recipes/current-stage.md;
+the bounded reader expands that card for legacy section reads with revision guards.
+Exact recipe IDs replace guessed entry labels. Maintenance-only synthetic cases,
+preservation fingerprints and an offline reader/output checker are bundled with
+the package. The personal wording remains in Sam's Codex adapter, not the shared
+skill or team templates. No no-reply freshness exception, Router application change,
+model change or live customer action is part of this update. Live semantic quality,
+latency/token savings and remote publication remain unverified/pending; see the
+package VERIFICATION.md. Preserve unrelated work and the existing evening sync.

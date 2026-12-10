@@ -14,6 +14,12 @@ read the matching full-playbook section before drafting; this card is the first 
   for current Help Center, owner-maintained policy or applicable announcements,
   not a duplicate exact-ticket read. Do not open OpsHub unless separate record
   facts are needed; current-comment/freshness checks still apply.
+- **Digital checkout / move-out scan:** read the focused full-playbook
+  `Digital checkout capture` section and shared
+  `digital-checkout-key-scan-2026-12.md` reference. Enrolled D2C sellers use
+  the Opendoor Key App guided scan or dashboard Showami option, not legacy
+  manual uploads. Agent Leads expansion remains planned. Evidence submission
+  is not approval, a booked visit or funds release; retain existing action gates.
 - **Texas Buy with Opendoor / MLS tours or cashback:** use the shared
   `buy-with-opendoor-texas-2026-12.md` evidence and current announcement. Capture
   the listing, blocked step/error and actual confirmation; verify credit details
@@ -41,6 +47,14 @@ read the matching full-playbook section before drafting; this card is the first 
   Verify actual offer/calendar/charges and signed terms; do not promise either
   formula, a date, fee or waiver. Preserve baseline ranges and action/routing
   guards. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
+For a Home Loans application/incentive/contact branch, read the current governing
+policy in parallel with this exact separate local selection when needed:
+
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe home-loans-application
+
+Never combine a Per-type entry and Policy and product questions in one --entry
+call. Current policy, listing/eligibility checks and disclosure guards remain.
+
 - **Home Loans / mortgage licensing or lender referral:** read the full
   playbook's named-listing seller-finance recipe under “Per-type recipes” and
   check [ODHL Disclosures and Licenses](https://www.opendoor.com/homeloans/licenses).
