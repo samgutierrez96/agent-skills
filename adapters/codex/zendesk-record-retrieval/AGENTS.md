@@ -128,129 +128,23 @@ completed handoff or treat assignment as resolution of the underlying work.
 
 ## Tool map (this Codex setup)
 
-Use this read-only whitelist for retrieval. A separately authorized ticket merge
-uses the narrow workflow below, not an ordinary update/close call.
-Do not hunt for Claude-era tools (`browser_batch`,
-`get_page_text`, `ToolSearch`, `mcp__claude-in-chrome__*`) or inspect unrelated
-connector catalogs. The explicit same-ticket report/note exception above has
-its own narrowly scoped operation and verification reads.
+Use the exact recipe-required read, not a whole connector catalog. Ticket/comments:
+Zendesk `get_ticket` / `get_ticket_comments` or sufficient current server-held evidence.
+Requester identity: OpsHub list_customers. SMS/notes/recent resolution: get_thread
+or get_activity. A WebCustomer UUID is not a sell-direct lead or flip token:
+do not try get_customer merely because list_customers returned a customer UUID.
+Acquisition/resale transactions require the verified matched flip token.
+Discover each exact live schema once; never invent fields or identifiers.
 
-| Need | Tool |
-|------|------|
-| Ticket / comments | Zendesk MCP `get_ticket` for an exact ID; add `get_ticket_comments` only when the full thread or newest inbound is needed; use `search_tickets` only for non-exact searches |
-| Help Center / #xa-announcements | Glean `search` (`num_results: 3`) |
-| Linked Slack thread / policy context | Slack MCP search/read tools first; browser only if the connector cannot retrieve the needed thread |
-| Customer by phone/email | OpsHub `list_customers`, then follow the selected recipe's narrowest read: use `get_customer` for sell-direct identity/engagement facts, `get_customer_profile(full:false)` only for cross-deal or assigned-advisor facts, and never broaden from a failed call without a recipe-required field |
-| SMS, calls, notes, activity | OpsHub `get_thread` or `get_activity` |
-| Existing filed OpsHub ticket/task/report reference | Reuse a verified same-case receipt, then shared `opshub-context/references/filed-record-links.md` direct OpsHub reads before Slack; preserve the type-specific read-only and case-match gates |
-| Property / assessment visit | OpsHub `get_property` or `get_assessment_visits`; acquisition status/tasks via `get_acquisition_transaction` with only the needed panels |
-| Buyer/resale or post-purchase stage | OpsHub `get_property` for the matched current flip; `get_resale_transaction` for missing resale/closing/participant facts using that verified flip token or listing-offer ID |
-| Sent offer status | OpsHub `get_sent_offer`; never surface the amount unless the playbook explicitly permits it |
-| Address ID / listing pin | OpsHub `list_properties` or `pds_search_by_address`; `resolveAddress` only when ambiguous |
-| Index fallback | `search_indextrious` only when OpsHub lacks a required customer, offer, or task fact |
-| Assessment status, completion, visit, or date/time | OpsHub `get_assessment_visits`, `list_properties`, `get_customer_profile`, or the exact TASK read named by the recipe |
-| Exact OpsHub Flags or Assessments page section | Only for a required remaining page fact: `browser-navigation` selects configured Agent 360 in Router while native worker access is unverified; supported native Chrome remains available in desktop chats |
-| Public listing | `web_fetch` of the verified URL |
-
-For general buyer home-search inquiries, include `https://www.opendoor.com/buy` or `https://www.opendoor.com/homes` so the customer can search properties in their area, including when they seek a home needing work. Do not only ask for their preferred city or ZIP code or provide the support number. Do not imply that matching inventory or homes needing work are available without verification.
-
-When a customer or agent asks for a specific listing link, open the exact Opendoor property page from the address search or a verified result and copy its full property URL. Do not substitute a general home-search page, a market page, a third-party listing, or a guessed URL.
-
-OpsHub `get_special_flags` is property-condition metadata, not the page's
-load-bearing **Flags** block; it cannot establish `Traditional listing`.
-
-**MCP evidence before browser (November 3, 2026):** Verify the required facts,
-not a particular UI surface. For routine offer/assessment status, use the verified
-current flip with `get_acquisition_transaction` and only the needed `tasks`,
-`offer`, or `flip_details` panels before opening the browser. Retain and inspect
-the result, emitting only requester/property match, current status, relevant
-assessment task state/date, applicable Flags and coverage. Exact structured
-records satisfy the corresponding page check; do not repeat it in Chrome.
-Nulls, missing Flags, empty visits, lifecycle labels and email subjects are not
-proof of completion, noncompletion, visibility or absence. Name the specific
-required fact still missing before a focused browser fallback; no browser search,
-tab inventory, navigation or duplicate page verification when MCP already supplies
-it. Preserve recent-resolution, identity, submitted-photo and access restrictions.
-Aim for 20–30 seconds on routine tickets by batching independent reads and stopping
-at sufficient evidence; this is a target, not a verified latency guarantee.
-
-Use `FAST-INDEX.md` for recipe selection and the lookup ladder. It defines the
-shortest ticket-first path, when comments or OpsHub reads are needed, which
-independent reads can run together, and when to stop. Reuse loaded schemas and
-do not re-inspect them in the same chat. Keep the safety boundaries here: do not
-inspect unrelated tools speculatively, and never use OpsHub write tools
-(`send_sms`, complete/cancel task, status note, or record edits) from this
-drafting project outside the explicit report/CONTACT-note exception above.
-
-Never inspect the whole `user-opshub` catalog.
-
-Address lookup budget: use one complete plaintext address query first. If it
-returns no usable positive match, make one normalized retry. For a unit address,
-search the house number and street without the unit suffix, then match the
-returned unit number, city, state and ZIP exactly; `#`, `Unit` and `Apt` may not
-match the search index interchangeably. Never select a sibling unit. Use the
-verified address token with `get_property` and the matching current flip for the
-property page. Required Flags and Home Access facts omitted by MCP still require
-opening that page in the browser; a successful customer-page read is not a
-property-page read. See `ROUTING-GATES.md` → `Address lookup budget` for the bounded
-browser fallback. Do not declare OpsHub inaccessible from an empty search or
-ask for address details already supplied.
-
-**Zendesk ticket consolidation (Sam, November 16, 2026):** When a required
-related-ticket check reveals a split conversation, read the matched tickets
-together and recommend one continuing ticket so the question, prior answer,
-attachments and newest follow-up are not lost. Follow
-`skills/zendesk-record-retrieval/recipes/ticket-merge.md` for source/destination
-selection, authorization, internal merge notes and verification. A matching
-name, address or subject alone is not enough. Use Zendesk MCP first: the local
-connector implements preview-first `merge_tickets` and read-only
-`get_merge_status`; inspect actual current availability because an older running
-connection may need refresh. `update_ticket` / `batch_update_tickets` cannot
-substitute for a merge. If the capability is missing at execution, report the
-precise refresh/capability blocker and verified manual handoff; do not claim a merge.
-Saving this process does not authorize live merges. Sam must authorize the exact
-source ticket(s) and destination before execution; ordinary drafting remains
-read-only. This is a Zendesk ticket merge, not an OpsHub/Admin customer merge.
-When recommending an uncompleted merge, label its operator-appendix section
-`Possible ticket merge` outside all copy boxes. Include the verified source →
-continuing ticket direction and full links, brief reason, outstanding ask, and
-current approval/capability blocker. Use the recipe's compact labeled handoff and
-manual guide; give an actionable next step instead of a chronology dump or vague
-“manual handling” instruction. Router promotes that section into a visible
-review notice. Do not use this label for a rejected match, a completed merge or
-generic process advice. Before returning a draft that cites another ticket as an
-unanswered continuation or as the answer to this same request, use the recipe to
-explicitly recommend consolidation, flag the exact
-missing evidence under `Related ticket review needed`, or explain `Keep tickets
-separate`. Complementary asks in the same verified support episode can belong
-together; different wording alone is not an independent-issue finding. Do not
-leave the only signal inside the internal-note box. This is review-time discovery
-from the existing bounded related-ticket check, not an inbox-wide merge scan.
-No new reply needed is not a no-merge decision. For a verified duplicate in the
-same support episode, recommend the eligible merge without waiting for Sam to
-request consolidation, even if the other ticket already answered the question.
-Use `[No reply recommended. Merge review pending; keep current status.]` rather
-than a standalone close recommendation while consolidation is unreviewed.
-When eligibility rules out a merge, retain its concrete reason outside both copy
-boxes under `Merge unavailable:` with the exact verified related-ticket URL.
-Distinguish Closed from Solved using the recipe; do not leave only a bare
-"No merge needed" decision or imply that refreshing enables an ineligible pair.
-
-**Verified post-merge drafting handoff:** A server-held ticket preview may include
-`post_merge_handoff` with an already verified exact merge, original drafts and
-bounded source-conversation evidence. Use it with the fresh destination thread;
-do not remerge, reply on the closed source, or treat draft wording/customer claims
-as action receipts. Preserve outstanding asks, but newer verified handling governs
-whether another reply is needed. Write for the destination channel, not the old
-source's SMS/email format. If no additional customer reply is needed, use
-`[No reply recommended. Keep current status.]` in its reply box for this handoff;
-do not implicitly solve the continuing ticket. A prepared internal-note box is
-not permission or a requirement to post another note. `requested_followup` selects
-the draft review path only: drafting must not send/post, change status, reassign,
-or resume any completed action. Reuse sufficient supplied evidence and fetch only
-material gaps through the existing recipe. If a reply still asks for needed
-information, explain the open/pending disposition internally rather than claiming
-the concern resolved. Router's buttons and final submission review own execution.
+Before a property/address/public-listing lookup or a connector/browser fallback,
+read [tool routing](skills/zendesk-record-retrieval/guides/tool-routing.md) in the
+same independent block as the matching recipe, unless that card already supplies
+the complete narrow path. It preserves the tool map, public-listing URLs,
+Flags distinction, structured-evidence-first and bounded address/unit recovery.
+Use the exact verified public listing URL, not a guessed or generic substitute.
+Before any related-ticket recommendation, read the ticket-merge card, including
+its preserved project contract. A post_merge_handoff requires the same-ticket
+follow-up card. No-reply does not waive consolidation or permit a standalone close.
 
 Duplicate-profile / merge guardrail: run an Admin merge only when the records
 match on the same verified customer name and phone number, with the email being
@@ -262,6 +156,11 @@ identity or property scope is unclear, ask for the missing detail and leave
 both profiles unchanged.
 
 ## Business intent, evidence and conflicting guidance
+
+A reference below to Lifecycle stage means the complete
+[current-stage card](skills/zendesk-record-retrieval/recipes/current-stage.md).
+Read it once for a required stage check, not repeated broad playbook packets.
+The known-case no-reply requirement below is unchanged.
 
 **Record-grounded replies and visible OpsHub context (Sam, November 30, 2026):**
 For property-specific messages, including a customer merely sharing an appraisal
@@ -347,32 +246,17 @@ or code supplied by the matched source. Reuse sufficient evidence; omit unknown
 metadata and retain the actual gap instead of adding decorative lookups. Router
 owns the palette, not business-stage inference. A saved namespace/check retains
 its original version/time; a changed or disputed stage needs its existing check.
-For the Router's optional property-stage tag color, reuse actual tag presentation
-metadata returned with this verified stage, or capture its computed background,
-text and optional border colors if the required property check already needs the
-page. After both copy boxes, add a single plain `Stage tag: {JSON}` line with
-`label` exactly equal to Current stage, `property_url` exactly equal to the
-verified OpsHub property link, `checked_at` exactly equal to Stage checked, and
-`background`, `foreground` and optional `border` as observed six-digit hex colors.
-Omit this optional line when those colors are unavailable. The actual OpsHub
-Acquisition header definitions were checked on December 1, 2026: Estimated uses
-violet, Sent uses sky, Finalizing and Accepted both use amber, and Final uses
-emerald. Router owns those exact theme-aware presentation defaults. Do not
-manufacture Stage tag JSON from those families or infer stage/offer outcomes from
-color. Keep the header's offer state (such as Sent or Accepted) separate from
+For optional observed Stage tag color JSON, read
+[stage display](skills/zendesk-record-retrieval/guides/stage-display.md) before
+emitting it. Never add a browser visit or record read solely for colors; omit
+unknown colors. Required stage/namespace/check fields below are unchanged.
+Keep the header's offer state (such as Sent or Accepted) separate from
 its offer progress (Estimated, Finalizing or Final). Sent alone does not identify
 preliminary versus final. Per Sam's December 2 clarification, Acquisition
 `Accepted` is the final-offer available/received stage, not proof that the seller
 accepted or signed the purchase agreement. Preserve that literal header label;
 do not demand a second progress badge OpsHub does not show for Accepted. Actual
 message delivery and an executed contract still require their own evidence.
-Do not guess other colors from another badge or general
-design guidance; do not open a browser
-or repeat a property read solely for decoration. Keep prior tag data only with
-its identical property/stage/check binding; omit it on unresolved or changed
-stage checks. These colors are display metadata, never evidence of stage,
-identity, posting or another completed action. Router may use neutral styling
-when a supplied pair is invalid or unreadable; do not alter facts to force color.
 A known case address is a lookup key, not a reason to stop with “link unverified.”
 For a record-grounded reply, reuse verified IDs/links already retained; otherwise
 resolve the exact address through the narrow OpsHub lookup and verify the ticket
@@ -409,35 +293,12 @@ commentary. Retained checks keep their original time; unavailable, stale or
 conflicting process/stage evidence keeps its specific gap. A relevant historical
 transaction must not be presented as the property's current lifecycle.
 
-Read the sender/agency, subject, customer-written body and relevant prior exchange
-together before choosing a business route. A fire-station sender and fire-investigation
-subject are investigative-request signals, not a generic seller/buyer inquiry;
-read the matching government-agency recipe. A subject alone neither proves the
-requester's authority nor permits disclosure of private information. Distinguish
-investigations from routine fire-safety maintenance using the actual request.
-
-For company policy, services, eligibility or process questions, use the shared
-`kb-answer-for-callers` skill to verify current governing guidance and relevant
-topic-specific XA announcements/replies, consulting the maintained local shared
-topic reference when available. Reuse sufficient current evidence already read
-for this question; do not scan the entire channel or research unrelated policy
-for a record-only ticket. A saved answer or scheduled review alone is not a
-freshness check. Research inside this Zendesk workflow;
-do not require Sam to switch skills. Retain Zendesk's output and action boundaries.
-Compare the policy owner, effective date, scope and exceptions before using a
-disputed claim. Read the needed source, not merely its title or search snippet.
-A newer timestamp alone does not supersede an explicit policy. Resolve supported
-supersession before drafting; if the conflict cannot be resolved, omit the disputed
-claim from definitive customer guidance and explain the exact uncertainty and
-required clarification internally. Never repeat old guidance merely because it is
-already saved. Preserve accepted operator direction distinctly from published policy.
-
-A requested or accepted durable business correction uses `company-knowledge-update`
-to reconcile shared knowledge and affected active workflows. Research alone does
-not authorize a save. Return corrected current draft boxes when the operator's
-correction changes them, independently of save status. A blocked policy save may
-still produce a researched draft with supported facts/uncertainty; it cannot be
-called a verified save or permission to send, post or change customer records.
+Before a policy/product/service/eligibility/process answer, investigative request
+or durable business correction, read [policy and intent](skills/zendesk-record-retrieval/guides/policy-intent.md).
+It preserves sender/subject/body routing, current governing-source verification,
+policy-owner/scope conflicts, shared KB guidance and the separate save boundary.
+A fire-investigation sender/subject is not a generic seller inquiry. Research
+and source maintenance never authorize customer actions.
 
 When the governing guidance already answers the ask, draft that customer reply.
 Do not replace a supported answer with a no-reply disposition: a failed self-serve
@@ -577,6 +438,12 @@ The Opendoor Team
 
 - Blank line after greeting; blank line before sign-off; body is one block.
 - Prefer `We see…` for pipeline state; `I see` / `I show` for a just-done lookup.
+- Never state why a property was temporarily off market in customer-facing
+  replies, even when an internal record supplies a reason. State only the
+  verified availability/status when relevant. For canceled-showing complaints,
+  keep the acknowledgment and verified status concise. Do not volunteer MLS
+  discrepancy/cancellation uncertainty or ask for cancellation dates/screenshots
+  unless those details are necessary for an actual requested next step.
 - Keep brief completion confirmations warm, not abrupt. When appropriate, invite
   the customer to reply with any questions and include the support number:
   `Please let us know if you have any questions. You can also contact us at (888) 352-7075.`
@@ -673,7 +540,10 @@ The Opendoor Team
   name. Do not imply that completion is uncertain or mention the missing name in the
   customer reply.
 - **One property → one offer outward** — never mention multiple offer records/flips.
-- Callback routing is stage-sensitive. When an agent Home Sale Advisor is assigned and the deal is past the accepted final offer, including when contingencies are released, offer to have that advisor reach out: “Did you want us to have [assigned representative] reach out to you?” If the customer confirms, escalate internally to that advisor. For a presented-final-offer discussion, use the per-type recipe's advisor/expiry split: regular HSA listed in the HSA directory, with expiration more than one day away → include their verified Final offer call link in the reply and also offer scheduling help; book only when separately authorized; Agent HSA, including a verified assigned HSA absent from a complete successful directory check → outreach escalation to that advisor. An offer expiring today or tomorrow (one day out) takes urgent advisor escalation rather than routine scheduling; no callback/extension promise. A failed directory read or listed HSA with no usable link is not directory absence. Existing draft/send/booking permissions remain unchanged. When a customer says they have questions but does not include them, invite them to reply with the questions so Support can answer them in the ticket.
+- Callback, advisor outreach, presented-final-offer or advisor fee discussion:
+  read [advisor routing](skills/zendesk-record-retrieval/guides/advisor-routing.md)
+  before choosing a path. Preserve the verified advisor/directory/expiry split;
+  expiring today or tomorrow is urgent outreach, never a callback/extension promise.
 - **Trust deny / viewing verification** → check the property's actual Home Access
   self-tourability and listing stage before choosing the verification path.
   A self-tourable home can be accessed by any eligible requester after the required
@@ -782,29 +652,10 @@ The Opendoor Team
 - A same-ticket follow-up does not reload the playbook, re-inspect schemas, or
   repeat OpsHub reads. Use facts already in the chat; retrieve again only when the
   new send depends on a fact that is not already known.
-- When a newer verified email changes the intent of an older SMS about the same
-  concern, preserve the correct no-reply recommendation for the older channel
-  and identify the remaining work in the newer thread. Do not treat the newer
-  thread as resolved merely because the older SMS needs no reply. In the internal
-  note, link the newer ticket by its full Zendesk URL and state its pending next
-  action plainly. If it was auto-solved without addressing the request, identify
-  that it needs reopening and continued assistance. Always include a complete,
-  paste-ready customer reply for that email in the same result, not just a link
-  or an instruction to reply later. Keep the older ticket's no-reply box and its
-  internal-note box first; then label the destination email ticket with its full
-  verified URL outside a separate plain fenced reply box. Use email formatting
-  and answer the unresolved request from verified context; do not put the older
-  SMS's no-reply disposition in place of the email draft.
-  Match the internal note to Sam's explicitly stated paste-time actions. When Sam
-  confirms reopening the email or says it will be reopened before the note is
-  pasted, write "Reopened" rather than "Reopen" in that prepared note. Otherwise
-  keep reopening pending. This is draft wording for the operator's action, not a
-  claim that the assistant changed ticket status; do not reopen, close, or send
-  anything on the strength of this rule. Do not imply that Sam must book an
-  appointment immediately, or that a requested date is confirmed. Reuse the
-  verified requester/property match and completed recent-resolution checks;
-  avoid additional property, assessment or browser research that cannot change
-  that disposition. A separate substantive ask retains its own evidence gates.
+- A newer email changing an older SMS concern requires the complete
+  [same-ticket follow-up](skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md)
+  cross-channel contract: keep the older no-reply boxes first, supply the separate
+  email reply and full verified destination link, and preserve pending work.
 - When the operator explicitly asks to “check the reply,” “check the latest
   reply,” or equivalent, use Zendesk MCP `get_ticket_comments` first and use the
   newest inbound message. Use the live Zendesk ticket only when MCP omits the
@@ -851,6 +702,14 @@ as routed by FAST-INDEX.md. Keep exact saved wording and action-status distincti
 
 ## Concise, complete drafts
 
+For no-reply cases, use the exact applicable existing disposition in box one.
+Box two states the verified reason, any unresolved dependency and supported next
+action or waiting state, usually in one to three sentences. Use more only when
+the chronology or evidence requires it. Do not repeat the appendix as a narrative.
+Keep both complete copy boxes, required record/role/process/stage/check fields,
+full related-ticket links and actionable merge/verification blockers. No-reply
+is not permission to close, solve, mark spam, merge, post or send anything.
+
 When the verified record already resolves the customer's concern, give a concise
 confirmation and stop. Do not add a follow-up question merely to keep the
 conversation going. For example, if the requested email is already correctly
@@ -872,3 +731,11 @@ privacy portal instructions. When the preliminary stage is verified, explain
 that the offer is a preliminary estimate and receiving it does not commit them
 to selling their home. Do not let the privacy-only response omit that explanation.
 Keep cancellation and contact-suppression completion claims gated on verified action.
+
+## Personal wording (Sam)
+
+My wording:
+- Never use em dashes (—) or long hyphens as punctuation in customer replies,
+  internal notes, or any drafted wording. Use commas, periods, or split
+  sentences instead. Long hyphens read as obvious AI phrasing. Ordinary
+  hyphens in compound words (same-day, follow-up) are unchanged.

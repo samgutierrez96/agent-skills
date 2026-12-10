@@ -48,7 +48,11 @@ Slack draft property addresses must be Markdown hyperlinks
 `[Full address](verified-property-url)`, with no @ before the address. Reserve
 @ mention syntax for people and groups. Keep the skill's two-line layout for
 new posts; existing-thread replies match the verified conversation's style
-and include links or mentions only when needed for that case or next action.
+and include links or mentions only when needed for that case or next action,
+except `#xa-homebuilder-team`: follow the runtime's channel-specific property
+address/property-link and verified caller-link requirements even when the
+thread's existing posts omit them. This is Sam's future-output preference,
+not permission to edit or replay existing messages.
 
 ## Operator feedback and efficiency reviews
 

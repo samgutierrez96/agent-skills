@@ -4,6 +4,10 @@ Apply the packaged entry contract and project rules before this recipe.
 The full playbook remains authoritative: [Per-type recipes](../SKILL.md#per-type-recipes).
 For assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
 read the matching full-playbook section before drafting; this card is the first lookup path.
+For a required current process/qualification/header check, read the complete
+[current-stage card](current-stage.md) once instead of three Lifecycle packets.
+Its shared, Acquisition and Resale rules are unchanged. A newer ticket receipt
+never refreshes property/stage evidence or waives the known-case no-reply check.
 
 - **Same-ticket follow-up:** reuse facts and schemas already in the chat. Do not
   restart customer/property lookups unless the new reply needs a missing fact.
@@ -34,3 +38,55 @@ read the matching full-playbook section before drafting; this card is the first 
   no-reply dispositions, safety gates and unknowns; do not invent a new question,
   resolution or action. This review never authorizes sending, posting or changes
   to customer records or reusable instructions.
+
+## Verified post-merge draft handoff
+
+Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
+
+<!-- preserved-rule: post-merge-handoff -->
+**Verified post-merge drafting handoff:** A server-held ticket preview may include
+`post_merge_handoff` with an already verified exact merge, original drafts and
+bounded source-conversation evidence. Use it with the fresh destination thread;
+do not remerge, reply on the closed source, or treat draft wording/customer claims
+as action receipts. Preserve outstanding asks, but newer verified handling governs
+whether another reply is needed. Write for the destination channel, not the old
+source's SMS/email format. If no additional customer reply is needed, use
+`[No reply recommended. Keep current status.]` in its reply box for this handoff;
+do not implicitly solve the continuing ticket. A prepared internal-note box is
+not permission or a requirement to post another note. `requested_followup` selects
+the draft review path only: drafting must not send/post, change status, reassign,
+or resume any completed action. Reuse sufficient supplied evidence and fetch only
+material gaps through the existing recipe. If a reply still asks for needed
+information, explain the open/pending disposition internally rather than claiming
+the concern resolved. Router's buttons and final submission review own execution.
+<!-- /preserved-rule -->
+
+## Newer email with unresolved work after an older SMS
+
+Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
+
+<!-- preserved-rule: newer-email-older-sms -->
+- When a newer verified email changes the intent of an older SMS about the same
+  concern, preserve the correct no-reply recommendation for the older channel
+  and identify the remaining work in the newer thread. Do not treat the newer
+  thread as resolved merely because the older SMS needs no reply. In the internal
+  note, link the newer ticket by its full Zendesk URL and state its pending next
+  action plainly. If it was auto-solved without addressing the request, identify
+  that it needs reopening and continued assistance. Always include a complete,
+  paste-ready customer reply for that email in the same result, not just a link
+  or an instruction to reply later. Keep the older ticket's no-reply box and its
+  internal-note box first; then label the destination email ticket with its full
+  verified URL outside a separate plain fenced reply box. Use email formatting
+  and answer the unresolved request from verified context; do not put the older
+  SMS's no-reply disposition in place of the email draft.
+  Match the internal note to Sam's explicitly stated paste-time actions. When Sam
+  confirms reopening the email or says it will be reopened before the note is
+  pasted, write "Reopened" rather than "Reopen" in that prepared note. Otherwise
+  keep reopening pending. This is draft wording for the operator's action, not a
+  claim that the assistant changed ticket status; do not reopen, close, or send
+  anything on the strength of this rule. Do not imply that Sam must book an
+  appointment immediately, or that a requested date is confirmed. Reuse the
+  verified requester/property match and completed recent-resolution checks;
+  avoid additional property, assessment or browser research that cannot change
+  that disposition. A separate substantive ask retains its own evidence gates.
+<!-- /preserved-rule -->

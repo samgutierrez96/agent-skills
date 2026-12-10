@@ -28,8 +28,17 @@ appointment or a buyer viewing. Apply project output and escalation rules.
    relevant existing utilities thread before creating any new escalation.
    Check for later resolution and conflicting current status. Treat automated
    summaries as claims requiring reconciliation, not proof service is on.
+   For routine status/provider/next-step questions, the December 9 XA route is
+   Utility Bot in #utilities-support before HPM outreach. Use the existing
+   property thread with the verified OpsHub link or flip token. Missing/wrong
+   answers or decisions go to HPM with findings and the remaining question;
+   urgent issues go directly to HPM without waiting. Preserve an explicitly
+   named operator target and specialist incident/access/post-close routes.
+   This is not a utility activation order or authority to invoke the bot.
+   Evidence: `~/.codex/skills/company-knowledge-update/references/routine-property-bot-routing-2026-12.md`.
 6. Use the existing verified destination/thread and documented recipient. Include
-   observed property and requester links. Do not mention a bot that would launch
+   observed property and requester links. A lookup-bot mention stays unsent for
+   operator review under this workflow's existing rules. Do not mention a bot that would launch
    work, send, order service, pay, or change records. Save one unsent draft;
    confirm creation only with a returned `draft_id`, and open the destination.
 7. Draft concise SMS with Sam's initial introduction when required. Ask only for

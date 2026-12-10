@@ -4,6 +4,19 @@ Paths written from the project root in this preserved guidance remain project-ro
 Load this guide only for the trigger named in AGENTS.md or FAST-INDEX.md; reuse it thereafter.
 An explicit draft-only/read-only request overrides standing composer/draft preparation exceptions.
 
+For otherwise unspecified routine property questions before HPM outreach, follow
+the December 9 XA bot routing in `xa-quick-slack`: Listed Work Order Bot for
+vendor updates/ETAs/completion photos only in #lwo-support or #brn-support,
+Utility Bot for utility status/provider/next step in #utilities-support, and
+OpsHub for Pre-List blockers in #od-listings-team. Use the existing property
+thread with the verified OpsHub link or flip token. Missing/wrong answers or
+decisions go to HPM with findings and the remaining question; urgent issues go
+directly to HPM without waiting. Preserve explicit targets and specialist routes.
+A bot mention can execute work; this guidance does not authorize sending it,
+calling providers, ordering work or changing records. Keep the unsent-draft and
+read-only boundaries below. Evidence:
+`~/.codex/skills/company-knowledge-update/references/routine-property-bot-routing-2026-12.md`.
+
 When the operator asks to update a Slack channel from this project, use the
 escalation skill (`xa-quick-slack`). **Email-ticket escalations:** Slack drafts
 only when the destination is verified; if no appropriate channel can be verified,

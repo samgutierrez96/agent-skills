@@ -55,15 +55,22 @@
     }
     if (snapshot.removingPresent) return {state: 'candidate-selected', section, selected};
     const search = [...document.querySelectorAll('input[ng-model="customer_merge.query"]')].filter(visible);
-    const headings = [...document.querySelectorAll('div,span,h1,h2,h3,h4,h5,h6')]
-      .filter(e => visible(e) && e.textContent.trim() === 'Potential Duplicates'
-        && ![...e.children].some(c => c.textContent.trim() === 'Potential Duplicates'));
-    if (search.length !== 1 || headings.length !== 1) return stop('candidate-pane-unavailable');
-    let pane = search[0].parentElement;
-    while (pane && pane !== document.body && !pane.contains(headings[0])) pane = pane.parentElement;
-    if (!pane || pane === document.body || /Keeping this customer/.test(pane.innerText)) {
-      return stop('candidate-pane-ambiguous');
+    if (search.length > 1) return stop('candidate-pane-ambiguous');
+    if (!search.length || search[0].disabled) return {state: 'pending', section, reason: 'candidate-pane-loading'};
+    // Anchor on Admin's actual search control, not presentation copy. The
+    // nearest candidate/heading container must stay outside either identity
+    // form. Headings help bound an empty list; their wording is not identity.
+    let pane;
+    for (let parent = search[0].parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+      if (/Keeping this customer|Removing\/merging this customer/.test(parent.innerText)) {
+        return parent === search[0].parentElement ? stop('candidate-pane-ambiguous')
+          : {state: 'pending', section, reason: 'candidate-pane-loading'};
+      }
+      const rows = [...parent.querySelectorAll('a.media')].filter(visible);
+      const headings = [...parent.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(visible);
+      if (rows.length || headings.length) { pane = parent; break; }
     }
+    if (!pane) return stop('candidate-pane-ambiguous');
     const candidates = [...pane.querySelectorAll('a.media')].filter(e => visible(e)
       && e.getAttribute('aria-disabled') !== 'true').map(e => ({selector: selector(e),
       label: e.innerText.trim().replace(/\s+/g, ' '), href: e.getAttribute('href')}));

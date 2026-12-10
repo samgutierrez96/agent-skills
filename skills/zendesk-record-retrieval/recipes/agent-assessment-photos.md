@@ -7,6 +7,16 @@ how to upload them for a client's offer. A seller's three-path assessment reply,
 a claimed completed assessment, an app error, or a request to work directly with
 the owner instead is a different branch; read only that matching playbook passage.
 
+## Exact exception reads
+
+An app error is not a request to upload existing photos. Do not guess an entry
+named Agent having trouble with the app. Read the complete [current stage](current-stage.md)
+when stage must be checked, then only the actual matching exception. A separate
+alternative-upload question uses read_playbook.py --recipe assessment-alternative-upload;
+incomplete sections preventing submit use --recipe assessment-incomplete-sections;
+already-taken photos in the wrong sections use --recipe assessment-wrong-sections.
+These are different branches. Do not apply one to another or load unrelated entries.
+
 ## Reuse the ticket evidence first
 
 Skill Router may supply a server-held read-only ticket snapshot from Zendesk

@@ -1,0 +1,59 @@
+{
+  "scope": "Approved items 1–3 only; no model calls or live actions",
+  "baseline_agents_bytes": 69007,
+  "preserved_rules": [
+    {
+      "id": "tool-map",
+      "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
+      "sha256": "6e840ecdf93d15802a802940fbde74612d3a00582852faefd97a12dad846b450"
+    },
+    {
+      "id": "ticket-consolidation",
+      "path": "skills/zendesk-record-retrieval/recipes/ticket-merge.md",
+      "sha256": "849462efe4a390d5832153e7b015c3ac732333fa689d89dd3d80c8ffe88a7533"
+    },
+    {
+      "id": "post-merge-handoff",
+      "path": "skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
+      "sha256": "90fd77935e3201358ddc81e56812f214efaf3cf179b19cc6dc1b7bd54dee2fea"
+    },
+    {
+      "id": "optional-stage-colors",
+      "path": "skills/zendesk-record-retrieval/guides/stage-display.md",
+      "sha256": "93646128e17314a144e8bb9e9bb3e72ccc6c3a6240d1d53e74e73471fb6639f9"
+    },
+    {
+      "id": "stage-color-limits",
+      "path": "skills/zendesk-record-retrieval/guides/stage-display.md",
+      "sha256": "a80274bdb5832a7cc4d81ecdd8e6db3cdc27eec573f96b42455c1e1bcc9a87d3"
+    },
+    {
+      "id": "policy-intent",
+      "path": "skills/zendesk-record-retrieval/guides/policy-intent.md",
+      "sha256": "f9195ad28210ae8ec0bf19ac98ede644da73d396438a74650578518a4144e767"
+    },
+    {
+      "id": "advisor-routing",
+      "path": "skills/zendesk-record-retrieval/guides/advisor-routing.md",
+      "sha256": "2c16ff705c80f81cc592193c50c3ede2158a916f0b4bb31d810cc0766048cfaf"
+    },
+    {
+      "id": "newer-email-older-sms",
+      "path": "skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
+      "sha256": "427e3c0236b5139bcc31a26a6d8a2200f57a2a2c0f1d87ead9c0eaffb62cda55"
+    },
+    {
+      "id": "lifecycle-stage",
+      "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
+      "sha256": "711a0770a7a0facc0aa8c6b2cdca41af2508c0427358f045c76f82a3263ab453",
+      "whole_file": true
+    },
+    {
+      "id": "no-reply-freshness",
+      "path": "AGENTS.md",
+      "sha256": "eac48d74064d07044e42a226a6cb529192a278a7f234332a5de44db0997e5dd8",
+      "start": "**Known-case context on no-reply tickets",
+      "end": "**Early record-context display"
+    }
+  ]
+}

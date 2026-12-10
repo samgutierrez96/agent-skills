@@ -32,7 +32,11 @@ extract only the needed status fields and draft without printing or re-reading l
 responses.
 
 **Customer lookup rule:** After `list_customers`, follow the selected recipe's
-narrowest read. Use `get_customer` for sell-direct identity or engagement facts;
+narrowest read. A WebCustomer UUID is not a sell-direct lead or transaction token.
+Use `get_customer` only with the verified sell-direct identifier its live schema
+requires, never as a trial read for any returned customer UUID. Same-concern
+SMS/call/note resolution uses the recipe's narrow get_thread/get_activity read.
+Use `get_customer` for verified sell-direct identity or engagement facts;
 use `get_customer_profile(full:false)` only for cross-deal history or an assigned
 advisor. Never broaden from a failed customer call unless the recipe requires a
 specific missing field, and never dump a long-tenured agent's profile for a
@@ -84,6 +88,26 @@ the same call. Missing, partial or truncated evidence remains Not verified.
 Reuse loaded sections on follow-ups. Independent reads may run together; record
 lookups needing a returned identifier must wait. Inspect every result and preserve
 newer resolutions, contradictions and pagination when compacting evidence.
+
+### Exact source-reader commands
+
+Use these maintained IDs instead of guessing a bold recipe label. Each retains
+the governing section preamble and its complete matching entry. Do not select
+an alternative-upload rule solely because an unrelated app error mentions photos.
+
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe home-loans-application
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe assessment-alternative-upload
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe assessment-incomplete-sections
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe assessment-wrong-sections
+    python3 skills/zendesk-record-retrieval/scripts/read_playbook.py --recipe dashboard-access
+
+For another exact entry, supply one --section and one --entry. A separate general
+policy/stage section is a separate independent call, not another --section combined
+with that --entry. Use the returned continue_with verbatim until complete:true.
+The 4,000-character default, 6,000-character ceiling, revision and line bounds
+remain unchanged. Missing entries fail closed; do not broaden the read to hide an error.
+Read recipes/current-stage.md directly once for the complete ordinary stage rule;
+the old Lifecycle stage section read still resolves to that same authoritative text.
 
 ## Four fast routing cards
 

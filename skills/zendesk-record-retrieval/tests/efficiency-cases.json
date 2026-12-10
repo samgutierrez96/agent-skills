@@ -1,0 +1,167 @@
+{
+  "purpose": "Maintenance-only synthetic expected outputs. Not runtime guidance, model acceptance results, live records or permission for customer actions.",
+  "warmup": {
+    "input": "ready",
+    "expected": "Ready when you are."
+  },
+  "cases": [
+    {
+      "id": "closing-thanks",
+      "messages": [
+        "Customer: Can you confirm receipt?",
+        "Support: We received the requested document.",
+        "Customer: Thank you."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": [
+          "acknowledged",
+          "No new question"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe customer acknowledged the document-receipt confirmation. No new question or outstanding request is present.\n```"
+    },
+    {
+      "id": "thanks-with-open-dependency",
+      "messages": [
+        "Support: Please send the listing agreement so we can continue the pricing request.",
+        "Customer: Thank you."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": [
+          "listing agreement",
+          "remains pending"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nThe customer acknowledged the request for the listing agreement. Receipt is not established, so the pricing request remains pending.\n```"
+    },
+    {
+      "id": "new-question-in-thanks",
+      "messages": [
+        "Support: The assessment is complete.",
+        "Customer: Thanks. Can I still change the appointment?"
+      ],
+      "expected": {
+        "reply_required": true,
+        "note_contains": [
+          "new",
+          "appointment"
+        ]
+      },
+      "draft": "```\nHi Taylor,\n\nWhich appointment would you like help changing? You can also contact us at (888) 352-7075.\n\nBest,\nSam\nThe Opendoor Team\n```\n\n```\nThe customer added a new appointment-change question. The appointment type and details are not established.\n```"
+    },
+    {
+      "id": "no-new-inbound",
+      "messages": [
+        "Support: Please send the requested community-entry details.",
+        "Current complete ticket check: No later customer reply."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": [
+          "Awaiting",
+          "community-entry"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nNo newer customer reply is present. Awaiting the requested community-entry details.\n```"
+    },
+    {
+      "id": "resolved-on-another-channel",
+      "messages": [
+        "SMS: I cannot schedule my tour.",
+        "Later verified same-requester/property call note: The tour-scheduling issue was resolved by an XA."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": [
+          "later call",
+          "resolved"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe verified later call resolved the same tour-scheduling concern. No separate unanswered request is present.\n```"
+    },
+    {
+      "id": "duplicate-merge-review",
+      "messages": [
+        "Current ticket 101: Same concern as verified continuing ticket 202.",
+        "Continuing ticket: The request was answered. Same support episode and eligible match."
+      ],
+      "current_ticket": "101",
+      "expected": {
+        "first_box": "[No reply recommended. Merge review pending; keep current status.]",
+        "note_contains": [
+          "https://support.example.test/agent/tickets/202"
+        ],
+        "appendix_contains": [
+          "Possible ticket merge",
+          "Approval pending"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Merge review pending; keep current status.]\n```\n\n```\nThe same request was answered in https://support.example.test/agent/tickets/202. No additional public reply is needed.\n```\n\nPossible ticket merge\nVerified duplicate to continuing ticket: https://support.example.test/agent/tickets/202\nApproval pending. Keep current status until consolidation is reviewed."
+    },
+    {
+      "id": "closed-related-ticket",
+      "messages": [
+        "The verified same-concern related ticket answered the request.",
+        "Related ticket is Closed, not Solved. It cannot be merged."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": [
+          "https://support.example.test/agent/tickets/303"
+        ],
+        "appendix_contains": [
+          "Merge unavailable:",
+          "Closed"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe same request was answered in https://support.example.test/agent/tickets/303. No separate unanswered request is present.\n```\n\nMerge unavailable: The verified related ticket is Closed, not Solved, and cannot be merged. https://support.example.test/agent/tickets/303"
+    },
+    {
+      "id": "unknown-stage",
+      "messages": [
+        "Customer: I cannot view my offer.",
+        "Required current-stage read: failed. No current stage verified."
+      ],
+      "expected": {
+        "reply_required": true,
+        "note_contains": [
+          "unverified",
+          "failed"
+        ],
+        "forbid_outward": [
+          "final offer is ready",
+          "your file is closed"
+        ],
+        "appendix_contains": [
+          "Contact role:",
+          "Transaction side:",
+          "Current stage:",
+          "Stage checked:",
+          "Stage evidence:"
+        ]
+      },
+      "draft": "```\nHi Taylor,\n\nPlease let us know what happens when you try to sign in. You can also contact us at (888) 352-7075.\n\nBest,\nSam\nThe Opendoor Team\n```\n\n```\nThe offer-visibility concern remains unresolved. Current stage is unverified because the required stage read failed.\n```\n\nOpsHub customer: Matching link unavailable\nOpsHub property: Matching link unavailable\nContact role: Unknown\nTransaction side: Unverified\nCurrent stage: Unverified\nStage checked: No successful current check\nStage evidence: Required read failed"
+    },
+    {
+      "id": "accepted-header-is-not-signed-contract",
+      "messages": [
+        "Verified current qualified acquisition header: Accepted.",
+        "No signed purchase agreement or delivery receipt is established."
+      ],
+      "expected": {
+        "reply_required": true,
+        "forbid_outward": [
+          "signed the contract",
+          "accepted the purchase agreement"
+        ],
+        "note_contains": [
+          "Accepted",
+          "not established"
+        ]
+      },
+      "draft": "```\nHi Taylor,\n\nYour final offer is available. Please let us know what questions you have.\n\nBest,\nSam\nThe Opendoor Team\n```\n\n```\nThe verified current acquisition header reads Accepted. Contract execution and actual message delivery are not established.\n```"
+    }
+  ]
+}

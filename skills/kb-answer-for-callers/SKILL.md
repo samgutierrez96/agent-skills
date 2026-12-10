@@ -141,7 +141,11 @@ customer-record verification gates and existing permissions for sends or writes.
 The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
+- Routine property Slack-bot lookups before HPM outreach, with urgent and
+  missing/wrong/decision exceptions: `routine-property-bot-routing-2026-12.md`.
 - Privacy/deletion and separate OSN privacy referrals: `privacy-deletion-2026-10.md`.
+- Digital Checkout move-out capture for enrolled D2C sellers and planned Agent
+  Leads expansion: `digital-checkout-key-scan-2026-12.md`.
 - Buy with Opendoor Texas MLS tours/cashback intake and pending in-house flow:
   `buy-with-opendoor-texas-2026-12.md`.
 - Acquisition offer communications (Maddie estimate and pending terminology):

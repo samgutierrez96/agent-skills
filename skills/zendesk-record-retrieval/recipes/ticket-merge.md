@@ -30,9 +30,14 @@ repeat the demonstrated action.
    replies and preserve negation/access restrictions. A second ticket can supply
    context without being merged. Do not call an unresolved follow-up resolved
    just because the other ticket is solved or has an older answer.
-4. Recommend the continuing destination by the substantive active conversation
-   and responsible owner, with a brief reason; do not choose solely by ticket
-   number, age or the current browser tab. Honor Sam's verified choice. List exact
+4. Keep the eligible ticket with the latest verified public reply as the continuing
+   destination, whether the reply is from the customer or Support. Compare actual
+   exchange timestamps, not ticket creation date, ID magnitude, assignment changes,
+   internal notes or the current browser tab. An older-created ticket can contain
+   the latest reply. Missing or tied chronology remains a direction question,
+   not permission to guess. Preserve the exact recommended source and destination
+   through the merge card, dialog and read-only preview; do not request creation-date
+   reordering. Keep the responsible owner unchanged. Honor Sam's verified choice. List exact
    source IDs/URLs → destination ID/URL and any unanswered ask or attachment that
    must remain findable. Use verified Zendesk URLs, not guessed record links.
 
@@ -216,3 +221,49 @@ operation. Do not dump the full review chronology into this section or imply
 that approval supplies a missing connector action. Explain that the manual guide
 is available and that “Review submission” does not merge; retain actual action
 and privacy gates. Keep unrelated review context outside this section.
+
+## Preserved project consolidation contract
+
+Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
+
+<!-- preserved-rule: ticket-consolidation -->
+**Zendesk ticket consolidation (Sam, November 16, 2026):** When a required
+related-ticket check reveals a split conversation, read the matched tickets
+together and recommend one continuing ticket so the question, prior answer,
+attachments and newest follow-up are not lost. Follow
+`skills/zendesk-record-retrieval/recipes/ticket-merge.md` for source/destination
+selection, authorization, internal merge notes and verification. A matching
+name, address or subject alone is not enough. Use Zendesk MCP first: the local
+connector implements preview-first `merge_tickets` and read-only
+`get_merge_status`; inspect actual current availability because an older running
+connection may need refresh. `update_ticket` / `batch_update_tickets` cannot
+substitute for a merge. If the capability is missing at execution, report the
+precise refresh/capability blocker and verified manual handoff; do not claim a merge.
+Saving this process does not authorize live merges. Sam must authorize the exact
+source ticket(s) and destination before execution; ordinary drafting remains
+read-only. This is a Zendesk ticket merge, not an OpsHub/Admin customer merge.
+When recommending an uncompleted merge, label its operator-appendix section
+`Possible ticket merge` outside all copy boxes. Include the verified source →
+continuing ticket direction and full links, brief reason, outstanding ask, and
+current approval/capability blocker. Use the recipe's compact labeled handoff and
+manual guide; give an actionable next step instead of a chronology dump or vague
+“manual handling” instruction. Router promotes that section into a visible
+review notice. Do not use this label for a rejected match, a completed merge or
+generic process advice. Before returning a draft that cites another ticket as an
+unanswered continuation or as the answer to this same request, use the recipe to
+explicitly recommend consolidation, flag the exact
+missing evidence under `Related ticket review needed`, or explain `Keep tickets
+separate`. Complementary asks in the same verified support episode can belong
+together; different wording alone is not an independent-issue finding. Do not
+leave the only signal inside the internal-note box. This is review-time discovery
+from the existing bounded related-ticket check, not an inbox-wide merge scan.
+No new reply needed is not a no-merge decision. For a verified duplicate in the
+same support episode, recommend the eligible merge without waiting for Sam to
+request consolidation, even if the other ticket already answered the question.
+Use `[No reply recommended. Merge review pending; keep current status.]` rather
+than a standalone close recommendation while consolidation is unreviewed.
+When eligibility rules out a merge, retain its concrete reason outside both copy
+boxes under `Merge unavailable:` with the exact verified related-ticket URL.
+Distinguish Closed from Solved using the recipe; do not leave only a bare
+"No merge needed" decision or imply that refreshing enables an ineligible pair.
+<!-- /preserved-rule -->

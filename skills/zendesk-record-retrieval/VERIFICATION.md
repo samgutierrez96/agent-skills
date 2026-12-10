@@ -663,3 +663,48 @@ initial deletion, portal pushback, property-only removal, tenant policy, signed
 document follow-up, mixed STOP/privacy and access/stage-sensitive cases. Missing
 timing/usage/quality remains unknown. An old session blocked by a revision change
 needs only a current-instructions draft recovery, never action replay.
+
+## December 8, 2026: approved efficiency items 1, 2 and 3
+
+Scope: smaller startup, exact lookup/reader selection and concise complete output.
+The December 3 known-case no-reply identity/current-header-stage requirement is
+unchanged. No Router application code, model/reasoning setting, shared browser
+package, production chat, ticket, customer record or automation was changed.
+
+Conditional tool routing, consolidation/post-merge, policy-intent, advisor,
+optional stage-color and cross-channel details were relocated with content
+fingerprints. The authoritative Lifecycle stage section now lives in
+recipes/current-stage.md; the bounded source reader materializes the same
+effective playbook text, including that card in revision checks. Routine callers
+read the complete 163-line stage card once instead of three 4,000-character
+continuation packets. Existing packet size, line, coverage and revision guards
+are unchanged. Stable exact reader IDs are documented in ROUTING-GATES.md.
+
+Always-loaded AGENTS.md: 69,007 bytes before this approved change; 55959 bytes
+after, including the separately accepted personal-wording addition (18.9% less
+file text). The full source is preserved on demand. This is not a measured token,
+billing, total-context or elapsed-time reduction; relevant guides still load.
+
+Run the offline checks from the owning project or canonical repository:
+
+    python3 -B skills/zendesk-record-retrieval/scripts/check_efficiency.py
+
+Initial local result: 18 tests passed, including 10 preserved-rule blocks,
+exact entry selection, reader continuation/revision/missing-source failures,
+9 synthetic expected drafts and deliberately broken output rejection. The
+fixture set is maintenance-only, not additional runtime policy. It includes
+closing thanks, thanks with open work, a new question, no new inbound, later
+cross-channel resolution, merge review, a Closed related ticket, unknown stage
+and Accepted-header versus contract-execution distinctions. Never load tests
+or fixtures during customer work. These deterministic checks do not prove that
+a model produces the expected decisions or that all business facts are current.
+
+For an isolated model-produced fixture draft, optional shape validation is:
+
+    python3 -B skills/zendesk-record-retrieval/scripts/check_efficiency.py --case closing-thanks --output /absolute/path/to/isolated-draft.txt
+
+Semantic agent acceptance, production activation, post-change latency and actual
+provider usage: Not verified. Observe only newly operator-authorized requests,
+retain the instruction revision and separate fresh-ticket and follow-up cases.
+Do not regenerate saved customer chats, replay actions or restart live services
+to measure this change. Publication remains with the existing 7 PM New York sync.

@@ -297,3 +297,11 @@ except the explicit Final Offer timing override below:
   property" only when that action is not already stated another way.
 - Split long Solution Offered text into two sentences.
 - Do not use “reach out” or “on this one.”
+
+## Personal wording (Sam)
+
+My wording:
+- Never use em dashes (—) or long hyphens as punctuation in notes or any
+  drafted wording. Use commas, periods, or split sentences instead. Long
+  hyphens read as obvious AI phrasing. Ordinary hyphens in compound words
+  (same-day, follow-up) are unchanged.

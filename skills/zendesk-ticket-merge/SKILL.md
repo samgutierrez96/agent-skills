@@ -69,8 +69,16 @@ not establish. Report “solved with an internal note,” never “merged” or 
 Do not promise that account automations generate no notifications merely because
 no public reply was submitted.
 
-**Conversation should be consolidated:** Identify exact source(s) → destination
-and why that conversation should continue. Before execution, Sam must approve
+**Conversation should be consolidated:** Keep the eligible ticket with the latest
+verified public reply as the continuing destination, whether that reply is from
+the customer or Support. Compare the actual exchange timestamps, not ticket
+creation date, ID magnitude, assignment changes, internal notes or the current
+tab. An older-created ticket can have the latest reply. If chronology is missing
+or tied, retain that direction question rather than guessing; honor Sam's explicit
+eligible direction. Preserve that exact source → destination through the card,
+dialog and read-only preview. Never request creation-date reordering for it.
+Identify exact source(s) → destination and why that conversation should continue.
+Before execution, Sam must approve
 that direction with the irreversible source-closure consequence understood.
 Retain an already explicit informed approval; ask only for missing decisions.
 Review fresh relevant state before the write, without refetching unchanged facts
