@@ -1,6 +1,6 @@
 ---
 name: xa-admin-account-merge
-description: Detect and resolve duplicate customer profiles or extra contacts during an authorized OpsHub XA workflow, including incomplete seller identity on a known property. Merge same-person duplicates or qualified verified-caller sole-phone profiles in Admin, clean one profile without a merge, or remove confirmed misassigned phones; ordinary drafts and maintenance authorize no customer actions.
+description: Detect and resolve duplicate customer profiles or extra contacts during an authorized OpsHub XA workflow, including named phone-only callers and incomplete seller identity on a known property. Merge same-person duplicates or qualified verified-caller sole-phone profiles in Admin, clean one profile without a merge, or remove confirmed misassigned phones; ordinary drafts and maintenance authorize no customer actions.
 ---
 
 # XA Admin Account Merge
@@ -43,8 +43,8 @@ For an authorized XA note or escalation, inspect the caller/contact facts and
 customer UUIDs already returned by required OpsHub MCP reads. Normalize contacts
 and deduplicate repeated UUIDs before classifying. A unique verified caller with
 no observed contact/account conflict continues directly to the originating MCP
-send/post path after any applicable **Incomplete seller identity — scoped
-property check** below. Do not load browser-navigation, browser execution references or
+send/post path after applicable bounded name discovery or the **Incomplete seller
+identity — scoped property check** below. Do not load browser-navigation, browser execution references or
 helpers, check browser connectivity, open Customer Info/the editor, or require
 complete secondary-contact lists merely to prove that cleanup is unnecessary.
 Omitted optional fields are unknown, not a conflict or proof of empty lists;
@@ -105,6 +105,35 @@ The recording is evidence, not new action authority: the XA's current request
 controls posting scope. A changed/uncertain survivor, incompatible identity,
 unexplained contact change or uncertain write still stops dependent actions.
 
+## Named phone-only caller: bounded split-profile discovery
+
+During an authorized post, escalation or account-cleanup task, a verified caller
+with a supplied/saved usable full name and confirmed blank primary email triggers
+this check, regardless of buyer, seller, agent or other caller role. One phone
+search hit does not exclude an older email-only signup. Omitted email is unknown,
+not blank; do not audit optional fields just to trigger discovery.
+
+Reuse retained caller facts and already-known relevant property/customer links.
+If they already establish the distinct candidate, skip name search. Otherwise
+use one `list_customers(name=<known full name>, limit=5)` call. Deduplicate UUIDs;
+inspect only plausible matching-name results, reusing returned contacts or batching
+needed exact-UUID CONTACT reads. Do not fetch full contact lists for dismissed
+candidates, repeat the phone search, try name variants, paginate, use global
+search, load browser helpers or open Admin merely for discovery. Do not demand
+a property, infer a name from email or add this check to tool-free drafts,
+maintenance, status checks or complete-contact callers without another signal.
+
+A distinct email-only candidate takes the split-profile gates below even without
+a shared contact or property link. Matching names, complementary contacts and a
+login badge identify candidates, not common ownership. Show the compact Profile
+comparison and ask only unresolved independent ownership/keeping-contact facts.
+Reuse confirmed answers, bounded search results and receipts on continuation;
+do not regenerate the note or repeat discovery for unchanged evidence. A completed
+search with no plausible distinct candidate returns to the original workflow
+after any applicable property check, without claiming no duplicate exists anywhere.
+Failed/truncated discovery is unavailable, not empty: keep dependent writes pending
+with the concrete blocker, no polling. Preserve original target and action limits.
+
 ## Incomplete seller identity — scoped property check
 
 On an authorized seller/previous-owner post, escalation or account-merge task,
@@ -123,8 +152,8 @@ shared context resolver; resolve a supplied full address with the existing
 property lookup first when needed. Inspect only distinct relevant seller
 customer UUIDs from that property, using sufficient retained evidence or the
 exact-UUID CONTACT read above for missing identity/contact facts. Do not use a
-customer event-history payload to infer saved contacts. Do not search broadly
-by name, check unrelated properties, open a browser merely for discovery, or
+customer event-history payload to infer saved contacts. Name discovery uses only
+the bounded named-caller exception above. Do not check unrelated properties, open a browser merely for discovery, or
 repeat sufficient reads on continuation. If no specific property is supplied
 or already verified for this caller/request, do not demand one solely to hunt
 for hypothetical duplicates. This exception adds no reads to ordinary
@@ -133,7 +162,7 @@ tool-free drafts, maintenance, status-only checks or otherwise resolved calls.
 Classify the scoped result before any dependent write:
 
 - Distinct caller-phone and plausible property-seller UUIDs take **Split
-  phone/email seller profiles** below, even without a shared contact or an
+  phone/email profiles** below, even without a shared contact or an
   Admin duplicate suggestion. A shared property, complementary contacts or a
   primary-seller badge never establishes common ownership.
 - Repeated links to the same UUID are one account. If the completed scoped read
@@ -177,10 +206,10 @@ Maintenance acceptance cases: [routine contact checks](references/routine-contac
 Use only in isolated tests/reviews, never as an extra live-call read.
 
 - Use the applicable XA caller verification. Reuse verification already completed in this workflow.
-- **Entry gate:** routine authorized posts/escalations use the MCP-only contact check above, not a mandatory complete-list/browser audit. Discovery starts from an XA-reported duplicate/contact problem, a distinct extra contact value/account or identity conflict in required reads, or the narrow incomplete-seller/property check above; discovery alone never authorizes a mutation. Same-number repetition is not such a signal and is not an instruction to clean contacts. Otherwise a unique verified caller with no observed conflict returns directly to the originating post without browser setup, broader searches or Admin, without claiming complete contact lists. Missing target identity still requires clarification, never a guessed post. Once a real signal exists, retain all classification, same-person, primary-choice and verification gates below.
-- **Split phone/email seller profiles:** when required caller/property reads or the scoped incomplete-seller check expose distinct caller-phone and property-seller UUIDs, compare their retained identities and show the Profile comparison above. Do not add property/contact discovery outside that scoped exception solely to search for a hypothetical split on an otherwise resolved routine post. An email-only seller profile on that property plus a distinct caller-phone profile is a duplicate candidate even without a shared phone, matching email, multiple phone-search hits, or a Potential Duplicates entry. Missing phone on the property profile and missing email/name on the caller profile do not dismiss the pair as stubs. Retain both exact UUIDs, displayed identities, known emails, original caller number and property relationship.
-  Complementary contacts or a shared property alone do not prove the same person. If the caller's ownership of the email-only seller profile is not already verified, explain the split and ask whether both profiles belong to this seller, using the separate identity answers below. Ask for the keeping email in that same turn only if it is genuinely unconfirmed, listing the known email(s); one listed email alone is not an operator confirmation. Apply the narrow contextual merge instruction below before asking again. Email selection never answers the identity question. Reuse prior explicit confirmations and do not ask again when both facts are established. Keep the original send/post pending until identity, keeping email, Admin merge and cleanup verification are complete. Do not silently choose one UUID, post to both as different people, or just add the phone/email to bypass an actual merge. Once verified, keep the confirmed email profile and merge the retained distinct phone profile in Admin under the existing authorization; inspect the exact candidate even if Admin did not suggest it automatically. A different person, uncertain ownership, same UUID returned twice, or a single email-only profile with no separate phone account is not an authorized two-account merge; clarify only missing facts and never create a duplicate to merge.
-  **Contextual merge instruction — one known email:** after this exact pair has been shown, an XA instruction such as “it's the same person, merge them” confirms common ownership and selects the existing email-only seller profile as the keeping account when it has the only known valid saved email, the verified caller-phone profile has no email, and no competing seller candidate, contact choice or identity conflict remains. Retain that email and the original caller phone without a separate one-option email question, another same-person/merge approval or a missing-name question. State the retained email/phone briefly outside the note, then continue the original authorized merge, cleanup, verification and remaining posting steps. Missing phone on the seller profile is not contrary ownership evidence; do not require a shared phone or research whether the seller previously called or worked through email. Do not assert that communication history without evidence. A bare same-person answer, one displayed email without this pair-bound merge instruction, an unrelated “merge them,” multiple known emails, conflicting evidence, or unknown rather than confirmed blank caller-email data does not take this shortcut: ask only the genuinely unresolved independent questions together. Do not infer a different keeping email or overwrite an earlier explicit choice. If required pre-submit inspection exposes a new conflict, stop for that fact before submitting; do not broaden discovery merely to qualify for the shortcut. All exact-target, name/email-format, action-authority, draft-only, uncertain-outcome and no-replay guards remain. Source maintenance never continues the live case.
+- **Entry gate:** routine authorized posts/escalations use the MCP-only contact check above, not a mandatory complete-list/browser audit. Discovery starts from an XA-reported duplicate/contact problem, a distinct extra contact value/account or identity conflict in required reads, or bounded named-caller/incomplete-seller discovery above; discovery alone never authorizes a mutation. Same-number repetition is not such a signal and is not an instruction to clean contacts. Otherwise a unique verified caller with no observed conflict returns directly to the originating post without browser setup, broader searches or Admin, without claiming complete contact lists. Missing target identity still requires clarification, never a guessed post. Once a real signal exists, retain all classification, same-person, primary-choice and verification gates below.
+- **Split phone/email profiles:** when required reads, bounded name discovery or the scoped property check expose distinct caller-phone and plausible email-profile UUIDs, compare their retained identities and show the Profile comparison above. Do not add property/contact discovery outside those scoped exceptions solely to search for a hypothetical split on an otherwise resolved routine post. An email-only candidate from either scoped check plus a distinct caller-phone profile is a duplicate candidate even without a shared phone, matching email, multiple phone-search hits, or a Potential Duplicates entry. Missing phone on the candidate and missing email/name on the caller profile do not dismiss the pair as stubs. Retain both exact UUIDs, displayed identities, known emails, original caller number and any verified property relationship.
+  Matching names, complementary contacts or a shared property alone do not prove the same person. If the caller's ownership of the email-only candidate is not already verified, explain the split and ask whether both profiles belong to this caller, using the separate identity answers below. Ask for the keeping email in that same turn only if it is genuinely unconfirmed, listing the known email(s); one listed email alone is not an operator confirmation. Apply the narrow contextual merge instruction below before asking again. Email selection never answers the identity question. Reuse prior explicit confirmations and do not ask again when both facts are established. Keep the original send/post pending until identity, keeping email, Admin merge and cleanup verification are complete. Do not silently choose one UUID, post to both as different people, or just add the phone/email to bypass an actual merge. Once verified, keep the confirmed email profile and merge the retained distinct phone profile in Admin under the existing authorization; inspect the exact candidate even if Admin did not suggest it automatically. A different person, uncertain ownership, same UUID returned twice, or a single email-only profile with no separate phone account is not an authorized two-account merge; clarify only missing facts and never create a duplicate to merge.
+  **Contextual merge instruction — one known email:** after this exact pair has been shown, an XA instruction such as “it's the same person, merge them” confirms common ownership and selects the existing email-only profile as the keeping account when it has the only known valid saved email, the verified caller-phone profile has no email, and no competing candidate, contact choice or identity conflict remains. Retain that email and the original caller phone without a separate one-option email question, another same-person/merge approval or a missing-name question. State the retained email/phone briefly outside the note, then continue the original authorized merge, cleanup, verification and remaining posting steps. Missing phone on the email-only profile is not contrary ownership evidence; do not require a shared phone or research whether the caller previously called or worked through email. Do not assert that communication history without evidence. A bare same-person answer, one displayed email without this pair-bound merge instruction, an unrelated “merge them,” multiple known emails, conflicting evidence, or unknown rather than confirmed blank caller-email data does not take this shortcut: ask only the genuinely unresolved independent questions together. Do not infer a different keeping email or overwrite an earlier explicit choice. If required pre-submit inspection exposes a new conflict, stop for that fact before submitting; do not broaden discovery merely to qualify for the shortcut. All exact-target, name/email-format, action-authority, draft-only, uncertain-outcome and no-replay guards remain. Source maintenance never continues the live case.
 - **Verified-caller sole-phone recovery takes precedence:** apply that section before the same-person, compatible-name and surviving-name gates below. A verified caller selection, complete sole-phone match and confirmed wrong attachment authorize its Admin merge even with a different name/email or a different-person/wrong-number answer. Preserve the selected caller name and contacts; do not ask whether the profiles belong to the same person or ask again which name/email to keep. Outside this scoped exception, the existing independent identity/contact gates remain.
 - **Unnamed phone-only exception:** once the caller and keeping profile are verified, merge a remaining unnamed profile whose only contact is that same normalized caller phone into the keeping profile in Admin. Blank or generic placeholder names do not supply another person's identity. This is a qualifying duplicate even without an email or compatible personal name; do not ask for another identity confirmation, try to strip its sole phone, or block because OpsHub has no phone-removal control. A named profile does not take the unnamed exception; evaluate verified-caller sole-phone recovery instead. Preserve the selected caller, primary email, original phone and all merge-result/posting verification guards. This exception overrides the compatible-name requirement below only for this unnamed, phone-only case.
 - Resolve the keeping customer and property from the verified caller context. A candidate in that customer’s **Potential Duplicates** list qualifies when its normalized phone matches the verified caller phone and its displayed name is compatible: a matching first name with a missing surname is sufficient. An Agent role, absent surname, or different email spelling is not by itself conflicting identity. Reuse an XA confirmation that the profiles belong to the same person. Potential Duplicates is a candidate list, not proof for unrelated people: outside qualified sole-phone recovery, a shared phone alone with no compatible name or prior XA confirmation, an affirmative name/phone conflict, or unresolved property scope requires clarification before submission.
@@ -423,7 +452,7 @@ candidate's identity and complete contacts, including email-only and phone-only
 profiles. If retained evidence cannot resolve candidates behind extra contacts,
 perform focused exact-email/exact-phone lookups for those observed contacts,
 deduplicating normalized values and results. Do not repeat the same caller-number
-search or search broadly by name. A single phone hit, an Agent role, an empty
+search; name discovery is limited to the bounded named-caller exception above. A single phone hit, an Agent role, an empty
 Potential Duplicates list, or lack of a shared phone does not rule out a distinct
 email-linked/property-linked account. Reuse complete current evidence rather than
 starting discovery again on continuation.

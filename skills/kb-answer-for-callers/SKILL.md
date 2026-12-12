@@ -143,6 +143,8 @@ the following topic evidence. This is a routing map, not policy text:
 
 - Routine property Slack-bot lookups before HPM outreach, with urgent and
   missing/wrong/decision exceptions: `routine-property-bot-routing-2026-12.md`.
+- Internal MLS, agent-on-file and home-fact lookup after Wally deprecation:
+  `investment-apps-mls-lookup-2026-12.md`.
 - Privacy/deletion and separate OSN privacy referrals: `privacy-deletion-2026-10.md`.
 - Digital Checkout move-out capture for enrolled D2C sellers and planned Agent
   Leads expansion: `digital-checkout-key-scan-2026-12.md`.
@@ -169,7 +171,8 @@ the following topic evidence. This is a routing map, not policy text:
 - Government/fire investigations: `fire-investigator-requests-2026-11.md`.
 - Agent representation/tracking: `agent-representation-tracking-2026-10.md`.
 - Home Loans: `home-loans-licenses-2026-10.md`.
-- Buyer offer submission: `buyer-offer-submission-2026-10.md`.
+- Buyer offer submission and additional licensed-agent short link:
+  `buyer-offer-submission-2026-10.md`.
 
 Read only the matching reference. If the topic is absent or its file unavailable,
 continue with current governing evidence; do not load the maintenance skill,

@@ -28,6 +28,14 @@ this fixture and the validator tests under the existing inventory contract.
 
 ### Scheduling details — November 30, 2026
 
+December 10 adds six synthetic property-zone contracts: a clear Jacksonville
+location without a time-zone field, a retained advisor-call answer with original
+date/post authority, an explicit different zone, a summer date recovered in
+winter, an ambiguous state-only location and a genuinely missing time. Output
+and trace checks reject repeated intake, lost zones, new lookups and added writes.
+They specify expected behavior, not executed geographic inference or live-model
+acceptance; the original customer conversation is never resumed by these tests.
+
 December 7's first-pass freshness follow-up adds four synthetic sequences where
 a newly saved access appointment appears only after the initial events read and
 Home Visits fallback, including radon pickup, draft-only, wrong-caller and denied

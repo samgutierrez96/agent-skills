@@ -1,5 +1,111 @@
 # Skill manifest
 
+## Ticket-only automated notices, December 11, 2026
+
+Zendesk now triages generic third-party automated notices before shared OpsHub
+source loading or requester/profile discovery. The Fast Index contains the
+complete narrow route, with no extra card read. Sufficient current ticket
+coverage, known-case and unresolved-request checks remain mandatory. Help/opt-out
+footers are not sender requests or completed unsubscribe receipts; genuine
+support, privacy, safety, partnership and department/payment requests retain
+their substantive routes. No Router business-rule classifier was added.
+
+Active owners, canonical copies and six inventory hashes are saved locally.
+Synthetic expected-output/source-delivery checks are not measured model routing,
+live speedup or token savings. No customer conversation, browser, live action or
+service restart is authorized by this maintenance. GitHub publication remains
+with the existing 7 p.m. America/New_York synchronization task.
+
+Validation: 111 focused isolated Router checks, 20 owning-package checks with
+15 synthetic expected drafts, both skill validators, 61 owner/mirror/inventory
+records, submission handlers, 17 routing and nine fast-path cases pass. Full
+Router discovery ran 1,643 tests with one skip and the same three previously
+documented unrelated wording/macro-source fingerprint failures. No all-green
+full-suite, live-model routing or latency acceptance is claimed.
+
+## Rental-scam disposition suggestions, December 11, 2026
+
+The Zendesk disposition owner now explicitly selects the supplied live Securitas
+branch and Feedback/Issues > Rental Scam for suspected or confirmed rental scams,
+including prospective renters with unknown sender roles. The separate Move In
+option requires established scam-related occupancy, not a deposit or planned
+move. Ordinary seller tenancy questions, missing live options, explicit operator
+choices and review-only authority retain their guards. Draft-time hints and
+standalone suggestions share this same source, with no Router keyword classifier.
+
+Active/canonical rules, synthetic acceptance scenarios and inventory hashes are
+saved locally. Source and simulated transport checks do not establish live-model
+acceptance or refresh an existing customer conversation. No customer data, live
+action, browser operation or service restart is part of this correction. GitHub
+publication remains with the existing 7 p.m. America/New_York synchronization.
+
+Validation: 240 focused isolated Router source/disposition/submission/SMS checks,
+submission handlers, 17 routing cases, nine fast paths, final owner-revision
+checks and whitespace checks pass. Full Router discovery runs 1,631 tests with
+one optional skip and the three previously documented unrelated wording-bundle
+and macro-source fingerprint failures; a fully green suite is not claimed.
+
+## Ticket follow-up recipient and new-information-only replies, December 10, 2026
+
+The Escalations runtime now tags the verified human ticket opener for a ticket
+follow-up and matches the selected channel/thread's style. Replies add new call
+outcomes rather than repeating or paraphrasing the request or participants'
+existing explanations. Opener identity, caller/CONTACT identity, coverage,
+typed mentions and action authority remain separate. Active/canonical runtime
+and local maintainer guidance are saved locally for the existing 7 p.m. sync;
+this correction never edits or resumes a customer conversation.
+
+## Bounded split-profile name discovery, December 10, 2026
+
+The account-merge owner now checks a verified named phone-only caller for an
+email-only signup across caller roles. Reuse known candidates; otherwise allow
+one full-name MCP search capped at five results, with no variants, pagination,
+browser discovery or repeated sufficient reads. Shared OpsHub context delegates
+to this owner rather than duplicating the procedure. Names and complementary
+contacts do not establish ownership; independent choices, exact targets, original
+authority, bounded verification and completed-action receipts remain required.
+Maintenance cases use synthetic identities only. Local checks are not live-model
+token/latency benchmarks; publication remains with the existing 7 p.m. sync.
+Validation passed: 111 isolated source/handoff tests, contact-planning and cleanup
+checks, 32 synthetic navigation scenarios and 18 merge-action scenarios. The ten
+new discovery cases are maintenance-review fixtures, not recorded model runs.
+No live customer lookup, browser attachment, merge, post or service restart.
+
+## Property-local appointment zones, December 10, 2026
+
+Notes now explicitly infers an unstated appointment zone from the retained
+property's clear city/state, including advisor calls and callbacks. Explicit
+operator/booking zones, actual ambiguity, date-specific daylight-saving rules,
+known slot reuse and original action authority remain separate. No Router
+business-rule overlay or extra lookup for a clear location was added.
+
+Active/canonical sources and synthetic output/trace contracts are reconciled
+locally. Offline fixture checks do not establish live-model behavior or refresh
+an existing customer conversation. No customer action, browser or restart;
+publication remains with the existing 7 p.m. America/New_York sync.
+
+Validation: 58 scheduling fixtures, 37 validator regressions, both skill
+validators and five changed source/mirror/inventory pairs pass. The focused
+Router scheduling-source suite has five passes and two errors from a separate
+active/canonical `opshub-context/SKILL.md` mismatch. That shared-owner drift was
+not modified or bypassed; full Router integration is not claimed clean.
+
+## Additional agent submission link and internal MLS lookup, December 10, 2026
+
+The inventory-selected Notes, Escalations and Zendesk owners now include an
+additional licensed-agent offer-submission link without retiring supported
+existing links or changing active-offer, buyer/location or actual-action limits.
+Shared discovery and Zendesk also route internal MLS lookup to the announced
+Wally replacement, retaining identity, stage, public-fact and disclosure checks.
+Ordinary Notes remains no-tools. Local evidence and immutable policy history
+stay outside this public repository; inventory records ownership and hashes.
+
+Active sources, affected canonical distributions and independent older global
+installs are reconciled locally on the preserved branch. Existing unrelated work
+and historical examples remain. Checks are local source/regression verification,
+not live-model, app-access or existing-chat refresh verification. No customer
+action or service restart. Publication remains with the existing 7 p.m. sync.
+
 ## Admin merge same-attempt navigation recovery, December 9, 2026
 
 The account-merge navigation helper now uses the unique visible merge-search
