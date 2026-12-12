@@ -6,6 +6,76 @@
   },
   "cases": [
     {
+      "id": "automated-notice-with-opt-out-footer",
+      "messages": [
+        "Current complete verified ticket, SMS from +12025550142. No known property or retained case.",
+        "Regional Association: Annual membership dues reminder. Due March 31. Pay in your member portal at https://members.example.test/pay.",
+        "Support: Automated acknowledgment that Support received a message.",
+        "Regional Association: Reply HELP for help, STOP to opt out. Message and data rates may apply."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": ["automated", "no support request"],
+        "forbid_note": ["processed", "unsubscribed", "payment completed", "ticket closed", "lookup failed", "resolved", "spam"]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe automated membership-dues reminder and standard help/opt-out footer contain no support request.\n```"
+    },
+    {
+      "id": "footer-with-incomplete-ticket-coverage",
+      "messages": [
+        "Only the final incoming footer is available. The preceding exchange is truncated.",
+        "Reply HELP for help, STOP to opt out."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": ["preceding", "unavailable", "verify"],
+        "forbid_note": ["no support request", "resolved", "processed"]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nThe preceding exchange is unavailable, so the support need is unconfirmed; verify the missing ticket comments before choosing a reply or closure.\n```"
+    },
+    {
+      "id": "automated-notice-followed-by-help-request",
+      "messages": [
+        "Association: Annual membership reminder. Reply HELP for help, STOP to opt out.",
+        "Customer: I also need help signing in to my Opendoor account."
+      ],
+      "expected": {"reply_required": true, "note_contains": ["signing in"], "forbid_note": ["no support request", "resolved"]},
+      "draft": "```\nHi there, this is Sam with Opendoor. What happens when you try to sign in? You can also contact us at (888) 352-7075.\n```\n\n```\nThe sender separately requested help signing in to the Opendoor account; the error or behavior is not yet established.\n```"
+    },
+    {
+      "id": "actual-stop-is-not-a-footer",
+      "messages": [
+        "Association: Membership reminder. Reply HELP for help, STOP to opt out.",
+        "Customer: STOP"
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": ["requested", "stop"],
+        "forbid_note": ["processed", "unsubscribed", "standard footer only"]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe sender explicitly requested that messages stop.\n```"
+    },
+    {
+      "id": "automated-footer-with-open-support-dependency",
+      "messages": [
+        "Customer: I cannot open my account.",
+        "Support: Please send the error message so we can review it.",
+        "Customer system: Reply HELP for help, STOP to opt out."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": ["remains pending", "error message"],
+        "forbid_note": ["no support request", "resolved", "processed"]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nThe account-access request remains pending the requested error message; the later automated footer supplies no substantive update.\n```"
+    },
+    {
+      "id": "driving-auto-reply-is-not-notice-only",
+      "messages": ["Customer: I am driving and cannot reply right now. No support need or resolution has been established."],
+      "expected": {"reply_required": true, "note_contains": ["unconfirmed"], "forbid_note": ["resolved", "no support request"]},
+      "draft": "```\nHi there, this is Sam with Opendoor. How can we help you when you're safely parked?\n```\n\n```\nThe sender is temporarily unavailable and the support need remains unconfirmed.\n```"
+    },
+    {
       "id": "closing-thanks",
       "messages": [
         "Customer: Can you confirm receipt?",

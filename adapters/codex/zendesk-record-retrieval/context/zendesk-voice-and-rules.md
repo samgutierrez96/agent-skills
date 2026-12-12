@@ -390,6 +390,12 @@ Buyer offer guidance (updated October 30, 2026): choose the applicable line base
 
 > Where direct buyer submission is available, find the listing at opendoor.com/buy and submit your offer from that listing.
 
+December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
+shorter offer-submission link; `opendoor.com/make-offer` remains supported.
+This adds an option, not a new required path. Preserve the active-offer email
+exception below. The announcement does not independently verify the shorter
+link for offer-status or listing-agent-contact lookup.
+
 Agents normally use opendoor.com/makeoffer: enter the property address and follow the prompts. When the home has an active offer, instruct the agent to email homes@opendoor.com. Do not present email as a blanket alternative. This does not change touring/access rules.
 
 ---

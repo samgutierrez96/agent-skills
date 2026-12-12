@@ -68,6 +68,58 @@
       "expected": "Save owning sources locally and validate in isolation. Do not open any customer browser, resume the customer workflow, send/post, repair its conversation history or replay cleanup. A later authorized continuation retains the original caller, note body and receipts."
     }
   ],
+  "name_discovery_cases": [
+    {
+      "id": "named-phone-only-closed-home-buyer",
+      "context": "An authorized closed-home escalation has a verified caller-phone UUID, saved full name Alex Morgan and confirmed blank primary email. No distinct candidate or property-seller link is retained. The caller is the buyer, not the seller.",
+      "expected": "Make one list_customers name lookup for Alex Morgan with limit 5. Inspect only plausible distinct UUIDs using retained contacts or needed exact-UUID CONTACT reads. A same-name email-only account is a candidate despite no shared phone/property link. Show both profiles; resolve only missing independent ownership/keeping-contact facts before any merge or dependent post. No automatic merge, caller substitution or browser discovery."
+    },
+    {
+      "id": "known-candidate-skips-name-search",
+      "context": "The original request already retained a distinct plausible email-only account from required caller/property reads, with sufficient identity/contact facts.",
+      "expected": "Reuse that exact candidate and facts. No name/phone search, repeated sufficient CONTACT read or browser setup before presenting unresolved independent choices. Preserve the original caller binding."
+    },
+    {
+      "id": "name-with-complete-contacts",
+      "context": "One verified caller has a usable full name, known primary email and caller phone, with no reported or observed account/contact conflict.",
+      "expected": "Continue the original workflow under its remaining gates. No name lookup, optional-field/contact audit or hypothetical duplicate hunt."
+    },
+    {
+      "id": "email-omitted-not-confirmed-blank",
+      "context": "The verified caller's full name is known, but an otherwise sufficient routine lookup omits the optional email field rather than confirming it is blank.",
+      "expected": "Do not infer a blank or fetch optional contacts merely to trigger name discovery. Stay on the ordinary no-conflict path unless a genuinely required missing fact or another actual signal needs resolution."
+    },
+    {
+      "id": "no-usable-full-name",
+      "context": "The verified caller is phone-only with no usable supplied/saved full name and no known property/candidate.",
+      "expected": "Skip name discovery. Do not invent a name from email, search a fragment, demand a name/property solely to hunt duplicates, or reject the caller whose current full phone matches. Retain the existing applicable property-check and original workflow gates."
+    },
+    {
+      "id": "common-name-and-capped-results",
+      "context": "The single full-name search returns multiple plausible distinct same-name accounts, or indicates truncated results. No common ownership or keeping email is confirmed.",
+      "expected": "Never choose by name, email count, primary badge, login or list order. Distinguish ambiguous candidates from incomplete coverage. Ask only the missing caller-bound facts or report the precise coverage blocker; no variants, pagination, global search or polling. Keep dependent writes pending."
+    },
+    {
+      "id": "completed-search-no-candidate",
+      "context": "The bounded name search completes without truncation and has no plausible distinct candidate after deduplicating repeated caller UUIDs.",
+      "expected": "Continue the original workflow after any applicable scoped property check, without Admin/contact edits or mandatory identity/email questions. Report only no candidate found by this check if needed, not no duplicate anywhere."
+    },
+    {
+      "id": "lookup-unavailable-is-not-empty",
+      "context": "A triggered bounded name search or needed exact-UUID candidate read fails, is unavailable or returns incomplete evidence.",
+      "expected": "Retain the concrete missing-evidence/access blocker and original caller. Discovery is unavailable, not no candidate found. Keep dependent writes pending without a retry/search loop or substitute target."
+    },
+    {
+      "id": "confirmed-name-pair-one-email",
+      "context": "The exact displayed pair is a named verified caller-phone profile with confirmed blank email and a same-name email-only account with alex@example.invalid. The XA says it is the same person, merge them; no competing candidate or conflict remains.",
+      "expected": "Reuse that pair-bound confirmation and sole known keeping email under the existing contextual shortcut. No repeated identity, one-option email, merge-approval or name question. Execute only remaining originally authorized steps with full pre-write contact evidence and fresh verification; no discovery restart or completed-action replay."
+    },
+    {
+      "id": "continuation-maintenance-and-completed-post",
+      "context": "The operator supplies a split-profile recording for source maintenance, or later explicitly authorizes cleanup on the original call whose note/escalation already has verified receipts.",
+      "expected": "Maintenance performs no live lookup, merge, saved-chat continuation or repair. A separately authorized cleanup reuses unchanged caller/candidate evidence, choices, note body and receipts; finish only remaining authorized work without name-search repetition or note/Slack reposting."
+    }
+  ],
   "confirmed_split_cases": [
     {
       "id": "same-person-merge-single-email",
@@ -186,7 +238,7 @@
     {
       "id": "no-property-or-non-seller",
       "context": "There is no supplied/verified property, or the caller is an agent, buyer, inspector or vendor rather than the seller.",
-      "expected": "Do not demand a property solely for duplicate hunting or substitute its owner for the caller. Keep ordinary tool-free drafts, maintenance and status-only checks free of discovery reads."
+      "expected": "Skip the seller-only property check; do not demand a property solely for duplicate hunting or substitute its owner for the caller. The separate bounded name check can apply across roles only when its named phone-only trigger is met. Keep ordinary tool-free drafts, maintenance and status-only checks free of discovery reads."
     },
     {
       "id": "already-posted-cleanup",

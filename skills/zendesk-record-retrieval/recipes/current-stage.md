@@ -147,7 +147,11 @@ When the assessment is completed and the final offer is actively being finalized
 do not mention the preliminary offer in the customer reply. The preliminary offer
 may no longer be visible in the customer's internal dashboard; say only that the
 final offer is being finalized and will be shared when ready, unless the customer
-specifically asks about the earlier offer.
+specifically asks about the earlier offer. When OpsHub shows the assessment complete
+and the acquisition header is finalizing, do not ask whether the customer still
+wants to redo or replace the recording or pursue a reset; acknowledge finalization
+and, when Support is not requesting specific missing information now, tell them
+Opendoor will let them know if anything further is needed.
 Helpful access guidance may still be included when appropriate, such as directing
 the customer to check their email for updates or call (888) 352-7075 for help
 accessing the offer.

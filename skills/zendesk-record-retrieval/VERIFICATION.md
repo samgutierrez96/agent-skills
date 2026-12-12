@@ -59,6 +59,29 @@ state only if observable. Do not introduce automatic warm-up requests.
 
 ## Representative checks
 
+### Ticket-only automated notices, December 11, 2026
+
+Synthetic frozen exchanges only. These are expected routing/output contracts,
+not recorded model decisions, billed-token savings or a measured speedup.
+
+- Generic third-party membership-dues reminder, payment link and standard
+  help/opt-out footer, no known case or support ask: use the complete early
+  Fast Index route and both draft boxes without OpsHub/shared-source/profile,
+  property, browser or policy reads. Do not open the payment link or claim an
+  unsubscribe, payment, spam finding, prior resolution or completed closure.
+- No name/email and only a sender phone does not add a lookup to that branch.
+- Footer-only or truncated preceding messages cannot establish notice-only
+  intent. Obtain the missing ticket exchange, not a speculative customer search.
+- An actual help/STOP message is separate from the boilerplate footer. A later
+  support, privacy, partnership, safety or genuine department/payment ask keeps
+  its substantive route. A Support auto-acknowledgment proves no resolution.
+- A known property/retained case, unresolved earlier question, driving/unavailable
+  auto-reply or uncertain action outcome cannot take this shortcut. Retain the
+  relevant identity, current-stage, resolution and action-authorization gates.
+- Opening old work or saving this correction never regenerates a draft, changes
+  customer history, restarts the service or repeats any action. Measure only the
+  next independently authorized ordinary run, not a live-case A/B replay.
+
 ### Routine offer-status round trips — December 7, 2026
 
 Use synthetic cases only; source/transport checks do not prove model behavior or
@@ -233,6 +256,27 @@ model evaluation or permission to change tickets:
   without rewriting either copy box, generating a turn or performing an action.
   Explicit keep-separate, verified completion and historical-reference exclusions
   remain; ordinary drafting grants no send, post, solve or merge authority.
+
+### Rental-scam disposition checks, December 11, 2026
+
+Use synthetic frozen exchanges and a synthetic live catalog. These are source
+and transport QA cases, not a live-model result or authority to touch a ticket.
+
+- A prospective renter reports a suspicious rental listing, with no payment or
+  move-in: propose Securitas and Feedback/Issues > Rental Scam, even with unknown
+  sender role and an initially displayed General/Misc/Other branch.
+- A sender explicitly reports a rental scam regardless of business role: do not
+  require that sender to work for security. Follow the issue-specific branch.
+- Payment or a planned move-in alone keeps Rental Scam; established scam-related
+  occupancy uses the separate live Rental Scam - Move In option when available.
+- Ordinary seller tenant/vacancy questions are not scams based on rental words.
+- Missing live Securitas/child options or conflicting explicit operator choices
+  retain the precise blocker. Never invent values or silently replace choices.
+- Check both draft-time hints and standalone Suggest disposition against the
+  same owning guidance. Synthetic API IDs/values must pass dependency validation
+  and remain review-only. A changed owning source invalidates prior hints.
+- Do not add a Router keyword classifier, repeat a completed send or edit a
+  saved customer conversation to test this correction.
 
 ### Reply-driven disposition checks — November 24, 2026
 

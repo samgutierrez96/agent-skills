@@ -11,6 +11,13 @@ What can be looked up, how, and where the traps are. Conclusions only — the di
 
 ## Fact availability
 
+December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` for
+submission; `opendoor.com/make-offer` remains supported. Preserve the active-offer
+email exception. This does not independently verify status/contact lookup at the
+short link. Internal MLS/home-fact lookups use the corrected
+`https://investments.apps.opendoor.com/properties`, not deprecated Wally, without
+changing OpsHub/public-listing checks, disclosure limits or editing authority.
+
 | Fact needed | Reachable | How |
 |---|---|---|
 | Address → canonical ID | Yes | OpsHub `list_properties`; `resolveAddress` fallback |

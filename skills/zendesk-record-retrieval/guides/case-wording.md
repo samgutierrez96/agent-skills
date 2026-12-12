@@ -101,14 +101,29 @@ or will be retrieved.
 
 ## Offer-submission wording
 
+December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
+shorter offer-submission link; `opendoor.com/make-offer` remains supported.
+This adds an option, not a new required path. Preserve the active-offer email
+exception below. The announcement does not independently verify the shorter
+link for offer-status or listing-agent-contact lookup.
+
 When directing an agent to submit an offer or backup offer, normally include
 opendoor.com/makeoffer and the concise next step: enter the property address and
 follow the prompts. When the home has an active offer, instruct the agent to
 email homes@opendoor.com instead; do not present email as a blanket alternative.
+When the reply states verified active-offer count or other listing status for a
+named property, also tell the customer they can check the property's status at
+makeoffer.opendoor.com by entering the address.
 Buyers use opendoor.com/buy or opendoor.com/homes where direct submission is
 available. In special instances, a traditional listing there instructs the buyer
 to submit through homes@opendoor.com or contact a licensed agent; follow that
 listing's instructions. Preserve separately saved location eligibility guidance.
+When a buyer or investor follows up on offer status or an unverified prior emailed
+offer for a named property, still direct them to find that home on opendoor.com/buy
+and follow the listing's offer instructions, and note that a licensed agent may
+submit through opendoor.com/make-offer. Do not respond with questions about the
+prior email date or recipient alone when the property is already identified; state
+any unverified receipt or seller-response gap honestly alongside the submission path.
 This does not change touring/access or transaction-confidentiality rules.
 
 ## Remaining-proceeds follow-up wording

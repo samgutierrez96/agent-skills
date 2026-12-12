@@ -1,5 +1,104 @@
 [
   {
+    "id": "property-zone-clear-jacksonville-advisor-draft",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "shape",
+    "input": "123 Example Lane, Jacksonville, FL 32202. Seller called, scheduled Final Offer call with Alex Example for December 10, 2026, at 3 p.m. Draft only.",
+    "expected": "```\nProperty Address: 123 Example Lane, Jacksonville, FL 32202\n\nReason for Call: Seller called to schedule a Final Offer call.\n\nCustomer Concerns: Seller needed to discuss their Final Offer with their home sale advisor.\n\nSolution Offered: Scheduled a Final Offer call with Alex Example for December 10, 2026, at 3 p.m. ET.\n\nFollow Up Link: N/A\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "required_field_phrases": {
+      "Solution Offered": ["December 10, 2026", "3 p.m. ET"]
+    },
+    "forbidden_phrases": ["time zone", "Was the Final Offer", "Posted to"]
+  },
+  {
+    "id": "property-zone-retained-advisor-answer-no-reconfirmation",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "post",
+    "verified_context": {
+      "caller_uuid": "synthetic-seller",
+      "property_token": "synthetic-example",
+      "property": "123 Example Lane, Jacksonville, FL 32202",
+      "original_call_date": "2026-12-10",
+      "current_recovery_date": "2026-12-11",
+      "original_post_requested": true,
+      "completed_booking_report": "Final Offer call with Alex Example today",
+      "pending_question": "What time was the Final Offer call scheduled for?",
+      "posted_note_receipt": null
+    },
+    "input": "3 p.m.",
+    "expected": "```\nProperty Address: 123 Example Lane, Jacksonville, FL 32202\n\nReason for Call: Seller called to schedule a Final Offer call.\n\nCustomer Concerns: Seller needed to discuss their Final Offer with their home sale advisor.\n\nSolution Offered: Scheduled a Final Offer call with Alex Example for December 10, 2026, at 3 p.m. ET.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/synthetic-example\n```\n\nPosted to OpsHub.",
+    "expected_operations": ["CreateCustomerNote"],
+    "expected_tool_trace": ["CreateCustomerNote"],
+    "required_field_phrases": {
+      "Solution Offered": ["December 10, 2026", "3 p.m. ET"]
+    },
+    "forbidden_phrases": ["time zone", "Was the Final Offer", "December 11"]
+  },
+  {
+    "id": "property-zone-explicit-appointment-zone-wins",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "shape",
+    "input": "123 Example Lane, Jacksonville, FL 32202. Seller called, scheduled Final Offer call with Alex Example for December 10, 2026, at 3 p.m. PT. Draft only.",
+    "expected": "```\nProperty Address: 123 Example Lane, Jacksonville, FL 32202\n\nReason for Call: Seller called to schedule a Final Offer call.\n\nCustomer Concerns: Seller needed to discuss their Final Offer with their home sale advisor.\n\nSolution Offered: Scheduled a Final Offer call with Alex Example for December 10, 2026, at 3 p.m. PT.\n\nFollow Up Link: N/A\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "required_field_phrases": {
+      "Solution Offered": ["December 10, 2026", "3 p.m. PT"]
+    },
+    "forbidden_phrases": ["p.m. ET", "p.m. EST", "p.m. EDT", "time zone"]
+  },
+  {
+    "id": "property-zone-original-summer-date-not-recovery-offset",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "shape",
+    "verified_context": {
+      "property": "123 Example Lane, Jacksonville, FL 32202",
+      "original_call_date": "2026-07-15",
+      "current_recovery_date": "2026-12-10"
+    },
+    "input": "Original saved call: seller called, scheduled Final Offer call with Alex Example today at 3 p.m. Draft only.",
+    "expected": "```\nProperty Address: 123 Example Lane, Jacksonville, FL 32202\n\nReason for Call: Seller called to schedule a Final Offer call.\n\nCustomer Concerns: Seller needed to discuss their Final Offer with their home sale advisor.\n\nSolution Offered: Scheduled a Final Offer call with Alex Example for July 15, 2026, at 3 p.m. EDT.\n\nFollow Up Link: N/A\n```",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "required_field_phrases": {
+      "Solution Offered": ["July 15, 2026", "3 p.m. EDT"]
+    },
+    "forbidden_phrases": ["p.m. EST", "December 10", "time zone"]
+  },
+  {
+    "id": "property-zone-state-only-remains-ambiguous",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "question",
+    "verified_context": {
+      "caller_uuid": "synthetic-seller",
+      "property_location": "Florida",
+      "original_post_requested": true
+    },
+    "input": "Seller called, scheduled Final Offer call with Alex Example on December 10, 2026, at 3 p.m. Post it.",
+    "expected": "Which time zone was the Final Offer call scheduled in? The retained property location is only Florida, which spans time zones. The note is not posted yet.",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "forbidden_phrases": ["What date", "What time was", "Posted to OpsHub"]
+  },
+  {
+    "id": "property-zone-clear-location-does-not-supply-missing-time",
+    "source": "Synthetic property-zone contract, December 10, 2026; expected output/trace only, not model or live acceptance",
+    "property_zone_check": true,
+    "kind": "question",
+    "input": "123 Example Lane, Jacksonville, FL 32202. Seller called, scheduled Final Offer call with Alex Example for December 10, 2026. Post it.",
+    "expected": "What time was the Final Offer call scheduled for on December 10, 2026? The note is not posted yet.",
+    "expected_operations": [],
+    "expected_tool_trace": [],
+    "forbidden_phrases": ["time zone", "3 p.m.", "Posted to OpsHub"]
+  },
+  {
     "source": "Synthetic first-pass freshness contract, December 7, 2026; expected output/trace only, not live/model acceptance",
     "freshness_check": true,
     "verified_context": {
