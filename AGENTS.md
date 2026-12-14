@@ -21,7 +21,7 @@ immediately, including active sources and affected canonical copies. Routine
 daytime edits do not require commits or pushes. Perform lightweight local checks;
 batch publication validation, focused commits, pushes and main integration in the
 existing end-of-day task. Publish sooner only when Sam explicitly requests it. The existing daily task at 7 p.m. America/New_York
-covers both this repository and the private samgutierrez96/skill-router repo.
+covers both this repository and the public samgutierrez96/skill-router repo.
 That task is authorized to commit remaining reviewed changes, push, validate and
 integrate reviewed branches/PRs into main, respecting required checks and branch
 protection. Preserve existing pending branches and unrelated changes. Never
