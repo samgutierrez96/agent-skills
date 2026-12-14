@@ -75,6 +75,15 @@ just because the task says "check latest" when that complete read is still curre
 Absent/expired receipts, omitted/truncated exchanges or a new unresolved fact keep
 their specific read; this receipt never refreshes OpsHub/property/policy evidence.
 
+**Ticket-only automated notices:** After that ticket/coverage check, apply the
+self-contained `Automated notice only` gate in FAST-INDEX.md before selecting a
+record-retrieval recipe or loading shared OpsHub instructions. A generic third-party
+notice plus its help/opt-out footer, with no support ask or known case, needs no
+requester/profile lookup. This narrow exception takes precedence over the general
+no-reply requester-lookup requirement below; known-case, unresolved-ask and genuine
+department/payment requests retain their checks. Do not research whether an unknown
+sender might have a case just to qualify this ticket-only branch.
+
 Router may supply `shared_source_index_v1` with inventory-owned source paths and
 current hashes instead of attaching unrelated shared-record instructions. Before
 any OpsHub identity/property/engagement lookup or use of its record-context rules,
@@ -354,6 +363,26 @@ any conflict instead of replacing or hiding them. If no applicable live choice
 is supported, name the missing fact or option rather than inventing one.
 This updates the suggestion only; external fields change only through the
 separate exact-ticket review and approval, never by receiving or reading a reply.
+
+**Rental-scam disposition:** For a suspected or confirmed rental scam, select
+the supplied live `Securitas` Point of Contact and its dependent
+`Feedback/Issues > Rental Scam` disposition. This pair classifies the issue,
+not the sender's occupation: do not require the requester to be a security employee.
+It takes precedence over sender-role classification and the General/Misc/Other
+fallback, including when the prospective renter's business role is unknown.
+Follow the live point_of_contact dependency map across the full catalog, not
+only the currently displayed branch; the absence of a rental-scam option under
+General/Misc/Other does not make the Securitas option unavailable. Suspected
+fraud, a fraudulent rental listing or a renter asking whether the listing is
+legitimate is enough; completed payment, a police report or a confirmed fraud
+finding is not required. Use the separate live
+`Feedback/Issues > Rental Scam - Move In` option only when the relevant exchange
+establishes that the affected person already moved into or is occupying the home
+because of the scam, not merely asking about renting, paying a deposit or a
+future move-in. A seller asking about existing tenants or vacancy at closing is
+not a rental-scam case without scam evidence. Preserve explicit current-review choices;
+explain any conflict or missing live option rather than inventing API values.
+This is a suggestion only, never authority to send, post or change ticket fields.
 
 **Assessment photo submission:** A Zendesk sender trying to submit or upload
 home photos, including a disabled Submit button or failed photo upload, is

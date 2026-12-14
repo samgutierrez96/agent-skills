@@ -20,7 +20,9 @@ AGENTS.md's current agent submission URL takes priority over older URL wording.
    status even when generic instructions were sent later. If sold, say it has
    sold and is no longer available for offers; do not repeat submission guidance
    or recommend closing without a reply on the strength of that generic SMS.
-3. Opendoor accepts backup offers. Agents normally use `opendoor.com/makeoffer`:
+3. Opendoor accepts backup offers. Licensed agents may also use
+   `makeoffer.opendoor.com` as the shorter submission link (December 10, 2026);
+   `opendoor.com/make-offer` remains supported. Agents normally use `opendoor.com/makeoffer`:
    enter the property address and follow the prompts. When the home has an active
    offer, instruct the agent to email `homes@opendoor.com` instead. Do not offer
    email as a blanket alternative or promise acceptance, a response, or an

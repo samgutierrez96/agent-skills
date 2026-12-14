@@ -36,6 +36,10 @@ skill is present, do not read this summary; the first caller reuses that source.
 - Do not invent facts, escalations, contacts, URLs, or future actions.
 - New/rescheduled appointments of any type include the confirmed calendar date,
   time/window and known time zone under the full skill's Part 2 scheduling rule.
+  Infer an unstated zone from this call's clear property city/state, including
+  advisor calls; preserve explicit zones and appointment-date daylight-saving
+  rules. Ask only for genuine ambiguity, not a missing time-zone field or an
+  already-known date/time. An address never proves booking or action authority.
   `scheduled iwt` and `scheduled appt` both qualify; generic `appt` is not an IWT
   by default. For missing showing/access slots, including `verified info`
   expansions, reuse same-call evidence or perform the caller/property-matched

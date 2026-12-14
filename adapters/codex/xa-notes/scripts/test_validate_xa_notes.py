@@ -21,6 +21,27 @@ FILED_RECORD_CASES = json.loads((ROOT / "tests" / "filed_record_cases.json").rea
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_property_zone_contracts_preserve_slots_explicit_zones_and_action_scope(self):
+        # Output/trace acceptance only, not a model's geographic inference.
+        cases = [case for case in SCHEDULING_CASES if case.get('property_zone_check')]
+        self.assertEqual(len(cases), 6)
+        for case in cases:
+            operations, trace = case['expected_operations'], case['expected_tool_trace']
+            with self.subTest(case=case['id']):
+                self.assertEqual(API['validate_case'](case, case['expected'], operations, trace), [])
+                for extra in ('What time zone was it?', 'Was the Final Offer call at 3 p.m.?'):
+                    self.assertTrue(API['validate_case'](case,
+                        case['expected'] + '\n\n' + extra, operations, trace))
+                for action in ('ScheduleAppointment', 'CreateCustomerNote', 'UpdateCustomerNote'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        [*operations, action], trace))
+                self.assertTrue(API['validate_case'](case, case['expected'], operations,
+                    [*trace, 'get_customer_profile']))
+                for label, phrases in case.get('required_field_phrases', {}).items():
+                    for phrase in phrases:
+                        self.assertTrue(API['validate_case'](case,
+                            case['expected'].replace(phrase, ''), operations, trace))
+
     def test_first_pass_schedule_freshness_is_bounded_and_never_retries_a_write(self):
         cases = [case for case in SCHEDULING_CASES if case.get('freshness_check')]
         self.assertGreaterEqual(len(cases), 9)

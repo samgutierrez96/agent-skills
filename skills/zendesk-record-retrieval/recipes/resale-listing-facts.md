@@ -18,13 +18,24 @@ offers` branch. Keep this separate from seller acquisition offer-status question
    present, as the existing resale recipe permits. Missing/failed fields are
    unknown, not zero. This does not permit disclosure of multiple internal
    acquisition offer records or restricted amounts. Do not volunteer listing price.
-5. If directing an agent to submit, include AGENTS.md's current
-   `https://www.opendoor.com/make-offer`, enter the address, and follow the prompts.
+5. If directing a licensed agent to submit, `https://makeoffer.opendoor.com`
+   is the shorter option announced December 10, 2026;
+   `https://www.opendoor.com/make-offer` remains supported. Enter the address
+   and follow the prompts. When the home has an active offer, instruct the
+   agent to email `homes@opendoor.com` instead. This is not a blanket email
+   alternative or independent short-link status/contact verification.
    A separate viewing request must first pass listing stage/Flags/access checks;
    under-contract homes allow no new viewings, even for backup offers. Honor a
    viewing scheduled or confirmed before the home went under contract; do not
    honor one booked afterward. Verify unknown timing before deciding and preserve
    required identity/access safeguards.
+
+For internal MLS listing, agent-on-file and general home-fact lookups, use
+`https://investments.apps.opendoor.com/properties`, not deprecated Wally
+(official XA announcement, December 10, 2026). The corrected host is plural
+`investments`, with `/properties`. This does not authorize property edits,
+replace the required OpsHub transaction/stage or public-listing checks, or make
+internal fields shareable. If sources conflict, retain the discrepancy internally.
 
 Stop when requested listing facts and required resolution checks are supported.
 No broad seller-profile or trust research solely for an appendix. Use the two

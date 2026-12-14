@@ -61,6 +61,9 @@ def validate_draft(text, case):
     for value in expected.get("note_contains", []):
         if value.lower() not in note.lower():
             raise ValueError("Missing internal-note evidence or dependency: " + value)
+    for value in expected.get("forbid_note", []):
+        if re.search(r"(?<!\w)" + re.escape(value) + r"(?!\w)", note, re.I):
+            raise ValueError("Unsupported internal-note claim: " + value)
     for value in expected.get("appendix_contains", []):
         if value not in appendix:
             raise ValueError("Missing required appendix field/blocker: " + value)
@@ -177,26 +180,26 @@ class EfficiencyChecks(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertNotEqual(bad.returncode, 0)
 
-    def test_nine_synthetic_expected_drafts(self):
-        self.assertEqual(len(FIXTURES["cases"]), 9)
+    def test_synthetic_expected_drafts(self):
+        self.assertEqual(len(FIXTURES["cases"]), 15)
         for case in FIXTURES["cases"]:
             with self.subTest(case=case["id"]):
                 validate_draft(case["draft"], case)
 
     def test_output_validator_rejects_missing_box_and_preamble(self):
-        case = FIXTURES["cases"][0]
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "closing-thanks")
         for bad in ("Intro\n" + case["draft"], case["draft"].split("\n\n")[0],
                     case["draft"].replace("The customer acknowledged", "No outbound. The customer acknowledged")):
             with self.assertRaises(ValueError):
                 validate_draft(bad, case)
 
     def test_output_validator_rejects_close_on_open_dependency(self):
-        case = FIXTURES["cases"][1]
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "thanks-with-open-dependency")
         with self.assertRaises(ValueError):
             validate_draft(case["draft"].replace("Keep current status.", "Close ticket."), case)
 
     def test_output_validator_rejects_suppressed_new_question(self):
-        case = FIXTURES["cases"][2]
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "new-question-in-thanks")
         _, note, appendix = validate_draft(case["draft"], case)
         bad = FENCE + "\n[No reply recommended. Close ticket.]\n" + FENCE
         bad += "\n\n" + FENCE + "\n" + note + "\n" + FENCE + appendix
@@ -212,6 +215,19 @@ class EfficiencyChecks(unittest.TestCase):
         case = next(c for c in FIXTURES["cases"] if c["id"] == "unknown-stage")
         with self.assertRaises(ValueError):
             validate_draft(case["draft"].replace("Please let us know", "Your final offer is ready. Please let us know", 1), case)
+
+    def test_notice_note_cannot_invent_completed_opt_out_or_payment(self):
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "automated-notice-with-opt-out-footer")
+        for claim in ("I processed the opt-out.", "Payment completed.", "Ticket closed.",
+                      "Lookup failed.", "The issue is resolved.", "This is spam."):
+            with self.subTest(claim=claim), self.assertRaises(ValueError):
+                validate_draft(case["draft"].replace("contain no support request.",
+                               "contain no support request. " + claim), case)
+
+    def test_unresolved_is_not_a_completed_resolution_claim(self):
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "automated-footer-with-open-support-dependency")
+        validate_draft(case["draft"].replace("supplies no substantive update.",
+                       "supplies no substantive update. The request is unresolved."), case)
 
 
 def main():

@@ -1324,6 +1324,10 @@ boundary and continuation choices.
   Preserve separately saved location eligibility guidance, including Georgia;
   do not infer that all other states permit direct submission. This changes
   offer guidance only, not touring/access rules.
+- Licensed agents may also use `makeoffer.opendoor.com` for submission
+  (December 10, 2026); `opendoor.com/make-offer` remains supported. Keep the
+  active-offer email exception and actual-action limits. The short link is not
+  independently verified for status/contact lookup.
 - Agents normally use `opendoor.com/makeoffer`: enter the property address and
   follow the prompts to submit. When the home has an active offer, instruct the
   agent to email `homes@opendoor.com`; this is not a blanket email alternative.
@@ -1746,10 +1750,20 @@ Shape B:
   example: `Follow-up on the Final Offer, listing agreement, and referral.
   The agent is calling again.` Do not add a recap unless this ticket is
   continuing a verified thread.
-- Reply states the new issue, what was done, and what the customer was told or
-  now expects, using only verified facts. Match the selected thread's order,
-  tone, and level of detail, usually in 1–3 lines. A brief issue log can use
-  `[Full address](verified-property-url) — incorrect code; remotely unlocked.`
+- For a ticket follow-up, tag the verified human who opened the request. A
+  workflow/bot author, claim action or existing mention alone does not prove
+  who opened it. Reuse the original request fields, thread and retained XA
+  confirmation; flag an unclear opener rather than guessing. Resolve the
+  person's working mention under the existing identity, coverage and typed-tag
+  gates. The opener is not automatically the caller or CONTACT-note target.
+- Reply adds only new information: what was done, what the customer was told,
+  and any supported next step or expectation. Read the original Request Details
+  and relevant replies first. Do not repeat, paraphrase or explain back facts
+  the opener or another participant already wrote, including a redundant
+  `because ...` explanation. Match the selected channel/thread's order, tone
+  and level of detail, usually in 1–3 lines. Include prior facts only for an
+  explicit XA request, a needed correction or a genuinely unresolved point.
+  This limits the Slack reply, not the OpsHub note's required short recap.
   For a call update, do not append an unsolicited request such as “Can we
   confirm the next step with Legal?” Let the people handling the thread decide
   the next step. Include a specific question or action request only when the XA

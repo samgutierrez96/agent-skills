@@ -680,8 +680,21 @@ date only from an unambiguous call-date anchor; retain the original call date
 during recovery, not today's date. Preserve a window, AM/PM and its zone; never
 turn a window into an exact start or guess a zone from a phone area code or
 the operator's location. Conflicting slots or ambiguous dates/times need a
-focused clarification. An unknown zone needs a question only when needed to
-interpret the supplied slot safely.
+focused clarification.
+
+**Use the property's local time zone when it is clear.** If the same-call slot
+has no explicit zone, infer it from the property address already supplied or
+verified for this call, including advisor calls and callbacks. A clear city/state
+is sufficient; a missing time-zone field is not a reason to ask the XA. Use
+Eastern Time (ET) for Jacksonville, Florida, for example. Do not generalize a
+whole state when it spans zones. Preserve an explicit operator/booking zone
+instead of replacing it with the property's zone; conflicting same-call zone
+evidence needs clarification. Use the appointment date's daylight-saving rules
+when converting timestamps or choosing EST/EDT; ET avoids a seasonal-label guess.
+Ask only when location/zone evidence is genuinely ambiguous and needed to
+interpret the slot safely. Do not add lookups solely to reconfirm a clear zone,
+ask for already-known date/time, or infer a missing date/time or booking outcome
+from the address. This changes no booking/posting authority or recovery binding.
 
 **Showings/access visits: evidence before operator intake.** If a newly scheduled
 or rescheduled showing or buyer/agent/appraiser/inspector visit lacks its date,
@@ -1462,6 +1475,14 @@ Use the applicable standing line only when it reflects advice actually given:
 Do not add either as a completed action when the XA only escalated the question.
 
 ## Placing an offer — agent (agent making an offer, makeoffer)
+
+December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
+shorter offer-submission link; `opendoor.com/make-offer` remains supported.
+This adds an option, not a new required path. Preserve the active-offer email
+exception below. The announcement does not independently verify the shorter
+link for offer-status or listing-agent-contact lookup.
+Record only the website/advice actually given. Do not rewrite a prior call or
+add research to ordinary note drafting.
 
 Direct an agent to `opendoor.com/makeoffer` to enter the property address and
 follow the prompts to submit an offer. Exception confirmed October 30, 2026:

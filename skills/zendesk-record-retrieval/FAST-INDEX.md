@@ -31,6 +31,33 @@ Use the bundled `scripts/read_playbook.py --section "Exact heading"` through
 large multi-section reads from truncating and being read again. Do not emit
 unrelated tool catalogs or raw connector payloads beside the source packet.
 
+## Automated notice only
+
+This is a complete ticket-only route; no additional recipe/playbook read is needed.
+Use it before OpsHub discovery when the current verified ticket exchange contains
+only a generic third-party automated notice, such as a membership-dues reminder,
+and optional machine help/opt-out text. Inspect sender, subject, body and relevant
+preceding/later messages, not just the final footer. Partial or truncated coverage
+needs the missing ticket comments first; a standard Support auto-acknowledgment is
+not evidence that a real request was resolved.
+
+There must be no substantive support/privacy/partnership/safety ask, known Opendoor
+property or retained case, unresolved prior request, required department/payment
+handoff, or action outcome to verify. A generic remittance link alone is not a
+request for Support to pay. A footer saying `Reply HELP` / `STOP to opt out` is not
+the sender asking for help or opting out. Driving/unavailable auto-replies keep
+their own route. Ambiguity or any separate ask leaves this shortcut.
+
+When these gates pass, immediately return `[No reply recommended. Close ticket.]`
+in box one and one factual internal-note sentence in box two identifying the
+notice and lack of a support request. No customer/profile/property/activity lookup,
+shared OpsHub source load, browser, policy search or link opening is needed. Do
+not claim spam, prior resolution, a failed lookup, payment, unsubscribe or closure
+was completed. A phone number, unknown requester name or generic payment deadline
+alone does not trigger record research. Retain already-verified same-case context
+without refreshing it; this shortcut never erases known-case checks or authorizes
+any send, post, opt-out, payment or ticket change.
+
 ## Always-required gates
 
 - Match requester, exact property and current **Qualified flips** before private

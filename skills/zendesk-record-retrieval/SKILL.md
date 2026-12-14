@@ -349,6 +349,12 @@ dashboard state as load-bearing evidence. Do not override it with an address-lev
 profile result that points to a sibling or older lead; resolve the lead mismatch
 before stating that the offer is expired, missing, or unavailable.
 
+When the operator confirms they fixed a dashboard or account visibility issue and
+the customer already has an offer on the property, tell the customer they can view
+the offer and next steps in the dashboard. Use the established completed-action voice
+(for example, that you went ahead and fixed the issue) when appropriate. Do not tell
+them to request the offer again, retry the offer request, or submit for a new offer.
+
 If a seller reports that another account is linked to the property and the property
 record shows a separate agent-associated lead, direct the seller to the assigned
 agent or brokerage to confirm whether a listing agreement exists for the property.
@@ -539,7 +545,9 @@ generic status: they may determine different next steps and wording.
   and `numActiveOffers` from the resale listing. Report the FHA date and active
   offer count directly when present; do not substitute a generic “unable to
   confirm” reply when the resale page contains those fields. Do not surface the
-  listing price unless the customer asks for it.
+  listing price unless the customer asks for it. In the customer reply, also tell
+  them they can check the property's status at makeoffer.opendoor.com by entering
+  the address.
 - **Agent same-day keypad / lockbox SMS:** Glean → `list_customers` +
   `get_activity`. If a same-day access call was handled or a Tour complete
   email landed, no-send. No `get_customer`, no profile dump, no property pin,
@@ -790,8 +798,31 @@ action unless I directly verified it through an authorized lookup.
 
 ## Triage first
 
-Before running the retrieval chain at all, check whether the ticket text itself
-already resolves the category. Three shortcuts are common enough to name:
+Before running the retrieval chain at all, check whether the current verified
+ticket exchange already resolves the category. Reuse sufficient current ticket
+evidence under AGENTS.md; missing/truncated context needs only its missing read.
+
+- **Automated notice only:** A generic third-party automated notice, such as a
+  membership-dues reminder, followed only by machine help/opt-out text needs no
+  customer/profile/property lookup when the relevant exchange has no substantive
+  support/privacy/partnership/safety ask, known Opendoor property or retained case,
+  unresolved prior request, required department/payment handoff, or action outcome
+  to verify. Inspect sender, subject, body and preceding/later messages together.
+  A generic remittance link is not itself a request for Support to pay; `Reply HELP`
+  or `STOP to opt out` in a footer is not the sender's request or proof of spam.
+  A Support auto-acknowledgment does not resolve a real request. Driving/unavailable
+  auto-replies keep their separate route. Any ambiguity or separate ask leaves
+  this shortcut. When it passes, stop before shared-source loading, OpsHub discovery,
+  policy research, browser use or opening links. Return
+  `[No reply recommended. Close ticket.]` and a separate one-sentence factual
+  internal note identifying the notice and lack of a support request. Do not
+  research an unknown sender merely to establish that they have no case. Retain
+  already-verified context, but do not invent a record check, failed lookup, spam,
+  completed unsubscribe/payment, prior resolution or ticket closure. This narrow
+  ticket-only exception precedes the general no-reply requester-lookup requirement;
+  genuine known-case, department/payment and unresolved-request checks remain.
+  The complete early route is also in FAST-INDEX.md, so a matching ticket requires
+  no extra card or full-playbook read and authorizes no external action.
 
 - **A rental, lease, or rental-listing signal in the ticket text is itself the
   rental scam signal.** Draft the scam-protocol reply directly, see "Rental scams"
@@ -1757,7 +1788,7 @@ the shape, the record wins, see "Stage gates the playbook".
   including “I missed a call” / “I would like to speak to someone about our home”).
   **Advisor type and expiry choose the path (Sam, updated December 3, 2026).** Reuse
   verified ticket/customer context and the narrow assigned-advisor read for the
-  caller-matched current qualified acquisition. Look up that exact assigned name
+  caller-matched current qualified acquisition. When the seller questions the offer amount, compares offers, or asks for review of a possible pricing error, acknowledge the concern without validating that an error occurred. Do not promise the Home Sale Advisor can review the difference between offers, address a possible error, or change the offer; use neutral contact wording and the verified paths below. Look up that exact assigned name
   in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371).
   When expiration is more than one day away, include **that listed regular
   HSA’s verified Calendly link** for a `Final offer call` directly in the
@@ -2474,6 +2505,12 @@ with a date. The amount stays internal.
 
 ## Submission surfaces
 
+December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
+shorter offer-submission link; `opendoor.com/make-offer` remains supported.
+This adds an option, not a new required path. Preserve the active-offer email
+exception below. The announcement does not independently verify the shorter
+link for offer-status or listing-agent-contact lookup.
+
 Three surfaces, three audiences, never interchange them:
 
 - `opendoor.com/agent` — agents requesting an offer on a client's
@@ -2716,6 +2753,13 @@ mid-ticket.
 
 ## Public listings
 
+For internal MLS listing, agent-on-file and general home-fact lookups, use
+`https://investments.apps.opendoor.com/properties`, not deprecated Wally
+(official XA announcement, December 10, 2026). The corrected host is plural
+`investments`, with `/properties`. This does not authorize property edits,
+replace the required OpsHub transaction/stage or public-listing checks, or make
+internal fields shareable. If sources conflict, retain the discrepancy internally.
+
 For a follow-up about an offer already emailed on a named home, check that exact
 property's current listing status. Later generic offer-submission instructions or
 required-document guidance do not prove that offer was received/reviewed or that
@@ -2761,9 +2805,9 @@ listing phone does not establish the participant's name; use the participants
 panel. This focused internal contact lookup is permitted even when the
 condition-detail lookup has reached its stop rule. If the participant cannot be
 verified, report that gap rather than promoting public co-listing attribution to
-the assigned-agent role. Invite the
+the assigned-agent role. When the customer-facing answer routes the request to the listing agent, state that agent's verified name, phone, and email in the customer reply, not only in the internal note. This includes lender, appraiser, or other professional inquiries about transaction specifics Support should not answer directly. Invite the
 customer to request the available records or clarification from the listing
-agent; do not promise that documents exist or that the agent will respond.
+agent using that verified contact; do not promise that documents exist or that the agent will respond.
 
 For general buyer interest in a named listing, include the verified Opendoor
 property URL in the first reply so the customer can review photos, floor plans,
@@ -2993,7 +3037,11 @@ verification, and do not add the email sign-off to SMS:
 > Hi, this is Sam with Opendoor. Opendoor does not offer any rentals or lease to own options on our properties - they are only for sale. Please file a report with the details at https://www.opendoor.com/rental-scam so our team can start an investigation.
 
 Rental wording in the visible inbound is enough to use the verified scam protocol
-and customer report URL. Do not open OpsHub merely to reconfirm that rental signal.
+and customer report URL. When the customer asks whether Opendoor homes or a shared
+listing are for rent or for sale, or says someone told them a home was for rent,
+include `https://www.opendoor.com/rental-scam` in the customer reply together with
+the sale-only clarification, even when they are not yet filing a full scam report
+or naming a specific property. Do not open OpsHub merely to reconfirm that rental signal.
 Use the narrow OpsHub customer/activity read when the inbound involves access, a
 code, move-in, prior contact, or another record-specific claim. It shows whether
 the number has prior contact with us, whether a code was ever issued, and what the

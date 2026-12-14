@@ -48,6 +48,15 @@ This does not trigger discovery on ordinary notes or authorize filing/posting.
 Run independent phone and address lookups in parallel when both are present.
 Keep the raw captured values and source URL in the result.
 
+For authorized posting/escalation or account cleanup, a verified caller with a
+known full name and confirmed blank primary email takes the account-merge owner's
+[bounded name discovery](../xa-admin-account-merge/SKILL.md#named-phone-only-caller-bounded-split-profile-discovery)
+before treating one phone-search result as the only relevant account. This applies
+across caller roles, without a required property. Pass retained facts/results to
+that owner once; do not duplicate its lookup or replace the caller with a name hit.
+Omitted email, ordinary tool-free drafts, maintenance and status-only checks do not
+trigger this path. The merge owner retains identity, contact-choice and action gates.
+
 ## Qualified flip selection — all consumers
 
 When a downstream workflow needs property lifecycle, offer, assessment, assigned
