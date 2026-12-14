@@ -752,3 +752,16 @@ provider usage: Not verified. Observe only newly operator-authorized requests,
 retain the instruction revision and separate fresh-ticket and follow-up cases.
 Do not regenerate saved customer chats, replay actions or restart live services
 to measure this change. Publication remains with the existing 7 PM New York sync.
+
+## December 14, 2026: stage-preservation reconciliation
+
+Reviewed the current-stage card against its previously pinned main version. The
+only semantic delta is the existing completed-assessment/finalizing paragraph:
+acknowledge finalization without redundant recording/reset intake, and state that
+Opendoor will request more information only when none is currently requested.
+No status, evidence, disclosure or action gate changed during this repair.
+
+The preservation record retains the previous digest and records this review with
+the current digest. Full-content preservation, bounded-reader revision checks and
+all other protected rules remain enforced. This updates verification evidence,
+not runtime wording, customer conversations or completed actions.

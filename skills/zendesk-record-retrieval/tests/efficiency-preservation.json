@@ -45,8 +45,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "711a0770a7a0facc0aa8c6b2cdca41af2508c0427358f045c76f82a3263ab453",
-      "whole_file": true
+      "sha256": "73431e5bc064eb35dc1f7f09f75987e017d166c5c865596f3be5023fba1e17d1",
+      "whole_file": true,
+      "previous_sha256": "711a0770a7a0facc0aa8c6b2cdca41af2508c0427358f045c76f82a3263ab453",
+      "reviewed_on": "2026-12-14",
+      "review": "Reviewed the exact paragraph delta against the previous pinned main version: completed assessment plus finalizing header uses finalization wording without redundant recording/reset intake, and further-information wording remains conditional. All other stage content is unchanged. Preservation and reader-revision assertions remain enforced."
     },
     {
       "id": "no-reply-freshness",

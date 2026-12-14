@@ -1,5 +1,5 @@
 {
-  "audited_on": "2026-12-10",
+  "audited_on": "2026-12-14",
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
@@ -382,7 +382,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
       "destination": "skills/zendesk-record-retrieval/VERIFICATION.md",
-      "sha256": "48b9aeb4d8ea1b94273b4c093f3a2258b80539d375dced8557cc828a31577f8e"
+      "sha256": "fed6e2bb4f3433d3bff2bd61ccfe96a220f4760cf3b79ab02001b5a41cbbd8b9"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/access-resolution.md",
@@ -758,7 +758,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
       "destination": "skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
-      "sha256": "4b118a7f99ca9a012a2f1f47309ee4fb9f14bfeaf3d612d8e7101c5529ce566b",
+      "sha256": "5c65944221cb4e694bceb86eb4a7d9937468996fde5d7c6ca3fc502393852016",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
