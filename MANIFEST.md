@@ -1,5 +1,32 @@
 # Skill manifest
 
+## Property HOA evidence, December 14, 2026
+
+Shared KB, Zendesk, callbacks, escalations and separate questions alongside XA
+Notes now route property HOA answers and reply drafts to Opendoor HOA Rules.
+Preserve exact-home and association checks, clause verification, missing-evidence
+limits, separate payment routing and ordinary note-only behavior. The dashboard
+reference and policy history remain local. The inventory registers the reference
+by path and hash. No live action, service restart or Router overlay.
+
+## Usable incident-report links, December 14, 2026
+
+Removed the token-plus-property-link exception from the inventory-owned shared
+filed-record procedure, Notes owner/summary and Zendesk incident-note consumer.
+An incident token remains internal matching evidence. Without a usable direct
+report URL, use the bounded Slack fallback for the matched report permalink;
+without that link, retain the existing posting hold unless explicitly waived
+for that call. No report creation, duplicate note, connector-review bypass or
+live continuation is authorized by this source correction.
+
+Active sources, canonical copies and seven inventory hashes are saved locally.
+The pre-change synthetic token-only acceptance regression failed as expected;
+38 validator tests, ten filed-record output/trace fixtures and 131 focused
+isolated Router checks pass. Both skill validators, all seven canonical/active/
+inventory comparisons and whitespace checks pass. These are offline acceptance
+checks, not a guarantee of future model behavior. Publication
+remains with the existing 7 p.m. America/New_York synchronization task.
+
 ## Ticket-only automated notices, December 11, 2026
 
 Zendesk now triages generic third-party automated notices before shared OpsHub

@@ -82,9 +82,11 @@ the supported route. No emergency dispatch is authorized by this card.
 
 Submit once, retain the real token/task ID, and verify that exact report against
 the original property/body. Use an actually returned or verified report URL. If
-no direct incident URL is exposed, retain its token plus the verified property
-page link and say that is a property link; never invent a deep link or wait for
-Slack merely to replace sufficient direct evidence. Filing does not prove that
+no direct incident URL is exposed, retain its token internally and use the
+shared bounded Slack fallback for a verified report permalink. A token plus a
+property link does not replace a caller note's required report link. Never
+invent a deep link or wait for Slack when a usable direct report URL is already
+verified. Filing does not prove that
 repairs, dispatch, investigation or resolution happened.
 
 ## Caller note and immediate drafts
@@ -99,8 +101,9 @@ This narrow authorization also
 applies to a specifically requested interaction note on an email-originated
 case; do not invent a phone call or automatically add call notes to emails.
 Reuse the same caller; never a seller selected from the property. Mention the
-actual issue and completed report in Solution Offered with its verified link
-(or token and property link as distinguished above). Do not copy report-intake
+actual issue and completed report in Solution Offered with its verified usable
+report/task URL or Slack permalink. A missing required link holds the note under
+the note owner's supporting-link gate; do not substitute a token. Do not copy report-intake
 fields into the caller note, claim troubleshooting not done or create Slack.
 Preserve each successful report/note receipt; complete only unfinished steps.
 

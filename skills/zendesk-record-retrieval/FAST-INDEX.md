@@ -205,8 +205,10 @@ asks. Read a linked detailed section only for the condition named on that line.
 - Showami seller-absent access → [Showami access](recipes/showami-vacant-access.md).
 - SMS showing-scheduling failure with phone-only assistance →
   [scheduling-failure exception](ROUTING-DETAILS.md#sms-showing-scheduling-failure).
-- HOA dues payment → HOAAP@opendoor.com; separate property HOA restrictions/contact
-  needs [department/HOA route](ROUTING-DETAILS.md#department-and-resolution-first-access).
+- Property HOA questions and replies, including leasing, maintenance responsibility,
+  signage, approvals or contacts → [department/HOA route](ROUTING-DETAILS.md#department-and-resolution-first-access)
+  for OpsHub and Opendoor HOA Rules before drafting. Dues payment requests →
+  HOAAP@opendoor.com; handle any separate question independently.
 - AP follow-up after unpaid invoices → [vendor AP route](ROUTING-DETAILS.md#vendor-ap-follow-up).
 - Legitimate misrouted department request → SKILL.md → Department routing when a
   Slack destination is unverified; do not convert it to automatic no-reply/spam.

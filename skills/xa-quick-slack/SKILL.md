@@ -566,6 +566,13 @@ ordinary explicit, supported route needs no extra knowledge lookup. The unnamed
 acquisition-target paths below apply only after establishing that acquisition
 owns the issue; they are not default routes for every unnamed team.
 
+Before answering a property HOA question or drafting a reply that relies on
+HOA facts, check Opendoor HOA Rules through the shared KB:
+`~/.codex/skills/company-knowledge-update/references/hoa-rules-lookup-2026-12.md`.
+Verify the exact home and supporting clause. Leave missing or disputed details
+open. A request to relay a concern alone is not a rule determination. Preserve
+the requested destination, existing thread and action limits.
+
 **HOA dues payment exception:** Any request to make a payment for HOA dues
 routes to `HOAAP@opendoor.com`, the team that makes all of Opendoor's HOA
 payments. Do not route this payment request to `#hoa-communications`, another

@@ -129,10 +129,11 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
    plus the internal note, not an automatic no-reply disposition. Read
    [department routing](SKILL.md#department-routing-when-a-slack-destination-is-unverified)
    for the verified AP contact, scope, and no-contact/spam/resolution exceptions.
-   Property-specific HOA restrictions or contact question → exact address match,
-   then `get_hoas_for_property(full:true)` before public-listing fallback or an
-   unavailable-information reply. Read “Reading the OpsHub property record” for
-   the HOA evidence rule; preserve the required recent-resolution check.
+   Any property HOA question → preserve the recent-resolution check. For an
+   unresolved ask, match the exact home/unit, use `get_hoas_for_property(full:true)`
+   and check Opendoor HOA Rules before drafting or falling back to a listing.
+   Read [Reading the OpsHub property record](SKILL.md#reading-the-opshub-property-record)
+   for clause verification, contacts and missing evidence.
    Access, appraisal, inspection, or appointment request, including a disputed
    booking or instruction not to send anyone → read
    [resolution-first access](recipes/access-resolution.md). Verify recent OpsHub

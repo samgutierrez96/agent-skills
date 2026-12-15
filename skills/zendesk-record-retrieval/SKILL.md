@@ -2179,14 +2179,18 @@ Draft with "Hi there," and assert no stage.
 
 ## Reading the OpsHub property record
 
-For property-specific HOA questions, including leasing restrictions and HOA or
-management contacts, resolve the exact address and use OpsHub
-`get_hoas_for_property(address_token, full:true)` before a public-listing fallback
-or saying the information is unavailable. Report positive restriction flags only
-at the level supported; a true leasing-restriction flag does not supply the actual
-lease rules. Provide verified HOA/management contacts for those details. Inspect
-all returned associations separately; null restrictions are unknown. The HOA dues
-payment rule still routes payment requests to `HOAAP@opendoor.com`.
+For every unresolved property-specific HOA question, match the exact home/unit
+and check OpsHub `get_hoas_for_property(address_token, full:true)` for all
+associations and verified contacts. Before answering, drafting, using a listing
+fallback or saying details are unavailable, check **Opendoor HOA Rules** via
+`~/.codex/skills/company-knowledge-update/references/hoa-rules-lookup-2026-12.md`.
+Search by address or verified flip ID. Inspect the matched association's rule
+and cited CC&R clause, including conditions and exceptions. A restriction flag
+alone does not supply lease terms. Missing documents, blank/null or unstated
+rules and unresolved conflicts are unknown, not approval or a ban. Offer verified
+HOA/management contacts for documents or unresolved details. State uncertainty
+plainly. Keep internal links, IDs and clause verification notes in operator context.
+Requests for Opendoor to pay dues still go to `HOAAP@opendoor.com`.
 
 **Verify the authoritative assessment record, MCP first.** Start with retained
 `get_property` / `get_assessment_visits` evidence; when the exact assessment

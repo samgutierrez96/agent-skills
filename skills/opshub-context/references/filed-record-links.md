@@ -89,13 +89,15 @@ Prefer the actual returned usable URL. For a verified Casey task, the supported
 generic route is `https://opshub.apps.opendoor.com/tasks/{taskId}`, using only its
 verified returned ID. Do not put a report token into a task route or invent other
 deep links. Other records use their actual returned/documented route. If an
-incident read exposes only a verified report token and no direct route, retain
-that token plus the verified property URL, labelled as a property link, not a
-report deep link. This verified token/property reference is sufficient incident
-evidence; do not require Slack solely to replace it. A property URL alone or an
-unknown token is insufficient.
+incident read exposes only a verified report token and no usable report URL,
+retain the token internally for matching and use the bounded Slack fallback to
+find the same report's verified notification/thread permalink. A token plus a
+property URL is matching evidence, not a usable supporting-report link. Never
+paste the token into the caller note as a replacement for that link or invent a
+report deep link. If no matching usable URL is verified within the bound, retain
+the concrete gap and honor the consumer's supporting-link posting hold.
 
-Return the matched type, ID/token, usable URL or labelled property reference,
+Return the matched type, internal ID/token, verified usable supporting URL,
 issue and original evidence/check time needed by the consumer. Retain these on
 same-case continuations/revisions and preserve separate existing Slack receipts.
 Include links once under the owning output rules; internal links stay out of

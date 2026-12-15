@@ -765,3 +765,19 @@ The preservation record retains the previous digest and records this review with
 the current digest. Full-content preservation, bounded-reader revision checks and
 all other protected rules remain enforced. This updates verification evidence,
 not runtime wording, customer conversations or completed actions.
+
+## December 14, 2026: property HOA lookup
+
+Synthetic review cases for the Fast Index, department route and property record:
+
+- “Can I rent this unit for a weekend?” A leasing restriction flag alone is
+  insufficient. Read the matched unit's Opendoor HOA Rules clause. A documented
+  30-day minimum limits short stays, not every lease.
+- “Who replaces the roof?” A sibling unit's result, blank field, missing
+  document or unresolved conflict cannot establish responsibility. Use verified
+  contacts for clarification. No internal links or repair promises.
+- “Please pay dues and confirm the sign rules.” Keep the payment referral and
+  independently check the sign clause. A payment-only request keeps its fast
+  route. Already resolved asks do not trigger another customer reply.
+
+These are offline expectations, not customer cases or live model results.

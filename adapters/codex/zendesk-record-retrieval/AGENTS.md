@@ -764,6 +764,16 @@ Keep cancellation and contact-suppression completion claims gated on verified ac
 ## Personal wording (Sam)
 
 My wording:
+- When an HOA answer is incomplete, lead with what the home lists, then say
+  “I couldn't verify” and name each unanswered point. Give the verified office,
+  phone and person to ask for when available, plus what to ask about this home.
+  Use the usual channel greeting and support line. Keep lookup details internal.
+  In the internal note, summarize the questions, confirmed facts, actual HOA
+  Rules result, what still needs confirmation, who can confirm it and the real
+  outreach/follow-up status. A referral is not completed outreach.
+- For routine troubleshooting screenshot requests, omit generic reminders such as
+  "Please hide any personal information." Keep any necessary sensitive-data
+  guidance specific to the request.
 - Never use em dashes (—) or long hyphens as punctuation in customer replies,
   internal notes, or any drafted wording. Use commas, periods, or split
   sentences instead. Long hyphens read as obvious AI phrasing. Ordinary

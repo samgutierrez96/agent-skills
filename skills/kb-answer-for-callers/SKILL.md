@@ -1,6 +1,6 @@
 ---
 name: kb-answer-for-callers
-description: Find current, source-backed Opendoor business knowledge across Glean, Slack, internal documents, and official websites. Use across workflows for policy, product, service, eligibility, or process questions, including when saved guidance may be stale. Provide quick read-aloud wording for live calls; support other workflows without replacing their output format or action permissions.
+description: Find current, source-backed Opendoor business knowledge across Glean, Slack, internal documents, and official websites. Use before answering or drafting replies about an Opendoor property's HOA rules, and across workflows for policy, product, service, eligibility, or process questions, including when saved guidance may be stale. Provide quick read-aloud wording for live calls; support other workflows without replacing their output format or action permissions.
 ---
 
 # KB Answer for Callers — shared business knowledge
@@ -17,7 +17,18 @@ treating old skill text, a prior ticket, or model memory as current policy.
 
 ## Find and read evidence
 
-- Start with the connected Glean search tool. Use a short sequence of
+- For any HOA question or reply about an Opendoor home, use **Opendoor HOA Rules**
+  before answering or drafting. This includes association rules about leasing,
+  maintenance duties, signs or approvals even when the question omits “HOA”. Read
+  `~/.codex/skills/company-knowledge-update/references/hoa-rules-lookup-2026-12.md`
+  for the dashboard and evidence procedure. Match the exact address/unit or
+  verified flip ID and association. Inspect the relevant field and cited clauses.
+  Missing, unstated or conflicting evidence is unknown, not permission or a ban.
+  If the reference is unavailable, find the Operations “HOA rules lookup” launch
+  in Glean for the dashboard. Keep internal links out of customer replies.
+  Preserve OpsHub checks, document referrals and separate dues-payment routing.
+  Do not start research for a note that only records a completed conversation.
+- For general business guidance, start with the connected Glean search tool. Use a short sequence of
   discriminative keywords, not full sentences, synonym stuffing, or boolean
   logic. Follow the current tool schema rather than assuming Claude tool names.
   In Router, the current exact lookup hint is the suffix
