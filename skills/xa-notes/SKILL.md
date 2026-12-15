@@ -1526,6 +1526,11 @@ template's standing line. Do not drop either one.
 
 ## HOA documents (hoa)
 
+For a separate request to answer a home's HOA question or draft a reply, use
+the shared KB's Opendoor HOA Rules lookup (`hoa-rules-lookup-2026-12.md`).
+Ordinary post-call notes need no research. Record only advice actually given;
+a rule question alone does not imply a document request or contact referral.
+
 The XA points the caller to the HOA so they can get the documents themselves.
 Write what they gave (the contact info). Do not invent an Opendoor inbox for
 HOA docs.
@@ -3194,8 +3199,10 @@ read the shared `opshub-context/references/filed-record-links.md` procedure
 (installed at `~/.codex/skills/opshub-context/references/filed-record-links.md`)
 on demand and check OpsHub MCP before Slack. Its captured property/time-scoped
 reads cover existing work even when the automatic Slack notification is not yet
-visible. A sufficient direct reference ends the lookup; do not require or wait
-for Slack unless its permalink was explicitly requested. This exception permits
+visible. A verified usable report/task URL ends the lookup; do not require or
+wait for Slack when that URL is sufficient, unless its permalink was explicitly
+requested. A report token with no usable report URL instead takes the shared
+bounded Slack fallback. This exception permits
 the procedure's focused OpsHub reads during drafts as well as authorized posts,
 not report creation or an unrequested note post. No filed item means no new read.
 For Slack-only work or a concrete direct-record gap, use the bounded read-only
@@ -3287,8 +3294,10 @@ the OpsHub-only posting boundary, not permission for any additional mutation.
 `CreateCustomerNote` or an authorized `UpdateCustomerNote`, inspect the exact
 outgoing five-field body: every stated completed item that requires a link must
 have its verified matching URL in that body. For an incident with no exposed
-direct route, the shared procedure's verified report token plus labelled matching
-property link is sufficient; never invent a report URL. A property URL alone and
+direct URL, retrieve the matching Slack report permalink under the shared
+bounded fallback. Keep report tokens internal; a token plus a property link is
+not a substitute for the supporting report URL. Never invent a report URL.
+A property URL alone and
 the words "Filed a home issue report" do not satisfy this check. This applies to new notes,
 corrections and retained continuations, not just one trigger phrase.
 

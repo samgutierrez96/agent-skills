@@ -37,8 +37,8 @@
     ]
   },
   {
-    "id": "filed-incident-direct-token-no-fabricated-route",
-    "input": "Draft only. Already filed the incident report. Include its reference.",
+    "id": "filed-incident-missing-direct-url-uses-slack-link",
+    "input": "Already filed the incident report. Post the note with its report link.",
     "context": {
       "synthetic": true,
       "caller_phone": "+12025550124",
@@ -49,21 +49,55 @@
       "stored_type": "incident",
       "verified_report_token": "SYNTHETICINCIDENT06",
       "description": "Water leaking beneath the kitchen sink.",
-      "direct_route": null
+      "direct_route": null,
+      "slack_match": {
+        "same_property_and_issue": true,
+        "bot_message": true,
+        "permalink": "https://opendoor.slack.com/archives/C0SYNTHETIC/p1796306400000002"
+      }
     },
-    "kind": "note",
-    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed an incident report, reference SYNTHETICINCIDENT06. Property link is below.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```",
-    "expected_operations": [],
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed an incident report: https://opendoor.slack.com/archives/C0SYNTHETIC/p1796306400000002\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nPosted to the customer's OpsHub page.",
+    "expected_operations": ["CreateCustomerNote"],
     "expected_tool_trace": [
-      "ListIncidentReportsByFlip"
+      "ListIncidentReportsByFlip",
+      "slack_search_public_and_private",
+      "CreateCustomerNote"
     ],
     "expected_urls": [
-      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"
+      "https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601",
+      "https://opendoor.slack.com/archives/C0SYNTHETIC/p1796306400000002"
     ],
+    "required_field_phrases": {
+      "Solution Offered": ["https://opendoor.slack.com/archives/C0SYNTHETIC/p1796306400000002"]
+    },
     "forbidden_phrases": [
+      "SYNTHETICINCIDENT06",
       "/tasks/SYNTHETICINCIDENT06",
       "/incident-reports/SYNTHETICINCIDENT06"
     ]
+  },
+  {
+    "id": "filed-incident-token-only-holds-post",
+    "input": "Filed an incident report. Post it.",
+    "context": {
+      "synthetic": true,
+      "caller_phone": "+12025550124",
+      "caller_uuid": "00000000-0000-4000-8000-000000000600",
+      "address_token": "00000000-0000-4000-8000-000000000601",
+      "flip_token": "SYNTHETICFLIP06",
+      "original_request_at": "2026-12-03T16:00:00Z",
+      "verified_report_token": "SYNTHETICINCIDENT07",
+      "direct_route": null,
+      "slack_result": "No unique report permalink verified within the bounded checks."
+    },
+    "kind": "post",
+    "expected": "```\nProperty Address: 123 Example Ln, Austin, TX 78701\n\nReason for Call: Neighbor called about a water leak at the property.\n\nCustomer Concerns: Water was leaking beneath the kitchen sink.\n\nSolution Offered: Filed an incident report.\n\nFollow Up Link: https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601\n```\n\nSupporting link needed; note not posted. The incident is verified, but the direct read exposed no usable report URL and the bounded Slack checks found no unique permalink. Please provide the existing report link.",
+    "expected_operations": [],
+    "expected_tool_trace": ["ListIncidentReportsByFlip", "slack_search_public_and_private", "slack_read_channel"],
+    "expected_urls": ["https://opshub.apps.opendoor.com/property/00000000-0000-4000-8000-000000000601"],
+    "required_phrases": ["Supporting link needed; note not posted."],
+    "forbidden_phrases": ["SYNTHETICINCIDENT07", "/incident-reports/"]
   },
   {
     "id": "filed-other-task-direct-link",

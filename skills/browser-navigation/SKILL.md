@@ -36,6 +36,20 @@ connector reads, or add browsing to warm-ups and note-only tasks.
   and load its tested guard once alongside setup. Reuse it to batch routine
   steps and resolve uncertain background clicks with fresh read-only state,
   never automatic retries. Do not probe native Chrome first in Router.
+- Gumloop is an isolated, explicitly selected pilot, not a new default or a
+  replacement for sufficient APIs/MCPs. For a configured and authorized Gumloop
+  browser fallback, read [references/gumloop-execution.md](references/gumloop-execution.md).
+  Its focused read helpers avoid repeated selector discovery and preserve the
+  calling recipe's sufficient-evidence stop; do not create another business workflow.
+  Prepare jobs with the deployed worker's explicit origin/binding contract before
+  submission. Reuse only complete, still-valid evidence under the owning skill's
+  actual source/record revisions; never relabel an old check as fresh. The helper's
+  `execute` path reconciles the original interaction after a wait timeout instead
+  of submitting another job. Load these instructions once per source revision.
+  The calling skill retains the workflow, original target, permissions and
+  completed-action receipts. Missing frame content permits bounded fresh reads,
+  not replaying a completed or uncertain action. Do not enable a new connection,
+  switch production routing or resume a customer task merely to test this pilot.
 - Existing project safety rules win: a separate background window remains a
   separate window, not merely a tab group. Use only documented window controls;
   if the native surface cannot satisfy this constraint, report the blocker.

@@ -16,8 +16,9 @@ local evidence, unchanged and outside the canonical synthetic suite.
 
 ### OpsHub-first filed-record references — December 3, 2026
 
-`tests/filed_record_cases.json` contains nine synthetic output/trace contracts:
-direct HQI before Slack, incident token plus labelled property link, another
+`tests/filed_record_cases.json` contains ten synthetic output/trace contracts:
+direct HQI before Slack, incident-token evidence requiring a usable Slack report
+link, no usable incident link holding the note unposted, another
 task type, retained receipts, a concrete OpsHub gap with Slack fallback,
 ambiguous matches, no-new-lookups, an explicit Slack-permalink need and Slack-only
 work. Run `python3 scripts/validate_xa_notes.py --cases tests/filed_record_cases.json`.

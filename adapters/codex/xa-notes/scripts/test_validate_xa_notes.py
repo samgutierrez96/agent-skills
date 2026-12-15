@@ -21,6 +21,19 @@ FILED_RECORD_CASES = json.loads((ROOT / "tests" / "filed_record_cases.json").rea
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_incident_token_and_property_link_cannot_replace_report_link(self):
+        case = next(row for row in FILED_RECORD_CASES
+                    if row.get('context', {}).get('verified_report_token'))
+        token = case['context']['verified_report_token']
+        property_url = next(url for url in case['expected_urls'] if '/property/' in url)
+        candidate = case['expected']
+        for url in case['expected_urls']:
+            if url != property_url:
+                candidate = candidate.replace(url, 'reference ' + token)
+        self.assertTrue(API['validate_case'](case, candidate,
+            case['expected_operations'], case['expected_tool_trace']),
+            'A token plus a property URL must not satisfy the supporting-report-link contract')
+
     def test_property_zone_contracts_preserve_slots_explicit_zones_and_action_scope(self):
         # Output/trace acceptance only, not a model's geographic inference.
         cases = [case for case in SCHEDULING_CASES if case.get('property_zone_check')]

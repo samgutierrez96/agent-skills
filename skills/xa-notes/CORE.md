@@ -78,8 +78,9 @@ skill is present, do not read this summary; the first caller reuses that source.
   matching Slack, ticket, report or document link under Part 11 and include it
   once. For OpsHub-filed records, including incidents and HQI, use the shared
   `opshub-context/references/filed-record-links.md` procedure before Slack;
-  a sufficient direct reference needs no Slack notification. Its verified
-  incident-token/property-link exception applies when no report route is exposed.
+  a verified usable report/task URL needs no Slack notification. A report token
+  without a usable report URL takes the bounded Slack fallback, not a token in
+  the note. A token plus a property link cannot satisfy the supporting-link gate.
   Slack-only work or a concrete direct-record gap in a named Slack channel uses that
   channel's bounded current-message read before asking for a link; this is not
   limited to HQI or tech support. Preserve Part 11's case-match, access and lookup
