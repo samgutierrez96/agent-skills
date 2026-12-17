@@ -978,8 +978,13 @@ complete the applicable single-profile contact cleanup or unrelated-profile
 phone cleanup and verification. Applicable cleanup/merge gates precede the
 CONTACT note. If required input, an actual Admin merge, cleanup or verification
 is blocked, stop before CONTACT mutation and report the exact blocker; do not
-post merely because an email was selected. Keep the detailed steps and
-completion wording in `xa-admin-account-merge`.
+post merely because an email was selected. On **Continue unfinished work**
+with a pending pre-submit Admin navigation blocker, load the current
+`~/.codex/skills/xa-admin-account-merge/SKILL.md` and follow its continuation
+path in this turn. A previous request for manual navigation is not a new
+operator restriction or a read-only recheck. Retain the exact case, answers,
+action limits and receipts; resolve any uncertain writes first. Keep the
+detailed steps and completion wording in `xa-admin-account-merge`.
 
 **One-search rule for an already-posted Slack message:** Use
 `slack_search_public_and_private` with the named channel, address, phone, or

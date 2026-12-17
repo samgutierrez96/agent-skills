@@ -109,8 +109,19 @@ the current process/stage. If the records omit or contradict a required fact,
 use the owning workflow's focused page fallback or return that concrete gap;
 do not ask the operator for a stage the available records can supply.
 
-For exact transaction stage, use the matched Acquisition or Resale tab's header
-facts, not only the property's broad flip status. In acquisition, `Offered`
+After determining the current side, use that side's transaction header or
+structured equivalent, not only the property's broad flip status. For Resale
+use the current Resale record and applicable listing, buyer offer or closing
+evidence. Never carry over a past Acquisition stage or link. A Resale label
+such as `Accepted` does not establish seller final-offer availability.
+
+**Acquisition only:** A requester match establishes
+whose offer it is, not whether it represents the current transaction. An
+individual offer's expiry or customer engagement `EXPIRED` cannot establish
+or override the current Acquisition header. Use that header for stage and
+next steps; keep historical expiry separate. If only offer history or Overview
+is available, complete the scoped transaction check above or return the gap,
+not an expired stage or refresh recommendation. In acquisition, `Offered`
 does not distinguish `Sent · Estimated`, `Sent · Finalizing` or `Sent · Final`.
 Retain both displayed offer-state/progress badges and their source namespace;
 reuse sufficient structured equivalents before the focused page fallback.
@@ -128,6 +139,22 @@ saved/reopened draft is not a fresh check, and wording-only edits retain origina
 evidence/time. This requirement applies when lifecycle is needed, not as extra
 research for a no-lookup note draft or every banner render. Preserve explicit
 no-new-lookups limits, caller identity and all downstream action permissions.
+
+## Selected ticket property display
+
+The [transaction status vocabulary](references/transaction-status.json) is for
+the read-only property banner. On the selected saved ticket only, refresh the
+exact linked property independently of the saved draft. Require an explicitly
+qualified, uniquely current transaction. For Acquisition use the matched lead's
+latest offer and the same state and progress fields as the Acquisition header.
+For Resale use the current listing/closing or resale transaction state. Never
+reuse a prior side or a historical offer to resolve missing current evidence.
+An address identifies the property, not the requester. Where customer IDs do
+not establish participation, label the property's status as property-only,
+keep the requester mismatch visible and do not attribute the offer to them.
+This display is not evidence for a customer reply, action or account change.
+Keep saved drafts and original check times intact. No agent turn, live browser
+interaction or record change is authorized by the automatic display check.
 
 ## Appointment evidence before operator intake
 
@@ -201,13 +228,20 @@ index delay is confirmed, and do not treat a tool error as an empty result.
    requesting a name, email or customer-page link. Multiple plausible matches
    remain ambiguous; preserve the consumer's duplicate-profile/identity gates.
    If recovery fails or a tool is unavailable, retain the note/draft and state
-   the actual lookup blocker. Ask once for an available alternative identifier,
-   not repeatedly for a name/email the operator already said is unavailable.
+   the actual lookup blocker. A lookup miss is not contact cleanup, a
+   primary-email decision or evidence of two accounts. Ask at most once for
+   an available alternative, not for each field in turn.
 
 The initial search, one retry and one fallback are the recovery budget for an
 unchanged caller record, not a new budget for every follow-up. On a later
-operator continuation of the same unresolved authorized request, allow one
-fresh phone lookup instead of relying forever on an earlier empty result.
+operator continuation of the same unresolved authorized request, use one
+fresh phone lookup before requesting more information, unless a stable ID,
+verified target or explicit no-lookup limit supersedes it. This includes a
+button reporting no name or email, or an older email-only unavailable answer
+to a combined caller lookup. Retain exactly the unavailable fields reported.
+If the fresh search still misses, return the lookup blocker without another
+name/email question or repeating the menu. Keep the original draft pending
+for a stable record link or changed evidence. No polling or automatic replay.
 
 When the operator explicitly says they have since created the account or saved
 the relevant contact change, or reports a missed account-creation/contact-save

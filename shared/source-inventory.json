@@ -3,15 +3,39 @@
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
+      "destination": "skills/zendesk-record-retrieval/guides/gumloop-trial.md",
+      "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/guides/gumloop-trial.md",
+      "sha256": "1a79a5f4ffa660cf3de0676a87820111d3f035599f33b23f14027a75472391ee",
+      "provenance": "December 14, 2026: explicit Zendesk project read-only Gumloop handoff. Existing workflow rules and production browser defaults retained; isolated fixture validation only, no customer data or live actions."
+    },
+    {
+      "destination": "skills/zendesk-record-retrieval/scripts/browser_handoff.py",
+      "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/scripts/browser_handoff.py",
+      "sha256": "d324e27341d79df712b6ca13236e6a6e9a14a5943ff3cd16851ab810f1d29aec",
+      "provenance": "December 14, 2026: explicit Zendesk project read-only Gumloop handoff. Existing workflow rules and production browser defaults retained; isolated fixture validation only, no customer data or live actions."
+    },
+    {
+      "destination": "skills/browser-navigation/scripts/project_browser_mcp.py",
+      "source": ".codex/skills/browser-navigation/scripts/project_browser_mcp.py",
+      "sha256": "1978ac61658403d8c36643d17e0d7d0d5e026f26e16a6c90c0d695ef232539d3",
+      "provenance": "December 14, 2026: explicit Zendesk project read-only Gumloop handoff. Existing workflow rules and production browser defaults retained; isolated fixture validation only, no customer data or live actions."
+    },
+    {
+      "destination": "skills/browser-navigation/scripts/test_project_browser_mcp.py",
+      "source": ".codex/skills/browser-navigation/scripts/test_project_browser_mcp.py",
+      "sha256": "fbc38a6a7fe39e4f541be03feccff872a5b4432ee56021b6c53c152ec44d4015",
+      "provenance": "December 14, 2026: explicit Zendesk project read-only Gumloop handoff. Existing workflow rules and production browser defaults retained; isolated fixture validation only, no customer data or live actions."
+    },
+    {
       "source": ".codex/skills/browser-navigation/scripts/gumloop_jobs.mjs",
       "destination": "skills/browser-navigation/scripts/gumloop_jobs.mjs",
-      "sha256": "05d3abcfacbb07719f54d5e8dbed729d1e738e7e0df125a016a694504a52e9f9",
+      "sha256": "bcfe93fef7044b1a089135f9ccfa5d96c19dda77a5be1df65a2a5b805ade8700",
       "provenance": "December 14, 2026: canonical browser-package worker-contract validation and exact-scope evidence reuse. Identical installed runtime; isolated transport/fixture checks only, no customer data, live runs or production routing change."
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/test_gumloop_jobs.mjs",
       "destination": "skills/browser-navigation/scripts/test_gumloop_jobs.mjs",
-      "sha256": "b5178205633b02f24f28441a2998d8b50d24a22826b2448b903227d6a1e38ca6",
+      "sha256": "6402aa140119b274358ce31b9e8d2afe0b1081bbb255c7e9e370276cb21855a4",
       "provenance": "December 14, 2026: canonical browser-package worker-contract validation and exact-scope evidence reuse. Identical installed runtime; isolated transport/fixture checks only, no customer data, live runs or production routing change."
     },
     {
@@ -47,13 +71,13 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_actions.js",
       "destination": "skills/xa-admin-account-merge/scripts/merge_actions.js",
-      "sha256": "898b46c9d81fd516ee53f78dc7fb47163ad0d8b8f8f89e677a7c758a1c858ad2",
+      "sha256": "3b3592646e9525b40986c16f624868b30feb324eeb042b8c15bf377d7ccfaaf7",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
-      "sha256": "e9a4b57faeefee809eb473e83d2b19621e8e825102d76b2f66013bc6c94091dc",
+      "sha256": "9bd87b2b38786ad8791006a45af5d697559e9ee5d207dc67e5b419585e5370a5",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
@@ -95,7 +119,7 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_result_probe.js",
       "destination": "skills/xa-admin-account-merge/scripts/merge_result_probe.js",
-      "sha256": "d5476c589b804023137238166923f4164c754ac07f5e36ee4062c61be573600d",
+      "sha256": "4d36fe0c43ee40cb840cc82a81ffe80d4c4665d9d4de70ac576d2b0ddbc1c264",
       "provenance": "November 30, 2026: heading-bounded panel reads support sibling form layouts without including an earlier profile; multiple UUID-labelled identities fail closed. Retains warning, pair-bound completion and no-replay guards; synthetic isolation tests only. Canonical repository and installed runtime match."
     },
     {
@@ -107,7 +131,7 @@
     {
       "source": ".codex/skills/zendesk-ticket-merge/SKILL.md",
       "destination": "skills/zendesk-ticket-merge/SKILL.md",
-      "sha256": "106a2c1cb6aa7d9978f4bbfae50189d04d404959cb5ca4bb729872f6b6d6d968",
+      "sha256": "1c65920b645734142747fa479c3bf0f28a03448117b83df5866ed79f64a6c7ae",
       "provenance": "Added November 19, 2026; canonical authoring source is this repository's skills/zendesk-ticket-merge package with an identical installed desktop runtime. Documents guarded MCP merge/status tools and Router's separately implemented exact-ID review control. One authorized connector merge was verified; Router UI tests remain synthetic and no general latency guarantee is claimed."
     },
     {
@@ -174,7 +198,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/AGENTS.md",
       "destination": "adapters/codex/zendesk-record-retrieval/AGENTS.md",
-      "sha256": "a0ec4040ff508b35237bb0da30f5d3336f673ae11acf586edb4bc20864beb40c"
+      "sha256": "f65c64fc78be6048a4cb28cb4fcadb585eaa88e9f55ef6e8d0423019be710ea6"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/decisions-and-conventions.md",
@@ -199,7 +223,7 @@
     {
       "source": ".codex/skills/agent-verification/SKILL.md",
       "destination": "skills/agent-verification/SKILL.md",
-      "sha256": "9d90e5206f78aa094f382e9fe615d14b4a76ab9fb0cf8c228a1ac1241410e684"
+      "sha256": "ef78bca4c559554f81fa53aa891eeb2d3ca3bf433a9158292dc8cbfb5a62160e"
     },
     {
       "source": ".codex/skills/agent-verification/agents/openai.yaml",
@@ -209,7 +233,12 @@
     {
       "source": ".codex/skills/opshub-context/SKILL.md",
       "destination": "skills/opshub-context/SKILL.md",
-      "sha256": "2a77c52c15498b68bf796017cfd668a4b1fa5f9cf0cf41831d0e057b6eb033f5"
+      "sha256": "3ad52863b972d50c2959f26471ada246e3ca7fd3369548b4fbbbea0868033fe9"
+    },
+    {
+      "source": ".codex/skills/opshub-context/references/transaction-status.json",
+      "destination": "skills/opshub-context/references/transaction-status.json",
+      "sha256": "ee2696f094d77ee25b07cf977a98545108a4d465fa7043a1a9570fc135a9ebd9"
     },
     {
       "source": ".codex/skills/opshub-context/references/assessment-schedule.md",
@@ -226,7 +255,7 @@
     {
       "source": ".codex/skills/opshub-context/references/phone-lookup-recovery-cases.json",
       "destination": "skills/opshub-context/references/phone-lookup-recovery-cases.json",
-      "sha256": "bb29835ecd6b8d5bb1bfc0d9c54e0b197d8071f626beeb778e1021fefba49bbb"
+      "sha256": "d19dcebb0eb7a1367ddfd94a4966e1c4cbb8d3a80b102b3daddf7f4c8bc57ddf"
     },
     {
       "source": ".codex/skills/schedule-final-offer-appointment/SKILL.md",
@@ -241,13 +270,13 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "d93217a2ef7965d033dcfdc6e3eeb5769de53cb5fc8e6a89a2aa577cfd87f3a4"
+      "sha256": "f99ae638481b4669bf9a7809e77a31eaa4cdabe2812869eed62aeff6d3295d69"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
       "destination": "skills/xa-admin-account-merge/references/browser-execution.md",
-      "sha256": "633d98a298be7359249975e5daa013c24fc82b46fa14bb383c12e8345c6dc208",
-      "provenance": "Existing browser execution and recovery procedures moved intact from the entry skill on November 17, 2026. December 9 anchors candidate readiness on the unique scoped merge-search control, not heading wording; partial rendering settles in the same bounded observation. Identity, warning and no-replay gates remain. Isolated tests only, no live continuation."
+      "sha256": "0a8c7a153ad3e969ab7e43f5c7760d889f8c69e6169685b1c2d80713f43cac43",
+      "provenance": "Existing browser execution and recovery procedures moved intact from the entry skill on November 17, 2026. December 9 anchors candidate readiness on the unique scoped merge-search control, not heading wording; partial rendering settles in the same bounded observation. Identity, warning and no-replay gates remain. Isolated tests only, no live continuation. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/contact_editor_probe.js",
@@ -319,7 +348,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "374c34904a4a403c1a614128c92bfe7c079ceb7bca70bf4ab50f54f960eb0ffe"
+      "sha256": "dfe9ba1ce7fec141c3ce0bc07e2120dc3a8c148efdbb91ec45f2f6312214c4dc"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/assessment-schedule.md",
@@ -357,7 +386,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "9305b14c9b0a7434bec45211ebde924becefffa9a659e6031c47e6a03d923b97"
+      "sha256": "9f9943f9325e1872e0d318910a7680ed2b85f839de82464d2a4e7fd42f29b6d7"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -379,7 +408,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/FAST-INDEX.md",
       "destination": "skills/zendesk-record-retrieval/FAST-INDEX.md",
-      "sha256": "b80f7b44c85a3a1dba6960ae2cdf57d534970708aebb5fb08988b03fd833779e"
+      "sha256": "e923ab38fdd4d2ff72ca4a4876aa2936083d0694916f2c199cd2a62b39b9f4ae"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/ROUTING-GATES.md",
@@ -389,7 +418,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "552a59c5c9e0ab35fa9d96bd32855084953cb20deee737bc62d7304448f1ae93"
+      "sha256": "c855ea6f9c2b203eb0cc743a8366ecea68225ea06440e12c3f0faf3f8c0a1548"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
@@ -429,7 +458,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/backup-offer.md",
       "destination": "skills/zendesk-record-retrieval/recipes/backup-offer.md",
-      "sha256": "5efbf19c9e4c85e76468759b6001b23e882773f40bdb76ac097e71cc1ed5b77f"
+      "sha256": "df5649a99e8385845977be862878122ce18fdee7645c85f11adc91c07d8fb4a5"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/buyer-condition.md",
@@ -449,7 +478,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/offer-status.md",
       "destination": "skills/zendesk-record-retrieval/recipes/offer-status.md",
-      "sha256": "eccde988105e54c4e63818e1980adeec70687fd0837cb1bee73489bcc59d9b6e"
+      "sha256": "a56257aa63332c8a9d0c7a46417238708479d405261bb919675172b2163c4c90"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/open-house.md",
@@ -484,7 +513,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/resale-listing-facts.md",
       "destination": "skills/zendesk-record-retrieval/recipes/resale-listing-facts.md",
-      "sha256": "d0f7f1edfa8e22d6cee93c977b4a566c410012e83495203c558326dd427203a0"
+      "sha256": "b0dab05e3cd29918b38d876a5f1feabcb1fb2f62ff304cd17bc779d04a96d81a"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
@@ -494,7 +523,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/ticket-merge.md",
       "destination": "skills/zendesk-record-retrieval/recipes/ticket-merge.md",
-      "sha256": "2fe2413fa2e9fc7f9ac7445c20cf7aaed0100195b8ce8e0d14301503c44dc399"
+      "sha256": "fadcf0f3c5cb0aae28827288ba4ebd8adf80ee0b3c1e0f8c3dd419454d8e8875"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/seller-with-agent.md",
@@ -554,25 +583,25 @@
     {
       "source": ".codex/skills/browser-navigation/SKILL.md",
       "destination": "skills/browser-navigation/SKILL.md",
-      "sha256": "98dd3f86d8dae63cd7a0ed6407935f99d6899da6f661736decb73882fb7e44fb",
+      "sha256": "68b183cc9cb9f9037478cf3e4fe37d12a1aa0b36c95fe217b688ef351c786bd8",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {
       "source": ".codex/skills/browser-navigation/references/timing.md",
       "destination": "skills/browser-navigation/references/timing.md",
-      "sha256": "d731febe5a8931066e04263386d59ae7c7a4c65b35d6b9ccf79d9dcbed9128e2",
+      "sha256": "28298907b3aeeec1585c5596b3927909c8b736a9768b9a1ea1bdf583c12afc67",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/browser_timing.py",
       "destination": "skills/browser-navigation/scripts/browser_timing.py",
-      "sha256": "fa6b5484d3cf912e219d580dde5cb31f44927b3e5d99e8fcd14aa848f895d67d",
+      "sha256": "bee1df28869348f160da1fa5203f115c767f505b3d0a9e4899e524984ae7696a",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/test_browser_timing.py",
       "destination": "skills/browser-navigation/scripts/test_browser_timing.py",
-      "sha256": "5dd7b019f67eb8aa69c7df43c287b91c1d71f5118cab0f96d2083a39378cb044",
+      "sha256": "81394b2a39f10e48b74ad213d07879d0de1d20273ac46ea3393671c2996985c0",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {
@@ -596,12 +625,12 @@
     {
       "source": ".codex/skills/agent-verification/references/execution.md",
       "destination": "skills/agent-verification/references/execution.md",
-      "sha256": "a7056df3a7f7ab84dfe27720ce4920bc1184f30589096416face8d3e4d588ebe"
+      "sha256": "3abc72903095ade8715a0e64f7f28fb245b941fa5c2395d7777b62fa684c5e4f"
     },
     {
       "source": ".codex/skills/agent-verification/references/post-verification-notes.md",
       "destination": "skills/agent-verification/references/post-verification-notes.md",
-      "sha256": "b5a53f357d3dc509819aa10f42d147f4f317c40404674a70e676850335aaa7f3",
+      "sha256": "a2403e3cab90ed9d6a5a9793ec4ec8ad41cbfcc8f61916cbec768bdd40ddb5ea",
       "provenance": "November 19, 2026: authorized future verification documentation chain; separate IDV and XA customer notes, evidence-specific methods and independent receipts; no recorded customer data or replay"
     },
     {
@@ -622,7 +651,7 @@
     {
       "source": ".codex/skills/agent-verification/scripts/checkpoint.py",
       "destination": "skills/agent-verification/scripts/checkpoint.py",
-      "sha256": "22a99b4758385f09dd67149ae63630a9996b6331fdbd36ce3fa16b25eb54a9bc",
+      "sha256": "c2b94dcbdb8181bc293be005278f48c1c328e42f8c5eabf2f6234ba4c1ce399b",
       "runtime_role": "workflow-checkpoint-v1"
     },
     {
@@ -728,19 +757,19 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
       "destination": "skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
-      "sha256": "49b516e9563f51b61c3d977b4ae0139df95f9ba37423304fe895ca6cae6e9539",
-      "provenance": "December 9, 2026: canonical and installed helper anchor candidate readiness on the unique scoped search and bounded candidate pane rather than heading text, with same-attempt partial-render recovery. Keeper/selected identity, warning-review and no-replay gates remain. Synthetic tests only; no live actions or timing claim."
+      "sha256": "4d668d74defe0188aba9410aabfaa8b7728c74b44d6136e70c24f20240a170a1",
+      "provenance": "December 9, 2026: canonical and installed helper anchor candidate readiness on the unique scoped search and bounded candidate pane rather than heading text, with same-attempt partial-render recovery. Keeper/selected identity, warning-review and no-replay gates remain. Synthetic tests only; no live actions or timing claim. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
-      "sha256": "1555ff0dce7632928cf732afc329fe250498984c5ae50f2f8ef03d46b125a397",
-      "provenance": "December 9, 2026: 32 isolated synthetic navigation scenarios cover heading changes/removal, partial-render recovery, ambiguous searches, missing/unbounded panes, exact identities and no-replay guards. Canonical and installed copies match; no live acceptance claim."
+      "sha256": "de8f118b4d69c7f9fdb3add53c396468e3e4c59154778cfd250b3049d041b8ca",
+      "provenance": "December 9, 2026: 32 isolated synthetic navigation scenarios cover heading changes/removal, partial-render recovery, ambiguous searches, missing/unbounded panes, exact identities and no-replay guards. Canonical and installed copies match; no live acceptance claim. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/guides/tool-routing.md",
       "destination": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "28c8430b89da79641f70cc1daca58467d6ea5129fa2f2624a1deaee376a08b2d",
+      "sha256": "3647940223ca5dd853c442f75e22e10b374fdca7142169d7e60ca4d7998071a8",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
@@ -758,37 +787,37 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/guides/advisor-routing.md",
       "destination": "skills/zendesk-record-retrieval/guides/advisor-routing.md",
-      "sha256": "51a97cec0cecb5b264af4c370020bcbeedb7d1fc9e3496b8bc03da6e3d64ec1b",
+      "sha256": "0b8e7f582a6902e16fce33e27acd4ed58035d66af5c15e85e713c6129e0e10e1",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/current-stage.md",
       "destination": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "0b758a100f3d6135f8a48ee8e8c5fe3ef0549a03b1e933eec7b4582a847c3c26",
+      "sha256": "db97dedea54930abca5e4a579086cb82bd5502f07712ef262a65159340342e4a",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks. December 9 publication check normalized only the terminal blank line in active and distribution copies."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
       "destination": "skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
-      "sha256": "5c65944221cb4e694bceb86eb4a7d9937468996fde5d7c6ca3fc502393852016",
+      "sha256": "c0e471267932303a4ec42bf686608446af198d144e9279ebeddb5dab1b47d6c3",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/tests/efficiency-cases.json",
       "destination": "skills/zendesk-record-retrieval/tests/efficiency-cases.json",
-      "sha256": "b536245db2f0c2548da2d7b6ca4526b5b4f9270ee61c73061315d16a15243ce6",
+      "sha256": "fb1b96bcb880aab45b159fb0ac8d671d958cee58cd2079fe3a6af6fb501546e4",
       "provenance": "December 8, 2026: approved efficiency items 1–3; maintenance-only synthetic fixtures and offline checks, never loaded for customer work."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/scripts/check_efficiency.py",
       "destination": "skills/zendesk-record-retrieval/scripts/check_efficiency.py",
-      "sha256": "1c2b9c3bb81860ac22cd60dea3b478c96c97eda2d9559f9339d5bfd0429f8518",
+      "sha256": "279218ad53da99f7d9ea611e481831e04d84a343a73d0153c7ef1807c30a606d",
       "provenance": "December 8, 2026: approved efficiency items 1–3; maintenance-only synthetic fixtures and offline checks, never loaded for customer work."
     },
     {
       "source": ".codex/skills/browser-navigation/references/gumloop-execution.md",
       "destination": "skills/browser-navigation/references/gumloop-execution.md",
-      "sha256": "979943cb2b9403c88c428f207de526bd45c59e22090bde6283173fa2d507be1b",
+      "sha256": "c72fe22ec5ab07b2f26782b71107c82d98e7094459ecced4aac842634d940898",
       "provenance": "Recovery-tuned, explicit Gumloop browser fallback pilot added December 14, 2026. Connector-first routing and existing browser defaults preserved; no account IDs, credentials or customer records."
     },
     {
@@ -812,29 +841,35 @@
     {
       "source": ".codex/skills/browser-navigation/scripts/browser_readers.mjs",
       "destination": "skills/browser-navigation/scripts/browser_readers.mjs",
-      "sha256": "d228d7c4e6d8d8814695ba226d050424127c31ae4ec37676564d063735842e2e",
+      "sha256": "39ec954362587dc814b84c9de622f55c20ea23cff3afed54861f6778fa206b66",
       "provenance": "December 14, 2026: focused read-only browser readers and bounded Gumloop coordination. Offline synthetic tests; existing workflow ownership, action gates and browser defaults unchanged."
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/test_browser_readers.mjs",
       "destination": "skills/browser-navigation/scripts/test_browser_readers.mjs",
-      "sha256": "e074101753a5bf7a6658e8e08f2cad8031d62da767a77167e45662eb774e1417",
+      "sha256": "b8a4fd733d11788418c35b83ee0a4733c625b7faff3e35c50de56c65f7cf2aba",
       "provenance": "December 14, 2026: focused read-only browser readers and bounded Gumloop coordination. Offline synthetic tests; existing workflow ownership, action gates and browser defaults unchanged."
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/gumloop_coordinator.mjs",
       "destination": "skills/browser-navigation/scripts/gumloop_coordinator.mjs",
-      "sha256": "499adc838c1b97491efdcc07084962b1c5fdf5dade95033cd521f69073192208",
+      "sha256": "3feade3d292b7f59020ec36138dbff7d2ac5b7913ba41e0d1d0d22577a3a84b0",
       "provenance": "December 14, 2026: focused read-only browser readers and bounded Gumloop coordination. Offline synthetic tests; existing workflow ownership, action gates and browser defaults unchanged."
     },
     {
       "source": ".codex/skills/browser-navigation/scripts/test_gumloop_coordinator.mjs",
       "destination": "skills/browser-navigation/scripts/test_gumloop_coordinator.mjs",
-      "sha256": "f855b06dd6d525167d6606eb18ef470f322fe299b13ddba5c74bc3dd53ab2c02",
+      "sha256": "8ded7bc3846bc15f143f74ecce5c23dae0cc6ce0587672fd8a550aa81243a3db",
       "provenance": "December 14, 2026: focused read-only browser readers and bounded Gumloop coordination. Offline synthetic tests; existing workflow ownership, action gates and browser defaults unchanged."
     }
   ],
   "local_files": [
+    {
+      "owner": "zendesk-record-retrieval",
+      "source": "Documents/ChatGPT Work/Zendesk/.codex/config.toml",
+      "sha256": "61c446111d4b6641c9b8400cc068944550dad239c47e9160f309f3535770cd0d",
+      "provenance": "Local-only project MCP registration with machine paths, no credentials or customer data. Enables only the explicit Zendesk read-only Gumloop trial; do not distribute this TOML as a team default."
+    },
     {
       "source": ".codex/skills/company-knowledge-update/references/digital-checkout-key-scan-2026-12.md",
       "owner": "company-knowledge-update",

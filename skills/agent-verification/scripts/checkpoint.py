@@ -18,7 +18,7 @@ def url(value, host, pattern):
     return value.rstrip('/') if re.fullmatch(pattern, parsed.path) else None
 
 
-def payload(result):
+def read_result(result):
     if not isinstance(result, dict) or result.get('isError'):
         return None
     blocks = result.get('content')
@@ -32,7 +32,12 @@ def payload(result):
             or any(data.get(k) is False for k in ('ok', 'found', 'landed'))):
         return None
     value = data.get('result')
-    if not isinstance(value, dict) or value.get('protocol') != 'agent-verification-observation-v1':
+    return value if isinstance(value, dict) else None
+
+
+def payload(result):
+    value = read_result(result)
+    if not value or value.get('protocol') != 'agent-verification-observation-v1':
         return None
     if any(not isinstance(value.get(key), str) for key in
            ('url', 'page', 'email', 'license_number', 'home_access', 'agent_status')):
@@ -41,6 +46,82 @@ def payload(result):
                                   or not isinstance(value.get('customer_urls'), list)):
         return None
     return value
+
+
+def phone(value):
+    digits = re.sub(r'\D', '', str(value or ''))
+    return digits[-10:] if re.fullmatch(r'1?\d{10}', digits) else None
+
+
+def binding(customer_url, email, number):
+    # Keep only an opaque match key in the private request, not the contact list.
+    return hashlib.sha256(json.dumps([customer_url, email, number]).encode()).hexdigest()
+
+
+def survivor_choice(turns):
+    """The two independent, explicit answers must follow a retained duplicate lookup."""
+    if len(turns) < 2:
+        return None
+    evidence = turns[0]['checkpoint'].get('evidence') or {}
+    candidates = evidence.get('candidate_bindings')
+    if not isinstance(candidates, dict) or len(candidates) != 2:
+        return None
+    same, emails = False, set()
+    for turn in turns[1:]:
+        prior = turn['checkpoint']
+        if prior.get('state') in {'blocked', 'complete'} or (prior.get('evidence') or {}).get('case_url'):
+            return None
+        for line in turn['query'].splitlines():
+            answer = re.fullmatch(r'Regarding [“"]([^”"]+)[”"]:\s*(.+)', line.strip(), re.I)
+            if not answer:
+                return None
+            question, choice = answer.groups()
+            if re.search(r'\bsame person\b|\bbelong to (?:this|the) caller\b', question, re.I):
+                if not re.fullmatch(r'yes[\s,–—-]+same person[.!]?', choice, re.I):
+                    return None
+                same = True
+            elif re.search(r'\bprimary email\b', question, re.I):
+                matches = re.findall(r'[\w.+-]+@[\w.-]+\.[A-Za-z]+', choice)
+                if len(matches) != 1:
+                    return None
+                emails.add(matches[0].casefold())
+            else:
+                return None
+    return (candidates, emails.pop()) if same and len(emails) == 1 else None
+
+
+def merge_reader(dependency):
+    """Recognize only the inventoried runner's bound, read-only result expression."""
+    scripts = {row['record']['destination'].split('/')[-1]:row['text']
+               for row in dependency('xa-admin-account-merge').values()}
+    runner = scripts['merge_actions.js']
+    start = runner.index('function observe(')
+    end = runner.index('\n  }', start) + 4
+    return '(' + runner[start:end] + ')((' + scripts['merge_result_probe.js'] + '),'
+
+
+def verified_pair(code, prefix, result, candidates):
+    # Parse the runner's JSON arguments as data, never execute supplied code.
+    try:
+        options, end = json.JSONDecoder().raw_decode(code, len(prefix))
+    except ValueError:
+        return None
+    if (not isinstance(options, dict) or options.get('submitted') is not True
+            or not re.fullmatch(r',\["verified"\],\d{1,5}\)', code[end:])):
+        return None
+    keep = options.get('keepingUuid')
+    remove = options.get('duplicateUuid')
+    if not isinstance(keep, str) or not isinstance(remove, str) or {keep, remove} != set(candidates):
+        return None
+    observed = read_result(result) or {}
+    snapshot = observed.get('snapshot')
+    if (observed.get('state') == 'verified' and observed.get('errors') == []
+            and observed.get('evidence') in {'merge-success-toast', 'submitted-pair-panel-cleared'}
+            and isinstance(snapshot, dict) and snapshot.get('ready') is True
+            and snapshot.get('keepingUuid') == keep
+            and snapshot.get('keepingAdminId') == str(options.get('keepingAdminId'))):
+        return keep
+    return None
 
 
 class Observer:
@@ -52,7 +133,12 @@ class Observer:
         self.closed = None
         self.seen = set()
         self.invalidated = False
-        query = context.get('query', '')
+        turns = context.get('turns') or []
+        query = turns[0]['query'] if turns else context.get('query', '')
+        self.choice = survivor_choice(turns)
+        self.merge_prefix = merge_reader(context['dependency']) if self.choice and context.get('dependency') else None
+        self.merged_uuid = None
+        self.first_turn = len(turns) <= 1
         self.emails = {x.casefold() for x in re.findall(r'[\w.+-]+@[\w.-]+\.[A-Za-z]+', query)}
         self.phones = {re.sub(r'\D', '', x)[-10:] for x in re.findall(r'(?<!\w)(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}(?!\w)', query)}
         self.resolved = {}
@@ -65,14 +151,21 @@ class Observer:
                 or item.get('status') != 'completed' or item.get('error')):
             return None
         if item.get('server') == 'opshub' and item.get('tool') == 'list_customers':
-            self.resolve(item)
-            return None
+            return self.resolve(item)
         if item.get('server') != 'browser-mcp' or item.get('tool') != 'browser_execute_script':
             return None
         arguments = item.get('arguments')
         if not isinstance(arguments, dict):
             return None
-        page = self.probes.get(arguments.get('code'))
+        code = arguments.get('code')
+        if not isinstance(code, str):
+            return None
+        if self.merge_prefix and code.startswith(self.merge_prefix):
+            self.merged_uuid = verified_pair(code, self.merge_prefix, item.get('result'), self.choice[0])
+            if self.merged_uuid:
+                self.seen.clear()  # Same fields before the merge are not post-merge evidence.
+            return None
+        page = self.probes.get(code)
         data = payload(item.get('result')) if page else None
         if not data or data.get('page') != page:
             return None
@@ -84,12 +177,28 @@ class Observer:
             customer_url = url(data.get('url'), 'opshub.apps.opendoor.com', r'/customers/[A-Za-z0-9-]+/?')
             if not customer_url:
                 return None
+            if self.choice:
+                keys, email = self.choice
+                number = phone(data.get('phone'))
+                if (not number or self.phones != {number} or data['email'].casefold() != email
+                        or keys.get(customer_url.split('/')[-1]) != binding(customer_url, email, number)):
+                    return self.blocked('The surviving account does not match the retained phone, email and customer.')
+                self.resolved[customer_url] = email
             candidate = self.resolved.get(customer_url)
             if customer_url not in self.resolved or str(data['email']).casefold() != candidate:
                 return self.blocked('Customer readback is not bound to an exact input identifier from the OpsHub lookup.')
             if self.customer and self.customer['url'].rstrip('/') != customer_url:
                 return self.blocked('Customer changed during verification; completion is not confirmed.')
             self.customer = {**data, 'url':customer_url}
+            if self.merged_uuid and not self.case:
+                if customer_url.split('/')[-1] != self.merged_uuid:
+                    return self.blocked('Observed merge survivor differs from the selected customer.')
+                if data['home_access'] == 'Allow' and data['agent_status'] == 'Verified':
+                    self.invalidated = True  # Terminal. No second lookup, final probe or case.
+                    return {'version':1, 'state':'complete', 'outcome':'already_verified_after_merge',
+                            'summary':'Fixed: already fully verified after merge. No further agent verification needed.',
+                            'evidence':{'customer_url':customer_url, 'home_access':'Allow',
+                                        'agent_status':'Verified'}}
             return self.partial('Customer identity read; case closure and final saved statuses are not yet verified.')
         if page == 'case':
             case_url = url(data.get('url'), 'alfred.ops.opendoor.com', r'/user-reviews/[A-Za-z0-9-]+/?')
@@ -145,7 +254,8 @@ class Observer:
             if not isinstance(row, dict):
                 continue
             email = str(row.get('email') or '').casefold()
-            phones = {re.sub(r'\D', '', x)[-10:] for x in str(row.get('phone_numbers') or '').split('/')}
+            raw = row.get('phone_numbers') or ''
+            phones = {phone(x) for x in (raw if isinstance(raw, list) else str(raw).split('/'))}
             customer_id = row.get('uuid')
             if (not isinstance(customer_id, str) or not re.fullmatch(r'[A-Za-z0-9-]{1,200}', customer_id)
                     or (self.emails and email not in self.emails)
@@ -154,6 +264,14 @@ class Observer:
             matches['https://opshub.apps.opendoor.com/customers/' + customer_id] = email
         if len(matches) == 1:
             self.resolved.update(matches)
+        elif (self.first_turn and len(matches) == 2 and len(self.phones) == 1 and not self.emails
+              and len(candidates) <= 100 and len(set(matches.values())) == 2
+              and not self.customer and not self.resolved):
+            number = next(iter(self.phones))
+            value = self.partial('Two matching profiles found. Confirm identity and the keeping account.')
+            value['evidence']['candidate_bindings'] = {
+                link.split('/')[-1]:binding(link, email, number) for link, email in matches.items()}
+            return value
 
     def partial(self, summary):
         return {'version':1, 'state':'partial', 'summary':summary,

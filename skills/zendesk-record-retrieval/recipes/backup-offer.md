@@ -1,9 +1,9 @@
-# Agent offer follow-up, backup-offer acceptance and submission
+# Agent first offer, follow-up, backup-offer acceptance and submission
 
 Apply AGENTS.md and the packaged entry contract. This is a resale buyer's-agent
 question, not a seller asking about Opendoor's acquisition offer.
-Required full-playbook sections when not loaded: [Access codes](../SKILL.md#access-codes)
-and [Submission surfaces](../SKILL.md#submission-surfaces), together by exact heading.
+Required full-playbook section when not loaded: [Submission surfaces](../SKILL.md#submission-surfaces).
+Include [Access codes](../SKILL.md#access-codes) in the same read for access asks.
 AGENTS.md's current agent submission URL takes priority over older URL wording.
 
 1. Verify ticket/requester/channel/newest intent. Add comments only for a missing
@@ -34,6 +34,15 @@ AGENTS.md's current agent submission URL takes priority over older URL wording.
    deciding, and preserve required identity/access safeguards. Do not route a
    prohibited new viewing to an app, support, or showing service. Acceptance of
    backup offers and a system permitting booking do not override this gate.
+
+For a first-offer question, include the verified exact public listing link when
+available. Use [resale facts](resale-listing-facts.md) for active-offer evidence.
+An active listing alone does not establish zero active offers. If that check
+is blocked, distinguish general portal instructions from this home's unverified
+route. Explain the active-offer exception conditionally, not as a choice or a
+confirmed status. Keep any verified listing link. Invite questions by text or
+inbound phone, never propose an XA call in either box. A later verified resolution
+or a sold home still takes precedence.
 
 Stop when the requested acceptance/submission answer, listing stage and required
 resolution checks are supported. Skip trust, credentials, Flags or access research

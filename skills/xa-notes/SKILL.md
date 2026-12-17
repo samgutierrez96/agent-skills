@@ -263,7 +263,7 @@ already available.
 
 If a warm-up has already loaded this skill, the next post must not reread it.
 If the paste supplies a street and a caller identifier, use the street's
-`address_token`, the named caller UUID, and the cached operator token directly;
+`address_token`, the verified caller UUID, and the cached operator token directly;
 do not fetch the profile unless an assigned person or an ambiguous customer
 match must be resolved. For the filed-report link lookup below, or an explicit
 request to include an existing Slack thread link, one minimal `get_customer_profile`
@@ -2938,7 +2938,7 @@ Use the binding rule above only if a required deferred tool is not yet callable.
 Run only the required lookup batch, reuse the cached operator, and create the
 customer note after the existing identity and merge gates.
 
-**Phone/email/name and no street:** after one named `list_customers` UUID, the
+**Phone/email/name and no street:** after one verified `list_customers` UUID, the
 next call **must** be `get_customer_profile` with `customer_uuid` only. Never
 pass `full: true`. Do **not** `CreateCustomerNote` until that returns. Fill
 Property Address and Follow Up Link from the current property on that page.
@@ -2978,7 +2978,7 @@ experience partner, support specialist, or another exact assigned role), (3)
 `list_properties` on the verified qualified engagement's street **only when** the
 profile did not return an `address_token`, (4)
 `CreateCustomerNote`. Do not add a notes search in between. Do not skip
-the profile call just because `list_customers` already returned one named
+the profile call just because `list_customers` already returned one verified
 UUID. Do not hunt the rest of the event history.
 
 **Assigned position named on a post:** include the verified person's name in
@@ -3055,8 +3055,20 @@ Then:
    `~/.codex/skills/opshub-context/SKILL.md` once (reuse if already loaded)
    and apply its **Empty phone lookup recovery** procedure. This is the
    exception to the single-batch/no-repeat fast path, not permission for
-   exploratory searches. Reuse recovered caller identity in this same pending
-   post, with the original note and duplicate-write/merge guards intact.
+   exploratory searches. If still empty, keep the five-field note visible,
+   report the lookup miss outside it and offer the shared reply controls once:
+
+   How should I find this caller?
+
+   - Recheck caller phone
+   - Enter OpsHub customer link
+
+   Do not ask for a primary email or start profile review on a search miss.
+   A missing-contact answer to a previous lookup question continues this
+   same call. Apply the shared fresh phone check before any further intake.
+   Reuse recovered caller identity in this same pending post, with the
+   original note and duplicate-write/merge guards intact. If still unresolved,
+   retain the copyable note with the concrete blocker, not a repeat question.
    Never resume a completed post or post during source maintenance.
    If the shared skill is unavailable, report that blocker rather than
    claiming the customer does not exist or guessing the recovery procedure.
@@ -3065,10 +3077,11 @@ Then:
    or the bounded empty-phone recovery above, unless a merge resolved that
    identity to a surviving UUID; the verified surviving UUID takes precedence.
    Always post to the caller record matched by the supplied phone or email.
-   A unique record whose normalized phone matches the supplied caller phone
-   is a valid posting target even when its name is blank or email is missing.
-   Post to that UUID without asking for a name or treating missing contact
-   fields alone as a stub. Do not post to a true `Client-####` or other
+   One non-conflicting UUID matching the full normalized caller phone is a
+   valid CONTACT target even when both name and email are blank. This includes
+   agents. Use the supplied role for the note; a missing role badge is not a
+   contradictory identity. Continue the authorized post without asking for
+   a name, email or profile link. Do not post to a true `Client-####` or other
    placeholder without independent compatible identity or verified matching
    phone. Ambiguous or conflicting matches still require clarification and
    the existing duplicate-profile workflow where applicable.
@@ -3076,7 +3089,7 @@ Then:
    appraiser's page, an **agent call on the agent's page**, an inspector on
    the inspector's, a seller on the seller's. Never substitute the property
    owner or an attached agent for a different caller. If that identifier
-   returned **one** named UUID and they did **not** type a street, call
+   returned **one** verified UUID and they did **not** type a street, call
    `get_customer_profile` with that `customer_uuid` only (never `full: true`)
    **before** `CreateCustomerNote`, and fill Property
    Address plus Follow Up Link from the **current property on that

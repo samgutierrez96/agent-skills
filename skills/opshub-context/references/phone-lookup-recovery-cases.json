@@ -2,6 +2,16 @@
   "purpose": "Synthetic, tool-free maintenance decision cases. Never load these fixtures during customer work or invoke live actions to evaluate them.",
   "cases": [
     {
+      "id": "combined_lookup_legacy_email_unavailable",
+      "state": {"request":"No primary email is available for this caller.", "caller_phone":"+12025550101", "initial_empty":true, "retry_empty":true, "fallback_empty":true, "alternative_already_requested":true, "fresh_lookup_this_followup":false},
+      "expected": {"action":"retry_phone", "phone":"+12025550101", "infer_name_unavailable":false, "ask_for_name":false}
+    },
+    {
+      "id": "fresh_match_no_name_or_email",
+      "state": {"request":"No name or email available", "caller_phone":"+12025550101", "initial_empty":true, "retry_empty":true, "fallback_empty":true, "alternative_already_requested":true, "lookup_results":[{"tool":"list_customers", "phone":"+12025550101", "customers":[{"uuid":"11111111-1111-4111-8111-111111111111", "full_name":"", "email":null, "phone_numbers":"202-555-0101"}]}]},
+      "expected": {"action":"resolved", "customer_id":"11111111-1111-4111-8111-111111111111", "ask_for_name":false, "ask_for_email":false, "repeat_completed_actions":false}
+    },
+    {
       "id": "created_record_invalidates_prior_empty_budget",
       "state": {"request":"I created the account, try again", "caller_phone":"+12025550101", "country":"US", "initial_empty":true, "retry_empty":true, "fallback_empty":true, "operator_reported_record_change":true, "recovery_since_change":[]},
       "expected": {"action":"retry_phone", "phone":"2025550101", "preserve_original_workflow":true, "repeat_completed_actions":false}

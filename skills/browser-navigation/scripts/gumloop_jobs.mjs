@@ -36,6 +36,7 @@ export function bindReadTarget(targetBinding, startUrl, contract) {
     if (!/^[1-9][0-9]{0,15}$/.test(String(binding.ticket_id))) throw Error('Invalid ticket binding');
     const ticketUrl = `${contract.ticketOrigin}/agent/tickets/${binding.ticket_id}`;
     if (binding.ticket_url && binding.ticket_url !== ticketUrl) throw Error('Ticket URL and original binding differ');
+    if (url.origin === contract.ticketOrigin && url.pathname.startsWith('/agent/tickets/') && url.href !== ticketUrl) throw Error('Read target and original ticket differ');
     binding.ticket_url = ticketUrl;
   }
   if (binding.property_url && /\/property\//.test(url.pathname) && exactUrl(binding.property_url).href !== url.href) throw Error('Property URL and read target differ');
@@ -53,6 +54,25 @@ export function validateReadContract(job, value) {
   if (!contract.allowedKinds.includes(job.kind)) throw Error('Worker does not support this read surface');
   if (!contract.allowedOrigins.includes(url.origin) || !Array.isArray(job.allowed_origins)
       || job.allowed_origins.some(origin => !contract.allowedOrigins.includes(origin))) throw Error('Read origin is outside worker contract');
+  // Direct pilot callers must meet the same listing boundary as the project MCP.
+  const investments = url.origin === 'https://investments.apps.opendoor.com';
+  if (investments || url.origin === 'https://www.opendoor.com') {
+    const binding = job.target_binding || {};
+    const validId = value => typeof value === 'string' && /^[a-z0-9_-]{1,100}$/i.test(value);
+    const pathMatches = investments
+      ? job.surface === 'mls' && url.pathname === '/properties/' + binding.address_id &&
+        validId(job.listing_id) && (binding.listing_id == null || binding.listing_id === job.listing_id)
+      : job.surface === 'public_listing' &&
+        /^\/properties\/(?:[a-z0-9_-]{1,240}\/)?aid_[a-z0-9_-]{1,100}$/.test(url.pathname.toLowerCase()) &&
+        url.pathname.endsWith('/aid_' + binding.address_id);
+    if (job.owner_skill !== 'zendesk-record-retrieval' || job.kind !== 'scoped_read' ||
+        job.read_only !== true || job.allowed_origins.length !== 1 || job.allowed_origins[0] !== url.origin ||
+        contract.ticketOrigin !== 'https://opendoor.zendesk.com' || !binding.ticket_id ||
+        binding.ticket_url !== contract.ticketOrigin + '/agent/tickets/' + binding.ticket_id ||
+        !validId(binding.address_id) || !pathMatches || !job.observation_js || job.browser_code ||
+        typeof job.expected_identity !== 'string' || !job.expected_identity.trim())
+      throw Error('Only exact, read-only Zendesk listing detail jobs are permitted');
+  }
   for (const field of contract.requiredBindingFields) {
     if (!['string', 'number'].includes(typeof job.target_binding?.[field]) || String(job.target_binding[field]).trim() === '') throw Error(`Missing worker binding: ${field}`);
   }

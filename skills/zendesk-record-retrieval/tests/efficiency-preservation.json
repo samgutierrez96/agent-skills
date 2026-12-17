@@ -5,7 +5,7 @@
     {
       "id": "tool-map",
       "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "6e840ecdf93d15802a802940fbde74612d3a00582852faefd97a12dad846b450"
+      "sha256": "f0d00a6aabe36e558e961519f80ef4c1cd38f5869e1f5938d51ca0ad94165904"
     },
     {
       "id": "ticket-consolidation",
@@ -45,11 +45,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "73431e5bc064eb35dc1f7f09f75987e017d166c5c865596f3be5023fba1e17d1",
+      "sha256": "3c891eeb76df80a212efb25c10bc8219b93c4f7e93d063629ab2892483f9bb16",
       "whole_file": true,
-      "previous_sha256": "711a0770a7a0facc0aa8c6b2cdca41af2508c0427358f045c76f82a3263ab453",
-      "reviewed_on": "2026-12-14",
-      "review": "Reviewed the exact paragraph delta against the previous pinned main version: completed assessment plus finalizing header uses finalization wording without redundant recording/reset intake, and further-information wording remains conditional. All other stage content is unchanged. Preservation and reader-revision assertions remain enforced."
+      "previous_sha256": "73431e5bc064eb35dc1f7f09f75987e017d166c5c865596f3be5023fba1e17d1",
+      "reviewed_on": "2026-12-16",
+      "review": "Reviewed against December 14: choose the current side first. Resale uses its own records. Acquisition header takes precedence over engagement history and Overview. Refresh requires current expiry; historical events do not establish current stage. Finalization, qualification and identity gates preserved."
     },
     {
       "id": "no-reply-freshness",

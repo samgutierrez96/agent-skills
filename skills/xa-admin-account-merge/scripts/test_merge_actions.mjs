@@ -98,6 +98,53 @@ try {
   const submit = (reviewed, overrides = {}) => actions.submit({...gates, reviewed,
     warningReviewed: true, journal, checkpoint, ...overrides});
 
+  async function delayedProfile({status = 'deny', phone = '+12025550101',
+    label = 'Home Access Status', initial = '', change = ''} = {}) {
+    await fixture();
+    await page.evaluate(({initial, label}) => {
+      document.querySelector('#keeping').insertAdjacentHTML('beforeend',
+        '<div><input value="unrestricted">Unrestricted<br>Home Access Status</div>');
+      const panel = document.querySelector('#removing');
+      panel.querySelectorAll('input').forEach(input => { input.value = ''; });
+      panel.insertAdjacentHTML('beforeend', '<input value="+1 (202) 555-0101">'
+        + '<div><input id="late" value="' + initial + '">' + label + '</div><input value="3">');
+    }, {initial, label});
+    const selected = await io.read({...pair, includeIdentity: true});
+    await page.evaluate(({status, phone, change}) => {
+      const late = document.querySelector('#late');
+      late.value = status;
+      late.before(status, document.createElement('br'));
+      if (phone) late.parentElement.insertAdjacentHTML('afterend', '<input value="' + phone + '">');
+      if (change === 'email') document.querySelector('#keeping input:nth-of-type(3)').value = 'other@example.invalid';
+      if (change === 'name') document.querySelector('#removing input').value = 'Other';
+      if (change === 'error') document.body.insertAdjacentHTML('beforeend', '<div role="alert">Merge denied</div>');
+    }, {status, phone, change});
+    return actions.review({...gates, selected});
+  }
+  for (const options of [{}, {status: 'restricted', phone: ''}, {status: 'unrestricted'}, {status: ''}]) {
+    const ready = await delayedProfile(options);
+    assert.equal(ready.state, 'confirmation-ready', 'late profile details are not a new target');
+    assert.equal(reads, 3);
+    assert.equal(await page.evaluate('window.submits'), 0);
+    assert.equal((await submit(ready)).state, 'verified');
+    assert.equal(reads, 5);
+    assert.equal(clicks.length, 2);
+    checks++;
+  }
+  for (const options of [{phone: '+12025550102'}, {label: 'Last Name'}, {status: 'unknown'},
+    {initial: 'restricted'}, {change: 'name'}, {change: 'email'}, {change: 'error'}]) {
+    const stopped = await delayedProfile(options);
+    assert.equal(stopped.state, 'blocked');
+    if (options.change === 'error') assert.equal(stopped.reason, 'admin-reported-error');
+    assert.equal(clicks.length, 0, 'ambiguous or conflicting changes stop before warning');
+    checks++;
+  }
+  const lateReview = await delayedProfile();
+  await page.locator('#late').evaluate(input => { input.value = 'restricted'; });
+  assert.equal((await submit(lateReview)).state, 'blocked', 'final comparison remains exact');
+  assert.equal(await page.evaluate('window.submits'), 0);
+  checks++;
+
   await fixture();
   await page.evaluate(() => {
     const panel = document.querySelector('#removing');

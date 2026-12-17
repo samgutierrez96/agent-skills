@@ -20,6 +20,34 @@ def sample(backend='native', **changes):
 
 
 class TimingTests(unittest.TestCase):
+    def test_pilot_report_from_measured_host_time(self):
+        with tempfile.TemporaryDirectory() as directory,contextlib.redirect_stdout(io.StringIO()):
+            timing.main(['--data-dir',directory,'record','--backend','gumloop','--project','zendesk',
+                         '--runtime','desktop','--site','opshub','--scenario','listing-draft','--cache','unknown',
+                         '--browser-ms','180','--workflow-ms','2250','--calls','1','--status','success',
+                         '--credits','2.5','--quality','pass','--manual-recovery','no'])
+            event=timing.load(Path(directory))[0]
+            self.assertEqual(event['workflow_ms'],2250)
+            self.assertEqual(event['credits'],2.5)
+            self.assertFalse(timing.summarize([event])['comparisons'])
+
+    def test_pilot_requires_complete_matched_reviewed_drafts_with_measured_costs(self):
+        rows=[]
+        for i in range(6):
+            common=dict(project='zendesk',scenario='listing-draft',pair=f'{i:016x}',quality='pass',manual_recovery='no')
+            rows.extend([sample('gumloop',**common,credits=4,workflow_ms=750,order=1+i%2),
+                         sample('agent360',**common,workflow_ms=1000,order=2-i%2)])
+        def report(values):
+            return timing.summarize(values)['comparisons'][0]
+        self.assertTrue(report(rows)['workflow_target_met'])
+        self.assertEqual(report(rows)['credits_per_usable_draft'],4)
+        for changes in [dict(manual_recovery='yes'),dict(credits=None),dict(quality='fail'),
+                        dict(quality=None),dict(fallback='timeout'),dict(status='failed'),dict(workflow_ms=None)]:
+            self.assertFalse(report([{**rows[0],**changes},*rows[1:]])['workflow_target_met'])
+        self.assertFalse(report([{**r,'workflow_ms':1000} for r in rows])['workflow_target_met'])
+        with self.assertRaises(ValueError):
+            timing.validate(sample('gumloop'))
+
     def test_paired_median(self):
         result = timing.summarize([sample(), sample('agent360')])
         group = result['comparisons'][0]

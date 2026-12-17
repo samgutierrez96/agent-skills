@@ -5,10 +5,9 @@ The full playbook remains authoritative: [Stage gates the playbook, not the cust
 
 ## Routine path: use this card, not four preliminary section reads
 
-This card plus the loaded project rules is self-contained for an ordinary seller
-or seller-agent asking the current offer status or timing. Do not preload all four
-linked sections before inspecting the record. They remain authoritative exception
-references: read only `Offers` for refresh/expiry/denial or offer-history questions;
+For routine seller or seller-agent status/timing, use this card and project
+rules. Read linked exceptions only as needed: `Offers` for refresh, expiry,
+denial or offer history;
 `Timing answers` and the matching recipe for an overdue window, an old assessment
 followed by a refresh, or special-program timing; `Lifecycle stage` for unresolved
 process/qualification/stage conflicts; and `Stage gates the playbook, not the
@@ -39,12 +38,13 @@ state and the specific transaction header. Preserve both displayed badges:
 `Sent · Estimated`, `Sent · Finalizing`, or `Sent · Final`; bare `Sent`,
 `Offered`, an email subject or assessment completion is insufficient. The literal
 header `Accepted` means final-offer available/received, not a signed contract.
-Use only the missing MCP panels, then one focused page path for facts still
-absent or contradictory; no duplicate browser check of sufficient MCP evidence.
-A resale, unresolved qualified match, conflicting stage, unknown required Flag or
-unverified association cannot use the routine answer. Preserve its specific gap
-or follow the applicable exception instead of guessing. Photo/access, historical
-offer, dispute and separate substantive asks retain their own recipes.
+Use that header for draft and operator stage even if all requester-matched
+offers say `EXPIRED`. Only verified current expiry warrants refresh.
+Read only missing MCP panels; use one focused page fallback only for absent
+or contradictory facts. Resale, ambiguous qualification, stage conflict,
+unknown required Flags or unverified association require the applicable
+exception or explicit gap. Photo/access, history, disputes and separate
+substantive asks retain their own recipes.
 
 For the routine newly completed assessment with a verified Finalizing header,
 answer that the final offer is being finalized, with the supported relative
@@ -116,7 +116,7 @@ boxes. Do not add history, assessor-name or display-only reads.
   and ask for the address before pulling property, assessment, or sent-offer
   details. Do not load the full customer event/profile history just to establish
   that clarification is needed.
-  When the customer confirms a property whose prior offer is expired and asks
+  When the customer confirms a property whose current offer is verified expired and asks
   what happened or what to do next, tell them the next step is to refresh the
   offer; do not frame it as starting an unrelated new offer request.
   When they ask to refresh the offer, request a new offer, or similar but the

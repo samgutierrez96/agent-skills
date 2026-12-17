@@ -1,4 +1,4 @@
-# Resale listing FHA eligibility or active offers
+# Resale listing facts, FHA eligibility or active offers
 
 Apply AGENTS.md and the packaged entry contract. This is the existing full-playbook
 `Fast recipe index` → `Named resale listing asking about FHA eligibility or active
@@ -10,15 +10,20 @@ offers` branch. Keep this separate from seller acquisition offer-status question
 2. Preserve the recent-notes/activity check for the same requester/property/concern.
    Do not substitute the former seller's acquisition activity for the buyer or
    agent's resolution history. Stop on a later verified resolution.
-3. Use `get_resale_transaction_full` with the verified address token and resale
+3. For an original builder or other named listing fact, use SKILL.md → Public
+   listings, including the exact listing and MLS evidence and assigned-agent
+   check when unresolved. Do not apply the buyer inspection stop to a builder
+   question. Preserve the current-stage card; verify qualification before using
+   transaction details. Skip unrelated eligibility and offer checks.
+4. For FHA or active offers, use `get_resale_transaction_full` with the verified address token and resale
    flip token. Extract only requested `fhaEligibleDate`, `listingState`, and/or
    `numActiveOffers` from the matching resale listing, preserving contradictions
    and timestamps. Do not print the whole payload just to search it again.
-4. Report a verified FHA date or active-offer count directly when requested and
+5. Report a verified FHA date or active-offer count directly when requested and
    present, as the existing resale recipe permits. Missing/failed fields are
    unknown, not zero. This does not permit disclosure of multiple internal
    acquisition offer records or restricted amounts. Do not volunteer listing price.
-5. If directing a licensed agent to submit, `https://makeoffer.opendoor.com`
+6. If directing a licensed agent to submit, `https://makeoffer.opendoor.com`
    is the shorter option announced December 10, 2026;
    `https://www.opendoor.com/make-offer` remains supported. Enter the address
    and follow the prompts. When the home has an active offer, instruct the

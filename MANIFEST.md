@@ -1,5 +1,49 @@
 # Skill manifest
 
+## Admin merge review and navigation, December 16, 2026
+
+The account-merge package recognizes the verified customer's appointments
+landing tab and separates late Home Access display values and a repeated phone
+from identity changes during initial review. Final target and warning checks,
+existing authorization, contact verification and no-replay rules stay in force.
+Isolated navigation and action fixtures cover both paths. This does not change
+access policy or grant permissions.
+
+## Agent verification after duplicate consolidation, December 15, 2026
+
+The installed account-merge owner returns the surviving identity to Agent
+Verification before further review. The verification owner checks fresh saved
+statuses and distinguishes an already verified survivor from a new Alfred
+outcome. Its checkpoint uses retained candidate bindings, independent answers
+and current survivor evidence. Existing review and note obligations stay
+separate. This is a scoped operator correction, not an access-policy change.
+
+## Explicit Zendesk project browser handoff, December 14, 2026
+
+Zendesk now has a project-scoped MCP handoff to the shared read-only Gumloop
+executor, selected only by an explicit operator trial in that chat. Replaced
+the superseded Skip Gumloop wording and browser-specific command assumption
+with this narrow opt-in route. API-first retrieval, current evidence, original
+ticket binding, the existing workflow/output and normal browser defaults remain.
+No other workflow or external write path is enabled by this setup.
+
+The shared service and thin project launcher are distributed here; the local
+project registration is inventory-owned but not published, and deployment/profile
+IDs and journals remain private. A fresh native project runtime discovered the
+tool and rejected a synthetic wrong-ticket request without a provider job or
+model turn. Fixture checks are not real workflow, SSO or speed acceptance.
+Canonical and active sources are saved locally; publication remains separate.
+
+## Resume pre-submit Admin navigation, December 14, 2026
+
+Escalations now hands an explicit unfinished navigation continuation back to
+the current account-merge owner. Its Agent 360 adapter captures the host methods
+directly and counts calls without a generated proxy. Initial read failures are
+distinct from click failures. Retain the original task, decisions and journal;
+never retry uncertain submissions or replay completed actions. The synthetic
+continuation test travels from a closed menu to the reviewed candidate without
+opening a warning or submitting. No live customer operation or timing claim.
+
 ## Property HOA evidence, December 14, 2026
 
 Shared KB, Zendesk, callbacks, escalations and separate questions alongside XA

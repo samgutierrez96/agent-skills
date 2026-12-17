@@ -6,7 +6,7 @@
 
   function probe({pair, keepingEmail}, mergeProbe) {
     const stop = reason => ({state: 'blocked', reason});
-    const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|links|merge))?\/?$/);
+    const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|viewing-appointments|links|merge))?\/?$/);
     if (location.origin !== 'https://admin.opendoor.com' || route?.[1] !== String(pair.keepingAdminId)) {
       return stop('keeping-customer-route-changed');
     }
@@ -141,6 +141,25 @@
     };
   }
 
+  // Pass the host's tools object at the call site. Capture the two methods
+  // before constructing adapters: a late lookup through a locally shadowed
+  // "tools" proxy can recurse before the first observation ever reaches Admin.
+  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs} = {}) {
+    const inspect = host?.mcp__browser_mcp__browser_execute_script;
+    const click = host?.mcp__browser_mcp__browser_click;
+    if (typeof inspect !== 'function' || typeof click !== 'function') throw Error('browser-tools-unavailable');
+    const counts = {calls: 0};
+    const direct = {
+      mcp__browser_mcp__browser_execute_script(args) { counts.calls++; return inspect.call(host, args); },
+      mcp__browser_mcp__browser_click(args) { counts.calls++; return click.call(host, args); },
+    };
+    return {
+      counts,
+      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs}),
+      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs}),
+    };
+  }
+
   function gate(options) {
     const {operationId, pair, journal} = options;
     if (!operationId || typeof operationId !== 'string' || !/^\d+$/.test(String(pair?.keepingAdminId))
@@ -163,8 +182,10 @@
     const deadline = Date.now() + Math.min(10000, io?.timeoutMs ?? 10000);
     const args = () => ({pair, keepingEmail, remainingMs: Math.max(0, deadline - Date.now())});
     const clicked = new Set();
+    let current;
+    try { current = await io.read(args()); }
+    catch { return blocked('navigation-initial-read-failed'); }
     try {
-      let current = await io.read(args());
       for (let transitions = 0; transitions < 6; transitions++) {
         if (['merge-ready', 'candidate-selected'].includes(current?.state)) {
           return {...current, operationId, pair, keepingEmail, writeAttempted: false};
@@ -203,5 +224,5 @@
       return {...selected, writeAttempted: false};
     } catch { return blocked('candidate-selection-unverified'); }
   }
-  return Object.freeze({agent360, open, select});
+  return Object.freeze({agent360, bindAgent360, open, select});
 })()

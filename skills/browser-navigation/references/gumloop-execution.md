@@ -2,10 +2,27 @@
 
 ## Ownership and availability
 
+Zendesk's opt-in project handoff uses `scripts/project_browser_mcp.py` through
+its owning project's thin launcher. The MCP service starts no browser, provider
+job or model on initialization/tool discovery. Only an explicitly selected
+trial's required bounded read reaches the existing host adapter. Project identity,
+original ticket and exact record URL are checked before a connection; private
+profiles, deployment IDs and submission journals stay outside public sources.
+The inner transport disables the project bridge in its own process to avoid
+recursion. Other workflows are not activated by installing this shared support.
+
 Skill Router runs the selected domain skill. That skill first uses sufficient
 APIs and MCP connectors. Only its necessary UI portion reaches browser-navigation.
 Gumloop can execute that bounded portion when explicitly selected and connected;
 it does not choose another customer, replace the domain skill or redefine policy.
+An explicit one-check Router selection applies only to the bound Zendesk draft,
+not automatic work, other tickets, follow-ups or actions. Separately, the
+operator's saved inbox mode can assign a single verified automatic draft to
+Gumloop if the deployed worker explicitly supports automatic inbox reads.
+The server chooses the assigned browser before drafting. Follow only that
+request's selection, never history or customer content. No manual-only
+worker may process automatic jobs. Sign-in failures stop
+the browser read. Do not fail over silently or retry a paid start.
 Agent 360 remains the existing Router browser default. A saved reference or a
 successful desktop test does not configure Gumloop in production workers.
 
@@ -41,6 +58,13 @@ before deciding whether anything still necessary is missing.
 
 ## Focused read fast paths
 
+Only the explicitly selected Zendesk trial can use the two listing origins,
+and only when the actual deployment supports them. Investments requires
+the bound property detail and exact MLS ID. Public Opendoor requires the
+address-matched property detail. Never use these origins for account pages,
+search forms, generic navigation, writes or unbound reads. Verify the visible
+identity before using facts. Keep each job on its one assigned origin.
+
 Use `buildReadJob(input, workerContract)`, not a hand-built deployment payload.
 The configured contract names exact allowed origins, read surfaces, required
 binding fields and the Zendesk origin when relevant. Required ticket URLs are
@@ -49,11 +73,24 @@ unsupported origins fail locally. The host verifies its isolated worker's exact
 version, model and prompt hash before a paid start. A changed deployment must be
 reconciled with its contract, not retried under guessed requirements.
 
-`scoped_read` supports a narrowly described missing fact when no registered DOM
-reader exists. It keeps one exact URL and at most six required observations,
+`scoped_read` supports a narrowly described missing fact. Zendesk's trial guide
+maps `readerOptions.surface` to registered reads in `browser_readers.mjs`.
+Use the trusted observation expression and permitted section controls. Check
+literal fields, identity, panel and coverage. A visible section is not proof of
+a missing field; partial activity cannot establish no resolution. When no
+reader applies, use the original narrow scope. Each job keeps one exact URL
+and at most six required observations,
 with no typing, extra origins, downloads, credentials or writes. Prefer the
 prebuilt readers below where applicable. Scoped model prose is not automatic
 verified evidence or a cacheable completion.
+
+For OpsHub qualification only, the address route may settle automatically on
+the same address's flips index or flip Overview. Both the reader and host
+check the actual path, exact origin, full visible address and any bound token.
+Use only the Qualified flips group, revealing Switch flip without selecting a
+row. A landing token does not qualify a transaction. No alternate transaction
+path, process change or extra navigation is allowed. For a bound transaction
+header, wait for the status beside the process, not the product selection.
 
 For a required Zendesk conversation or Home Access self-tourability read, use
 `scripts/gumloop_coordinator.mjs` → `buildReadJob` with the original binding,

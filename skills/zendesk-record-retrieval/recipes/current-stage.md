@@ -40,10 +40,15 @@ Sold for post-purchase help, not an active tour or seller offer. A bare historic
 listing state, old Sold At, terminated acquisition or customer claim alone does
 not establish the current stage.
 
-**Specific transaction header (Sam, December 2, 2026):** A broad property flip
-status such as `Offered` does not distinguish preliminary from final. Use the
-matched current qualified transaction's Acquisition tab, or its Resale tab for
-resale work, for the exact stage. Reuse structured evidence exposing those same
+**Specific transaction header:** Select the current process side first. For
+Resale, use the matched Resale tab or equivalent and applicable listing,
+buyer-offer or closing facts. Never use an old acquisition or interpret a
+Resale status as a seller final offer. If the side is unclear, resolve that
+gap before choosing either path. Do not default to Acquisition.
+
+**Acquisition only:** A broad property flip status such as `Offered` does not
+distinguish preliminary from final. Use the matched qualified transaction's
+Acquisition tab for the exact stage. Reuse structured evidence exposing those same
 header facts; otherwise retrieve the missing acquisition offer/finalization
 fields with the verified flip and required panels, then use the focused tab
 fallback only if the required facts remain absent. This is stage verification,
@@ -64,17 +69,35 @@ explicit no-new-lookups and all action boundaries.
 
 If structured evidence still omits or contradicts a required process/stage fact,
 name the gap and inspect the exact property's applicable status/transaction
-header through the configured browser fallback. Do not ask the operator for a
+header through the configured browser fallback. An automatic redirect from
+the property link to its same-address Overview is not a stage check. Verify
+address/unit, requester and the applicable Qualified flips row (Switch flip),
+then use the matched side's tab if the structured check still lacks the stage.
+Wait for the badge beside the process name; the address and product selection
+can render first. For example, Acquisition showing `In Contract` means
+`Transaction side: Acquisition`, `Current stage: In Contract` and
+`Stage tag scope: acquisition-header`. A separate seller listing substatus
+or `Selected: CNML` is not the stage; a customer engagement alone cannot
+confirm it. Preserve true identity, access or conflicting-evidence blockers.
+Do not ask the operator for a
 stage OpsHub can supply or infer a value to fill the banner. Keep the actual
 check time/source; reopening or a wording-only revision is not a fresh check.
 Preserve explicit no-new-lookups and documented no-research fast paths. This
 check grants no code disclosure, access, send/post or record change.
 
-For **seller/acquisition** work, stage lives in
-`property_engagements.domain_state` on the **CUSTOMER** record, not
-on listing state. Read it first from OpsHub `get_customer` /
-`get_customer_profile`. If that structured result omits the engagement field, fall
-back to the CUSTOMER index filtered on `id` with the customer UUID.
+For **seller/acquisition** work, `property_engagements.domain_state` describes
+a CUSTOMER engagement, not necessarily the current transaction. For needed
+engagement history use OpsHub `get_customer` / `get_customer_profile`, then
+the CUSTOMER index filtered on `id` with the customer UUID if missing.
+
+**Offer stage precedence:** Matching the requester confirms whose offer was
+found, not that it is current. Even if the only matching offer says `EXPIRED`
+and Overview says `Offered`, check the same qualified transaction's Acquisition
+header as above. Neither is a stopping point. If that header reads `Accepted`,
+use Accepted (final-offer stage) throughout; do not advise refresh. Keep past
+expiry separate. An actual current Expired header remains Expired. If the
+header cannot be established or current sources genuinely conflict, report
+the gap, not an offer-only stage. Never borrow another lead's header.
 
 Each engagement carries `property_engagement_type` (`DIRECT_OFFER`, `DIRECT_LEAD`),
 `state` (`ACTIVE`, `TERMINATED_FAILURE`, `TERMINATED_SUCCESS`), `domain_state`
@@ -139,7 +162,7 @@ and ask for the address before pulling property, assessment, or sent-offer
 details. Do not load the full customer event/profile history just to establish
 that clarification is needed.
 
-When the customer confirms a property whose prior offer is expired and asks what
+When the customer confirms a property whose current offer is verified expired and asks what
 happened or what to do next, tell them the next step is to refresh the offer; do
 not frame it as starting an unrelated new offer request.
 
@@ -161,6 +184,7 @@ that relative wording in the customer reply; never calculate or include a calend
 window. If the date is not available, retain the same relative wording without
 inventing a date.
 
-`FINAL_OFFER_SENT` is safe to reference to the seller as "your final offer has been
-presented". The Transactions table reading **Accepted**, and any "Offer was
+When current presentation is verified, `FINAL_OFFER_SENT` is safe to reference
+as "your final offer has been presented". Unlike the Acquisition header,
+the Transactions table reading **Accepted**, and any "Offer was
 accepted" FlipEvent, are flip-side and stay internal.

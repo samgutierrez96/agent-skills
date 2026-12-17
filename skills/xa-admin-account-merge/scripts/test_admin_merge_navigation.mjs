@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const navigation = eval(fs.readFileSync(new URL('./admin_merge_navigation.js', import.meta.url), 'utf8'));
+const runner = eval(fs.readFileSync(new URL('./merge_actions.js', import.meta.url), 'utf8'));
 const mergeProbeSource = fs.readFileSync(new URL('./merge_result_probe.js', import.meta.url), 'utf8');
 const guard = eval(fs.readFileSync(new URL('../../browser-navigation/scripts/agent360_guard.js', import.meta.url), 'utf8'));
 const pair = {keepingAdminId: '1001', keepingUuid: '11111111-1111-4111-8111-111111111111',
@@ -189,9 +190,52 @@ try {
   assert.equal(clicks.length, 0, 'heading and search must share a bounded pane outside the keeper');
   checks++;
 
+  for (const section of ['data', 'viewing-appointments']) {
+    await fixture({section});
+    assert.equal((await open()).state, 'merge-ready', section);
+    assert.deepEqual(clicks, ['Switch tabs', 'Links', 'Switch tabs', 'Merge customer']);
+    assert.equal(io.counts.reads, 5);
+    checks++;
+  }
+  await fixture({section: 'unrecognized'});
+  assert.equal((await open()).reason, 'keeping-customer-route-changed');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  // A stale local dispatcher can fail before any request reaches the browser.
+  // Continue must build a fresh adapter, not reuse that dispatcher or merely
+  // report that the hidden tab isn't open. Keep the same task and journal.
   await fixture({section: 'data'});
-  assert.equal((await open()).state, 'merge-ready');
+  const retained = options();
+  const broken = navigation.agent360({tools: {
+    mcp__browser_mcp__browser_execute_script() { throw new RangeError('Maximum call stack size exceeded'); },
+  }, guard, mergeProbeSource});
+  assert.deepEqual(await navigation.open({...retained, io: broken}),
+    {state: 'blocked', reason: 'navigation-initial-read-failed', writeAttempted: false});
+  assert.equal(broken.counts.clicks, 0);
+  assert.deepEqual(clicks, []);
+  const bound = navigation.bindAgent360(tools, {guard, runner, mergeProbeSource, timeoutMs: 250});
+  const continued = {...retained, io: bound.navigation};
+  prepared = await navigation.open(continued);
+  assert.equal(prepared.state, 'merge-ready');
   assert.deepEqual(clicks, ['Switch tabs', 'Links', 'Switch tabs', 'Merge customer']);
+  assert.equal(bound.counts.calls, 9, 'measure direct reads and clicks without a generated proxy');
+  result = await navigation.select({...continued, prepared, candidate: prepared.candidates[0]});
+  assert.equal(result.state, 'candidate-selected');
+  const observed = await bound.actions.read({...pair, includeIdentity: true});
+  assert.equal(observed.snapshot.duplicateUuid, pair.duplicateUuid);
+  assert.equal(bound.counts.calls, 13);
+  assert.equal(clicks.length, 5, 'selection only, no warning or submit');
+  checks++;
+
+  for (const state of ['submitted', 'unconfirmed', 'verified']) {
+    const resumed = navigation.bindAgent360(tools, {guard, runner, mergeProbeSource});
+    const outcome = await navigation.open({...retained, io: resumed.navigation, journal: [{pair, state}]});
+    assert.equal(outcome.state, state === 'verified' ? 'already-verified' : 'blocked');
+    assert.equal(resumed.counts.calls, 0, 'fresh binding does not reset the retained journal');
+    checks++;
+  }
+  assert.throws(() => navigation.bindAgent360({}, {guard, runner, mergeProbeSource}), /browser-tools-unavailable/);
   checks++;
 
   for (const config of [{direct: true}, {section: 'merge'}, {delay: 15}, {section: 'merge', selected: true}]) {

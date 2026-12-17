@@ -65,8 +65,10 @@ any send, post, opt-out, payment or ticket change.
 - For record-grounded property work, verify current process side (Acquisition or
   Resale) and the exact OpsHub stage independently of caller role; see SKILL.md →
   [current-stage card](recipes/current-stage.md). It carries the complete shared,
-  Acquisition and Resale stage rule in one read. Use matched current evidence, not old
-  deals, caller wording or generic `ACTIVE`. A disputed side/stage requires its
+  Acquisition and Resale stage rule in one read. Determine the current side first:
+  Resale uses its own transaction, listing and closing facts; only Acquisition
+  uses seller offer-header meanings. Never substitute a prior deal, Overview,
+  caller wording or generic `ACTIVE`. A disputed side/stage requires its
   missing check, not a label-only correction. Reuse sufficient evidence and
   preserve explicit no-new-lookups limits and existing fast paths/action boundaries.
 - Preserve recent same-concern resolution, related-ticket chronology, association,
@@ -126,7 +128,10 @@ asks. Read a linked detailed section only for the condition named on that line.
   [document follow-up](recipes/document-follow-up.md): verify seller/acquisition
   versus buyer/resale and current stage before choosing the reply. Keep verified
   OpsHub person/address links and stage evidence in the operator appendix.
-- Supplied signed documents/counteroffer acknowledgment →
+- Seller proposing different terms for Opendoor's final cash offer, including
+  email-only requests → SKILL.md → Offer complaints → **Seller counteroffer**.
+  Separate listing proposals from cash offers before describing offer status.
+- Supplied signed documents or buyer/resale counteroffer acknowledgment →
   [document follow-up](recipes/document-follow-up.md). Do not infer completion.
 - Record-specific access/appraisal/inspection/appointment, including disputed or
   canceled visits → [resolution-first access](recipes/access-resolution.md) and
@@ -187,9 +192,15 @@ asks. Read a linked detailed section only for the condition named on that line.
 - Code after scheduled assessment → [code follow-up](recipes/assessment-code-follow-up.md).
   Unexplained lockbox details instead use [clarification wording](guides/case-wording.md#unexplained-lockbox-information).
 - Any assessment-help invitation → [assessment wording](guides/case-wording.md#assessment-assistance-wording).
-- Ordinary buyer/investor interest or first-offer inquiry → self-contained
+- Licensed agent writing or submitting an offer on a named resale, including
+  “please call me about writing an offer” → [agent submission](recipes/backup-offer.md).
+  Use the underlying question, not the requested contact method. Do not
+  schedule, offer or recommend an XA callback in either box.
+- Ordinary buyer/investor interest or non-agent first-offer inquiry → self-contained
   [buyer listing](recipes/buyer-listing.md); no broad listing/wording-guide read.
   Its conditional routes preserve access, availability, eligibility and prior-offer checks.
+- Who built a named resale home or another MLS listing fact → [resale facts](recipes/resale-listing-facts.md)
+  and SKILL.md → Public listings. Not a condition inspection or a homebuilder closing question.
 - Buyer condition/systems/layout → [buyer condition](recipes/buyer-condition.md).
 - Resale FHA eligibility/active offers → [resale facts](recipes/resale-listing-facts.md).
 - Disclosures/records/repair history/listing-agent handoff → SKILL.md → Public listings
@@ -242,6 +253,8 @@ asks. Read a linked detailed section only for the condition named on that line.
   Name the missing fact before one focused fallback. Browser selection uses the
   shared browser-navigation skill: configured Agent 360 for required Router UI
   while native worker access is unverified; desktop availability is separate.
+  Only when the operator explicitly selects a Zendesk Gumloop trial, use the
+  [project browser handoff](guides/gumloop-trial.md) for its missing read-only fact.
 - Missing required recent notes after MCP failure →
   [resolution fallback](ROUTING-DETAILS.md#required-recent-resolution-fallback).
 

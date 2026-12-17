@@ -9,7 +9,15 @@ alwaysApply: true
 
 Draft **customer-facing Zendesk replies** after retrieving ticket / customer /
 property facts. Output: fenced paste-ready reply first, then a short operator
-appendix. OpsHub post-call notes live in `xa-post-call-notes`. Skip Gumloop.
+appendix. OpsHub post-call notes live in `xa-post-call-notes`.
+
+**Opt-in Gumloop trial:** Only when Sam explicitly selects a Gumloop trial in
+this Zendesk chat or the current Router draft's operator browser selection, use the project-scoped read-only browser handoff in
+[Gumloop trial](skills/zendesk-record-retrieval/guides/gumloop-trial.md) for a
+required browser-only fact. Existing skill rules, sufficient direct connectors,
+identity, current-evidence and stopping gates are unchanged. Do not warm or call
+the pilot on connector-only tickets. Ordinary runs retain their configured
+browser default. The trial grants no sending, posting, booking or record edits.
 
 **HOA dues payment rule:** Any customer request for Opendoor to make a payment
 for HOA dues must be directed to `HOAAP@opendoor.com`, the team that makes all
@@ -41,6 +49,15 @@ source maintenance, recordings and explicit read-only limits grant no writes.
 For the first outbound SMS from Sam on a ticket, include the greeting and sender introduction even when the customer has already sent multiple messages. Omit greetings on same-ticket follow-ups after Sam's initial outbound reply.
 The initial SMS greeting should identify the sender: `Hi [First], this is Sam with Opendoor.`
 When the reply invites follow-up or offers continued help while an issue remains unresolved, let the customer know they can call us at `(888) 352-7075` as well. When an SMS customer asks to call or requests phone support, include Opendoor's support number: `(888) 352-7075`.
+
+**All draft paths, including partial results:** Never offer an XA callback,
+ask when to call, or direct outbound follow-up in either box for an ordinary
+“call me” request. Answer the actual question without discussing the callback.
+Invite a reply or an inbound call to (888) 352-7075. Preserve separately verified
+advisor, safety and existing live access procedures. A failed lookup changes
+only unsupported claims, never this rule. Keep verified links and useful next
+steps; identify gaps internally. Check both boxes against these rules before
+returning, including when a short recipe or browser fallback was used.
 
 ## Skill of record
 
@@ -185,6 +202,26 @@ specific Acquisition/Resale transaction header, not just the broad property
 summary; the Lifecycle stage guidance distinguishes preliminary, finalizing,
 final-offer availability and actual seller contract acceptance.
 
+Determine the current process side first. Use that side's verified transaction
+for the reply, note, early context, final appendix and property link. If the
+property is on Resale, use the current Resale tab or structured equivalent,
+including the applicable listing, buyer offer or closing status. Link to
+`/property/{addressToken}/flip/{flipToken}/resale` only with verified IDs.
+Never apply seller final-offer meanings, refresh guidance or an Acquisition
+link to Resale, even if the same property has an earlier acquisition. If the
+side is unresolved, keep the verified property link and state the gap.
+
+**Acquisition only:** A requester-matched offer alone (even `EXPIRED`) or Overview
+`Offered` is not a transaction check. Verify the current qualified Acquisition
+header or its structured equivalent first. If it reads `Accepted`, emit
+`Current stage: Accepted`, `Stage tag scope: acquisition-header` and identify
+the header and final-offer stage in `Stage evidence`. Do not recommend refresh
+from an older expiration. While checking, omit the stage; if still unresolved,
+use `Current stage: Unverified` with the concrete missing fact in Stage evidence.
+When that transaction is verified, link the property directly to its OpsHub
+`/property/{addressToken}/flip/{flipToken}/acquisition` page using those same
+verified IDs. Otherwise keep the verified property link without guessing a flip.
+
 For each record-grounded draft, put these plain labeled lines in the operator
 appendix after both copy boxes: `OpsHub customer: [Verified name](verified URL)`,
 `OpsHub property: [Full matched address](verified URL)`, `Contact role: ...`, `Transaction side: ...`,
@@ -247,7 +284,7 @@ Assessment, Digital Checkout or Home Access Monitoring (the returned enum is als
 valid). Do not choose the namespace from caller role, merge process types or
 translate one record's status into another's. In particular, property-header
 `Offered` and `Contingencies Released` are flip labels, not DIRECT_OFFER domain
-states. Prefer the matched transaction header's specific status when available;
+states. For Acquisition offer stage, require the matched Acquisition header;
 retain both displayed Acquisition badges as, for example,
 `Current stage: Sent · Estimated` with `Stage tag scope: acquisition-header`.
 Preserve the exact current label
@@ -602,6 +639,8 @@ The Opendoor Team
   customer reply if the operational handoff is already being escalated. Keep the
   reply to: the team is being updated to look into it and will follow up.
 - **Sold homes / seller motivation** → refuse + redirect; no details.
+  When Opendoor is the seller, omit the disclaimer about the seller's motivation
+  or urgency to sell from the customer reply. Do not disclose or speculate about either.
 - **Fees / Cash Plus mechanics** stay high-level; never quote fee %.
 - The final offer already includes a fee and deduction breakdown. When directing
   a customer to their Home Sale Advisor about valuation or fee concerns, do not

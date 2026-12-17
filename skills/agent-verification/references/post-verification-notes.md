@@ -1,6 +1,9 @@
 # Post-verification documentation
 
 Use after a supported Alfred outcome and refreshed OpsHub statuses are verified.
+An already-verified survivor with no new review does not trigger this two-note
+sequence. Preserve separate authorized call notes and prior review obligations;
+do not document a new IDV or Alfred action based on a merge.
 Sam's November 19, 2026 authorization makes these two customer notes part of
 future end-to-end agent verification, without another post confirmation or chat.
 This maintenance change never resumes the recorded case or any other old case.

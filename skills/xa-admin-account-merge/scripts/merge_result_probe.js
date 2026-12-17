@@ -89,9 +89,21 @@
     warning: warningButtons.length === 1 ? selector(warningButtons[0]) : null,
     submit: finalButtons.length === 1 ? selector(finalButtons[0]) : null,
   };
-  const identity = panel => panel && ({uuid: uuid(panel.innerText),
-    values: [...panel.querySelectorAll('input')].filter(e => visible(e)
-      && !['checkbox', 'radio', 'hidden', 'submit', 'button'].includes(e.type)).map(e => e.value)});
+  const identity = panel => {
+    if (!panel) return null;
+    const fields = panel.querySelectorAll('input').filter(e => visible(e)
+      && !['checkbox', 'radio', 'hidden', 'submit', 'button'].includes(e.type));
+    // Only the single, locally labelled display field, never a page alert or
+    // an unrelated input whose value happens to be "deny".
+    const access = fields.filter(e => {
+      const group = e.parentElement;
+      if (group.querySelectorAll('input').length !== 1) return false;
+      const label = group.innerText.trim().replace(/\s+/g, ' ').toLowerCase();
+      return label === 'home access status' || label === e.value.toLowerCase() + ' home access status';
+    });
+    return {uuid: uuid(panel.innerText), values: fields.map(e => e.value),
+      ...(access.length === 1 ? {homeAccessIndex: fields.indexOf(access[0])} : {})};
+  };
   const result = (state, evidence = null) => ({state, evidence, snapshot, errors, profileWarnings, controls,
     ...(includeIdentity ? {identities: {keeping: identity(keeping), removing: identity(removing)},
       warningText: finalButtons.length ? [...new Set([

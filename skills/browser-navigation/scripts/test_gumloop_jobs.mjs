@@ -1,7 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildReadJob,GumloopReadCoordinator} from './gumloop_coordinator.mjs';
-import {VerifiedReadCache,normalizeContract} from './gumloop_jobs.mjs';
+import {VerifiedReadCache,normalizeContract,validateReadContract} from './gumloop_jobs.mjs';
+
+test('Zendesk listing origins permit only bound read-only details even via the direct pilot',()=>{
+  const ticketOrigin='https://opendoor.zendesk.com', mls='https://investments.apps.opendoor.com', web='https://www.opendoor.com';
+  const deployment={ticketOrigin,allowedOrigins:[ticketOrigin,mls,web]};
+  for(const [surface,startUrl] of [['mls',mls+'/properties/fixture'],['public_listing',web+'/properties/aid_fixture'],
+      ['public_listing',web+'/properties/synthetic-address/aid_fixture']]){
+    const input={kind:'scoped_read',jobId:'unit-test',ownerSkill:'zendesk-record-retrieval',startUrl,
+      requiredEvidence:['Year built'],targetBinding:{ticket_id:42,address_id:'fixture'},
+      readerOptions:{surface,expectedAddress:'100 Test Way',...(surface==='mls'?{listingId:'MLS42'}:{})}};
+    const job=buildReadJob(input,deployment);
+    assert.doesNotThrow(()=>validateReadContract(job,deployment));
+    assert.throws(()=>buildReadJob({...input,readerOptions:{}},deployment),/listing detail/);
+    for(const changes of [{allowed_origins:[web,mls]},{read_only:false},{owner_skill:'another'},
+        {start_url:mls+'/properties'},{start_url:web+'/account'},{start_url:startUrl+'/edit'},
+        {target_binding:{...job.target_binding,address_id:'other'}},{expected_identity:''},
+        ...(surface==='mls'?[{listing_id:''}]:[])]){
+      assert.throws(()=>validateReadContract({...job,...changes},deployment));
+    }
+  }
+});
 
 const contract={allowedOrigins:['https://tickets.example.test','https://ops.example.test'],ticketOrigin:'https://tickets.example.test',requiredBindingFields:['ticket_id','ticket_url'],allowedKinds:['zendesk_ticket','home_access','scoped_read']};
 const input=()=>({kind:'zendesk_ticket',jobId:'fixture-job-1',ownerSkill:'fixture-owner',targetBinding:{ticket_id:42},startUrl:'https://tickets.example.test/agent/tickets/42'});
@@ -20,6 +40,7 @@ test('deployed worker ticket URL is derived before submission without changing c
 test('conflicting ticket URL, property path and unsupported origin fail locally',()=>{
   assert.throws(()=>buildReadJob({...input(),targetBinding:{ticket_id:42,ticket_url:'https://tickets.example.test/agent/tickets/43'}},contract),/binding differ/);
   assert.throws(()=>buildReadJob({...input(),startUrl:'https://outside.example.test/agent/tickets/42'},contract),/origin/);
+  assert.throws(()=>buildReadJob({...input(),kind:'scoped_read',startUrl:'https://tickets.example.test/agent/tickets/43',requiredEvidence:['Current ticket header']},contract),/original ticket differ/);
   assert.throws(()=>buildReadJob({...input(),kind:'scoped_read',startUrl:'https://ops.example.test/property/other',targetBinding:{ticket_id:42,address_id:'fixture-address'},requiredEvidence:['Current header']},contract),/Property URL/);
 });
 test('missing deployed binding, excluded read kind and path-bearing origins fail before paid calls',async()=>{

@@ -6,6 +6,36 @@
   const pairMatches = (pair, p) => pairKeys.every(key => String(p?.snapshot?.[key]) === String(pair?.[key]));
   const identityMatches = (a, b) => a?.identities?.keeping && a?.identities?.removing
     && same(a.identities, b?.identities);
+  // Before warning review only, Admin can finish rendering the labelled
+  // status and insert another display of a number already on this same card.
+  // Preserve every original value in order and keep the full final snapshot.
+  const phone = value => {
+    if (typeof value !== 'string' || !/^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$/.test(value)) return null;
+    const digits = value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    return digits.length === 10 ? digits : null;
+  };
+  function settledCard(old, fresh) {
+    if (same(old, fresh)) return true;
+    if (!old?.uuid || old.uuid !== fresh?.uuid || !Array.isArray(old.values)
+        || !Array.isArray(fresh.values)) return false;
+    const values = fresh.values.slice();
+    const index = fresh.homeAccessIndex;
+    if (Number.isInteger(index) && old.values[index] === ''
+        && /^(deny|restricted|unrestricted)$/i.test(values[index])
+        && (old.homeAccessIndex == null || old.homeAccessIndex === index)) {
+      values[index] = '';
+    } else if (index !== old.homeAccessIndex) return false;
+    if (values.length === old.values.length + 1) {
+      const extra = values.findIndex((value, i) => value !== old.values[i]);
+      const number = phone(values[extra]);
+      if (!number || !old.values.some(value => phone(value) === number)) return false;
+      values.splice(extra, 1);
+    }
+    return same(old.values, values);
+  }
+  const settledPair = (a, b) => ['keeping', 'removing'].every(role =>
+    a?.identities?.[role]?.uuid === a.snapshot[role === 'keeping' ? 'keepingUuid' : 'duplicateUuid']
+      && settledCard(a.identities[role], b?.identities?.[role]));
   const blocked = reason => ({state: 'blocked', reason, writeAttempted: false});
 
   // One read-only browser call waits for actual DOM changes, returning immediately when ready.
@@ -77,15 +107,18 @@
     }
     try {
       let p = await io.read({...pair, includeIdentity: true});
-      if (!pairMatches(pair, p) || !identityMatches(selected, p) || !p.snapshot.ready) {
+      if (p?.errors?.length) return blocked('admin-reported-error');
+      if (!pairMatches(pair, p) || !settledPair(selected, p) || !p.snapshot.ready) {
         return blocked('selected-pair-changed');
       }
+      const inspected = p;
       if (p.state === 'selection-ready' && p.controls?.warning) {
         try { await io.click(p.controls.warning); } catch { /* Observe; never click again. */ }
         p = await io.read({...pair, includeIdentity: true, waitFor: ['confirmation-ready']});
+        if (p?.errors?.length) return blocked('admin-reported-error');
       }
       if (p.state !== 'confirmation-ready' || !pairMatches(pair, p)
-          || !identityMatches(selected, p) || !p.controls?.submit || !p.warningText) {
+          || !settledPair(inspected, p) || !p.controls?.submit || !p.warningText) {
         return blocked('final-warning-not-established');
       }
       // Return for the agent's warning review; no final submission occurs in this phase.

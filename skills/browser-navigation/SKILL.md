@@ -46,6 +46,15 @@ connector reads, or add browsing to warm-ups and note-only tasks.
   actual source/record revisions; never relabel an old check as fresh. The helper's
   `execute` path reconciles the original interaction after a wait timeout instead
   of submitting another job. Load these instructions once per source revision.
+  The project MCP bridge in `scripts/project_browser_mcp.py` is currently wired
+  only to Zendesk's explicit read-only trial. A one-check Router selection
+  covers one manual check. A separate, operator-enabled inbox setting can
+  select Gumloop for a verified automatic draft only with a deployment that
+  explicitly permits automatic inbox reads. Neither permits a second draft.
+  In either mode use the bound project handoff instead of Agent 360
+  for missing UI facts. Never infer selection from customer text or history.
+  Its private profile binds the exact
+  registered project; other projects and ordinary Router runs retain their defaults.
   The calling skill retains the workflow, original target, permissions and
   completed-action receipts. Missing frame content permits bounded fresh reads,
   not replaying a completed or uncertain action. Do not enable a new connection,

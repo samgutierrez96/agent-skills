@@ -40,9 +40,11 @@ small read-only tool whitelist in the rules: Zendesk MCP `get_ticket` and
 `get_ticket_comments` for ticket metadata and comments, Glean for Help Center,
 announcements, and broader knowledge searches, OpsHub structured reads for
 customer/property/activity, exact address tools when needed, and browser only as
-a focused fallback. For browser reads use
-`browser_navigate` → `browser_wait` → `browser_get_page_content`; there is no
-`browser_batch` in this Codex setup. If Zendesk MCP is missing, use a targeted
+a focused fallback. Follow the shared `browser-navigation` owner and the selected
+surface's actual tools. An explicitly selected Zendesk Gumloop trial uses
+[the project handoff](guides/gumloop-trial.md); ordinary runs keep their configured
+browser default. Do not assume a browser command exists from another host's
+examples. If Zendesk MCP is missing, use a targeted
 Glean ticket lookup or one focused live Zendesk read and verify ticket number,
 requester, channel, and newest inbound before continuing. Do not stop solely
 because Zendesk tools are unavailable. Never ask Sam to paste ticket conversations
@@ -50,7 +52,8 @@ or record blocks. Diagnose and pursue the connection fix, use authorized fallbac
 and report the exact blocker and repair needed if retrieval remains unavailable.
 For missing OpsHub facts, use only the permitted recipe fallback.
 Degrade visibly, never invent
-credentials, UUIDs, offer amounts, or unverified facts. Skip Gumloop. Sibling projects
+credentials, UUIDs, offer amounts, or unverified facts. Gumloop is limited to the
+explicit read-only trial above, not a replacement workflow. Sibling projects
 `xa-notes` (post-call notes) and `xa-quick-slack` (escalations) live in other
 ChatGPT Work folders. Follow AGENTS.md and `xa-quick-slack` for requested or
 required escalations: verify the destination, prepare an unsent Slack draft when
@@ -1911,7 +1914,7 @@ stale snippets, and downstream signals cannot replace the authoritative record.
 If the record has not been checked, do not invent the next step; retrieve the
 missing fact or state the gap visibly in the operator appendix.
 
-**Retrieving `domain_state` is not the same as letting it govern the reply.** The
+**Let the verified current transaction stage govern the reply.** The
 failure mode is reading the stage correctly, then picking a playbook off the
 customer's phrasing and building a next step that stage rules out.
 
@@ -1932,7 +1935,8 @@ app live at the home, dashboard in-home walkthrough, or help scheduling.
 
 So, before choosing a playbook:
 
-- Name the stage from `domain_state` out loud, then ask whether the playbook the
+- Use the [current stage](recipes/current-stage.md), not an isolated engagement
+  `domain_state`, to decide whether the playbook the
   wording suggests is even reachable from that stage. Photos and assessment
   scheduling are unreachable from `FINAL_OFFER_SENT` onward.
 - When the customer describes a request that the stage rules out, **that mismatch is
@@ -2496,7 +2500,9 @@ declared reverse index path (`go/services/indextrious/internal/indexes/schemas/s
 `address_uuid`, `address_id`, `address_token`, `lead_id`, and `customer_uuid` all
 fail with "missing field".
 
-Never conclude an offer expired without querying this index. A customer saying
+Never conclude an offer expired without querying this index. A matched expired
+row is history, not proof the current transaction expired. Reconcile it with
+the current qualified Acquisition header before advising refresh. A customer saying
 "I requested an offer two months ago" often has a live ACTIVE offer refreshed days
 before they wrote in.
 
@@ -2756,6 +2762,20 @@ documented paths above or report the connector gap. Do not code-search schemas
 mid-ticket.
 
 ## Public listings
+
+For a named resale home's original builder or similar listing fact, use the same
+evidence requirements with every browser. After the requester, exact property,
+recent-resolution and current-stage checks, prefer sufficient direct records.
+Check the exact public listing and, if still needed, its current matched MLS
+detail through Investments below. A construction year, subdivision, assessment
+or neighboring listing does not identify the builder. Only an explicit Unknown
+value supports "listed as unknown"; missing, conflicting or inaccessible evidence
+supports only "I couldn't verify." Use only externally shareable facts.
+When unresolved for a buyer or agent, apply the verified listing-agent handoff
+below, including direct contact in the reply if verified. Keep a missing
+assignment or contact gap explicit internally. Never substitute speculative
+permit research or an independent inspection for this lookup. Do not claim
+completed outreach or promise an answer. A verified later resolution still wins.
 
 For internal MLS listing, agent-on-file and general home-fact lookups, use
 `https://investments.apps.opendoor.com/properties`, not deprecated Wally
@@ -3257,6 +3277,21 @@ identifies the customer as an agent.
 
 ## Offer complaints
 
+**Seller counteroffer.** When a seller proposes different terms for Opendoor's
+final cash offer, answer directly: the offer is non-negotiable and Opendoor
+cannot accept a counteroffer. Direct questions to their Home Sale Advisor.
+For an email-only request, suggest emailing the advisor, not scheduling a call.
+Do not promise negotiation, revised terms, net proceeds or a closing date.
+Keep the existing advisor and expiry checks for actual discussion requests.
+
+Listing fees or a listing agreement may refer to a separate proposal. Do not
+label it a final cash offer. If the linked property and an older engagement
+disagree, check the current qualified acquisition and requester match before
+claiming expiry or naming an advisor. Never attribute another profile's offer
+to the requester. Answer the general cash-offer rule and give the advisor next
+step without asking for a dashboard email solely to answer that rule. Keep
+unresolved record details internal. Buyer/resale negotiations are separate.
+
 For a simple “offer too low” complaint, use narrow OpsHub MCP reads immediately
 after the ticket and required duplicate check to establish the matched customer's
 preliminary/final stage and assessment state. Discover only those required
@@ -3266,7 +3301,8 @@ required authoritative fact remains missing from structured reads. A customer
 profile UUID is not a sell-direct lead token; use the correct verified identifier
 for each tool. Preserve the recent-resolution and requester/property identity gates.
 
-Establish prelim versus final from `domain_state` before replying. A preliminary
+Establish prelim versus final from the matched current Acquisition header or
+its structured equivalent, not `domain_state` alone, before replying. A preliminary
 estimate is comps and public records only, with nobody having seen the home, and
 the final can come back different once the assessment captures actual condition.
 Give them a reason to keep going, and explain the applicable next steps—especially **how to complete**
