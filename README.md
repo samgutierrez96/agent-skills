@@ -8,6 +8,12 @@ small compatibility notes or wrappers when a host needs them.
 
 ## Current scope
 
+`customer-outreach` prepares proactive contact from a Slack request. It checks
+the current customer, property, prior outreach and relevant case status before
+offering a call script or Zendesk email and a separate locked Slack preview.
+It is draft-only. See the [Router handoff](skills/customer-outreach/references/router.md)
+for future integration boundaries. No app registration or sending is included.
+
 `schedule-ticket-appointment` was added November 23, 2026 from Sam's recorded
 workflow. Its first supported provider is Showami: reuse verified Zendesk context,
 perform an authorized booking, verify the saved appointment, then prepare the

@@ -16,6 +16,13 @@ the playbook for guessed hosts, singular/plural paths or arbitrary URL patterns.
 If the route itself is missing, use the owning OpsHub routing reference once;
 never invent a link or fetch unrelated records just to fill the appendix.
 
+Apply the shared temporary XA routing to the read-only table below.
+Use official `opendoor-opshub` for supported evidence. Use Superdojo `opshub`
+directly for known gaps such as email/name lookup, CONTACT notes, customer
+events, SMS history, qualified flips and seller Showami contacts. Reuse current
+evidence and the selected recipe's limits. Never execute a mutation, even a
+preview, for ordinary drafting.
+
 <!-- preserved-rule: tool-map -->
 ## Tool map (this Codex setup)
 

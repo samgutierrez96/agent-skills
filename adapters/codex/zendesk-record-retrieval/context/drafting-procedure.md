@@ -71,7 +71,7 @@ Address filter paths differ per index: `SELL_DIRECT_OFFER` and `LISTING` take `a
 
 First confirm `Inventory State` is `ON_THE_MARKET`. Neither `LISTING: ACTIVE` nor `pds SELL_REQUEST_ACTIVE` is sufficient — both read active on homes still in renovation, and neither distinguishes on-the-market from in-contract or shows whether offers are pending.
 
-The authoritative source is **opendoor.com/makeoffer** — enter the address and it returns one of roughly four states:
+Use the verified public listing for buyers. The offer portal is for licensed agents only. At **opendoor.com/makeoffer**, agents enter the address to check one of roughly four states:
 
 - no active offers
 - seller is considering offers
@@ -80,7 +80,7 @@ The authoritative source is **opendoor.com/makeoffer** — enter the address and
 
 *(exact wording not yet confirmed — verify against the live site)*
 
-This cannot be read programmatically: the page is a JS app and the status only renders after an address is entered in the UI. `web_fetch` returns an empty shell. So the draft emits `[NEEDS: offer status from opendoor.com/makeoffer]` and the operator fills it, or the operator supplies it up front.
+Do not assume a result from a portal shell. If current status is unavailable, keep the gap internal and avoid an unsupported count. Do not ask a buyer to check the agent portal.
 
 ## Step 3 — Three checks before writing
 
@@ -98,10 +98,10 @@ This cannot be read programmatically: the page is a JS app and the status only r
 3. **Premise check.** Does the record actually confirm the problem the customer describes? If not, the reply says what the record shows — it does not propose a fix. This was the single most common failure in testing.
 December 10, 2026 submission option: licensed agents may also use
 `makeoffer.opendoor.com`; `opendoor.com/make-offer` remains supported. Keep
-the active-offer email exception and existing status/contact lookup below.
+the existing status/contact lookup below.
 The short-link announcement verifies submission only.
 
-4. **Disclosure check.** For buyer and agent questions about a listed home, the shareable offer paths are buyer: **licensed agent where required by separately saved location guidance; opendoor.com/buy or opendoor.com/homes listing where direct submission is available; special traditional listings may instruct email to homes@opendoor.com or contact with a licensed agent** (follow the listing's instructions; confirm the location’s path when unknown), and agent: **normally opendoor.com/makeoffer; email homes@opendoor.com when the home has an active offer** (Sam confirmed these exceptions October 30, 2026). Internal `SELL_DIRECT_OFFER` records, acquisition prices, prior-owner details, and internal offer state are visible to us and must **not** be repeated to a buyer or agent, even when retrieved and even when relevant.
+4. **Disclosure check.** For buyer and agent questions about a listed home, the shareable offer paths are buyer: **licensed agent where required by separately saved location guidance; opendoor.com/buy or opendoor.com/homes listing where direct submission is available; no portal links or email route for buyers** (follow the listing's instructions; confirm the location’s path when unknown), and agent: **submit through makeoffer.opendoor.com or opendoor.com/makeoffer, including backup offers even when another offer is active** (Sam, December 17, 2026). Internal `SELL_DIRECT_OFFER` records, acquisition prices, prior-owner details, and internal offer state are visible to us and must **not** be repeated to a buyer or agent, even when retrieved and even when relevant.
 
 ## Step 3b — Calibration: state what the evidence supports
 

@@ -69,10 +69,12 @@ for record-specific replies, including focused browser fallback when structured
 reads cannot expose required notes or Home Visits. Inbound-only and explicit fast
 paths keep their exceptions. Under-contract homes cannot be viewed, even for a backup offer, except honor a viewing already scheduled or confirmed before under contract; do not honor appointments booked after under contract. Agent submission may also use `makeoffer.opendoor.com` (December 10, 2026);
 `opendoor.com/make-offer` remains supported. The existing
-`opendoor.com/makeoffer` path and address-entry/submission steps remain. When the home has an active offer, direct the
-agent to email `homes@opendoor.com`. Buyers who encounter a traditional listing
-at `opendoor.com/buy` or `opendoor.com/homes` follow its instructions to email
-`homes@opendoor.com` or contact a licensed agent. Keep buyer and seller paths
+`opendoor.com/makeoffer` path and address-entry/submission steps remain.
+Backup offers go directly through either `makeoffer.opendoor.com` or
+`opendoor.com/makeoffer`, not email, even with an active offer.
+The offer portal is for licensed agents only. Buyers use the listing at
+`opendoor.com/buy` or `opendoor.com/homes` where available. Never include
+portal links or an email route for buyers. Keep buyer and seller paths
 distinct; preserve separately saved location eligibility guidance.
 
 Use the smallest sufficient read and stop when the answer and required gates are supported. Read

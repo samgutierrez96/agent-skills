@@ -168,7 +168,9 @@ alone is not sufficient.
 
 ## Tool boundaries
 
-- Prefer OpsHub structured reads over Indextrious and browser.
+- Apply the shared OpsHub context rules: official `opendoor-opshub` reads
+  for supported facts and Superdojo `opshub` for the remaining gaps. A page-only fallback requires a genuine remaining UI-only fact,
+  not a denied action or sign-in problem.
 - Treat `get_property` as a tabbed OpsHub record, not a single assessment check.
   For Showami or assessment questions, use appointment/visit status, attendance,
   activity, photos, and assessment artifacts as available. For other asks, inspect

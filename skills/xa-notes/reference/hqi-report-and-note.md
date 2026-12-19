@@ -70,13 +70,13 @@ Do not put actual door/lockbox/gate code values into the report or caller note.
 
 ## Submit directly through OpsHub MCP
 
-Use the existing local `opshub` connector's `call_operation`, following the main
-skill's exact-name bind-once rule. This is not the separate home-ops-only remote
-connector; do not substitute a flip note for a caller CONTACT note.
-For this explicit action only, `get_task(task_id)` (exact local binding
-`mcp__opshub__get_task`) is an additional permitted read for the returned report.
-Do not enumerate unrelated tools or inspect
-schemas when these known arguments suffice.
+Prefer the official `opendoor-opshub` generated `start-triage-process` action
+if its live description permits the exact request. Use the variables below,
+preview and obtain explicit approval of that preview before confirmation.
+Use the returned task ID for a scoped `casey_get` when applicable. Only for a
+missing capability before submission, the legacy equivalents are
+`mcp__opshub__call_operation` and `mcp__opshub__get_task`. Do not bypass
+a blocked operation or replay a submission. Keep CONTACT posting separate.
 
 The same operation used by the Home Feedback Triage form is:
 
@@ -171,6 +171,8 @@ A report receipt does not prove a note, and a note receipt does not prove a repo
 ## Browser fallback, only for a real connector gap
 
 Use MCP first. A browser is not a preparation step or routine duplicate check.
+Never change transports to bypass a block, mandatory preview, sign-in,
+permission requirement, exclusion or human attestation.
 If required report creation or exact task read-back is actually unavailable
 through the configured connector, follow the shared browser-navigation skill in
 the executing runtime, including its separate background window and timing.

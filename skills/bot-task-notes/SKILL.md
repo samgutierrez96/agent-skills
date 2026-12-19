@@ -5,6 +5,12 @@ description: Draft concise OpsHub Bot Task notes from an XA's completed task or 
 
 # Bot Task Notes
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -98,7 +104,9 @@ only when separately requested, with the exact task verified.
    not proof of denial/no offer. Do not assume the property owner was a third-party caller,
    or post across ambiguous matches. Ask only for the missing discriminator.
 3. Read the current tool schema. For an acquisition engagement's internal note,
-   use create_acq_note(body=..., flip_token=..., category="NOTE"). Send the plain
+   use Superdojo `create_acq_note(body=..., flip_token=..., category="NOTE")`
+   on the verified acquisition flip only. This is not a caller CONTACT write.
+   Never substitute a different context or test a hosted append. Send the plain
    note text without Markdown fences. log_status_note updates a lead's status
    note and is not an interchangeable append-note tool. If a different note
    surface was requested, verify a supported tool instead of redirecting it.
@@ -116,7 +124,8 @@ only when separately requested, with the exact task verified.
 
 Do not equate missing native tools with an absent OpsHub installation.
 Read [the connection reference](references/local-mcp.md) only when native
-OpsHub tools are missing or fail to start. It records the locally verified
+tools lack a required capability before submission, not for an authentication
+or policy failure. It records the locally verified
 absolute-path launch and its limits. Discover current schemas and use the same
 authorized MCP tools through the local client when available. Do not rewrite
 configuration, retrieve secrets into chat, or substitute an undocumented API.

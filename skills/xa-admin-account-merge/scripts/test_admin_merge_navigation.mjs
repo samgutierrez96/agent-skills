@@ -104,6 +104,34 @@ try {
   const select = (prepared, overrides) => navigation.select({...options(), prepared,
     candidate: prepared.candidates?.[0], ...overrides});
 
+  const saved = {uuid:pair.keepingUuid, email:'alex@example.invalid',phone:'+1 202-555-0101',freshlyVerified:true};
+  const row = {phone:'2025550101', href:'/admin/customers/1001/links'};
+  let searches = 0, records = 0;
+  const recoveryOptions = () => ({...options(), keepingUuid:pair.keepingUuid, saved, callerPhone:saved.phone,
+    emailSearch:'settled-no-match', recovery:{operationId:options().operationId,attempted:false},
+    searchPhone:async query=>{searches++;return {settled:true, query, rows:[row]};},
+    readRecord:async match=>{records++;assert.equal(match,row);return {...saved,adminId:'1001'};}});
+  const recovery = recoveryOptions();
+  assert.equal((await navigation.recoverUpdatedKeeper(recovery)).keepingAdminId,'1001');
+  for (const scenario of [recovery, {identityVerified:false}, {mergeAuthorized:false}, {priorWriteUncertain:true},
+    {emailSearch:'loading'}, {saved:{...saved,freshlyVerified:false}}, {saved:{...saved,uuid:pair.duplicateUuid}},
+    {journal:[{state:'submitted'}]}, {journal:[{state:'verified'}]}]) {
+    assert.equal((await navigation.recoverUpdatedKeeper({...recoveryOptions(),...scenario})).state,'blocked');
+  }
+  assert.equal(searches,1);
+  for (const rows of [[],[row,row],[{...row,href:'/admin/customers/new'}],
+    [{...row,href:'https://other.invalid/admin/customers/1001'}],[{...row,email:'different@example.invalid'}]]) {
+    const result = await navigation.recoverUpdatedKeeper({...recoveryOptions(),
+      searchPhone:async query=>({query,settled:true,rows})});
+    assert.equal(result.state,'blocked');
+  }
+  assert.equal(records,1);
+  for (const changed of [{adminId:'1002'},{phone:'2025550199'},{email:''},{uuid:pair.duplicateUuid}]) {
+    assert.equal((await navigation.recoverUpdatedKeeper({...recoveryOptions(),
+      readRecord:async()=>({...saved,adminId:'1001',...changed})})).state,'blocked');
+  }
+  checks++;
+
   await fixture();
   let prepared = await open();
   assert.equal(prepared.state, 'merge-ready');

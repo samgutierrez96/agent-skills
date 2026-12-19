@@ -7,7 +7,7 @@
   const identityMatches = (a, b) => a?.identities?.keeping && a?.identities?.removing
     && same(a.identities, b?.identities);
   // Before warning review only, Admin can finish rendering the labelled
-  // status and insert another display of a number already on this same card.
+  // status and insert another display of a contact already on this same card.
   // Preserve every original value in order and keep the full final snapshot.
   const phone = value => {
     if (typeof value !== 'string' || !/^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$/.test(value)) return null;
@@ -16,19 +16,22 @@
   };
   function settledCard(old, fresh) {
     if (same(old, fresh)) return true;
-    if (!old?.uuid || old.uuid !== fresh?.uuid || !Array.isArray(old.values)
+    if (!old?.uuid || old.uuid !== fresh?.uuid || old.agentStatus !== fresh.agentStatus || !Array.isArray(old.values)
         || !Array.isArray(fresh.values)) return false;
     const values = fresh.values.slice();
     const index = fresh.homeAccessIndex;
     if (Number.isInteger(index) && old.values[index] === ''
-        && /^(deny|restricted|unrestricted)$/i.test(values[index])
+        && /^(deny|allow|restricted|unrestricted)$/i.test(values[index])
         && (old.homeAccessIndex == null || old.homeAccessIndex === index)) {
       values[index] = '';
     } else if (index !== old.homeAccessIndex) return false;
     if (values.length === old.values.length + 1) {
       const extra = values.findIndex((value, i) => value !== old.values[i]);
       const number = phone(values[extra]);
-      if (!number || !old.values.some(value => phone(value) === number)) return false;
+      const repeatedPhone = number && old.values.some(value => phone(value) === number);
+      const repeatedEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values[extra])
+        && old.values.includes(values[extra]);
+      if (!repeatedPhone && !repeatedEmail) return false;
       values.splice(extra, 1);
     }
     return same(old.values, values);
@@ -37,19 +40,27 @@
     a?.identities?.[role]?.uuid === a.snapshot[role === 'keeping' ? 'keepingUuid' : 'duplicateUuid']
       && settledCard(a.identities[role], b?.identities?.[role]));
   const blocked = reason => ({state: 'blocked', reason, writeAttempted: false});
+  const agentBlocked = snapshot => ({...blocked('agent-details-not-ready'),
+    ...(snapshot.agentIssues ? {agentIssues:snapshot.agentIssues} : {})});
 
   // One read-only browser call waits for actual DOM changes, returning immediately when ready.
   function observe(probe, options, states, timeoutMs) {
+    const observation = {};
+    let awaitingAgent = false;
     const read = () => {
       let p;
-      try { p = probe(options); }
+      try { p = probe(options, observation); }
       catch (error) {
         // The heading can render before its fields after candidate selection.
         // Observe that one known loading state, not another tool/model recovery.
-        if (error?.message === 'Incomplete merge panel') return null;
+        if (error?.message === 'Incomplete merge panel') {
+          delete observation.blank;
+          return null;
+        }
         throw error;
       }
       const s = p.snapshot;
+      awaitingAgent = s.agentDetailsPending === true;
       if (p.errors?.length || (s.keepingUuid && s.keepingUuid !== options.keepingUuid)
           || (s.duplicateUuid && s.duplicateUuid !== options.duplicateUuid)) return p;
       return states.includes(p.state) ? p : null;
@@ -57,33 +68,40 @@
     const current = read();
     if (current || timeoutMs === 0) return current || probe(options);
     return new Promise((resolve, reject) => {
-      let done = false, timer;
+      let done = false, timer, fieldCheck;
       const finish = (value, error) => {
         if (done) return;
-        done = true; observer.disconnect(); clearTimeout(timer);
+        done = true; observer.disconnect(); clearTimeout(timer); clearTimeout(fieldCheck);
         error ? reject(error) : resolve(value);
       };
       const check = () => {
-        try { const value = read(); if (value) finish(value); }
+        try {
+          const value = read();
+          if (value) return finish(value);
+          // A framework setting input.value need not fire a DOM mutation.
+          if (awaitingAgent && !fieldCheck) fieldCheck = setTimeout(() => {
+            fieldCheck = null; check();
+          }, 100);
+        }
         catch (error) { finish(null, error); }
       };
       const observer = new MutationObserver(check);
       observer.observe(document.documentElement,
         {subtree: true, childList: true, attributes: true, characterData: true});
       timer = setTimeout(() => {
-        try { finish(probe(options)); } catch (error) { finish(null, error); }
+        try { finish(probe(options, observation)); } catch (error) { finish(null, error); }
       }, timeoutMs);
       check();
     });
   }
 
-  function agent360({tools, guard, probeSource, timeoutMs = 10000} = {}) {
+  function agent360({tools, guard, probeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
     if (!tools || !guard || !probeSource || !Number.isFinite(timeoutMs)
         || timeoutMs < 0 || timeoutMs > 10000) throw Error('invalid-merge-adapter');
     return {
       async read({waitFor = ['selection-ready', 'confirmation-ready'], ...options}) {
         const code = '(' + observe.toString() + ')((' + probeSource + '),'
-          + JSON.stringify(options) + ',' + JSON.stringify(waitFor) + ',' + timeoutMs + ')';
+          + JSON.stringify({...options, knownAgentUuids}) + ',' + JSON.stringify(waitFor) + ',' + timeoutMs + ')';
         return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
       },
       async click(selector) {
@@ -100,6 +118,7 @@
   async function review(options = {}) {
     const {operationId, pair, selected, io} = options;
     if (!authorized(options)) return blocked('retained-identity-and-authority-required');
+    if (selected?.snapshot?.agentDetailsPending) return agentBlocked(selected.snapshot);
     if (!pairMatches(pair, selected) || !selected?.snapshot?.ready
         || !identityMatches(selected, selected)
         || !['selection-ready', 'confirmation-ready'].includes(selected.state)) {
@@ -108,6 +127,7 @@
     try {
       let p = await io.read({...pair, includeIdentity: true});
       if (p?.errors?.length) return blocked('admin-reported-error');
+      if (p?.snapshot?.agentDetailsPending) return agentBlocked(p.snapshot);
       if (!pairMatches(pair, p) || !settledPair(selected, p) || !p.snapshot.ready) {
         return blocked('selected-pair-changed');
       }
@@ -117,7 +137,8 @@
         p = await io.read({...pair, includeIdentity: true, waitFor: ['confirmation-ready']});
         if (p?.errors?.length) return blocked('admin-reported-error');
       }
-      if (p.state !== 'confirmation-ready' || !pairMatches(pair, p)
+      if (p?.snapshot?.agentDetailsPending) return agentBlocked(p.snapshot);
+      if (p.state !== 'confirmation-ready' || !p.snapshot.ready || !pairMatches(pair, p)
           || !settledPair(inspected, p) || !p.controls?.submit || !p.warningText) {
         return blocked('final-warning-not-established');
       }
@@ -144,6 +165,16 @@
     if (existing?.state === 'verified') return copy(existing.outcome);
     let entry = existing;
     if (!entry) {
+      // A login loss is not implied by choosing a primary contact. Require
+      // the operator's separate decision for this exact pair and warning.
+      // A journaled submission above still takes read-only recovery.
+      const warning = reviewed.before.warningText;
+      if (/both of these customers have logins|soft deleted|blocking any future logins/i.test(warning)) {
+        const approval = options.loginLossApproval;
+        if (approval?.approved !== true || approval.keepingUuid !== pair.keepingUuid
+            || approval.duplicateUuid !== pair.duplicateUuid || approval.warningText !== warning
+            || approval.operationId !== operationId) return blocked('separate-login-decision-required');
+      }
       let current;
       try { current = await io.read({...pair, includeIdentity: true, waitFor: ['confirmation-ready']}); }
       catch { return blocked('pre-submit-read-failed'); }

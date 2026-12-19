@@ -87,8 +87,15 @@ verified evidence or a cacheable completion.
 For OpsHub qualification only, the address route may settle automatically on
 the same address's flips index or flip Overview. Both the reader and host
 check the actual path, exact origin, full visible address and any bound token.
-Use only the Qualified flips group, revealing Switch flip without selecting a
-row. A landing token does not qualify a transaction. No alternate transaction
+Use the Qualified flips group or the explicit qualification column of the
+Switch flip table. The reader may request revealing that control once, never
+selecting a row. A modal hiding the address needs the immediately preceding
+full-address observation on that exact origin, path and document in this
+interaction. Never recover identity from a different document or hidden text.
+Only a literal Yes row with a matching token and same-property destination
+is positive evidence. Missing, conflicting or unqualified rows cannot prove
+stage, current selection or requester participation. A landing token does
+not qualify a transaction. No alternate transaction
 path, process change or extra navigation is allowed. For a bound transaction
 header, wait for the status beside the process, not the product selection.
 

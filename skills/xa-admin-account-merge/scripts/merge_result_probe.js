@@ -1,7 +1,8 @@
 // Read-only, pair-bound Admin observation. No clicks, network, focus or retries.
 // Keep the returned pre-submit snapshot; pass it back only after invoking the
 // final reviewed merge, on the same page without another candidate selection.
-(({keepingAdminId, keepingUuid, duplicateUuid, before = null, submitted = false, includeIdentity = false}) => {
+(({keepingAdminId, keepingUuid, duplicateUuid, before = null, submitted = false, includeIdentity = false,
+    knownAgentUuids = []}, observation) => {
   const visible = e => e.getClientRects().length > 0
     && getComputedStyle(e).visibility !== 'hidden';
   const uuid = text => text.match(/UUID:\s*([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})/i)?.[1] || null;
@@ -89,6 +90,7 @@
     warning: warningButtons.length === 1 ? selector(warningButtons[0]) : null,
     submit: finalButtons.length === 1 ? selector(finalButtons[0]) : null,
   };
+  const blankControls = new Map(), agentIssues = new Map();
   const identity = panel => {
     if (!panel) return null;
     const fields = panel.querySelectorAll('input').filter(e => visible(e)
@@ -101,11 +103,138 @@
       const label = group.innerText.trim().replace(/\s+/g, ' ').toLowerCase();
       return label === 'home access status' || label === e.value.toLowerCase() + ' home access status';
     });
+    // Admin paints the customer UUID and Merge button before its Agent form.
+    // Only read visible, locally labelled controls on this exact card. A
+    // different status on the other card is not a change to this identity.
+    let status, materialValue, emptySelect;
+    const isStatus = label => /^Agent Verification Status$/i.test((label || '').trim().replace(/\s+/g, ' '));
+    // Admin's Material TextField has a sibling label, a visible combobox
+    // and an aria-hidden input. Resolve them only within this card and
+    // control, never by a page-wide ID, input position or status value.
+    const materialFields = new Set();
+    for (const group of panel.querySelectorAll('.MuiFormControl-root').filter(visible)) {
+      const local = selector => [...group.querySelectorAll(selector)].filter(el =>
+        panel.contains(el) && el.closest('.MuiFormControl-root') === group);
+      const backing = local('input.MuiSelect-nativeInput');
+      const boxes = local('[role="combobox"]').filter(visible);
+      if (!backing.length && !boxes.length) continue;
+      for (const el of [...backing, ...boxes]) materialFields.add(el);
+      // Admin also renders InputLabel as a div. Accept that variant only
+      // through the visible combobox's own label reference in this control.
+      const labels = local('label, .MuiInputLabel-root').filter(visible);
+      if (!labels.some(el => isStatus(el.innerText))) continue;
+      if (status || labels.length !== 1 || boxes.length > 1 || backing.length > 1)
+        throw Error('Ambiguous agent field');
+      // Reserve this field even during a partial render. Both representations
+      // must settle before review; a blank Material select contains a zero-width space.
+      status = group;
+      materialValue = '';
+      const box = boxes[0], input = backing[0];
+      if (!box || !input || box.parentElement !== input.parentElement) continue;
+      const refs = box.getAttribute('aria-labelledby')?.trim().split(/\s+/);
+      const label = labels[0];
+      if (refs && (!label.id || !refs.includes(label.id))) continue;
+      if (label.tagName !== 'LABEL' && (!refs || local('[id]').filter(el => el.id === label.id).length !== 1)) continue;
+      // CustomerBasicInformation disables the form while validating, not
+      // when the saved value is empty. Don't accept even a stale filled value.
+      if (input.matches(':disabled') || box.getAttribute('aria-disabled') === 'true'
+          || group.querySelector('.Mui-disabled')) {
+        agentIssues.set(panel,'status-control-disabled');
+        continue;
+      }
+      if (group.querySelector('[aria-invalid="true"],.Mui-error')) {
+        agentIssues.set(panel,'status-control-invalid');
+        continue;
+      }
+      const value = box.innerText.replace(/\u200b/g, '').trim();
+      if (value && value === input.value.trim()) materialValue = value;
+      else if (!value && input.value === '') emptySelect = box;
+      else agentIssues.set(panel,'status-display-mismatch');
+    }
+    const selections = panel.querySelectorAll('select,md-select,[role="combobox"]:not(input)').filter(visible);
+    for (const field of [...fields, ...selections]) {
+      if (materialFields.has(field)) continue;
+      const parent = field.parentElement;
+      const labels = [...(field.labels || [])].filter(e => visible(e) && panel.contains(e)).map(e => e.innerText);
+      if (parent.querySelectorAll('input,select,md-select,[role="combobox"]').length === 1) {
+        labels.push(parent.innerText, ...[...parent.querySelectorAll('label')].filter(visible).map(e => e.innerText));
+      }
+      labels.push(field.getAttribute('aria-label'), field.placeholder);
+      if (!labels.some(isStatus)) continue;
+      if (status && status !== field) throw Error('Ambiguous agent field');
+      status = field;
+    }
+    // Range.toString() joins adjacent blocks ("AgentEmail...") without
+    // spaces. Keep an explicit Agent marker even before its select appears.
+    const agentCard = !!status || knownAgentUuids.includes(uuid(panel.innerText))
+      || /Status:\s*Agent\b|Agent Verification Status/i.test(panel.innerText)
+      || panel.querySelectorAll('p,div,span').some(el =>
+        visible(el) && /^Status:\s*Agent$/i.test(el.innerText.trim()));
+    const displayed = materialValue ?? (status?.tagName === 'SELECT' ? status.selectedOptions[0]?.text
+      : status?.innerText || status?.value);
+    // Only an intact, explicitly empty display control can represent no
+    // recorded status. Never infer it from a timeout or a missing label.
+    if (emptySelect) {
+      const labelled = pattern => fields.filter(field => {
+        if (materialFields.has(field)) return false;
+        const group = field.closest('.MuiFormControl-root') || field.parentElement;
+        const labels = group.querySelectorAll('input').length === 1
+          ? [...group.querySelectorAll('label,.MuiInputLabel-root')].filter(el => visible(el) && panel.contains(el)) : [];
+        return [field.placeholder, field.getAttribute('aria-label'), ...labels.map(el => el.innerText)]
+          .some(label => pattern.test((label || '').trim().replace(/\s+/g, ' ')));
+      });
+      const ids = labelled(/^(?:agent )?MLS (?:agent )?ID$/i);
+      const licenses = labelled(/^(?:agent |real estate |state )?license (?:number|#)$/i);
+      if (ids.length !== 1 || licenses.length !== 1 || ids[0] === licenses[0]) {
+        agentIssues.set(panel,'credential-controls-incomplete');
+      } else if ([ids[0], licenses[0]].some(field =>
+          field.matches(':disabled,[aria-disabled="true"],[aria-invalid="true"]') ||
+          field.closest('.Mui-disabled,.Mui-error'))) {
+        agentIssues.set(panel,'credential-controls-not-ready');
+      } else if (ids[0].value !== '' || licenses[0].value !== '') {
+        agentIssues.set(panel,'blank-status-with-credentials');
+      } else {
+        blankControls.set(panel, emptySelect);
+        agentIssues.set(panel,'blank-status-not-settled');
+      }
+    }
     return {uuid: uuid(panel.innerText), values: fields.map(e => e.value),
+      ...(agentCard ? {agentStatus: displayed?.trim() || null} : {}),
       ...(access.length === 1 ? {homeAccessIndex: fields.indexOf(access[0])} : {})};
   };
+  const identities = includeIdentity ? {keeping: identity(keeping), removing: identity(removing)} : null;
+  // Use this observation's existing property-change checks, never a page
+  // cache. Every warning and final read must independently re-establish it.
+  if (observation && !submitted) {
+    const prev = observation.blank;
+    delete observation.blank;
+    if (snapshot.ready && identities && snapshot.keepingUuid === keepingUuid
+        && snapshot.duplicateUuid === duplicateUuid && blankControls.size === 1
+        && (controls.warning || controls.submit)) {
+      const keeperBlank = blankControls.has(keeping);
+      const control = blankControls.get(keeperBlank ? keeping : removing);
+      const peer = keeperBlank ? identities.removing : identities.keeping;
+      if (peer?.agentStatus && !/^(loading|select)(?:\b|…)/i.test(peer.agentStatus)) {
+        const key = JSON.stringify([identities, controls, profileWarnings]);
+        const now = performance.now();
+        observation.blank = prev?.control === control && prev.key === key ? prev : {control, key, since: now};
+        if (!observation.deferBlank && now - observation.blank.since >= 400) {
+          (keeperBlank ? identities.keeping : identities.removing).agentStatus = '';
+        }
+      }
+    }
+  }
+  if (!submitted && removing && identities) {
+    for (const [role, panel] of Object.entries({keeping, removing})) {
+      const value = identities[role]?.agentStatus;
+      if (value !== null && !/^(loading|select)(?:\b|…)/i.test(value || '')) continue;
+      snapshot.ready = false;
+      snapshot.agentDetailsPending = true;
+      (snapshot.agentIssues ||= {})[role] = agentIssues.get(panel) || 'status-control-not-ready';
+    }
+  }
   const result = (state, evidence = null) => ({state, evidence, snapshot, errors, profileWarnings, controls,
-    ...(includeIdentity ? {identities: {keeping: identity(keeping), removing: identity(removing)},
+    ...(includeIdentity ? {identities,
       warningText: finalButtons.length ? [...new Set([
         finalButtons[0].closest('.alert-danger,.alert,[role="alert"]')?.innerText.trim() || '',
         ...alerts.filter(e => !e.matches('.toast-error') && normalNotice(e.innerText.trim()))

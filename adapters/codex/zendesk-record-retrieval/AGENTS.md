@@ -92,14 +92,22 @@ just because the task says "check latest" when that complete read is still curre
 Absent/expired receipts, omitted/truncated exchanges or a new unresolved fact keep
 their specific read; this receipt never refreshes OpsHub/property/policy evidence.
 
-**Ticket-only automated notices:** After that ticket/coverage check, apply the
-self-contained `Automated notice only` gate in FAST-INDEX.md before selecting a
-record-retrieval recipe or loading shared OpsHub instructions. A generic third-party
-notice plus its help/opt-out footer, with no support ask or known case, needs no
-requester/profile lookup. This narrow exception takes precedence over the general
-no-reply requester-lookup requirement below; known-case, unresolved-ask and genuine
-department/payment requests retain their checks. Do not research whether an unknown
-sender might have a case just to qualify this ticket-only branch.
+**Ticket-only automated notices:** Apply FAST-INDEX.md's `Automated notice only`
+gate first, before recipes or shared OpsHub reads. It overrides no-reply requester
+lookup only for qualifying notices. Don't hunt for a case; known cases, open asks
+and genuine department/payment requests retain their checks.
+
+**Answered exchange first:** For ordinary reply checks, apply FAST-INDEX.md's
+`Answered exchange with closing acknowledgment` before the generic follow-up,
+property or appraisal route. A ticket can still show only the original question
+after a teammate answered by SMS. On that narrow verified path the note records
+the exchange, not a fresh transaction finding. Its bounded context check takes
+precedence over the general known-case browser fallback below.
+
+**Standalone negative SMS:** For a verified ticket showing only “No” or “Nope”
+and optional Support auto-receipt, batch the index, required shared source and
+exact customer/thread schemas. Use its `Standalone negative SMS` gate before the
+generic latest-reply card. The word alone never decides closure.
 
 Router may supply `shared_source_index_v1` with inventory-owned source paths and
 current hashes instead of attaching unrelated shared-record instructions. Before
@@ -530,7 +538,7 @@ The Opendoor Team
 - For final-offer timing, use only the relative wording “3–5 business days after
   the assessment is completed.” Never calculate or include a calendar-date
   window in the customer reply.
-- For a general home-selling question, ask directly for the customer's question. When the customer is clearly discussing their own home, ask directly for that property's address and include Opendoor's support number, (888) 352-7075, so they can get help by phone. Request an address only when the customer raises a specific property or the answer requires property-specific help.
+- For a general home-selling question, ask directly for the customer's question. When the customer is clearly discussing their own home, refer to it as `your home` rather than `the right home`, ask directly for that property's address and include Opendoor's support number, (888) 352-7075, so they can get help by phone. Request an address only when the customer raises a specific property or the answer requires property-specific help.
 
 ## Hard gates (never violate)
 
@@ -546,12 +554,16 @@ The Opendoor Team
 
 - Do not send duplicate holding replies solely to repeat an already acknowledged request or say its answer is still pending. A legitimate customer question that has not received a public acknowledgment still needs a brief, courteous reply; waiting for another team or a document search does not suppress it. After a confirmed escalation, acknowledge the question and state the verified handoff/current status without waiting for the final answer. If the public thread already acknowledges that same request and handoff, wait for a substantive update unless the customer adds an unresolved concern or the operator requests a reply. Never repeat the escalation, imply resolution, promise a response time, or claim an unsent action completed. Preserve explicit no-contact, spam/phishing and verified already-resolved handling.
 
-- **Qualified flips only:** Property-specific status, assessment, routing and next
+- **Qualified flips only:** Requester-specific status, assessment, routing and next
   steps must use the requester/property-matched current **Qualified flips** record,
   never **Unqualified flips**. A newer/primary unqualified denial cannot override
   a qualified expired offer. Verify qualification explicitly through MCP or the
   exact property's qualified section; primary/recency/`ACTIVE` alone is not proof.
   Missing or ambiguous qualification means unresolved status, not denial/no offer.
+  For the operator's property display, verify the exact property's unique current
+  qualified header independently. If requester participation is unverified, keep
+  the verified property stage and start `Stage evidence` with `Property status only.`
+  State the participation gap. This does not authorize disclosure or next steps.
   Keep flip details internal; see the full playbook's `Lifecycle stage` gate.
 - **Stage gates the playbook** — use the matched transaction side's authoritative
   stage: qualified acquisition evidence for seller work, current resale/closing
@@ -738,8 +750,10 @@ The Opendoor Team
   MCP search/read tools first. Use browser/CUA only when Slack MCP cannot
   retrieve the referenced thread or the operator explicitly requests a live
   browser check.
-- Prefer OpsHub structured reads over Indextrious and Chrome. Use OpsHub MCP first
-  for assessment status, completion, scheduling, and dates. Use Chrome only for
+- Follow the shared `opshub-context` temporary XA routing before Indextrious
+  or UI. Use official `opendoor-opshub` for supported reads and Superdojo
+  `opshub` for uncovered contact, note, communication, qualification and
+  assessment evidence. Use Chrome only for
   required page-only **Flags**, **Assessments & Inspections**, recent customer
   notes or Home Visits facts that structured reads cannot expose, or a required
   live Zendesk fallback. Verify the displayed requester/property identity.
@@ -803,6 +817,9 @@ Keep cancellation and contact-suppression completion claims gated on verified ac
 ## Personal wording (Sam)
 
 My wording:
+- When Opendoor is the seller, use “we” and “our” in replies and internal
+  notes instead of referring to us as “the seller.” For proposed terms,
+  say “we can’t confirm that timeline in advance” without implying approval.
 - When an HOA answer is incomplete, lead with what the home lists, then say
   “I couldn't verify” and name each unanswered point. Give the verified office,
   phone and person to ask for when available, plus what to ask about this home.

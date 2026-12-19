@@ -45,11 +45,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "3c891eeb76df80a212efb25c10bc8219b93c4f7e93d063629ab2892483f9bb16",
+      "sha256": "ac6f2f054455528ec4924c0154bef6e347aa43d829f9dee181500c3df1bbfa9e",
       "whole_file": true,
-      "previous_sha256": "73431e5bc064eb35dc1f7f09f75987e017d166c5c865596f3be5023fba1e17d1",
-      "reviewed_on": "2026-12-16",
-      "review": "Reviewed against December 14: choose the current side first. Resale uses its own records. Acquisition header takes precedence over engagement history and Overview. Refresh requires current expiry; historical events do not establish current stage. Finalization, qualification and identity gates preserved."
+      "previous_sha256": "56052969896300f29ddef30007bcf027716f5f7d0933e99802690fe119844fb3",
+      "reviewed_on": "2026-12-17",
+      "review": "Current qualified header governs property display independently of participation. Retain the property-only warning. Keep requester matching for private disclosure and refresh, and preserve side, history, qualification, finalization and action gates."
     },
     {
       "id": "no-reply-freshness",

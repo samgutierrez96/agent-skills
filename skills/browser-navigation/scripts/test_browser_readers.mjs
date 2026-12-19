@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {buildZendeskTicketRead,buildHomeAccessRead,buildRecordRead} from './browser_readers.mjs';
+import {compactSession} from './gumloop_coordinator.mjs';
 
 // Own isolated headless browser, synthetic HTML and intercepted requests only.
 // Never attaches to Chrome, uses work profiles or reaches a real service.
@@ -63,6 +64,50 @@ test('same-home overview redirect exposes only the qualified group, never its la
     assert.equal((await page.evaluate(record('qualified_flips',base))).ready,false);
   }
 });
+test('Switch flip modal keeps only explicit Yes rows from the same visible property',async()=>{
+  const path='/property/fixture-1/flip/abc',read=record('qualified_flips','/property/fixture-1/flips');
+  const head='<h1>Operations</h1><div role="toolbar"><nav>Overview</nav><div><span>100 Fixture Way</span><br>Test City, CA 90000</div><button aria-label="Switch flip"></button></div>';
+  const table='<div role="dialog"><h2>Switch flip</h2><table><tr><th>Flip token</th><th>Qualified</th><th>Status</th><th>Created</th></tr>'+
+    '<tr><td><a href="'+path+'">abc</a></td><td><a href="'+path+'">Yes</a></td><td>Closed</td><td>Dec 1</td></tr>'+
+    '<tr><td><a href="/property/fixture-1/flip/zzz">zzz</a></td><td>No</td><td>Denied</td><td>Dec 2</td></tr></table></div>';
+  await mockRecord(path,head);
+  const before=await page.evaluate(read);
+  assert.equal(before.reason,'switch_flip_required');
+  await page.evaluate(html=>{
+    document.querySelector('[role=toolbar]').setAttribute('aria-hidden','true');
+    document.body.insertAdjacentHTML('beforeend',html);
+  },table);
+  const after=await page.evaluate(read);
+  assert.equal(after.reason,'prior_identity_required');
+  assert.equal(after.ready,false);
+  const packet=compactSession({id:'s',state:'completed',messages:[{parts:[before,after].map(e=>({
+    type:'tool_invocation',toolName:'browser',result:{result:{stdout:'BROWSER_EVIDENCE:'+JSON.stringify(e)}}}))}]});
+  assert.equal(packet.native_evidence.ready,true);
+  assert.equal(packet.native_evidence.text,'abc | Yes | Closed | Dec 1');
+  assert.equal(packet.native_evidence.links.length,1);
+  for(const invalid of [table.replace('Yes','No'),table.replace('Yes','Maybe'),table.replace('Qualified','Primary'),
+      table.replace('fixture-1','fixture-2'),table.replace('>abc<','>zzz<'),table.replace('Switch flip','Activity'),
+      table.replace('<table>','<address>101 Fixture Way</address><table>')]){
+    await mockRecord(path,identity+invalid);
+    const result=await page.evaluate(read);
+    assert.equal(result.ready,false);
+    assert.equal(result.links,undefined);
+  }
+});
+
+test('exact split property headers work alongside unrelated titles; wrong units and stale labels stay blocked',async()=>{
+  const path='/property/fixture-1/flip/abc/acquisition',read=record('transaction',path);
+  const html='<h1>OpsHub</h1><header><h2>100 Fixture Way<br>Test City, CA 90000</h2>'+
+    '<div>Acquisition</div><span>Sent</span><span>Final</span><span>Selected: Product</span></header>';
+  await mockRecord(path,html);
+  assert.equal((await page.evaluate(read)).text,'Sent\nFinal');
+  for(const bad of [html.replace('Way','Way Unit B'),html.replace('<header>','<header hidden>'),
+      html+'<div data-testid="property-address">101 Fixture Way</div>']){
+    await mockRecord(path,bad);
+    assert.equal((await page.evaluate(read)).ready,false);
+  }
+});
+
 test('bound Acquisition waits past product selection for the actual header badge',async()=>{
   const path='/property/fixture-1/flip/abc/acquisition', read=record('transaction',path);
   const header='<header><span>100 Fixture Way, Test City, CA 90000</span><span>Acquisition</span><span id="badge"></span><span>Selected: CNML</span><button>Switch flip</button></header>';

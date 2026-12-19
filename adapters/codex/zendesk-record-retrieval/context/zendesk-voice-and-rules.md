@@ -237,7 +237,7 @@ Answer availability, state the public offer status, and point to the correct off
 
 The four public offer states are the vocabulary: *no active offers* / *seller is considering offers* / *an offer is active* / *this home is under contract*. This cannot be read programmatically; use `[NEEDS: public offer status]`.
 
-**Hard ceiling.** Buyers and agents get only what makeoffer shows them. Internal acquisition records — what Opendoor paid, the prior owner, close-of-escrow dates, internal offer state — are never repeated outward, however available they are internally.
+**Hard ceiling.** Share only authorized public facts. Buyers use the public listing, not the agent portal. Internal acquisition records — what Opendoor paid, the prior owner, close-of-escrow dates, internal offer state — are never repeated outward, however available they are internally.
 
 **Closed CNML home, previous owner wants in.** They are a buyer for access. `Opendoor is the owner of the property.` Never a lockbox code in the reply. Thank them for the feedback; we own it now and we are doing our best to sell it. Direct viewing through buyer access rules (licensed agent / app / 888-352-7075), not seller access.
 
@@ -384,7 +384,7 @@ Add **only** the matching follow-up block when they push it. Do not stack unused
 > The previous seller has never occupied this property, so we encourage an independent, professional home inspection to verify the condition of the property and determine the cost of repairs, if any.
 
 ### Making an offer
-Buyer offer guidance (updated October 30, 2026): choose the applicable line based on the property's verified submission path; do not use both as a blanket answer. Preserve separately saved location eligibility guidance. In special instances, a traditional listing encountered at opendoor.com/buy or opendoor.com/homes instructs the buyer to submit through homes@opendoor.com or contact a licensed agent; follow that listing's instructions.
+Buyer offer guidance (December 17, 2026): find the home at opendoor.com/buy or opendoor.com/homes and follow its available offer steps. The offer portal is for licensed agents only. Never give buyers portal links or email submission instructions. Do not assume representation, location eligibility or direct backup availability.
 
 > In Georgia, you need to work with a licensed agent to place an offer on the property.
 
@@ -392,11 +392,10 @@ Buyer offer guidance (updated October 30, 2026): choose the applicable line base
 
 December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
 shorter offer-submission link; `opendoor.com/make-offer` remains supported.
-This adds an option, not a new required path. Preserve the active-offer email
-exception below. The announcement does not independently verify the shorter
+The announcement does not independently verify the shorter
 link for offer-status or listing-agent-contact lookup.
 
-Agents normally use opendoor.com/makeoffer: enter the property address and follow the prompts. When the home has an active offer, instruct the agent to email homes@opendoor.com. Do not present email as a blanket alternative. This does not change touring/access rules.
+Agents enter the property address and follow the prompts. Backup offers go directly through makeoffer.opendoor.com or opendoor.com/makeoffer, not email, even when another offer is active. This does not change touring/access rules.
 
 ---
 

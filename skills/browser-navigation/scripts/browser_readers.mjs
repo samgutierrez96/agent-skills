@@ -68,7 +68,167 @@ export function buildRecordRead({url,binding,options}) {
   if(matches[surface]!==true)throw Error('Reader, record path, or verified listing ID mismatch');
   const config={surface,identity,origin:origin(url.origin),path:path(url.pathname),timeoutMs:timeout(timeoutMs),
     ...(surface==='mls'?{listingId}:{}),...(surface==='qualified_flips'?{address:id,token}:{})};
+  if(surface==='qualified_flips'||surface==='transaction'){
+    const read=surface==='qualified_flips'?qualification:transaction;
+    return '('+sourceOf(propertyRead)+')('+JSON.stringify(config)+','+sourceOf(matchesRecordPath)+','+sourceOf(read)+')';
+  }
   return '('+observeRecord.toString()+')('+JSON.stringify(config)+','+matchesRecordPath.toString()+')';
+}
+
+// Serialize only the requested OpsHub reader. Keep customer values out of code.
+function sourceOf(fn) {
+  return fn.toString().split('\n').map(line=>line.trim()).filter(line=>!line.startsWith('//')).join('\n');
+}
+
+async function propertyRead(c,pathOK,extract) {
+  const {surface,origin,identity}=c, start=performance.now();
+  const norm=s=>s.replace(/,/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+  const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible'&&!e.closest('[hidden],[aria-hidden=true],[inert]');
+  const all=(sel,r=document)=>Array.from(r.querySelectorAll(sel)).filter(visible);
+  const text=e=>e.innerText.trim();
+  const fail=reason=>({surface,ready:false,status:reason==='sign_in_required'?'needs_input':
+    /^(mixed_|multiple_|qualification_)/.test(reason)?'needs_review':'blocked',reason});
+  let last='',reason='identity_not_visible';
+  for(;;){
+    const path=location.pathname;
+    if(location.origin==='https://opendoor.okta.com')return fail('sign_in_required');
+    if(location.origin!==origin||location.search||location.hash||!pathOK(surface,c.path,path,c.address,c.token))return fail('target_mismatch');
+    const base={surface,origin,path,document_time:performance.timeOrigin};
+    const controls=all('button,[role=button]').filter(e=>/^switch flip$/i.test(text(e)||e.getAttribute('aria-label')||''));
+    const dialogs=all('[role=dialog],dialog[open],[role=menu]');
+    if(dialogs.length>1||controls.length>1)return fail('multiple_matching_sections');
+    const dialog=dialogs[0];
+    let header=null, found=null;
+    const selector='h1,h2,h3,h4,a,span,strong,div,p,address,[role=heading],[data-testid=property-address]';
+    const match=e=>!e.closest('aside,article,[role=dialog],[role=menu],dialog')&&norm(text(e))===norm(identity);
+    const labels=all('[data-testid=property-address]').filter(e=>!e.closest('aside,article,[role=dialog],[role=menu],dialog'));
+    if(labels.length>1)return fail('multiple_matching_sections');
+    if(!dialog||surface==='qualified_flips'){
+      let el=controls[0]?.parentElement;
+      for(;el&&!el.matches('main,body,html,[role=main]');el=el.parentElement){
+        if(el.querySelector('main,article,[role=main]')||el.innerText.length>1300)break;
+        found=all(selector,el).find(match);
+        if(found){ header=el;break; }
+      }
+      if(!found){
+        const headers=all('header,[role=banner],[role=toolbar]').filter(e=>!e.closest('aside,article')&&e.innerText.length<1300);
+        for(const h of headers){
+          found=all(selector,h).find(match);
+          if(found){header=h;break;}
+        }
+      }
+      if(!found)found=labels[0]||all('h1').find(match);
+      if(!found||!match(found))found=null;
+      if(labels.some(e=>!match(e)))return fail('target_mismatch');
+    }
+    if(dialog&&surface==='qualified_flips'){
+      const local=all('[data-testid=property-address],address',dialog);
+      if(local.some(e=>norm(text(e))!==norm(identity)))return fail('target_mismatch');
+      found=found||local[0]||all('h1,h2,h3',dialog).find(e=>norm(text(e))===norm(identity));
+    }
+    let next=null;
+    if(found||dialog&&surface==='qualified_flips'){
+      const proof={...base,identity:found?text(found):null};
+      const data=extract({c,header,all,text,visible,dialog,fail});
+      if(data?.reason)return data;
+      if(data?.text){
+        const partial=data.text.length>2400||data.links.length>8;
+        next={...proof,...data,text:data.text.slice(0,2400),links:data.links.slice(0,8),ready:!partial,
+          status:partial?'checkpointed':'complete',coverage:{complete:!partial,visible_only:true}};
+        if(!found){
+          next.ready=false;next.status='checkpointed';next.reason='prior_identity_required';
+        }
+      }else if(found&&!dialog&&surface==='qualified_flips'&&controls.length===1&&header?.contains(controls[0])&&controls[0].getAttribute('aria-expanded')!=='true'){
+        next={...proof,ready:false,status:'checkpointed',reason:'switch_flip_required'};
+      }
+      reason='section_not_ready';
+    }else reason='identity_not_visible';
+    if(next&&JSON.stringify(next)===last)return next;
+    last=next?JSON.stringify(next):'';
+    if(performance.now()-start>=c.timeoutMs)return fail(reason);
+    await new Promise(resolve=>setTimeout(resolve,80));
+  }
+}
+
+function qualification({c,all,text,dialog,fail}) {
+  const root=dialog||document;
+  const flip=a=>{
+    const u=new URL(a.href),p=u.pathname.split('/');
+    return u.origin===c.origin&&!u.search&&!u.hash&&!u.username&&!u.password&&
+      p[1]==='property'&&p[2]===c.address&&p[3]==='flip'&&/^[\w-]{1,100}$/.test(p[4]||'')&&
+      (p.length===5||p.length===6&&/^(acquisition|resale)$/.test(p[5]))?p[4]:null;
+  };
+  const markers=all('h2,h3,h4,h5,[role=heading],legend,summary,:is([role=group],[role=menu],[role=dialog],section) :is(div,span,strong)',root)
+    .filter(e=>/^qualified flips(?:\s*\(\d+\))?$/i.test(text(e)));
+  const hits=markers.filter(e=>!markers.some(o=>e!==o&&e.contains(o)));
+  const tables=dialog?all('table,[role=table],[role=grid]',dialog):[];
+  if(hits.length+tables.length>1)return fail('multiple_matching_sections');
+  if(tables.length){
+    const t=tables[0];
+    if(!/^switch flip$/im.test(text(dialog))&&!/^switch flip$/i.test(dialog.getAttribute('aria-label')||''))return;
+    if(all('[aria-busy=true]',dialog).length||dialog.matches('[aria-busy=true]')||
+        all('tr,[role=row]',t).length!==t.querySelectorAll('tr,[role=row]').length)return;
+    const [head,...rows]=all('tr,[role=row]',t);
+    if(!head||!rows.length)return;
+    const cols=all('th,[role=columnheader]',head).map(e=>text(e).toLowerCase());
+    if(cols.join('|')!=='flip token|qualified|status|created')return fail('qualification_columns_unknown');
+    const links=[],seen=new Set();
+    for(const row of rows){
+      const cells=all('td,[role=cell],[role=gridcell]',row);
+      if(cells.length!==4||cells.some(e=>e.colSpan>1||e.rowSpan>1))return;
+      const [token,q,status,created]=cells.map(text);
+      const hrefs=all('a[href]',row);
+      if(!token||!q||!status||!created)return;
+      if(/^no$/i.test(q)&&!hrefs.length){if(seen.has(token))return fail('qualification_row_mismatch');seen.add(token);continue;}
+      if(!hrefs.length)return fail('qualification_row_mismatch');
+      if(!/^(yes|no)$/i.test(q)||seen.has(token)||hrefs.some(a=>flip(a)!==token))return fail('qualification_row_mismatch');
+      seen.add(token);
+      if(/^yes$/i.test(q))links.push({flip_token:token,label:[token,'Yes',status,created].join(' | ')});
+    }
+    if(!links.length)return fail('no_verified_qualified_rows');
+    return {section:'Switch flip',columns:cols,links,text:links.map(l=>l.label).join('\n')};
+  }
+  if(!hits.length)return;
+  const m=hits[0],panel=m.closest('section,article,fieldset,[role=region],[role=group],details')||m.parentElement;
+  if(!panel||panel.matches('body,html,main')||panel.closest('[aria-busy=true]')||panel.querySelector('[aria-busy=true]'))return;
+  const lines=text(panel).split(/\n/).map(s=>s.trim()).filter(s=>s&&s!==text(m));
+  if(lines.some(l=>/^unqualified flips\b/i.test(l)))return fail('mixed_qualification_sections');
+  if(!lines.length||/^(loading|please wait)\b/i.test(lines[0]))return;
+  const links=all('a[href]',panel).map(a=>({label:text(a).slice(0,160),flip_token:flip(a)}));
+  if(links.some(l=>!l.flip_token))return fail('qualification_row_mismatch');
+  return {section:text(m),text:lines.join('\n'),links};
+}
+
+function transaction({c,header,all,text,visible,fail}) {
+  const matches=e=>/^(acquisition|resale)$/i.test(text(e))&&
+    (!/\/(resale|acquisition)$/.test(c.path)||c.path.endsWith('/'+text(e).toLowerCase()));
+  const selectors='h2,h3,h4,h5,[role=heading],legend,summary,[role=tab][aria-selected=true]';
+  const found=header?all(selectors+',span,div,strong,p',header).filter(matches):[];
+  const hits=found.length?found.filter(e=>!found.some(x=>x!==e&&e.contains(x))):all(selectors).filter(matches);
+  if(hits.length>1)return fail('multiple_matching_sections');
+  const marker=hits[0];
+  if(!marker||marker.closest('aside,nav,[aria-busy=true]'))return;
+  const section=text(marker),controls=marker.getAttribute('aria-controls');
+  if(!header?.contains(marker)||controls){
+    const p=controls?document.getElementById(controls):marker.closest('section,article,fieldset,[role=region],[role=tabpanel],[role=group],details');
+    if(!p||!visible(p)||p.closest('[aria-busy=true]')||p.querySelector('[aria-busy=true]'))return;
+    const value=text(p).split('\n').filter(l=>l.trim()!==section).join('\n').trim();
+    if(value&&!/^(loading|please wait|selected:|seller listing\b)/i.test(value))return {section,text:value,links:[]};
+    return;
+  }
+  const badges=[];
+  let anchor=marker;
+  while(!anchor.nextElementSibling&&anchor.parentElement!==header&&text(anchor.parentElement)===section)anchor=anchor.parentElement;
+  for(let s=anchor.nextElementSibling;s;s=s.nextElementSibling){
+    if(!visible(s))continue;
+    if(s.matches('button,a,nav,time,[role=button]')||s.querySelector('button,a,nav,time,[role=button]'))break;
+    if(s.matches('[aria-busy=true],[data-loading=true]')||s.querySelector('[aria-busy=true],[data-loading=true]'))return;
+    const value=text(s);
+    if(!value||/^(loading|please wait)\b/i.test(value))return;
+    if(value.length>100||badges.length>=3||/^(?:selected\s*:|switch flip\b|seller listing\b|sell direct\b|seller experience\s*:)/im.test(value))break;
+    badges.push(value);
+  }
+  if(badges.length)return {section,text:badges.join('\n'),links:[]};
 }
 
 async function observeRecord(config,matchesPath){
@@ -78,7 +238,6 @@ async function observeRecord(config,matchesPath){
   const elements=(selector,root=document)=>Array.from(root.querySelectorAll(selector)).filter(visible);
   const result=(status,reason,more={})=>({surface,status,reason,ready:status==='complete',...more});
   const labels={
-    qualified_flips:/^qualified flips(?:\s*\(\d+\))?$/i,transaction:/^(acquisition|resale)$/i,
     participants:/^(?:transaction )?participants$/i,assessments:/^assessments (?:&|and) inspections$/i,
     activity:/^(?:recent )?(?:activity|activities|notes)$/i,
     public_listing:/^(?:home details|property details|home facts|property facts)$/i
@@ -89,49 +248,18 @@ async function observeRecord(config,matchesPath){
         !matchesPath(surface,config.path,location.pathname,config.address,config.token))
       return result('blocked','target_mismatch');
     const headings=elements('h1,[data-testid="property-address"],[data-testid="customer-name"]');
-    const propertyHeader=surface==='qualified_flips'||surface==='transaction';
-    // Some property layouts use a plain toolbar instead of a semantic header.
-    // Locate it from the unique Switch flip control, never a body-wide text hit.
-    let toolbar=null;
-    if(propertyHeader){
-      const switches=elements('button,[role="button"]').filter(e=>/^switch flip$/i.test(e.innerText.trim()));
-      if(switches.length===1){
-        for(let el=switches[0].parentElement;el&&!el.matches('main,body,html,[role="main"]');el=el.parentElement){
-          if(el.querySelector('main,aside,nav,article,[role="main"]')||el.innerText.length>900)break;
-          if(elements('a,span,div,strong,p,h1',el).some(h=>normalize(h.innerText)===normalize(config.identity))){
-            toolbar=el;break;
-          }
-        }
-      }
-      if(!headings.length){
-        if(toolbar)headings.push(...elements('a,span,div,strong,p',toolbar));
-        else headings.push(...elements(':is(header,[role="banner"]) :is(span,div,a,strong,p)'));
-      }
-    }
     const identity=headings.find(h=>normalize(h.innerText)===normalize(config.identity));
     if(identity){
       const match=e=>{
         const label=e.innerText.trim();
         if(surface==='mls')return label.split(/\s+/).includes(config.listingId);
-        if(surface==='transaction'&&/\/(resale|acquisition)$/.test(config.path)&&!config.path.endsWith('/'+label.toLowerCase()))return false;
         return labels[surface].test(label);
       };
       const markers=elements('h2,h3,h4,h5,[role="heading"],legend,summary,[role="tab"][aria-selected="true"]').filter(match);
-      const banner=identity.closest('header,[role="banner"]')||(toolbar?.contains(identity)?toolbar:null);
-      if(surface==='transaction'&&banner){
-        const candidates=elements('h2,h3,h4,h5,span,div,strong,p,[role="heading"]',banner).filter(match);
-        const sides=candidates.filter(el=>!candidates.some(other=>other!==el&&el.contains(other)));
-        if(sides.length)markers.splice(0,markers.length,...sides);
-      }
-      if(surface==='qualified_flips'&&!markers.length){
-        const groups=elements(':is([role="group"],[role="menu"],[role="dialog"],section) :is(div,span,strong)').filter(match);
-        markers.push(...groups.filter(el=>!groups.some(other=>other!==el&&el.contains(other))));
-      }
       if(markers.length>1)return result('needs_review','multiple_matching_sections');
       const marker=markers[0];
       const controls=marker?.getAttribute('aria-controls');
-      const inHeader=surface==='transaction'&&marker&&banner?.contains(marker)&&!controls;
-      const panel=controls?document.getElementById(controls):inHeader?banner:
+      const panel=controls?document.getElementById(controls):
         marker?.closest('section,article,fieldset,[role="region"],[role="tabpanel"],header,[role="banner"],[role="group"],details')||marker?.parentElement;
       reason='section_not_ready';
       let next='';
@@ -142,34 +270,8 @@ async function observeRecord(config,matchesPath){
             elements('h1,h2,h3,h4,h5,h6,[role="heading"],legend,summary,[role="tab"]',panel).some(h=>h!==marker)||
             lines.some(s=>/\b\w*mls(?:\s*(?:#|id|number|:))?\s*[\w-]*\d/i.test(s)&&!s.split(/\s+/).includes(config.listingId))))
           return result('needs_review','mixed_listing_sections');
-        if(surface==='qualified_flips'&&lines.some(s=>/^unqualified flips\b/i.test(s)))
-          return result('needs_review','mixed_qualification_sections');
-        const body=lines.filter(s=>s!==marker.innerText.trim());
-        let evidence=body.join('\n');
-        if(inHeader){
-          // The address, product selection and the rest of the toolbar can
-          // render before the status. Only collect visible adjacent badges.
-          const badges=[];
-          let anchor=marker;
-          while(!anchor.nextElementSibling&&anchor.parentElement!==banner&&anchor.parentElement.innerText.trim()===marker.innerText.trim())
-            anchor=anchor.parentElement;
-          for(let sibling=anchor.nextElementSibling;sibling;sibling=sibling.nextElementSibling){
-            if(!visible(sibling))continue;
-            const value=sibling.innerText.trim();
-            if(sibling.matches('button,a,nav,time,[role="button"]')||
-                /^(?:selected\s*:|switch flip\b|seller listing\b|sell direct\b|seller experience\s*:)/i.test(value))break;
-            if(!value||sibling.matches('[aria-busy="true"],[data-loading="true"]')||
-                /^(?:loading|please wait)\b/i.test(value))break;
-            if(value.length>100||badges.length>=3)break;
-            badges.push(value);
-          }
-          evidence=badges.join('\n');
-        }
-        const links=surface==='qualified_flips'?elements('a[href]',panel).flatMap(a=>{
-          const dest=new URL(a.href),parts=dest.pathname.split('/');
-          return dest.origin===config.origin&&parts[1]==='property'&&parts[2]===config.address&&parts[3]==='flip'&&
-            /^[a-z0-9_-]+$/i.test(parts[4]||'')?[{label:a.innerText.trim().slice(0,160),flip_token:parts[4]}]:[];
-        }):[];
+        const evidence=lines.filter(s=>s!==marker.innerText.trim()).join('\n');
+        const links=[];
         if(evidence&&!/^(?:loading|please wait)\b/i.test(evidence)){
           const partial=evidence.length>2400||links.length>8||surface==='activity';
           next=JSON.stringify({origin:location.origin,path:location.pathname,identity:identity.innerText.trim(),

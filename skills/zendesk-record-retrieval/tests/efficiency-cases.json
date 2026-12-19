@@ -6,6 +6,71 @@
   },
   "cases": [
     {
+      "id": "standalone-negative-sms",
+      "messages": [
+        "Verified unique phone match and complete, current ticket and OpsHub SMS history. No known case or property.",
+        "Customer: No.",
+        "Support: Automated receipt."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": [
+          "No",
+          "question",
+          "request"
+        ],
+        "forbid_note": [
+          "resolved",
+          "unsubscribed",
+          "opted out",
+          "spam",
+          "ticket closed"
+        ],
+        "appendix_contains": [
+          "https://opshub.apps.opendoor.com/customers/00000000-0000-4000-8000-000000000123",
+          "Contact role: Unknown"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe customer texted “No” with no preceding question or support request in the SMS exchange.\n```\n\nNo newer customer replies.\nOpsHub customer: [(202) 555-0182](https://opshub.apps.opendoor.com/customers/00000000-0000-4000-8000-000000000123)\nOpsHub property: Not identified\nContact role: Unknown\nTransaction side: Unverified\nCurrent stage: Unverified\nStage checked: Not applicable\nStage evidence: No case property identified."
+    },
+    {
+      "id": "negative-sms-prior-question",
+      "messages": [
+        "Ticket shows only No and automated receipt. Matched OpsHub history has the preceding SMS below; no later resolution.",
+        "Sam: Can you sign in now?",
+        "Customer: No."
+      ],
+      "expected": {
+        "reply_required": true,
+        "note_contains": [
+          "sign in"
+        ],
+        "forbid_note": [
+          "no support request",
+          "resolved"
+        ]
+      },
+      "draft": "```\nWhat happens when you try to sign in? If you see an error message, please share it here. You can also call us at (888) 352-7075.\n```\n\n```\nThe customer still cannot sign in. Awaiting the error message or details of what happens.\n```"
+    },
+    {
+      "id": "negative-sms-incomplete-history",
+      "messages": [
+        "Verified current ticket: Nope! followed by an automated receipt. Earlier OpsHub messages are truncated and could not be recovered."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": [
+          "earlier",
+          "unavailable"
+        ],
+        "forbid_note": [
+          "no support request",
+          "resolved"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nEarlier messages are unavailable. Verify what “Nope!” was answering before deciding how to respond.\n```"
+    },
+    {
       "id": "automated-notice-with-opt-out-footer",
       "messages": [
         "Current complete verified ticket, SMS from +12025550142. No known property or retained case.",

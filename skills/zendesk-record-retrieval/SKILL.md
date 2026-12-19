@@ -5,6 +5,12 @@ description: "Retrieval playbook for Opendoor Zendesk ticket drafting — Zendes
 
 # Zendesk record retrieval, Opendoor XA
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -548,9 +554,8 @@ generic status: they may determine different next steps and wording.
   and `numActiveOffers` from the resale listing. Report the FHA date and active
   offer count directly when present; do not substitute a generic “unable to
   confirm” reply when the resale page contains those fields. Do not surface the
-  listing price unless the customer asks for it. In the customer reply, also tell
-  them they can check the property's status at makeoffer.opendoor.com by entering
-  the address.
+  listing price unless the customer asks for it. Buyers check the public listing.
+  Only licensed agents get the address-entry status link at opendoor.com/makeoffer.
 - **Agent same-day keypad / lockbox SMS:** Glean → `list_customers` +
   `get_activity`. If a same-day access call was handled or a Tour complete
   email landed, no-send. No `get_customer`, no profile dump, no property pin,
@@ -1178,9 +1183,8 @@ the shape, the record wins, see "Stage gates the playbook".
   Opendoor does not host open houses; do not
   confirm, repeat, or invent open-house times. If the requester’s CUSTOMER record is
   `is_agent: true`, normally point them to `opendoor.com/makeoffer`: enter the
-  property address and follow the prompts. When the home has an active offer,
-  instruct the agent to email `homes@opendoor.com` instead. Do not offer email
-  as a blanket alternative for every submission. An Opencomm
+  property address and follow the prompts. Backup offers also go directly
+  through the portal, even with an active offer. An Opencomm
   mint with no `is_agent` flag is not an agent; do not assume they are one from
   the inbound. A leftover greeting name stays out of the draft. Verified on
   Oklahoma City ticket 4928122 (1212 SW 54th St; Flags: Traditional listing;
@@ -1249,9 +1253,8 @@ the shape, the record wins, see "Stage gates the playbook".
   browse listed homes at `https://www.opendoor.com/buy`. Georgia buyers must
   work with a licensed agent to place an offer. Where direct buyer submission
   is available, submit from the listing; confirm the location’s path when
-  unknown. In special instances, a traditional listing encountered at
-  opendoor.com/buy or opendoor.com/homes instructs the buyer to submit through
-  homes@opendoor.com or contact a licensed agent; follow those instructions.
+  unknown. Buyers use opendoor.com/buy or opendoor.com/homes to find the
+  listing's available offer steps. Do not give buyers an agent portal or email route.
   Verified on Toledo OH ticket 4928625 (3439 Rushland Ave; operator
   corrections: not a vendor decline, do not ignore seller-finance, do not
   lead with touring, Lower not a blanket no-finance).
@@ -2517,8 +2520,7 @@ with a date. The amount stays internal.
 
 December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
 shorter offer-submission link; `opendoor.com/make-offer` remains supported.
-This adds an option, not a new required path. Preserve the active-offer email
-exception below. The announcement does not independently verify the shorter
+The announcement does not independently verify the shorter
 link for offer-status or listing-agent-contact lookup.
 
 Three surfaces, three audiences, never interchange them:
@@ -2530,19 +2532,19 @@ Three surfaces, three audiences, never interchange them:
   is pending Sam's confirmation. Use `opendoor.com/buy` where direct buyer
   submission is available; preserve known location and listing exceptions.
   Do not infer statewide eligibility from an individual call.
-- Buyer offer submission (updated October 30, 2026): where direct submission
-  is available, find the home at `opendoor.com/buy` or `opendoor.com/homes` and
-  follow the listing's offer instructions. In special instances, a traditional
-  listing there instructs buyers to submit through `homes@opendoor.com` or
-  contact a licensed agent to place an offer; follow that listing's instructions.
+- Buyer offer submission (December 17, 2026): direct buyers to the home at
+  `opendoor.com/buy` or `opendoor.com/homes` and its available offer steps.
+  The offer portal is for licensed agents only. Never include portal links
+  in buyer replies, even for status or backup offers. Do not assume an agent,
+  an email route, or that a pending listing accepts direct submissions.
   Preserve separately saved location eligibility guidance, including Georgia;
   do not infer that all other states permit direct submission. This changes
   offer guidance only, not touring/access rules.
 - `opendoor.com/makeoffer` — agents normally enter the property address and
-  follow the prompts to submit an offer or backup offer. When the home has an
-  active offer, instruct the agent to email `homes@opendoor.com` instead. Email
-  is not a blanket alternative for every offer. Do not send an unrepresented
-  buyer to the agent submission path.
+  follow the prompts. For backup offers, use the portal directly at
+  `makeoffer.opendoor.com` or `opendoor.com/makeoffer`, even with an active
+  offer. Do not route backup offers to email (Sam, December 17, 2026).
+  Keep these links out of buyer-facing wording even if an agent is involved.
   Agents can also check offer status and find the listing agent's contact
   details at `opendoor.com/makeoffer` (Sam, November 2, 2026). This is
   self-service guidance, not evidence that Support checked a current status

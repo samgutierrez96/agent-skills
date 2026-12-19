@@ -13,6 +13,15 @@ supersedes the earlier same-day Agent 360 disablement, not the connector-first
 rule. Do not replace sufficient OpsHub, Zendesk, Slack, Drive or other direct
 connector reads, or add browsing to warm-ups and note-only tasks.
 
+For OpsHub, consult **Official OpsHub MCP** in the shared `opshub-context`
+skill before browser setup. Use hosted `opendoor-opshub` for supported work
+and the registered Superdojo `opshub` for independently authorized gaps
+under that owner's temporary XA mapping. A page label in a recipe is
+an evidence requirement, not a navigation requirement. Do not initialize,
+time or probe a browser for a connector-only workflow. Respect role denials,
+human checks and excluded actions. Only a genuinely UI-only permitted gap or
+a separate application uses the browser rules below.
+
 ## Select once, preserve the workflow
 
 - In the desktop environment, use `mcp__cua_repl` and the documented `cua`

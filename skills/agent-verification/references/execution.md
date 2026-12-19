@@ -55,7 +55,12 @@ verification run exhausting its time budget on model round trips.
 
 ## Evidence probes and final delivery
 
-Run the **exact unchanged file text** through `browser_execute_script({code})`:
+Use the official OpsHub read path for caller identity and saved status facts.
+The OpsHub probes below apply only to required UI-only evidence. Do not open
+a page, repeat a lookup or claim a browser checkpoint if the connector already
+verified the outcome. Keep the separate Alfred and credential procedures.
+For actual browser probes run the **exact unchanged file text** through
+`browser_execute_script({code})`:
 
 1. `read_customer.js` on the resolved OpsHub customer caches account identity
    and statuses without dumping communications/history.

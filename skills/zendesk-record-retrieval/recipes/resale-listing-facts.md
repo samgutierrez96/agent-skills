@@ -26,9 +26,12 @@ offers` branch. Keep this separate from seller acquisition offer-status question
 6. If directing a licensed agent to submit, `https://makeoffer.opendoor.com`
    is the shorter option announced December 10, 2026;
    `https://www.opendoor.com/make-offer` remains supported. Enter the address
-   and follow the prompts. When the home has an active offer, instruct the
-   agent to email `homes@opendoor.com` instead. This is not a blanket email
-   alternative or independent short-link status/contact verification.
+   and follow the prompts. Submit backup offers directly at
+   `makeoffer.opendoor.com` or `opendoor.com/makeoffer`, not by email, even
+   with an active offer. The announcement covers submission only.
+   The offer portal is for licensed agents only. Buyers use the listing at
+   opendoor.com/buy or opendoor.com/homes. Do not give buyers a portal link
+   or email route, assume representation or promise a backup submission option.
    A separate viewing request must first pass listing stage/Flags/access checks;
    under-contract homes allow no new viewings, even for backup offers. Honor a
    viewing scheduled or confirmed before the home went under contract; do not

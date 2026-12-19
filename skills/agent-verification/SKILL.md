@@ -5,6 +5,12 @@ description: Check agent verification, including the surviving account after a d
 
 # Agent Verification
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Router uses configured Agent 360 while native
@@ -41,11 +47,11 @@ selectors or returning to the model after each field, click and status read.
 
 ### 1. Resolve once (budget: 0–20 seconds)
 
-- Prefer OpsHub `list_customers` with the supplied exact phone or email. Normalize the full phone and deduplicate repeated UUIDs before classifying. Select a unique exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
+- Use the official phone search or Superdojo `list_customers` for a missing email-search capability, under the shared temporary routing. Normalize the full phone and deduplicate repeated UUIDs before classifying. Select a unique exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
 - Distinct UUIDs sharing that exact phone with compatible names or a small name-spelling variation are **possible same-person duplicate profiles**, not automatically different callers. Reuse their returned names, emails and UUIDs; do not ask for an email already listed as if it were unknown. Apply the registry-selected `xa-admin-account-merge` skill's detection and identity gates within this retained verification request. A shared phone or near-matching spelling alone does not confirm ownership, choose a keeping email or authorize a merge. Retain a prior explicit same-person confirmation; otherwise ask that genuinely missing identity decision with its own listed **Yes—same person**, **No—not the same person**, **I’m not sure** answers. If the keeping email is also unresolved, ask it in the same response as a separate question followed by a blank line and a bullet list of the actual candidate names and emails. Offer a needed name choice separately under the merge skill; selecting an email never answers identity or name questions. Resolve only missing facts, then return to the post-merge check before continuing any outstanding verification or documentation. Unrelated identities remain separate, and draft-only, lookup-only and maintenance limits still apply.
 - A retained **Allow + Verified** choice survives the duplicate-profile handoff with the original caller, keeping UUID/email, independent identity/name answers, Alfred case, credential/IDV evidence and completed-action receipts. Use the merge owner's **Admin access readiness** procedure before declaring its Okta transition a login blocker. Once access, merge and contact cleanup are verified, check the survivor first. If verification remains necessary, resume only this case's outstanding steps without another Allow decision or repeating successful actions. A genuine authentication/access blocker does not authorize skipping the merge or claiming completion. Manual completion reported during maintenance does not resume the case.
 - Use a customer-detail MCP read only if it supports that resolved identifier and returns the needed agent fields. `get_customer` previously interpreted a customer UUID as a lead token and failed: do not repeat that call with a UUID unless its contract is corrected. `get_customer_profile(full=true)` previously returned a large activity history, not the needed agent fields: do not use it for this lookup.
-- Open the exact OpsHub customer-detail page in the workflow's separate Chrome window (see browser execution rules); reuse its bound tab on continuation. Read **Customer Info** and **Agent Info** once for MLS ID, license number, and current statuses; cache the returned identifiers. Avoid expanding communications, activity history, or AI summaries to retrieve agent data.
+- First check the exact UUID through the official MCP and a focused Agent Info query for missing fields. Only if a required field is UI-only, open the exact OpsHub customer-detail page in the workflow's separate Chrome window (see browser execution rules); reuse its bound tab on continuation. Read **Customer Info** and **Agent Info** once for MLS ID, license number, and current statuses; cache the returned identifiers. Avoid expanding communications, activity history, or AI summaries to retrieve agent data.
 
 ### After a duplicate merge, check whether verification is still needed
 
@@ -93,7 +99,7 @@ pre-merge snapshot, agent role, merge receipt alone or a chat assertion.
 - Return directly to the cached Alfred case. Select **Close case**, then **Yes** for “Can this user be trusted?” for the supported Allow/Verified outcome. Verify the dialog shows home access **Allow** and agent verification **Verified**. Do not select Deny or More information needed based only on an older denial.
 - Enter only **Confirmed and verified** in “Why is this user trustworthy?”, then submit **Close case** once. Verify **Case Closed**; a disabled submit button while saving is not completion and is not a reason to resubmit.
 - For a reviewed Deny outcome, use the appropriate denial fields and concise supporting evidence instead of the success wording.
-- Reload the cached OpsHub record once. Verify the actual saved home-access and agent-verification statuses in Customer Info/Agent Info. Retain the matching caller UUID, case, live confidence/license evidence and actual saved statuses for both notes; do not repeat completed verification.
+- Read the exact saved OpsHub record once through the official MCP, using the cached page only for a missing UI-only field. Verify the actual saved home-access and agent-verification statuses in Customer Info/Agent Info. Retain the matching caller UUID, case, live confidence/license evidence and actual saved statuses for both notes; do not repeat completed verification.
 
 ### 5. Document both notes, then finish
 
@@ -103,7 +109,7 @@ Report `Case: closed | Outcome: [actual HAS] | Agent: [actual status] | Confiden
 
 ### Browser handoff — leave evidence open
 
-In Router, use the exact final readback probe after all requested customer work
+In Router, when UI-only OpsHub evidence is required, use the exact final readback probe after all requested customer work
 to durably preserve observed closure/statuses. Leave this workflow's **Agent
 Verification page with its populated inputs and existing results** and the
 **matching Alfred case / Full Results pages** open in the separate workflow
@@ -126,7 +132,7 @@ logging may delay the result; missing confidence telemetry must not be invented.
 ## Browser execution rules that prevent stalls
 
 - Give one short starting update, then surface only meaningful mismatches, blockers, or delays. Use masked identifiers in chat. If work exceeds 60 seconds, give a brief update about what remains.
-- Start each new verification workflow in a **new, separate background Chrome window**, using the signed-in work profile, and keep OpsHub, Alfred and Agent Verification there. Keep the operator's current window in front: do not activate, raise, or switch its tabs. A new tab or colored tab group in the operator's existing window is not a separate window. Use supported background window creation and bound-page controls; if the available surface requires foreground keyboard/mouse input, report that limitation and ask before taking focus. Do not silently fall back to the operator's window or promise background execution through a foreground-only surface.
+- Only when a UI step is needed, start it in a **new, separate background Chrome window**, using the signed-in work profile, and keep OpsHub, Alfred and Agent Verification there. Keep the operator's current window in front: do not activate, raise, or switch its tabs. A new tab or colored tab group in the operator's existing window is not a separate window. Use supported background window creation and bound-page controls; if the available surface requires foreground keyboard/mouse input, report that limitation and ask before taking focus. Do not silently fall back to the operator's window or promise background execution through a foreground-only surface.
 - Select the browser once through the shared `browser-navigation` skill: Agent 360 in Router while native worker access remains unverified, supported native Chrome in desktop chats. Verify its documented window controls satisfy the separate-background-window rule before acting; otherwise report the capability gap. Bind the workflow window and its tabs once, then reuse those bindings for fast navigation and continuations of the same verification; do not open another window for every step. List tabs once when needed; do not create duplicates or repeatedly initialize the browser tools.
 - Use semantic labels or current accessibility indices scoped to the bound workflow page. Never send app-global keyboard input or reuse numbered controls after a tab/window/focus change; reacquire the intended page and fresh state first, without raising it over the operator's window. Batch deterministic actions on already-observed controls and the resulting state read; do not batch clicks that depend on a new dialog or menu you have not observed.
 - Prefer a targeted section or accessibility diff over full HTML/full activity dumps. Do not print tool catalogs or repeated shared tool instructions: discover exact tool names and only the needed schema.

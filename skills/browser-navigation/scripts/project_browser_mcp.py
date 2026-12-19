@@ -18,7 +18,9 @@ TOOLS = [
     {'name':'read_browser', 'description':
      'Gumloop trial only. Execute one missing read-only browser task for the selected Zendesk ticket. '
      'Use sufficient APIs/MCPs first. Starts a credit-consuming isolated worker, never sends, posts or edits records. '
-     'Requires the operator to have explicitly selected the Gumloop trial in this chat. Reuse one jobId after a timeout.',
+     'Requires the current operator selection or approved Router inbox assignment. Never repeat a paid start. '
+     'For qualified_flips or transaction omit timeout_ms for the built-in same-session wait. '
+     'If wait_consumed is true, do not wait or submit again.',
      'inputSchema':{'type':'object','additionalProperties':False,
         'required':['trial_selected','job'], 'properties':{
         'trial_selected':{'type':'boolean','const':True},
@@ -222,7 +224,28 @@ class ProjectBrowserService:
         backend = self._backend()
         if isinstance(backend, ConfiguredBackend) and origin not in backend.deployment['workerContract']['allowedOrigins']:
             raise ProjectError('This origin is not enabled on the deployed worker. No job submitted. Use sufficient direct evidence or report the specific gap.')
-        return backend.read(request,reuse=arguments.get('reuse'),timeout_ms=timeout)
+        result = backend.read(request,reuse=arguments.get('reuse'),timeout_ms=timeout)
+        # Reconcile one slow read in the existing transport. No extra planner
+        # turn, second paid start, retry of an uncertain start or page reload.
+        if (surface not in ('qualified_flips','transaction') or 'timeout_ms' in arguments
+                or not isinstance(result,dict) or result.get('outcome')!='still_processing'
+                or result.get('state') not in ('processing','running','queued','in_progress')
+                or result.get('pending_approvals') or result.get('blocker') or result.get('reused')
+                or not isinstance(result.get('session_id'),str) or not result['session_id']
+                or result.get('id')!=result['session_id']):
+            return result
+        session = result['session_id']
+        final = backend.wait(session,timeout_ms=25000)
+        if (not isinstance(final,dict) or final.get('session_id')!=session
+                or final.get('id')!=session or final.get('source_revision')!=result.get('source_revision')):
+            raise ProjectError('The original browser receipt changed. Stop for review; do not resubmit.')
+        merged = {**final,'wait_consumed':True}
+        for field in ('polls','coordinator_wait_ms','status_retries'):
+            if type(result.get(field)) is int and type(final.get(field)) is int:
+                merged[field] += result[field]
+        if merged.get('outcome') in ('still_processing','status_read_timeout'):
+            merged.update(state='needs_review',blocker='original_read_still_pending',native_evidence=None,response=None)
+        return merged
 
     def close(self):
         if self.backend is not None:

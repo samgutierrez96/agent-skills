@@ -5,6 +5,12 @@ description: "Use whenever an XA drops call shorthand or asks for a post-call / 
 
 # XA Post-Call Note
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Follow its runtime-specific selection: configured
@@ -235,13 +241,9 @@ emails, or post before the merge and contact cleanup are verified.
 
 For a direct `Post it`, reuse callable tools and loaded schemas; do not
 rediscover them or reread this file when the current paste is already-written prose. Format the
-five fields from the paste, then call the known OpsHub tools directly by their
-exact names: `mcp__opshub__list_properties`, `mcp__opshub__list_customers`,
-`mcp__opshub__whoami`, `mcp__opshub__get_customer_profile`, and
-`mcp__opshub__call_operation`. Use one parallel lookup batch, then the minimum
-required profile lookup and `CreateCustomerNote` call for a new note. For a
-correction to a verified posted note, use the in-place update path in Part 11
-instead. An empty phone result
+five fields from the paste. Follow Part 11's temporary connector selection; use one
+parallel lookup batch and only necessary dependent reads. For a verified
+existing note, use the in-place correction path instead. An empty phone result
 must take the bounded recovery path in Part 11 before asking for more identity.
 Do not scan tool catalogs or rediscover loaded schemas. Part 11’s exact-name
 binding is allowed only for missing deferred tools, before a speculative call.
@@ -1283,8 +1285,8 @@ preserve ordinary-note fast paths and require explicit authority for any post.
 |---|---|
 | Opendoor Experience team customer service line | 888-352-7075 |
 | Escalated seller issues other than CNML closed-home / second-half offer/process questions | executive.experience@opendoor.com |
-| Buyer making an offer on an Opendoor-listed home | Use the listing at opendoor.com/buy or opendoor.com/homes where direct submission is available. Special traditional listings may instruct homes@opendoor.com or a licensed agent; follow listing instructions and separately saved location eligibility. |
-| Agent making an offer on an Opendoor-listed home | Normally opendoor.com/makeoffer; when the home has an active offer, email homes@opendoor.com. |
+| Buyer making an offer on an Opendoor-listed home | Use the listing at opendoor.com/buy or opendoor.com/homes where direct submission is available. No portal links or email route for buyers. Preserve location requirements and record only advice given. |
+| Agent making an offer on an Opendoor-listed home | Use makeoffer.opendoor.com or opendoor.com/makeoffer, including for backup offers. |
 | Listing agreement not yet on file | support@opendoor.com |
 | Agent commission structure | opendoor.com/agents |
 | Account/customer-profile deletion request website | privacy.opendoor.com; see Account and customer-profile deletion below for scope. |
@@ -1446,8 +1448,8 @@ partner deal.
 - Opendoor does not make offers on manufactured homes.
 - Remote area properties are Cash Now, More Later only. No all cash offer.
 - Cash Now, More Later was formerly "Cash Plus." Always use the current name.
-- Backup offers start at `opendoor.com/makeoffer`; when the home has an active
-  offer, instruct the agent to email `homes@opendoor.com`. Backup offers are not
+- Agents submit backup offers directly at `makeoffer.opendoor.com` or
+  `opendoor.com/makeoffer`, even with an active offer. Backup offers are not
   binding. This does not authorize a viewing of an under-contract home.
 - A shared driveway blocks an offer from being submitted.
 - An offer expiring the same day is time critical. Handle it first.
@@ -1457,11 +1459,11 @@ partner deal.
 The complete eligible-state list is pending Sam's confirmation (October 23,
 2026). Do not infer statewide eligibility from an individual call.
 
-Where direct buyer submission is available, find the home at `opendoor.com/buy` or `opendoor.com/homes` and submit from its listing. In special instances, a buyer will encounter a traditional listing there and be instructed to submit an offer through `homes@opendoor.com` or contact a licensed agent to place the offer; follow that listing's instructions. Some locations require a licensed agent, including Georgia under the separately saved October 22 guidance; confirm the location's path when unknown rather than assuming all other states allow direct submission. This offer-submission guidance does not change touring/access rules.
+Where direct buyer submission is available, find the home at `opendoor.com/buy` or `opendoor.com/homes` and submit from its listing. The offer portal is for licensed agents only. Do not give buyers portal links or email submission instructions. Do not assume representation or direct submission availability. Some locations require a licensed agent, including Georgia under the separately saved October 22 guidance; confirm the location's path when unknown rather than assuming all other states allow direct submission. This offer-submission guidance does not change touring/access rules.
 
 Buyer offer guidance is `opendoor.com/buy` or `opendoor.com/homes`: find the home
 and follow its listing instructions where direct submission is available. Keep
-the location and traditional-listing exceptions above. `opendoor.com/makeoffer`
+the location eligibility limits above. `opendoor.com/makeoffer`
 is for agents.
 
 Use the applicable standing line only when it reflects advice actually given:
@@ -1478,17 +1480,15 @@ Do not add either as a completed action when the XA only escalated the question.
 
 December 10, 2026: licensed agents may also use `makeoffer.opendoor.com` as a
 shorter offer-submission link; `opendoor.com/make-offer` remains supported.
-This adds an option, not a new required path. Preserve the active-offer email
-exception below. The announcement does not independently verify the shorter
+The announcement does not independently verify the shorter
 link for offer-status or listing-agent-contact lookup.
 Record only the website/advice actually given. Do not rewrite a prior call or
 add research to ordinary note drafting.
 
 Direct an agent to `opendoor.com/makeoffer` to enter the property address and
-follow the prompts to submit an offer. Exception confirmed October 30, 2026:
-when the home has an active offer, instruct the agent to email
-`homes@opendoor.com`. Do not offer email as a blanket alternative for every
-submission. The same active-offer exception applies to backup offers.
+follow the prompts to submit an offer. Backup offers go directly through
+`makeoffer.opendoor.com` or `opendoor.com/makeoffer`, not email, even when
+another offer is active (Sam, December 17, 2026).
 
 > Explained how to place an offer and pointed the agent to opendoor.com/makeoffer.
 
@@ -1509,17 +1509,15 @@ this guidance, preserve it alongside any stated offer-submission or status
 guidance, with the website listed only once. Do not claim the XA checked the
 status, submitted an offer, or contacted the listing agent unless stated.
 
-When the active-offer exception was actually explained, use instead:
+When backup-offer guidance was actually given, use the site provided, for example:
 
-> Let the agent know the home has an active offer and advised them to email
-> homes@opendoor.com to submit their offer.
+> Explained how to submit a backup offer through makeoffer.opendoor.com.
 
-For a traditional-listing buyer, record the email or licensed-agent direction
-actually given; do not invent advice or an escalation.
+For a buyer, record only the actual advice given. Do not infer an email
+submission route, agent involvement or an escalation from the listing type.
 
-Backup offers start at `opendoor.com/makeoffer`; when the home has an active
-offer, instruct the agent to email `homes@opendoor.com`. Backup offers are not
-binding. This does not authorize a viewing of an under-contract home.
+Backup offers are not binding and do not authorize a new viewing of an
+under-contract home.
 
 If they also asked for something else, keep this sentence and add the other
 template's standing line. Do not drop either one.
@@ -2257,9 +2255,8 @@ Solution Offered: Explained to the buyer to go to opendoor.com/buy, find the hom
 Follow Up Link: N/A
 ```
 
-This example is for direct buyer submission. For a special traditional listing
-instructing email to homes@opendoor.com or contact with a licensed agent, or a
-separately saved location restriction, use the applicable Part 6 guidance instead.
+This example is for direct buyer submission. For a verified location restriction,
+use the applicable Part 6 guidance. Do not assume the buyer has an agent.
 Do not invent advice the XA did not give.
 
 ## Placing an offer — agent
@@ -2730,10 +2727,10 @@ uploaded for the digital checkout."
 30. **Two distinct asks pulled standing lines from both templates.** Example:
     HOA documents plus how to place an offer includes the HOA contact sentence
     and the applicable buyer offer path (listing at opendoor.com/buy or
-    opendoor.com/homes where direct submission is available; follow special
-    traditional-listing email/agent instructions and saved location eligibility).
-    Agents normally use opendoor.com/makeoffer; when the home has an active
-    offer, instruct email to homes@opendoor.com.
+    opendoor.com/homes where available; preserve location eligibility and
+    do not include agent portal links or email instructions for buyers).
+    Agents use makeoffer.opendoor.com or opendoor.com/makeoffer, including
+    for backup offers when another offer is active.
     Do not write the
     second thread from the bullets only.
 31. **A seller with a listing agent who called for offer or file info got the
@@ -2807,14 +2804,24 @@ message is the real one and should not need another file read.
 
 ## Post to the customer OpsHub page
 
+Use the shared temporary XA routing for this entire card. Keep supported
+identity and property reads on the official MCP. Select Superdojo `opshub`
+for CONTACT history and authorized creation before attempting a post.
+Bind `whoami` and `call_operation` on that connector and use its existing
+`CreateCustomerNote` contract below. Never submit through both connectors.
+Keep the verified original note ID for edits. Retain every caller, prior
+receipt, duplicate, approval and readback guard.
+
 **Correct an already-posted note in place.** A direct instruction such as
 `fix the note`, `correct the note`, or `update the note` authorizes editing the
 selected current call's already-posted note when its successful original receipt
 and unchanged caller/property are verified. Do not require another `Post it`.
 Without a verified original, correct the draft only; never create a note from
 edit intent. Draft/preview-only requests, negated or quoted commands, process
-questions and source-only maintenance authorize no record update. Prefer
-one `call_operation` with `operation_name: "UpdateCustomerNote"` and
+questions and source-only maintenance authorize no record update. For
+hosted edits use the shared `update-customer-note` preview and approval.
+For a source-bound local correction or unsupported hosted capability only,
+use one authorized Superdojo `call_operation` with `operation_name: "UpdateCustomerNote"` and
 `variables: { id: <verified original note ID>, contextType: "CONTACT",
 body: <complete corrected five-field plain-text note> }`. Reuse the successful
 post's note ID and caller customer URL retained for this exact call, including
@@ -2890,7 +2897,7 @@ seller, or whoever called). Never the seller, listing agent, or other contact
 merely associated with the property. A phone number, email, or name supplied
 with the call identifies the caller and therefore the target customer page.
 
-Allowed tools, exact names, namespace **`user-opshub`**: `list_properties`,
+Temporary Superdojo tools, namespace **`user-opshub`**: `list_properties`,
 `list_customers`, `get_customer_profile`, `whoami`, `call_operation`.
 `get_assessment_visits` and the named read-only `call_operation` queries in
 [assessment schedule read](reference/assessment-schedule.md) are additionally
@@ -2912,7 +2919,7 @@ bounded empty-phone recovery below; they do not authorize posting.
 result, or a required caller/identity question when posting must wait. A tool turn has **no** assistant text, including “I’ll load the note
 skill,” “Looking up the property,” “Skill file is large,” and “I’ll inspect.”
 
-**Post card — bind once, then call.** Use the current runtime’s documented
+**Superdojo post card: bind once, then call.** Use the current runtime’s documented
 call surface, not an assumed `CallDynamicTool`. When a required tool is already
 callable, use it directly with the exact arguments below. If tools are deferred
 in an `exec` runtime, match only the required exact names

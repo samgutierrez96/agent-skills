@@ -20,14 +20,15 @@ AGENTS.md's current agent submission URL takes priority over older URL wording.
    status even when generic instructions were sent later. If sold, say it has
    sold and is no longer available for offers; do not repeat submission guidance
    or recommend closing without a reply on the strength of that generic SMS.
-3. Opendoor accepts backup offers. Licensed agents may also use
-   `makeoffer.opendoor.com` as the shorter submission link (December 10, 2026);
-   `opendoor.com/make-offer` remains supported. Agents normally use `opendoor.com/makeoffer`:
-   enter the property address and follow the prompts. When the home has an active
-   offer, instruct the agent to email `homes@opendoor.com` instead. Do not offer
-   email as a blanket alternative or promise acceptance, a response, or an
-   appointment. Keep buyer and seller paths distinct; use their existing recipe
-   if the requester is not an agent.
+3. Opendoor accepts backup offers. Licensed agents submit backup offers directly
+   through the portal at `makeoffer.opendoor.com` or `opendoor.com/makeoffer`.
+   Enter the property address and follow the prompts. An active offer does not
+   switch submission to email (Sam, December 17, 2026). For ordinary offers,
+   `opendoor.com/make-offer` also remains supported. Do not promise acceptance,
+   a response or an appointment. The offer portal is for licensed agents only.
+   For a buyer, use opendoor.com/buy or opendoor.com/homes and the listing's
+   available steps. Do not include portal links, direct buyers to email, assume
+   representation or promise direct backup submission. Preserve location rules.
 4. Under contract means no new viewing, including for a backup offer. Honor an
    appointment already scheduled or confirmed before the home went under contract;
    do not honor one booked afterward. Verify unknown appointment timing before
@@ -38,9 +39,8 @@ AGENTS.md's current agent submission URL takes priority over older URL wording.
 For a first-offer question, include the verified exact public listing link when
 available. Use [resale facts](resale-listing-facts.md) for active-offer evidence.
 An active listing alone does not establish zero active offers. If that check
-is blocked, distinguish general portal instructions from this home's unverified
-route. Explain the active-offer exception conditionally, not as a choice or a
-confirmed status. Keep any verified listing link. Invite questions by text or
+is blocked, give the role-appropriate instructions above without claiming a count or
+confirming availability. Keep any verified listing link. Invite questions by text or
 inbound phone, never propose an XA call in either box. A later verified resolution
 or a sold home still takes precedence.
 

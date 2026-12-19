@@ -46,6 +46,42 @@ test('only a bound qualification read may land on the same home overview',async(
     assert.equal(result.native_evidence,null);
   }
 });
+test('the modal needs consecutive evidence from the same document, path and full address',async()=>{
+  const site='https://opshub.apps.opendoor.com',path='/property/test/flip/abc';
+  const input={...fixture,startUrl:site+'/property/test/flips',targetBinding:{ticket_id:42,address_id:'test'},
+    requiredEvidence:['Qualified rows'],readerOptions:{surface:'qualified_flips',expectedAddress:'1 Test St'}};
+  const before={origin:site,path,surface:'qualified_flips',identity:'1 Test St',document_time:123,
+    status:'checkpointed',reason:'switch_flip_required',ready:false};
+  const label='abc | Yes | Sold | Jan 1';
+  const after={...before,identity:null,reason:'prior_identity_required',section:'Switch flip',
+    columns:['flip token','qualified','status','created'],text:label,links:[{flip_token:'abc',label}],
+    coverage:{complete:true,visible_only:true}};
+  for(const [pre,post,ok] of [[before,after,true],[null,after,false],[{...before,document_time:44},after,false],
+      [{...before,identity:'1 Test St Unit 2'},after,false],[{...before,path:'/property/test'},after,false],
+      [before,{...after,links:[{flip_token:'different',label}]},false],
+      [before,{...after,coverage:{complete:false}},false],[before,{...after,text:'abc | No | Sold | Jan 1'},false]]){
+    const payload=simulated('completed',post);
+    if(pre)payload.messages.unshift(simulated('completed',pre).messages[0]);
+    const client=new GumloopReadCoordinator({call:async name=>name==='start_agent'?{interaction_id:'s'}:payload});
+    const result=await client.execute('agent',buildReadJob(input));
+    assert.equal(Boolean(result.native_evidence),ok);
+    if(!ok)assert.equal(result.state,'needs_review');
+  }
+});
+
+test('focused OpsHub packets carry only their own reader within a compact representative budget',()=>{
+  for(const surface of ['qualified_flips','transaction']){
+    const id='a'.repeat(36), token='b'.repeat(13);
+    const spec={...fixture,startUrl:'https://opshub.apps.opendoor.com/property/'+id+
+      (surface==='qualified_flips'?'/flips':'/flip/'+token+'/acquisition'),
+      targetBinding:{ticket_id:42,address_id:id,flip_token:token,ticket_url:'https://opendoor.zendesk.com/agent/tickets/42'},
+      readerOptions:{surface,expectedAddress:'100 Fixture Way, Test City, CA 90000'},requiredEvidence:['Read the exact assigned panel only.']};
+    const job=buildReadJob(spec);
+    assert.ok(Buffer.byteLength(JSON.stringify(job))<10000);
+    assert.doesNotMatch(job.observation_js,/Builder name|home facts|public_listing/);
+  }
+});
+
 test('year alone cannot satisfy a builder read; literal Unknown can',async()=>{
   for(const [text,ready] of [['Year built: 2016',false],['Builder:\nYear built: 2016',false],['Builder: Unknown',true],['Builder name\nExample Homes',true]]){
     const client=new GumloopReadCoordinator({call:async name=>name==='start_agent'?{interaction_id:'s'}:

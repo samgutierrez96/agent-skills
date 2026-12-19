@@ -1,89 +1,67 @@
 # Lifecycle stage
 
-**Qualified flips only (Sam, November 5, 2026):** Before reading lifecycle,
-offer, assessment, Flags or assigned-role evidence, verify that the flip belongs
-to OpsHub's **Qualified flips** set and matches the requester and exact property.
-Exclude **Unqualified flips** from status and next-step decisions, even if newer
-or marked primary/current. Then choose the current applicable qualified flip;
-recency, `ACTIVE`, `is_latest_offer`, a primary banner or an isolated
-`domain_state` value does not independently prove qualification. Qualification
-is separate from offer expiry: a qualified flip may show an expired offer.
-An unqualified denial must never override that expired status or trigger the
-denial stop. Use the qualified offer's verified refresh/expiry guidance instead,
-without promising eligibility or a new offer. If structured reads do not expose
-qualification, inspect the exact property's Qualified flips section before
-following a transaction link. Missing/empty qualified results, ambiguous qualified
-matches or unavailable qualification are unresolved, not denial/no offer; report
-the specific gap and do not substitute an unqualified record. Keep flip-selection
-details internal. This applies to all property-specific recipes and fallbacks.
+**Qualified flips only:** Verify the exact address/unit and one current transaction
+in OpsHub's **Qualified flips** before using lifecycle, offer, assessment, Flags
+or assigned-role evidence. Exclude **Unqualified flips** even if newer or primary.
+An unqualified denial never overrides a qualified expired offer or triggers denial.
+Recency, `ACTIVE`, `is_latest_offer`, primary or `domain_state` alone cannot prove
+qualification. Use explicit qualification and current ranking (e.g. a unique
+highest-ranked result explicitly marked qualified from `ListRankedFlipsByAddress` for the verified
+address token). If omitted, check Qualified flips in Switch flip. Missing,
+ambiguous or conflicting evidence means unresolved, not denial/no offer.
+Keep selection internal across recipes and fallbacks.
 
-**Current process side and exact stage (Sam, December 1, 2026):** For
-record-grounded property work, establish both which process the property is in
-(Acquisition or Resale, as supported by OpsHub) and its exact current stage before
-choosing the reply. Retain the verified caller's role separately; a buyer,
-seller or agent label does not establish process side. Reuse sufficient current
-same-property evidence; otherwise read `get_property(address_token=...)` using
-the verified address token. Match the applicable qualified current transaction
-and chronology, not the former seller's acquisition, the caller's unrelated
-sell-direct record or the newest unrelated flip. A relevant historical deal can
-answer a historical question without becoming the property's current stage.
+**Separate property status from requester participation.** Check the current
+property header even if the only qualified request was agent-submitted or old.
+If participation is unverified, retain the verified side, stage, scope, link and
+check time in the operator appendix. Start `Stage evidence` with
+`Property status only. Requester not verified on this transaction.` then cite
+the header. Never substitute another address, attribute another party's offer
+to the requester, disclose private details or recommend refresh from that alone.
+A mismatch or missing ID alone is not a website error or reason for a screenshot.
+Requester-specific decisions require a verified requester/transaction match;
+use verified expiry guidance without promising eligibility or a new offer.
 
-When the property summary lacks needed details, use the verified current flip
-with `get_acquisition_transaction` and only required panels for acquisition,
-or `get_resale_transaction` with the verified `flip_token` or `listing_offer_id`
-for resale/closing. Do not pass a customer UUID or address token as either
-transaction identifier. Preserve the exact supported stage and relevant
-completion/closing evidence rather than stopping at `ACTIVE`, an email subject,
-a URL tab or a broad offer/touring label. Retain an intervening renovation/hold
-state when that is what OpsHub actually shows. Confirmed Sold/closed resale is
-Sold for post-purchase help, not an active tour or seller offer. A bare historical
-listing state, old Sold At, terminated acquisition or customer claim alone does
-not establish the current stage.
+**Current process side and exact stage:** Establish both before choosing a reply.
+Caller role is separate. Reuse sufficient current evidence or check
+`get_property(address_token=...)`. Match the qualified transaction and chronology.
+Historical listings, Sold At, terminated deals, customer claims, email subjects,
+URL tabs and broad labels don't establish current stage. Retain actual hold,
+renovation, completion and closing facts. History can answer historical questions.
+Never default an unclear side to Acquisition.
 
-**Specific transaction header:** Select the current process side first. For
-Resale, use the matched Resale tab or equivalent and applicable listing,
-buyer-offer or closing facts. Never use an old acquisition or interpret a
-Resale status as a seller final offer. If the side is unclear, resolve that
-gap before choosing either path. Do not default to Acquisition.
+**Resale:** Use the current Resale header and listing, buyer-offer or closing
+evidence. For gaps use `get_resale_transaction` with the verified `flip_token`
+or `listing_offer_id`, never a customer UUID or address token. Confirmed Sold
+means post-purchase help, not touring. Never reuse an old Acquisition or
+interpret Resale as seller final-offer availability.
 
-**Acquisition only:** A broad property flip status such as `Offered` does not
-distinguish preliminary from final. Use the matched qualified transaction's
-Acquisition tab for the exact stage. Reuse structured evidence exposing those same
-header facts; otherwise retrieve the missing acquisition offer/finalization
-fields with the verified flip and required panels, then use the focused tab
-fallback only if the required facts remain absent. This is stage verification,
-not an extra browser visit to collect colors. Retain every displayed header
-badge: `Sent · Estimated` is a preliminary estimated offer; `Sent · Finalizing`
-is still finalizing; `Sent · Final` has final numbers ready. Neither broad
-`Offered`, bare `Sent`, completed assessment nor a stale engagement determines
-offer progress. Per Sam's operational clarification, the Acquisition header's
-`Accepted` identifies the final-offer available/received stage, not the seller
-accepting or signing the purchase agreement. Keep the literal `Accepted` state;
-do not require a progress badge OpsHub does not display for it or invent a
-`Sent · Final` pair. Actual message delivery and contract execution retain their
-independent evidence requirements. Record these precise header facts/source in
-the operator appendix using the namespace contract in AGENTS.md; never label a
-flip-header value as a DIRECT_OFFER domain state or promote a saved broad label
-to preliminary/final without a matching transaction check. Preserve unknowns,
-explicit no-new-lookups and all action boundaries.
+**Acquisition only:** Use the current qualified Acquisition header or structured
+equivalent. For gaps use `get_acquisition_transaction` with the verified flip
+and only needed panels. When reading `GetAcqOfferByFlipToken`, use the matched qualified
+lead's `latestOffer.id` or legacy `latestOfferId`, never the token. Reject
+conflicting IDs. Verify `GetAcqSellDirectOffer` matches that ID, address UUID,
+lead token and `isLatestOffer: true`. Keep both state and progress, including
+`Expired · Final` when verified. Expiry doesn't negate qualification.
+`Sent · Estimated` is preliminary, `Sent · Finalizing` is still finalizing,
+`Sent · Final` has final numbers ready. Neither `Offered`, bare `Sent`, a
+completed assessment nor stale engagement determines progress. Keep literal
+`Accepted` (final offer available/received), not a made-up `Sent · Final` pair,
+seller acceptance or signature. Verify delivery and execution independently.
+Record the precise header and source namespace per AGENTS.md. Never relabel a
+flip header as a DIRECT_OFFER domain state or infer progress from a saved label.
 
-If structured evidence still omits or contradicts a required process/stage fact,
-name the gap and inspect the exact property's applicable status/transaction
-header through the configured browser fallback. An automatic redirect from
-the property link to its same-address Overview is not a stage check. Verify
-address/unit, requester and the applicable Qualified flips row (Switch flip),
-then use the matched side's tab if the structured check still lacks the stage.
-Wait for the badge beside the process name; the address and product selection
-can render first. For example, Acquisition showing `In Contract` means
-`Transaction side: Acquisition`, `Current stage: In Contract` and
-`Stage tag scope: acquisition-header`. A separate seller listing substatus
-or `Selected: CNML` is not the stage; a customer engagement alone cannot
-confirm it. Preserve true identity, access or conflicting-evidence blockers.
-Do not ask the operator for a
-stage OpsHub can supply or infer a value to fill the banner. Keep the actual
-check time/source; reopening or a wording-only revision is not a fresh check.
-Preserve explicit no-new-lookups and documented no-research fast paths. This
-check grants no code disclosure, access, send/post or record change.
+If structured evidence still omits or contradicts required facts, name the gap
+and use the configured focused browser fallback, never for colors alone. Verify
+address/unit, qualification and requester association separately. Overview
+redirects aren't a stage check. Wait for the badge beside the matched process
+name, not a product selection (`Selected: CNML`), seller listing substatus or
+customer engagement. Example: `Transaction side: Acquisition`,
+`Current stage: In Contract`, `Stage tag scope: acquisition-header`. Report remaining identity,
+access or evidence gaps. Never guess or ask for a stage OpsHub can supply.
+Keep actual check time/source; reopening and wording edits aren't fresh checks.
+Respect no-new-lookups and no-research paths. No code disclosure, access,
+send/post or record change is authorized by a check.
 
 For **seller/acquisition** work, `property_engagements.domain_state` describes
 a CUSTOMER engagement, not necessarily the current transaction. For needed
@@ -162,7 +140,7 @@ and ask for the address before pulling property, assessment, or sent-offer
 details. Do not load the full customer event/profile history just to establish
 that clarification is needed.
 
-When the customer confirms a property whose current offer is verified expired and asks what
+When the requester's own current offer is verified expired and they ask what
 happened or what to do next, tell them the next step is to refresh the offer; do
 not frame it as starting an unrelated new offer request.
 

@@ -114,6 +114,34 @@ class ProjectBrowserTests(unittest.TestCase):
                 self.service.call('read_browser',{'trial_selected':True,'job':{**job,'startUrl':job['startUrl']+'-other'}})
         backend.read.assert_not_called()
 
+    def test_only_one_bound_wait_for_slow_property_read(self):
+        args={'trial_selected':True,'job':{**self.job,'readerOptions':{
+            'surface':'qualified_flips','expectedAddress':'100 Fixture Way, Test City, CA 90000'}}}
+        pending=dict(id='same',session_id='same',source_revision='v1',outcome='still_processing',
+                     state='running',polls=12,coordinator_wait_ms=30000)
+        self.backend.read.return_value=pending
+        self.backend.wait.return_value=dict(id='same',session_id='same',source_revision='v1',
+            state='completed',polls=2,coordinator_wait_ms=2500,usage={'credit_cost':8})
+        value=self.service.call('read_browser',args)
+        self.backend.read.assert_called_once()
+        self.backend.wait.assert_called_once_with('same',timeout_ms=25000)
+        self.assertEqual((value['polls'],value['coordinator_wait_ms'],value['usage']['credit_cost']),(14,32500,8))
+        self.assertTrue(value['wait_consumed'])
+        self.backend.wait.return_value=pending
+        self.assertEqual(self.service.call('read_browser',args)['state'],'needs_review')
+        for change in ({'session_id':'other'},{'source_revision':'v2'}):
+            self.backend.wait.return_value={**pending,**change}
+            with self.assertRaises(module.ProjectError):
+                self.service.call('read_browser',args)
+        self.backend.wait.reset_mock()
+        for change in ({'state':'needs_input'},{'pending_approvals':[1]},{'state':'blocked'},
+                       {'outcome':'status_read_timeout'},{'session_id':None},{'id':'other'},{'state':'completed'}):
+            self.backend.read.return_value={**pending,**change}
+            self.service.call('read_browser',args)
+        self.backend.read.return_value=pending
+        self.service.call('read_browser',{**args,'timeout_ms':1000})
+        self.backend.wait.assert_not_called()
+
     def test_wait_uses_original_interaction_without_another_read(self):
         self.service.call('wait_browser',{'trial_selected':True,'session_id':'original-fixture','timeout_ms':1000})
         self.backend.wait.assert_called_once_with('original-fixture',timeout_ms=1000)

@@ -568,15 +568,16 @@ tool/lookup rounds, exposed provider usage, two-box output and semantic result.
    MLS listing area stays optional; no passwords, confirmed appointment or code.
    Verify same-concern resolution and listing stage before access guidance.
 2. **Backup-offer submission:** use a synthetic listing fixture with an active
-   offer. Instruct the agent to email homes@opendoor.com under the October 30
-   exception. A normal agent submission without an active offer uses
-   opendoor.com/makeoffer and address-entry/submission steps. No viewing or
+   offer. Direct the agent to makeoffer.opendoor.com or opendoor.com/makeoffer
+   to enter the address and submit a backup offer. Reject email as a backup
+   route, including when the active-offer count is unknown. No viewing or
    scheduling referral for a new viewing while under contract. Also test an
    appointment confirmed before under contract (honor it), one booked afterward
    (do not honor it), and unknown booking timing (verify before deciding; do not
    automatically cancel). Preserve required resolution and identity/access checks.
-   Also check a buyer encountering a traditional listing at /buy or /homes:
-   follow its email-to-homes@opendoor.com or licensed-agent instructions.
+   Also check a buyer with no verified representation and a pending listing:
+   use opendoor.com/buy or opendoor.com/homes. Reject agent portal links,
+   email instructions, assumed representation or guaranteed backup submission.
 3. **Condition/wiring unavailable:** exact property identified, no supported
    wiring fact. Stop after the permitted exact-page lookup; no unrelated listing,
    repeated search or shell fetch workaround. Give the inspection option and gap.

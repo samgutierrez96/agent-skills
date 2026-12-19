@@ -77,8 +77,13 @@ Use only the requested fields. Never send browser code or a complete ticket.
 - `qualified_flips`: OpsHub /property/{address_id}/flips or the verified base
   property. OpsHub may open the same home's flip Overview automatically.
   When the reader confirms the same address ID, full address/unit and any
-  bound token, reveal Switch flip in place. Require the literal Qualified
-  flips group and matching row. The landing token and Overview badge do not
+  bound token, reveal Switch flip in place once. Require the literal Qualified
+  flips group and matching row or the equivalent verified Switch flip table
+  (Flip token, Qualified, Status, Created). Only accept explicit Yes rows with
+  a matching same-property token link and complete host-validated identity.
+  A Yes row alone does not establish current rank, stage, or participation.
+  Reject mixed, incomplete or ambiguous results. Never treat a missing Yes
+  as a denial. The landing token and Overview badge do not
   qualify a transaction. Never switch rows, override a mismatch or infer
   qualification. Then resume the normal structured transaction check.
 - `transaction`, `assessments`, `participants`: OpsHub
@@ -114,6 +119,10 @@ prose or a completed platform label. Missing, stale, partial or conflicting
 facts keep their specific gap. The original skill alone decides what the facts
 mean and whether its sufficient-evidence stop has been reached.
 
+For qualified_flips and transaction, omit timeout_ms by default. The project
+can use the one same-session wait internally on a confirmed processing read.
+If wait_consumed is true, no further wait or start is allowed. Do not repeat a
+lookup after a verification blocker or ask the browser to discover other pages.
 Status timeouts are retried internally at most twice per wait, never a job
 start. On `status_read_timeout` or `still_processing` with a retained
 `session_id`, allow one bounded additional wait. For `needs_review`, a lost
@@ -134,6 +143,12 @@ never a newly invented verification time. `source_revision` returned by the
 project tool identifies its source bundle. Scoped reads are not automatically
 cached verification. Expiry or a changed record keeps its required fresh check.
 
+Separate verified property facts from a missing requester match. Keep a
+verified property-only stage in the operator appendix under the current-stage
+recipe; never attribute it to the requester without evidence. State which
+fact is missing in plain language, not internal tool names, status codes,
+or browser diagnostics in either draft. Give the supported answer and next
+step for each remaining question; preserve no-reply and specialist exceptions.
 When blocked, use the same missing-evidence rules as Agent 360. Keep verified
 answers and links, withhold only unsupported claims and flag the blocker to the
 operator outside the drafts. Do not switch providers or request a callback.

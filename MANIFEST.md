@@ -1,5 +1,65 @@
 # Skill manifest
 
+## Admin agent status and duplicate discovery, December 18, 2026
+
+The merge observer reads Admin's labelled Material dropdown on each card.
+The displayed status and backing value must agree before warning review.
+One enabled, explicitly blank status can settle with complete empty enabled
+MLS ID and license controls on that card, a populated peer status and repeated
+stable pair observations. This is not verification or a submission receipt.
+Disabled controls during validation stay pending. A failed readiness check
+identifies the affected card and field issue without returning contact data.
+Missing, ambiguous or changing evidence still blocks submission. The merge
+skill uses catalogued hosted queries and confines any permitted exact-email
+fallback to the gap in customer search. Isolated coverage is in the staged
+merge, navigation and result tests.
+
+## Temporary XA connector split, December 18, 2026
+
+The shared opshub-context owner now selects the official connector for
+supported steps and the existing Superdojo connector for authorized XA
+gaps before dispatch. This supersedes hosted-first note creation below.
+Keep local CONTACT creation and history, targeted communication and
+qualification reads, seller handoff detail and retained receipts separate
+from supported hosted operations. Restore each hosted route after role and
+outcome verification, not on announcement or merge. The application owns
+readiness only. This change grants no additional permissions.
+
+## Official OpsHub MCP, December 18, 2026
+
+The shared opshub-context owner maps required reads and approved writes to
+the hosted connector, including generated UI queries. Consumer skills and
+project adapters keep evidence requirements and existing no-tool paths.
+Legacy names are compatibility examples, not default browser instructions.
+The shared browser owner covers remaining UI-only work. The role-restricted
+immediate CONTACT append is distinct from a previewed generated mutation.
+A denial, missing sign-in or uncertain write is not a fallback opportunity.
+No credential changes, live case testing or service restart are included.
+
+## Existing Showami ticket replies, December 18, 2026
+
+The Escalations runtime distinguishes new form intake from an authorized
+follow-up to one verified Showami ticket. Save a single unsent reply in that
+thread and require a draft receipt. Keep manual sending, actual reply
+verification and CONTACT posting separate. Retain the requested remedy and
+agent name. Use actual draft attempts and connector conflicts, not a required
+draft-list lookup. A lookup alone changes nothing.
+
+## HOA escalation reviewers, December 17, 2026
+
+HOA Requests field packs include the property's verified HPM as reviewer,
+including for non-violations. The optional violation-remedy tag stays separate.
+Missing or ambiguous assignments are flagged for the operator. This changes
+field preparation only, not payment routing or submission authority.
+
+## Customer Outreach, December 17, 2026
+
+Standalone Slack-originated contact preparation. Check identity, current
+case and previous outreach before drafting. Contact-method choice is not
+send approval. Customer replies needing review are not completed bookings.
+The Router contract describes later integration only. No changes to inbound
+Zendesk safeguards, live workflows, external communications or monitoring.
+
 ## Admin merge review and navigation, December 16, 2026
 
 The account-merge package recognizes the verified customer's appointments
@@ -3389,6 +3449,7 @@ selected by modification timestamp. File provenance and SHA-256 hashes are in
 
 | Skill | Active source relative to the user home | Audit result |
 | --- | --- | --- |
+| `customer-outreach` | `.codex/skills/customer-outreach` | Canonical source `skills/customer-outreach`; identical desktop install, draft-only |
 | `schedule-ticket-appointment` | `.codex/skills/schedule-ticket-appointment` | Added November 23; canonical authoring source is `skills/schedule-ticket-appointment`; installed desktop runtime matches; Showami only, no send or Router change |
 | `caller-follow-up` | `.codex/skills/caller-follow-up` | Added November 13; canonical repository source and installed runtime match |
 | `zendesk-ticket-merge` | `.codex/skills/zendesk-ticket-merge` | Added November 19; canonical authoring source is `skills/zendesk-ticket-merge`, with an identical installed desktop runtime; merge replay remains unverified |

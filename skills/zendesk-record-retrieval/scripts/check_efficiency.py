@@ -82,7 +82,11 @@ class EfficiencyChecks(unittest.TestCase):
             return validate_draft(f"{FENCE}\n{reply}\n{FENCE}\n\n{FENCE}\n{note}\n{FENCE}", case)
         reply = "Enter the address at makeoffer.opendoor.com. Text any questions here."
         note = "Agent asked how to submit an offer. Active-offer status unverified."
-        check(reply + " If there is an active offer, email homes@opendoor.com instead.", note)
+        case["expected"]["forbid_outward"].append("homes@opendoor.com")
+        for portal in ("makeoffer.opendoor.com", "opendoor.com/makeoffer"):
+            check(f"Enter the address at {portal} to submit a backup offer.", note)
+        with self.assertRaises(ValueError):
+            check(reply + " If there is an active offer, email homes@opendoor.com instead.", note)
         with self.assertRaises(ValueError):
             check("What would be a good time to call you?", note)
         with self.assertRaises(ValueError):
@@ -195,10 +199,22 @@ class EfficiencyChecks(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
 
     def test_synthetic_expected_drafts(self):
-        self.assertEqual(len(FIXTURES["cases"]), 15)
+        self.assertEqual(len(FIXTURES["cases"]), 18)
         for case in FIXTURES["cases"]:
             with self.subTest(case=case["id"]):
                 validate_draft(case["draft"], case)
+
+    def test_negative_sms_requires_context_and_verified_link(self):
+        cases = {c["id"]: c for c in FIXTURES["cases"]}
+        isolated = cases["standalone-negative-sms"]
+        for key in ("negative-sms-prior-question", "negative-sms-incomplete-history"):
+            with self.subTest(case=key), self.assertRaisesRegex(ValueError, "disappear|recommendation"):
+                validate_draft(isolated["draft"], cases[key])
+        with self.assertRaisesRegex(ValueError, "appendix"):
+            validate_draft(isolated["draft"].replace("/customers/", "/customer/"), isolated)
+        for claim in ("Ticket closed.", "Customer opted out.", "Issue resolved.", "Spam."):
+            with self.subTest(claim=claim), self.assertRaisesRegex(ValueError, "Unsupported"):
+                validate_draft(isolated["draft"].replace("exchange.", "exchange. " + claim), isolated)
 
     def test_output_validator_rejects_missing_box_and_preamble(self):
         case = next(c for c in FIXTURES["cases"] if c["id"] == "closing-thanks")

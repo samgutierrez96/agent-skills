@@ -79,7 +79,9 @@ blank. Explicit posts use resolved caller/property values.
   Bare `post`, source-save requests, draft-only edits, quoted commands and
   reported caller wording do not authorize posting.
 - On an explicit post, follow Part 11 of the skill: use one parallel lookup
-  batch, reuse `whoami` within the chat, then create a new customer note.
+  batch. Use official reads where supported and Superdojo `opshub` for
+  CONTACT creation/history under the shared temporary routing. Operator
+  token lookup and the local post payload belong to Superdojo only.
   For an authorized correction to a verified posted note, use Part 11's
   `UpdateCustomerNote` path with the retained same-call note ID instead;
   no duplicate create/delete or repeated unchanged-context lookups. Keep
@@ -116,7 +118,7 @@ blank. Explicit posts use resolved caller/property values.
   from the caller-matched qualified lead's `experiencePartner.name`; check that
   the outgoing note body includes the resolved name, not only the role. Reuse
   that returned value without another profile/participant read or model turn.
-  After the first post, reuse the cached operator token and run the required property and caller lookups in parallel before creating the note. On an explicit repost under Posting guardrails, or when the retained draft says the XA filed a report, ticket, or document and no verified report link is already retained, also run the skill's bounded filed-report link lookup in the same parallel batch before create.
+  On the legacy connector only, reuse the cached operator token and run the required property and caller lookups in parallel before creating the note. On an explicit repost under Posting guardrails, or when the retained draft says the XA filed a report, ticket, or document and no verified report link is already retained, also run the skill's bounded filed-report link lookup in the same parallel batch before create.
 - Do not edit the skill during ordinary call drafting. Explicit operator
   corrections follow the owning-source save workflow below; use fresh
   instruction context afterward without replaying a completed post.

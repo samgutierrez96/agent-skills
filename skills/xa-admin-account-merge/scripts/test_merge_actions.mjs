@@ -98,6 +98,229 @@ try {
   const submit = (reviewed, overrides = {}) => actions.submit({...gates, reviewed,
     warningReviewed: true, journal, checkpoint, ...overrides});
 
+  // Both UUIDs and the Merge control can arrive before Agent Info. Exercise
+  // the actual nav -> warning -> submit path, including a value-only update.
+  const nav = eval(fs.readFileSync(new URL('./admin_merge_navigation.js', import.meta.url), 'utf8'));
+  const bound = nav.bindAgent360(tools, {guard, runner:actions, mergeProbeSource:probeSource, timeoutMs:600});
+  // Admin disables the form during validation. Its label is a sibling of the
+  // wrapper, and the combobox and backing input are one logical field.
+  const material = (id, display, raw = display, label = 'Agent Verification Status') =>
+    `<div class="MuiFormControl-root MuiTextField-root"><label id="${id}-label">${label}</label>
+      <div><div role="combobox" aria-labelledby="${id}-label ${id}" id="${id}">${display}</div>
+      <input class="MuiSelect-nativeInput" aria-hidden="true" style="opacity:0" value="${raw}">
+      <fieldset><legend>${label}</legend></fieldset></div></div>`;
+  const append = (role, html) => page.locator('#'+role).evaluate((el, markup) =>
+    el.insertAdjacentHTML('beforeend', '<p>Status: Agent</p>'+markup), html);
+  const linkedDiv = material('status','Verified')
+    .replace('<label ', '<div class="MuiFormLabel-root MuiInputLabel-root" ')
+    .replace('</label>', '</div>').replace('status-label status"', 'status-label"');
+  await fixture();
+  await append('keeping', linkedDiv);
+  const linked = await io.read({...pair,includeIdentity:true});
+  assert.equal(linked.identities.keeping.agentStatus,'Verified');
+  assert.equal((await submit(await review())).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  for (const bad of [linkedDiv.replace('aria-labelledby="status-label"',''),
+      linkedDiv.replace('aria-labelledby="status-label"', 'aria-labelledby="peer-label"'),
+      linkedDiv.replace('<fieldset>', '<span id="status-label"></span><fieldset>'),
+      linkedDiv.replace('id="status-label"', 'id="status-label" style="display:none"')]) {
+    await fixture();
+    await append('keeping', bad);
+    await append('removing', material('peer','Verified'));
+    const item = await io.read({...pair, includeIdentity:true});
+    assert.equal((await actions.review({...gates,selected:item})).reason,'agent-details-not-ready');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+  await fixture();
+  await append('keeping', material('access','Restricted','restricted','Home Access Status') + material('keeper','Verified'));
+  await append('removing', material('other','Requires Verification'));
+  const selectedMui = await nav.open({...gates, io:bound.navigation, keepingEmail:'alex@example.invalid',
+    pristineTaskTab:true, priorWriteUncertain:false, journal});
+  assert.equal(selectedMui.state,'candidate-selected');
+  assert.equal(selectedMui.selected.identities.keeping.agentStatus,'Verified');
+  assert.equal(selectedMui.selected.identities.removing.agentStatus,'Requires Verification');
+  const reviewedMui = await actions.review({...gates,selected:selectedMui.selected});
+  assert.equal(reviewedMui.state,'confirmation-ready');
+  assert.equal((await submit(reviewedMui)).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+
+  for (const markup of [material('other','Verified','Verified','Email Verification Status'),
+      material('agent','&#8203;',''), material('agent','Verified','Denied'),
+      material('agent','Verified').replace('aria-labelledby="agent-label agent"','aria-labelledby="peer-label agent"')]) {
+    await fixture();
+    await append('keeping', markup);
+    await append('removing', material('peer','Verified'));
+    const selected = await io.read({...pair,includeIdentity:true});
+    assert.equal(selected.identities.keeping.agentStatus,null);
+    assert.equal((await actions.review({...gates,selected})).reason,'agent-details-not-ready');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+
+  await fixture();
+  await append('keeping', material('keeper','Verified'));
+  const stableReview = await review();
+  await page.locator('#keeper').evaluate(el => {
+    el.innerText = 'Denied';
+    el.nextElementSibling.value = 'Denied';
+  });
+  assert.equal((await submit(stableReview)).state,'blocked');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks++;
+
+  await fixture();
+  await append('keeping', material('first','Verified') + material('second','Verified'));
+  await assert.rejects(page.evaluate('('+probeSource+')('+JSON.stringify({...pair,includeIdentity:true})+')'),
+    /Ambiguous agent field/);
+  assert.deepEqual(clicks,[]);
+  checks++;
+
+  const credential = label => '<div class="MuiFormControl-root"><div class="MuiInputLabel-root">'+label
+    + '</div><div><input value=""></div></div>';
+  const credentials = credential('MLS ID') + credential('License Number');
+  const blankStatus = material('empty','<span aria-hidden="true">&#8203;</span>','')
+    .replace('<label ', '<div class="MuiFormLabel-root MuiInputLabel-root" ')
+    .replace('</label>', '</div>').replace('empty-label empty"', 'empty-label"');
+  const validating = blankStatus.replace('role="combobox"', 'role="combobox" aria-disabled="true"')
+    .replace('aria-hidden="true" style', 'aria-hidden="true" disabled style') + credentials.replaceAll('<input ', '<input disabled ');
+  async function blankPair(markup = blankStatus + credentials) {
+    await fixture();
+    await append('keeping', markup);
+    await append('removing', material('peer','Verified'));
+  }
+  const knownPair = nav.bindAgent360(tools,{guard,runner:actions,mergeProbeSource:probeSource,timeoutMs:700,
+    knownAgentUuids:[pair.keepingUuid,pair.duplicateUuid]});
+  const blankGates = {...gates,io:knownPair.actions};
+  const inspectBlank = () => nav.open({...gates,io:knownPair.navigation,keepingEmail:'alex@example.invalid',
+    pristineTaskTab:true,priorWriteUncertain:false,journal});
+  await fixture();
+  await append('removing',material('peer','Verified'));
+  assert.equal((await inspectBlank()).reason,'agent-details-not-ready','an absent known Agent section must not pass');
+  const incomplete = await knownPair.actions.read({...pair,includeIdentity:true});
+  assert.equal((await actions.review({...blankGates,selected:incomplete})).reason,'agent-details-not-ready');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await page.evaluate(markup => {
+    setTimeout(()=>document.querySelector('#keeping').insertAdjacentHTML('beforeend',markup),80);
+  },material('late','Requires Verification'));
+  assert.equal((await inspectBlank()).selected.identities.keeping.agentStatus,'Requires Verification');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await blankPair();
+  const blank = await inspectBlank();
+  assert.equal(blank.state,'candidate-selected');
+  assert.equal(blank.selected.identities.keeping.agentStatus,'');
+  assert.equal(blank.selected.identities.removing.agentStatus,'Verified');
+  assert.equal(reads,1);
+  const reviewedBlank = await actions.review({...blankGates,selected:blank.selected});
+  assert.equal(reviewedBlank.state,'confirmation-ready');
+  assert.equal((await submit(reviewedBlank,{io:knownPair.actions,warningReviewed:false})).state,'blocked');
+  assert.equal((await submit(reviewedBlank,{io:knownPair.actions})).state,'verified');
+  assert.equal((await submit(reviewedBlank,{io:knownPair.actions})).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  for (const markup of [blankStatus, blankStatus + credentials.replace('value=""','value="KNOWN"'),
+      material('empty','&#8203;','Verified') + credentials, blankStatus + credentials + credentials,
+      validating, blankStatus.replace('role="combobox"', 'role="combobox" aria-disabled="true"') + credentials,
+      blankStatus + credentials.replace('<input ', '<input disabled '),
+      blankStatus.replace('aria-hidden="true" style','aria-hidden="true" disabled style') + credentials,
+      blankStatus + credentials + '<span aria-busy="true">Loading</span>']) {
+    await blankPair(markup);
+    const stopped = await inspectBlank();
+    assert.equal(stopped.reason,'agent-details-not-ready');
+    assert.ok(stopped.agentIssues.keeping);
+    if (markup === validating) assert.equal(stopped.agentIssues.keeping,'status-control-disabled');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+  await blankPair();
+  await page.locator('#peer').evaluate(el=>el.setAttribute('aria-disabled','true'));
+  assert.equal((await inspectBlank()).agentIssues.removing,'status-control-disabled');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await blankPair(validating);
+  await page.evaluate(() => {
+    setTimeout(() => {
+      document.querySelectorAll('#keeping input').forEach(field => { field.disabled = false; });
+      document.querySelector('#empty').removeAttribute('aria-disabled');
+    },90);
+  });
+  assert.equal((await inspectBlank()).state,'candidate-selected','enabled form after validation can establish a stable blank');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  const populate = () => {
+    const el = document.querySelector('#empty');
+    el.innerText = 'Denied';
+    el.nextElementSibling.value = 'Denied';
+  };
+  await blankPair();
+  await page.evaluate(() => {
+    setTimeout(() => {
+      const el = document.querySelector('#empty');
+      el.innerText = 'Denied';
+      el.nextElementSibling.value = 'Denied';
+    },500);
+  });
+  assert.equal((await inspectBlank()).selected.identities.keeping.agentStatus,'Denied');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await blankPair();
+  const changedBlank = await actions.review({...blankGates,selected:(await inspectBlank()).selected});
+  assert.equal(changedBlank.state,'confirmation-ready');
+  await page.evaluate(populate);
+  assert.equal((await submit(changedBlank,{io:knownPair.actions})).reason,'reviewed-target-or-warning-changed');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks++;
+
+  async function stagedAgent() {
+    await fixture();
+    await page.evaluate(() => {
+      const keeping = document.querySelector('#keeping'), removing = document.querySelector('#removing');
+      keeping.insertAdjacentHTML('beforeend','<p>Status: Agent</p><div><label>Agent Verification Status</label>'
+        + '<select><option selected>Requires Verification</option></select></div>');
+      removing.insertAdjacentHTML('beforeend','<p>Status: Agent</p>');
+    });
+  }
+  await stagedAgent();
+  await page.evaluate(() => {
+    setTimeout(() => {
+      document.querySelector('#removing').insertAdjacentHTML('beforeend',
+        '<div><label>Agent Verification Status</label><input id="status"></div><input placeholder="License Number">');
+      setTimeout(() => {
+        document.querySelector('[placeholder="License Number"]').value = 'SYNTHETIC';
+        document.querySelector('#status').value = 'Fully Verified';
+      }, 35);
+    }, 30);
+  });
+  const prepared = await nav.open({...gates, io:bound.navigation, keepingEmail:'alex@example.invalid',
+    pristineTaskTab:true, priorWriteUncertain:false, journal});
+  assert.equal(prepared.state,'candidate-selected');
+  assert.equal(prepared.selected.identities.removing.agentStatus,'Fully Verified');
+  assert.equal(prepared.selected.identities.keeping.agentStatus,'Requires Verification');
+  assert.equal(reads,1,'late details settle within one browser observation');
+  const readyAgent = await actions.review({...gates,selected:prepared.selected});
+  assert.equal(readyAgent.state,'confirmation-ready');
+  assert.deepEqual(clicks,['customer_merge.warned = true']);
+  assert.equal((await submit(readyAgent)).state,'verified');
+  assert.equal((await submit(readyAgent)).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+
+  await stagedAgent();
+  const unfinished = await io.read({...pair,includeIdentity:true});
+  assert.equal((await actions.review({...gates,selected:unfinished})).reason,'agent-details-not-ready');
+  assert.deepEqual(clicks,[]);
+  await page.locator('#removing').evaluate(e=>e.insertAdjacentHTML('beforeend',
+    '<input aria-label="Agent Verification Status" value="Fully Verified">'));
+  const changedAgent = await review();
+  await page.locator('#keeping select').evaluate(e=>e.options[0].text='Denied');
+  assert.equal((await submit(changedAgent)).state,'blocked','a changed verification status after review still blocks');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks++;
+
   async function delayedProfile({status = 'deny', phone = '+12025550101',
     label = 'Home Access Status', initial = '', change = ''} = {}) {
     await fixture();
@@ -139,6 +362,45 @@ try {
     assert.equal(clicks.length, 0, 'ambiguous or conflicting changes stop before warning');
     checks++;
   }
+  // The removing card can finish loading a status and another display
+  // of its own email at the same time. Never accept a different address.
+  for (const email of ['alex.secondary@example.invalid','alex@example.invalid','new@example.invalid']) {
+    await fixture();
+    await page.locator('#removing').evaluate(el=>el.insertAdjacentHTML('beforeend',
+      '<div><input id="late" value="">Home Access Status</div><input value="3">'));
+    const selected = await io.read({...pair,includeIdentity:true});
+    await page.locator('#late').evaluate((el,email)=>{
+      el.value='allow';
+      el.before('Allow',document.createElement('br'));
+      const extra = document.createElement('input');
+      extra.value=email; el.parentElement.after(extra);
+    },email);
+    const check = await actions.review({...gates,selected});
+    if (email==='alex.secondary@example.invalid') {
+      assert.equal(check.state,'confirmation-ready');
+      assert.equal((await submit(check)).state,'verified');
+    } else {
+      assert.equal(check.state,'blocked');
+      assert.deepEqual(clicks,[]);
+    }
+    checks++;
+  }
+  await fixture();
+  await page.locator('#keeping').evaluate(el=>el.insertAdjacentHTML('beforeend',
+    '<div class="alert-danger">Both of these customers have logins (humans). The other login will be soft deleted.</div>'));
+  const loginReview = await review();
+  const approval = {...pair,operationId:gates.operationId,warningText:loginReview.before.warningText,approved:true};
+  for (const bad of [undefined,{...approval,approved:false},{...approval,keepingUuid:pair.duplicateUuid},
+      {...approval,duplicateUuid:pair.keepingUuid},{...approval,operationId:'other'},{...approval,warningText:'old'}]) {
+    assert.equal((await submit(loginReview,{loginLossApproval:bad})).reason,'separate-login-decision-required');
+    assert.equal(journal.length,0);
+    assert.equal(await page.evaluate('window.submits'),0);
+  }
+  assert.equal((await submit(loginReview,{loginLossApproval:approval})).state,'verified');
+  assert.equal((await submit(loginReview)).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+
   const lateReview = await delayedProfile();
   await page.locator('#late').evaluate(input => { input.value = 'restricted'; });
   assert.equal((await submit(lateReview)).state, 'blocked', 'final comparison remains exact');

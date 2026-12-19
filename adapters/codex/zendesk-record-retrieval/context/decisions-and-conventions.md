@@ -77,7 +77,7 @@ not denial/no offer. See the authoritative playbook's `Lifecycle stage` gate.
 | R2 | Vague opener → brief + "What can I help you with?" |
 | R3 | Missing address (and you need it) → ask for address only |
 | R4 | Tell from record; mask emails |
-| R5 | Buyer availability = makeoffer vocabulary only; no internal acquisition data |
+| R5 | Buyer availability: verified public listing only. The offer portal is for licensed agents only. No internal acquisition data. |
 | R6 | Never assert unverifiable handoffs / states |
 | R7 | One live offer outward |
 | R8 | Sold homes + seller motivation → refuse + redirect |

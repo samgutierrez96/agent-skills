@@ -1,10 +1,11 @@
 // Read-only observations + documented UI navigation. Never reviews or submits a merge.
 (() => {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const blocked = reason => ({state: 'blocked', reason, writeAttempted: false});
+  const blocked = (reason, agentIssues) => ({state: 'blocked', reason, writeAttempted: false,
+    ...(reason === 'agent-details-not-ready' && agentIssues ? {agentIssues} : {})});
   const email = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
 
-  function probe({pair, keepingEmail}, mergeProbe) {
+  function probe({pair, keepingEmail, knownAgentUuids}, mergeProbe, observation) {
     const stop = reason => ({state: 'blocked', reason});
     const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|viewing-appointments|links|merge))?\/?$/);
     if (location.origin !== 'https://admin.opendoor.com' || route?.[1] !== String(pair.keepingAdminId)) {
@@ -36,8 +37,9 @@
         : {state: 'pending', section, reason: 'customer-navigation-controls-unavailable'};
     }
     let selected;
-    try { selected = mergeProbe({...pair, includeIdentity: true}); }
+    try { selected = mergeProbe({...pair, knownAgentUuids, includeIdentity: true}, observation); }
     catch (error) {
+      delete observation.blank;
       // Angular briefly renders headings before their identity fields. Wait only for this known transition.
       if (error?.message === 'Incomplete merge panel') return {state: 'pending', section};
       return stop('merge-identity-read-failed');
@@ -48,6 +50,8 @@
       return stop('merge-pair-changed');
     }
     if (selected.errors?.length) return stop('admin-reported-error');
+    if (snapshot.agentDetailsPending) return {state: 'pending', section, reason: 'agent-details-not-ready',
+      agentIssues: snapshot.agentIssues};
     if (!snapshot.ready) return {state: 'pending', section};
     if (!selected.identities?.keeping?.values?.some(value => typeof value === 'string'
         && value.trim().toLowerCase() === keepingEmail.trim().toLowerCase())) {
@@ -77,7 +81,10 @@
     return {state: 'merge-ready', section, candidates};
   }
 
-  function observe(read, options, accept, timeoutMs) {
+  function observe(sample, options, accept, timeoutMs) {
+    // Give a delayed populated status the full initial readiness window.
+    const observation = {deferBlank:true};
+    const read = options => sample(options, observation);
     const matches = value => value.state === 'blocked' || (accept
       ? (accept.section ? value.section === accept.section && value.state !== 'pending'
         : accept.target ? value.state === 'navigate' && value.target === accept.target
@@ -86,34 +93,42 @@
     const current = read(options);
     if (matches(current) || timeoutMs === 0) return current;
     return new Promise((resolve, reject) => {
-      let done = false, timer;
+      let done = false, timer, fieldCheck;
       const finish = (value, error) => {
         if (done) return;
-        done = true; observer.disconnect(); clearTimeout(timer);
+        done = true; observer.disconnect(); clearTimeout(timer); clearTimeout(fieldCheck);
         error ? reject(error) : resolve(value);
       };
       const check = () => {
-        try { const value = read(options); if (matches(value)) finish(value); }
+        try {
+          const value = read(options);
+          if (matches(value)) return finish(value);
+          // Property-only updates do not notify a MutationObserver.
+          if (value.reason === 'agent-details-not-ready' && !fieldCheck) fieldCheck = setTimeout(() => {
+            fieldCheck = null; check();
+          }, 100);
+        }
         catch (error) { finish(null, error); }
       };
       const observer = new MutationObserver(check);
       observer.observe(document.documentElement, {subtree: true, childList: true, attributes: true, characterData: true});
       timer = setTimeout(() => {
+        observation.deferBlank = false;
         try { finish(read(options)); } catch (error) { finish(null, error); }
       }, timeoutMs);
       check();
     });
   }
 
-  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000} = {}) {
+  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
     if (!tools || !guard || !mergeProbeSource || !Number.isFinite(timeoutMs)
         || timeoutMs < 0 || timeoutMs > 10000) throw Error('invalid-merge-navigation-adapter');
     const counts = {reads: 0, clicks: 0};
     const read = async ({pair, keepingEmail, accept = null, remainingMs = timeoutMs}) => {
       counts.reads++;
       const code = '(' + observe.toString() + ')'
-        + '((options)=>(' + probe.toString() + ')(options,(' + mergeProbeSource + ')),'
-        + JSON.stringify({pair, keepingEmail}) + ',' + JSON.stringify(accept) + ','
+        + '((options,observation)=>(' + probe.toString() + ')(options,(' + mergeProbeSource + '),observation),'
+        + JSON.stringify({pair, keepingEmail, knownAgentUuids}) + ',' + JSON.stringify(accept) + ','
         + Math.max(0, Math.min(timeoutMs, remainingMs)) + ')';
       return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
     };
@@ -134,7 +149,8 @@
           });
         } catch {
           // Preserve a concrete read-only target/access blocker without exposing raw page/tool text.
-          return blocked(current?.reason || (current ? 'navigation-postcondition-unverified' : 'navigation-click-unverified'));
+          return blocked(current?.reason || (current ? 'navigation-postcondition-unverified' : 'navigation-click-unverified'),
+            current?.agentIssues);
         }
         return current;
       },
@@ -144,7 +160,7 @@
   // Pass the host's tools object at the call site. Capture the two methods
   // before constructing adapters: a late lookup through a locally shadowed
   // "tools" proxy can recurse before the first observation ever reaches Admin.
-  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs} = {}) {
+  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs, knownAgentUuids = []} = {}) {
     const inspect = host?.mcp__browser_mcp__browser_execute_script;
     const click = host?.mcp__browser_mcp__browser_click;
     if (typeof inspect !== 'function' || typeof click !== 'function') throw Error('browser-tools-unavailable');
@@ -155,8 +171,8 @@
     };
     return {
       counts,
-      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs}),
-      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs}),
+      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs, knownAgentUuids}),
+      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs, knownAgentUuids}),
     };
   }
 
@@ -191,7 +207,7 @@
           return {...current, operationId, pair, keepingEmail, writeAttempted: false};
         }
         if (!['open-menu', 'navigate'].includes(current?.state)) {
-          return blocked(current?.reason || 'customer-navigation-not-ready');
+          return blocked(current?.reason || 'customer-navigation-not-ready',current?.agentIssues);
         }
         const action = current.state + ':' + current.target;
         if (clicked.has(action)) return blocked('navigation-did-not-advance');
@@ -217,12 +233,47 @@
       const args = () => ({pair, keepingEmail, remainingMs: Math.max(0, deadline - Date.now())});
       const current = await io.read(args());
       if (current?.state === 'candidate-selected') return {...current, writeAttempted: false};
-      if (current?.state !== 'merge-ready') return blocked(current?.reason || 'merge-page-not-ready');
+      if (current?.state !== 'merge-ready') return blocked(current?.reason || 'merge-page-not-ready',current?.agentIssues);
       const matches = current.candidates.filter(value => value.label === candidate.label && value.href === candidate.href);
       if (matches.length !== 1) return blocked('candidate-changed-or-ambiguous');
       const selected = await io.advance({...args(), selector: matches[0].selector, accept: {state: 'candidate-selected'}});
       return {...selected, writeAttempted: false};
     } catch { return blocked('candidate-selection-unverified'); }
   }
-  return Object.freeze({agent360, bindAgent360, open, select});
+  // A just-saved address may lag in the Admin email index. One alternate
+  // Customers search can locate the existing record; it never selects a
+  // survivor or submits a merge. Caller supplies only documented UI reads.
+  async function recoverUpdatedKeeper(options = {}) {
+    const {operationId, saved, keepingUuid, keepingEmail, callerPhone, journal, recovery,
+      searchPhone, readRecord} = options;
+    const digits = v => String(v || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    const phone = digits(callerPhone);
+    const matches = record => record?.uuid === keepingUuid && email(record.email) === email(keepingEmail)
+      && digits(record.phone) === phone;
+    if (!operationId || !keepingUuid || !email(keepingEmail) || !/^\d{10}$/.test(phone)
+        || options.identityVerified !== true || options.mergeAuthorized !== true
+        || options.pristineTaskTab !== true || options.priorWriteUncertain !== false
+        || options.emailSearch !== 'settled-no-match' || saved?.freshlyVerified !== true || !matches(saved)
+        || !Array.isArray(journal) || journal.length || recovery?.operationId !== operationId
+        || recovery.attempted !== false || typeof searchPhone !== 'function' || typeof readRecord !== 'function') {
+      return blocked('updated-keeper-recovery-not-qualified');
+    }
+    recovery.attempted = true;
+    try {
+      const result = await searchPhone(callerPhone);
+      if (result?.settled !== true || digits(result.query) !== phone || !Array.isArray(result.rows)) {
+        return blocked('phone-search-not-settled');
+      }
+      const rows = result.rows.filter(row => digits(row.phone) === phone);
+      if (rows.length !== 1) return blocked('phone-result-missing-or-ambiguous');
+      const row = rows[0];
+      const id = /^(?:https:\/\/admin\.opendoor\.com)?\/admin\/customers\/(\d+)(?:\/(?:data|links|viewing-appointments))?\/?$/.exec(row.href)?.[1];
+      if (!id || (row.uuid && row.uuid !== keepingUuid) ||
+          (row.email && email(row.email) !== email(keepingEmail))) return blocked('phone-result-conflict');
+      const record = await readRecord(row);
+      if (String(record?.adminId) !== id || !matches(record)) return blocked('updated-keeper-not-verified');
+      return {state:'keeper-verified', keepingAdminId:id, keepingUuid, writeAttempted:false};
+    } catch { return blocked('updated-keeper-read-failed'); }
+  }
+  return Object.freeze({agent360, bindAgent360, open, select, recoverUpdatedKeeper});
 })()
