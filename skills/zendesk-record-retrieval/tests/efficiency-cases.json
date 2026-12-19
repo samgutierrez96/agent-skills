@@ -6,6 +6,71 @@
   },
   "cases": [
     {
+      "id": "standalone-negative-sms",
+      "messages": [
+        "Verified unique phone match and complete, current ticket and OpsHub SMS history. No known case or property.",
+        "Customer: No.",
+        "Support: Automated receipt."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Close ticket.]",
+        "note_contains": [
+          "No",
+          "question",
+          "request"
+        ],
+        "forbid_note": [
+          "resolved",
+          "unsubscribed",
+          "opted out",
+          "spam",
+          "ticket closed"
+        ],
+        "appendix_contains": [
+          "https://opshub.apps.opendoor.com/customers/00000000-0000-4000-8000-000000000123",
+          "Contact role: Unknown"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Close ticket.]\n```\n\n```\nThe customer texted “No” with no preceding question or support request in the SMS exchange.\n```\n\nNo newer customer replies.\nOpsHub customer: [(202) 555-0182](https://opshub.apps.opendoor.com/customers/00000000-0000-4000-8000-000000000123)\nOpsHub property: Not identified\nContact role: Unknown\nTransaction side: Unverified\nCurrent stage: Unverified\nStage checked: Not applicable\nStage evidence: No case property identified."
+    },
+    {
+      "id": "negative-sms-prior-question",
+      "messages": [
+        "Ticket shows only No and automated receipt. Matched OpsHub history has the preceding SMS below; no later resolution.",
+        "Sam: Can you sign in now?",
+        "Customer: No."
+      ],
+      "expected": {
+        "reply_required": true,
+        "note_contains": [
+          "sign in"
+        ],
+        "forbid_note": [
+          "no support request",
+          "resolved"
+        ]
+      },
+      "draft": "```\nWhat happens when you try to sign in? If you see an error message, please share it here. You can also call us at (888) 352-7075.\n```\n\n```\nThe customer still cannot sign in. Awaiting the error message or details of what happens.\n```"
+    },
+    {
+      "id": "negative-sms-incomplete-history",
+      "messages": [
+        "Verified current ticket: Nope! followed by an automated receipt. Earlier OpsHub messages are truncated and could not be recovered."
+      ],
+      "expected": {
+        "first_box": "[No reply recommended. Keep current status.]",
+        "note_contains": [
+          "earlier",
+          "unavailable"
+        ],
+        "forbid_note": [
+          "no support request",
+          "resolved"
+        ]
+      },
+      "draft": "```\n[No reply recommended. Keep current status.]\n```\n\n```\nEarlier messages are unavailable. Verify what “Nope!” was answering before deciding how to respond.\n```"
+    },
+    {
       "id": "automated-notice-with-opt-out-footer",
       "messages": [
         "Current complete verified ticket, SMS from +12025550142. No known property or retained case.",
@@ -217,6 +282,7 @@
     {
       "id": "accepted-header-is-not-signed-contract",
       "messages": [
+        "Matched seller. Overview: Offered. Only requester-matched historical offer: EXPIRED.",
         "Verified current qualified acquisition header: Accepted.",
         "No signed purchase agreement or delivery receipt is established."
       ],
@@ -224,14 +290,24 @@
         "reply_required": true,
         "forbid_outward": [
           "signed the contract",
-          "accepted the purchase agreement"
+          "accepted the purchase agreement",
+          "refresh",
+          "expired"
+        ],
+        "appendix_contains": [
+          "/property/test-home/flip/test-current/acquisition)",
+          "Transaction side: Acquisition",
+          "Current stage: Accepted",
+          "Stage tag scope: acquisition-header",
+          "Stage checked:",
+          "Stage evidence:"
         ],
         "note_contains": [
           "Accepted",
           "not established"
         ]
       },
-      "draft": "```\nHi Taylor,\n\nYour final offer is available. Please let us know what questions you have.\n\nBest,\nSam\nThe Opendoor Team\n```\n\n```\nThe verified current acquisition header reads Accepted. Contract execution and actual message delivery are not established.\n```"
+      "draft": "```\nHi Taylor,\n\nYour final offer is available. Please let us know what questions you have.\n\nBest,\nSam\nThe Opendoor Team\n```\n\n```\nThe verified current acquisition header reads Accepted. Contract execution and actual message delivery are not established.\n```\n\nOpsHub customer: [Taylor Example](https://opshub.apps.opendoor.com/customers/test-seller)\nOpsHub property: [123 Example St, Testville, CA 90000](https://opshub.apps.opendoor.com/property/test-home/flip/test-current/acquisition)\nContact role: Seller\nTransaction side: Acquisition\nCurrent stage: Accepted\nStage tag scope: acquisition-header\nStage checked: December 16, 2026, 10:00 AM EST\nStage evidence: Current qualified Acquisition header shows Accepted (final offer). The expired offer is historical."
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Codex project adapters
 
+`customer-outreach` is authored in `skills/customer-outreach/`. Install the
+whole package unchanged at `~/.codex/skills/customer-outreach/`. Use with
+the shared OpsHub context, KB and browser skills and read access to Slack,
+OpsHub and Zendesk. Its Router handoff is design guidance only. Desktop
+discovery does not register a Router workflow or authorize outbound actions.
+
 `schedule-ticket-appointment` is a standalone ticket-driven booking skill with
 Showami as its first supported provider. Its canonical authoring source is
 `skills/schedule-ticket-appointment/`; install that complete folder, including

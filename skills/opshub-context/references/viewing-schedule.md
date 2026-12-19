@@ -14,8 +14,11 @@ identifying question; never use the currently open record or substitute the
 seller/listing agent for the caller. Explicit no-new-lookups still wins.
 For drafts, do not call `whoami`.
 
-Reuse already-returned caller events when sufficient. Otherwise call the
-loaded OpsHub `call_operation` once with:
+Reuse already-returned caller events when sufficient. Otherwise use the official
+`get-viewing-appointments-by-customer` query for the verified caller, if supported,
+and apply the same property, time, cancellation and coverage checks. Stop on
+sufficient evidence. For a missing capability or field only, call the
+Superdojo `opshub` connector's `call_operation` once with:
 
 - `operation_name: "ListEventsForCustomers"`
 - `variables: {contactIds: [<verified caller UUID>]}`

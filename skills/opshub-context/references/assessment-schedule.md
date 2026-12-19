@@ -14,6 +14,18 @@ required caller/property reads; never substitute the currently open record,
 an unqualified/newer unrelated lead, a service agent or an address-wide search
 hit for this caller's qualified engagement.
 
+For a verified offer, use official `search-acq-tasks` scoped to its OFFER
+source with the required sorting rule, then `get-task-handoff-and-timing` on
+the exact matching task. Keep official `get-quality-control-handoff` for QC
+only. For missing seller assessment details, use Superdojo's captured
+`GetAssessmentSteps` via `call_operation` with `{flipToken: <qualified token>}`.
+Match the active expert step by task and handoff IDs. Check `showamiHandoff`
+status, time, agentContactState and `agent.name` when needed; a generic
+Showami assignee is not the individual agent. Do not infer acceptance from
+a token or use canceled, completed or replaced assignments. If not returned,
+leave the agent unverified. The remaining scoped booking reads below use
+Superdojo only for unresolved facts.
+
 `get_assessment_visits(flip_token, address_token)` reads diligence, virtual,
 assessment-visit and completion data. Pass both verified identifiers. It does
 not read the Showami handoff tasks or the current exterior booking. Empty

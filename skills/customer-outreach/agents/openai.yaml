@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Outreach"
+  short_description: "Turn a Slack request into verified outreach drafts"
+  default_prompt: "Use $customer-outreach to review this Slack thread, check for prior outreach and prepare customer and Slack drafts for review."

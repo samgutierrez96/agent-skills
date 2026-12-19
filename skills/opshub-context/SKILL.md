@@ -18,6 +18,95 @@ to write a note, draft an escalation, or otherwise act on a customer/property.
 Capture and resolve context and scoped read-only evidence only. Do not choose an escalation target, send
 Slack, post a note, or invent a relationship between a customer and property.
 
+## Official OpsHub MCP
+
+### Temporary XA routing, including Skill Router
+
+Select **per operation**, before making a call. Use official `opendoor-opshub`
+for supported work. For the gaps below use the already configured Superdojo
+`opshub` connector (`mcp__opshub__*`, also called `user-opshub`) directly,
+only for work independently authorized for the signed-in operator. This
+temporary mapping overrides older connector preferences and UI directions
+in consumers, not their permissions or evidence requirements. Don't probe a
+known gap, run both versions for comparison, or open a browser for a covered
+step. Warm-ups, ordinary note drafts and ticket-only routes stay tool-free
+where previously specified. Honor explicit connector-only requests.
+
+- **Official:** address, flip and listing identity, lifecycle, phone lookup,
+  exact UUID and typed contacts, agent/trust status, participant and matched
+  offer facts, viewing appointments, QC handoff and scoped acquisition task
+  queries. Use the hosted preview and approval flow for supported contact
+  changes. A blocked dedicated tool is not needed for a fact already supplied
+  by a supported read. Use the narrowest current schema.
+- **Superdojo:** exact email/name via `list_customers` and bounded
+  `global_search` under the existing recovery rules. For qualification use
+  `ListRankedFlipsByAddress(addressToken)` and explicit `isQualified`, not
+  ranking alone. For SMS use `get_thread(customer_uuid=...)`; for calls,
+  email and activity use scoped `ListEventsForCustomers(contactIds)` or
+  `get_activity(flip_token=...)` as appropriate. A subject is not an email body.
+- **Superdojo for missing detail:** registered task/ticket, visit, offer
+  history, document, listing photo and seller assessment reads. Prefer
+  `get_task`, `get_assessment_visits`, `get_property` or the relevant
+  transaction panels. For named captured queries use `call_operation` with
+  exact catalog names/variables. See the appointment and filed-record
+  references only when needed. Missing data stays unknown.
+- **Notes:** use Superdojo for caller CONTACT creation and note history.
+  Scope `SearchAcqNotes` to the exact context and identifiers. For an
+  authorized create verify the local `whoami` operator and use the owning
+  workflow's `CreateCustomerNote` with that token, caller UUID and final body.
+  Require a real returned note ID. Keep CONTACT, CASEY_TASK and WEB_FLIP
+  separate. For a verified original use the supported hosted in-place edit
+  with its required preview, or an existing independently authorized local
+  update path when that capability is absent before submission. Do not
+  change an edit to a create or mix provider argument formats.
+
+If the requested field or tool is absent, the connector isn't exposed, or a
+read is incomplete, use only the permitted equivalent for the missing portion.
+Reuse verified identifiers and same-request receipts, check both connections
+represent the same operator when combining them, and never pass credentials
+between them. An explicit access, authentication, review or policy refusal
+stops that operation. Never bypass it, change accounts, override dry-run,
+downgrade a confirmation or substitute another transport. Stop on conflicting
+targets. Once a write was submitted or its outcome is unknown, reconcile
+read-only, never replay it. If neither route suffices, use only a permitted
+UI-only fallback via `browser-navigation` or report the exact blocker.
+
+Retire each exception only after the deployed hosted operation and its
+required evidence work for the XA role. A PR, listed tool, preview or
+connection check is insufficient. Never resume old work to test a change.
+
+### Hosted operations
+
+- Use the narrow dedicated read when available: `property_address_lookup`,
+  `property_get`, `flip_get`, `opshub_get_link` or `flip_lifecycle`. Check live input types, returned
+  production record, qualification, time window, pagination and coverage.
+- For a missing UI fact, use `opshub_search_actions` with a focused operation
+  or domain and kind `query`, then `opshub_describe_action` by returned id.
+  Reuse known current descriptions. Use `opshub_execute_action` only for an
+  enabled query with its exact id and validated variables. Read the result's
+  `data`; previews, truncation, errors or absent fields cannot prove absence.
+- For caller phone search, `search-customers-by-phone` takes `phoneNumber`.
+  Results are candidates, not verified numbers. Confirm the full normalized
+  number on the returned UUID using `get-customer` with `uuid`, checking
+  primary and other phones, emails and types as required. This action is
+  distinct from legacy `get_customer` (lead token). Reuse the same record;
+  do not duplicate reads or broaden an ambiguous match. For appointments,
+  check `get-viewing-appointments-by-customer` with `customerUUID` when applicable.
+
+This skill stays read-only. For an independently authorized write, the owning
+workflow must verify the original action, target, current evidence and payload
+at submission. Use only a matching role-permitted tool. Generated mutations
+require description, preview via `opshub_execute_mutation` without confirmation,
+then explicit operator approval of that exact preview before `confirmed: true`.
+Never route excluded, blocked, irreversible, UI-guarded or attestation steps
+through an alternate tool. Leave required human actions to the operator.
+Preserve separate Admin, Alfred, Slack and booking procedures.
+
+Do not use the immediate hosted `flip_note_add` to test permissions or
+prepare a draft. While the XA exception applies, select the local CONTACT
+path above. Hosted `update-customer-note` requires the verified retained
+note ID and exact approved preview. A preview is never a saved note.
+
 ## Existing filed-record links
 
 When a consumer needs an already-filed OpsHub ticket, task, incident or HQI/Home
@@ -25,7 +114,7 @@ Feedback reference, follow [filed-record links](references/filed-record-links.md
 on demand: reuse verified same-case receipts, then read OpsHub before Slack.
 This does not trigger discovery on ordinary notes or authorize filing/posting.
 
-## Resolution order
+## Resolution order (legacy tool names denote equivalent evidence)
 
 1. Parse stable customer/property IDs from the supplied page URL or context.
 2. Resolve the active caller independently from an explicit caller phone with
@@ -109,8 +198,19 @@ the current process/stage. If the records omit or contradict a required fact,
 use the owning workflow's focused page fallback or return that concrete gap;
 do not ask the operator for a stage the available records can supply.
 
-For exact transaction stage, use the matched Acquisition or Resale tab's header
-facts, not only the property's broad flip status. In acquisition, `Offered`
+After determining the current side, use that side's transaction header or
+structured equivalent, not only the property's broad flip status. For Resale
+use the current Resale record and applicable listing, buyer offer or closing
+evidence. Never carry over a past Acquisition stage or link. A Resale label
+such as `Accepted` does not establish seller final-offer availability.
+
+**Acquisition only:** A requester match establishes
+whose offer it is, not whether it represents the current transaction. An
+individual offer's expiry or customer engagement `EXPIRED` cannot establish
+or override the current Acquisition header. Use that header for stage and
+next steps; keep historical expiry separate. If only offer history or Overview
+is available, complete the scoped transaction check above or return the gap,
+not an expired stage or refresh recommendation. In acquisition, `Offered`
 does not distinguish `Sent · Estimated`, `Sent · Finalizing` or `Sent · Final`.
 Retain both displayed offer-state/progress badges and their source namespace;
 reuse sufficient structured equivalents before the focused page fallback.
@@ -128,6 +228,22 @@ saved/reopened draft is not a fresh check, and wording-only edits retain origina
 evidence/time. This requirement applies when lifecycle is needed, not as extra
 research for a no-lookup note draft or every banner render. Preserve explicit
 no-new-lookups limits, caller identity and all downstream action permissions.
+
+## Selected ticket property display
+
+The [transaction status vocabulary](references/transaction-status.json) is for
+the read-only property banner. On the selected saved ticket only, refresh the
+exact linked property independently of the saved draft. Require an explicitly
+qualified, uniquely current transaction. For Acquisition use the matched lead's
+latest offer and the same state and progress fields as the Acquisition header.
+For Resale use the current listing/closing or resale transaction state. Never
+reuse a prior side or a historical offer to resolve missing current evidence.
+An address identifies the property, not the requester. Where customer IDs do
+not establish participation, label the property's status as property-only,
+keep the requester mismatch visible and do not attribute the offer to them.
+This display is not evidence for a customer reply, action or account change.
+Keep saved drafts and original check times intact. No agent turn, live browser
+interaction or record change is authorized by the automatic display check.
 
 ## Appointment evidence before operator intake
 
@@ -201,13 +317,20 @@ index delay is confirmed, and do not treat a tool error as an empty result.
    requesting a name, email or customer-page link. Multiple plausible matches
    remain ambiguous; preserve the consumer's duplicate-profile/identity gates.
    If recovery fails or a tool is unavailable, retain the note/draft and state
-   the actual lookup blocker. Ask once for an available alternative identifier,
-   not repeatedly for a name/email the operator already said is unavailable.
+   the actual lookup blocker. A lookup miss is not contact cleanup, a
+   primary-email decision or evidence of two accounts. Ask at most once for
+   an available alternative, not for each field in turn.
 
 The initial search, one retry and one fallback are the recovery budget for an
 unchanged caller record, not a new budget for every follow-up. On a later
-operator continuation of the same unresolved authorized request, allow one
-fresh phone lookup instead of relying forever on an earlier empty result.
+operator continuation of the same unresolved authorized request, use one
+fresh phone lookup before requesting more information, unless a stable ID,
+verified target or explicit no-lookup limit supersedes it. This includes a
+button reporting no name or email, or an older email-only unavailable answer
+to a combined caller lookup. Retain exactly the unavailable fields reported.
+If the fresh search still misses, return the lookup blocker without another
+name/email question or repeating the menu. Keep the original draft pending
+for a stable record link or changed evidence. No polling or automatic replay.
 
 When the operator explicitly says they have since created the account or saved
 the relevant contact change, or reports a missed account-creation/contact-save

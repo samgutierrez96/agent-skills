@@ -17,7 +17,9 @@ to say," "They asked us to call the neighbor," or "What do I need to ask them?"
   use indexed Glean evidence if needed. For pasted excerpts, identify the
   coverage limit. Do not imply unread or inaccessible replies were checked.
 - Follow linked case material only when a material fact or next step is missing.
-  Do not retrieve customer records merely to draft generic talking points. If
+  Do not retrieve customer records merely to draft generic talking points.
+  For OpsHub evidence follow the official and temporary Superdojo read paths
+  in `opshub-context` before considering UI-only gaps. If
   browser work is needed, use the available shared browser-navigation skill.
 - Establish the intended recipient, caller's relationship to the case, relevant
   property/unit or transaction, latest dated status, and the team's actual

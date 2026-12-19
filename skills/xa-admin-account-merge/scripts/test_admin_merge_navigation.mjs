@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const navigation = eval(fs.readFileSync(new URL('./admin_merge_navigation.js', import.meta.url), 'utf8'));
+const runner = eval(fs.readFileSync(new URL('./merge_actions.js', import.meta.url), 'utf8'));
 const mergeProbeSource = fs.readFileSync(new URL('./merge_result_probe.js', import.meta.url), 'utf8');
 const guard = eval(fs.readFileSync(new URL('../../browser-navigation/scripts/agent360_guard.js', import.meta.url), 'utf8'));
 const pair = {keepingAdminId: '1001', keepingUuid: '11111111-1111-4111-8111-111111111111',
@@ -103,6 +104,34 @@ try {
   const select = (prepared, overrides) => navigation.select({...options(), prepared,
     candidate: prepared.candidates?.[0], ...overrides});
 
+  const saved = {uuid:pair.keepingUuid, email:'alex@example.invalid',phone:'+1 202-555-0101',freshlyVerified:true};
+  const row = {phone:'2025550101', href:'/admin/customers/1001/links'};
+  let searches = 0, records = 0;
+  const recoveryOptions = () => ({...options(), keepingUuid:pair.keepingUuid, saved, callerPhone:saved.phone,
+    emailSearch:'settled-no-match', recovery:{operationId:options().operationId,attempted:false},
+    searchPhone:async query=>{searches++;return {settled:true, query, rows:[row]};},
+    readRecord:async match=>{records++;assert.equal(match,row);return {...saved,adminId:'1001'};}});
+  const recovery = recoveryOptions();
+  assert.equal((await navigation.recoverUpdatedKeeper(recovery)).keepingAdminId,'1001');
+  for (const scenario of [recovery, {identityVerified:false}, {mergeAuthorized:false}, {priorWriteUncertain:true},
+    {emailSearch:'loading'}, {saved:{...saved,freshlyVerified:false}}, {saved:{...saved,uuid:pair.duplicateUuid}},
+    {journal:[{state:'submitted'}]}, {journal:[{state:'verified'}]}]) {
+    assert.equal((await navigation.recoverUpdatedKeeper({...recoveryOptions(),...scenario})).state,'blocked');
+  }
+  assert.equal(searches,1);
+  for (const rows of [[],[row,row],[{...row,href:'/admin/customers/new'}],
+    [{...row,href:'https://other.invalid/admin/customers/1001'}],[{...row,email:'different@example.invalid'}]]) {
+    const result = await navigation.recoverUpdatedKeeper({...recoveryOptions(),
+      searchPhone:async query=>({query,settled:true,rows})});
+    assert.equal(result.state,'blocked');
+  }
+  assert.equal(records,1);
+  for (const changed of [{adminId:'1002'},{phone:'2025550199'},{email:''},{uuid:pair.duplicateUuid}]) {
+    assert.equal((await navigation.recoverUpdatedKeeper({...recoveryOptions(),
+      readRecord:async()=>({...saved,adminId:'1001',...changed})})).state,'blocked');
+  }
+  checks++;
+
   await fixture();
   let prepared = await open();
   assert.equal(prepared.state, 'merge-ready');
@@ -189,9 +218,52 @@ try {
   assert.equal(clicks.length, 0, 'heading and search must share a bounded pane outside the keeper');
   checks++;
 
+  for (const section of ['data', 'viewing-appointments']) {
+    await fixture({section});
+    assert.equal((await open()).state, 'merge-ready', section);
+    assert.deepEqual(clicks, ['Switch tabs', 'Links', 'Switch tabs', 'Merge customer']);
+    assert.equal(io.counts.reads, 5);
+    checks++;
+  }
+  await fixture({section: 'unrecognized'});
+  assert.equal((await open()).reason, 'keeping-customer-route-changed');
+  assert.equal(clicks.length, 0);
+  checks++;
+
+  // A stale local dispatcher can fail before any request reaches the browser.
+  // Continue must build a fresh adapter, not reuse that dispatcher or merely
+  // report that the hidden tab isn't open. Keep the same task and journal.
   await fixture({section: 'data'});
-  assert.equal((await open()).state, 'merge-ready');
+  const retained = options();
+  const broken = navigation.agent360({tools: {
+    mcp__browser_mcp__browser_execute_script() { throw new RangeError('Maximum call stack size exceeded'); },
+  }, guard, mergeProbeSource});
+  assert.deepEqual(await navigation.open({...retained, io: broken}),
+    {state: 'blocked', reason: 'navigation-initial-read-failed', writeAttempted: false});
+  assert.equal(broken.counts.clicks, 0);
+  assert.deepEqual(clicks, []);
+  const bound = navigation.bindAgent360(tools, {guard, runner, mergeProbeSource, timeoutMs: 250});
+  const continued = {...retained, io: bound.navigation};
+  prepared = await navigation.open(continued);
+  assert.equal(prepared.state, 'merge-ready');
   assert.deepEqual(clicks, ['Switch tabs', 'Links', 'Switch tabs', 'Merge customer']);
+  assert.equal(bound.counts.calls, 9, 'measure direct reads and clicks without a generated proxy');
+  result = await navigation.select({...continued, prepared, candidate: prepared.candidates[0]});
+  assert.equal(result.state, 'candidate-selected');
+  const observed = await bound.actions.read({...pair, includeIdentity: true});
+  assert.equal(observed.snapshot.duplicateUuid, pair.duplicateUuid);
+  assert.equal(bound.counts.calls, 13);
+  assert.equal(clicks.length, 5, 'selection only, no warning or submit');
+  checks++;
+
+  for (const state of ['submitted', 'unconfirmed', 'verified']) {
+    const resumed = navigation.bindAgent360(tools, {guard, runner, mergeProbeSource});
+    const outcome = await navigation.open({...retained, io: resumed.navigation, journal: [{pair, state}]});
+    assert.equal(outcome.state, state === 'verified' ? 'already-verified' : 'blocked');
+    assert.equal(resumed.counts.calls, 0, 'fresh binding does not reset the retained journal');
+    checks++;
+  }
+  assert.throws(() => navigation.bindAgent360({}, {guard, runner, mergeProbeSource}), /browser-tools-unavailable/);
   checks++;
 
   for (const config of [{direct: true}, {section: 'merge'}, {delay: 15}, {section: 'merge', selected: true}]) {

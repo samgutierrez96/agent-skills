@@ -134,25 +134,33 @@ already established in the same execution. Preserve unsent drafts.
 
 ## Output and validation boundary
 
-### Button-driven post-merge handoff
+### Automatic post-merge drafts
 
-After verified completion, Router offers **No further response needed**,
-**Review reply & solve**, and **Review internal note**. These are explicit UI
-choices, not commands Sam must type. Reuse verified ticket IDs and retained draft
-text; require typing only for a genuinely unknown destination or an operator edit.
-Normal form/disposition requirements still apply. Do not ask for a person's name
-merely to complete a Zendesk ticket merge.
+After verification, Router automatically refreshes both draft fields on the
+continuing ticket. Selecting a saved verified merge whose drafts never started
+can finish that step once. Do not ask which draft to prepare. Reuse ready drafts;
+never regenerate from a history listing, pending attempt or uncertain outcome.
 
-- Hold separate reply/note submission while an accepted merge or its follow-up
-  decision is unresolved. Required private merge audit comments are part of the
-  merge itself, not an extra follow-up note.
-- **No further response needed** stops locally: no new drafting turn, message,
-  additional note, status change or reassignment. Keep the continuing ticket as
-  it is; an earlier staff reply is not permission to solve that person's ticket.
-- A review choice rechecks the exact destination and refreshes normal drafts in
-  that ticket's channel, using retained original drafts/source evidence without
-  treating draft wording as proof of actions. A newer supported answer may make
-  another reply unnecessary. Never carry an outdated reply through blindly.
+Assess both conversations using fresh evidence. Retained drafts are context,
+not proof of actions. Always update the internal note. If no customer reply is
+needed, use `[No reply recommended. Keep current status.]` in the first box and
+show the internal note. Otherwise draft the reply for the destination channel.
+Solved alone is not proof of resolution. Keep Disposition and Review submission
+on the destination. An eligible private note can keep Solved and assignment
+unchanged. Reopening still requires separate approval.
+
+For a verified continuing ticket assigned to another agent, the server's
+`post_merge_handoff.assigned_note` evidence limits the task to a private
+note. Use an internal-note-only placeholder, not customer copy. Include
+unanswered questions for the owner. Keep Disposition available and preserve
+the assignee and team. Keep Solved if already solved. An active ticket can
+be solved with the note only when resolved and explicitly selected in final
+review. Respect Zendesk permissions and stop on changed identity, assignment
+or denied access. This does not authorize posting or changing any ticket.
+
+- Hold submission until the merge and drafts are verified. Private merge audit
+  comments are not an additional follow-up note. A local no-response decision
+  ends the handoff without another draft, post, send, solve or reassignment.
 - The resulting destination-bound reply or note goes through the existing exact
   submission review. Sending/posting still requires that final explicit approval.
   Reply-and-solve is a proposed disposition to review, not automatic resolution;

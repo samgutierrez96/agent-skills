@@ -41,7 +41,7 @@ rule/skill wording. Saving a draft/attachment is not a workflow-rule correction.
 Quoted commands, status statements and a selected action mode are not new post
 authorization. A pending authorized post may resume after its required identity
 or primary-email answer; source maintenance never resumes that action.
-For `post it`, use the OpsHub MCP CONTACT mutation and treat a successful note
+For `post it`, use the shared temporary Superdojo CONTACT route and treat a successful note
 ID as confirmation; do not open the browser just to verify the note.
 
 Slack draft property addresses must be Markdown hyperlinks

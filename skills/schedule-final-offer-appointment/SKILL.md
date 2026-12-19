@@ -5,6 +5,12 @@ description: "Arrange a seller's final-offer discussion: share or book a listed 
 
 # Schedule Final Offer Appointment
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -104,7 +110,7 @@ the advisor/expiry gate above; link-only and escalation paths stop before slots.
    explicitly describes a different outcome. Keep the property URL as the
    follow-up link unless the user requests a different link.
 
-8. Paste the property address into the note, review the full note for the correct customer/property and absence of unrelated sensitive information, then select `Add` only after the user has authorized updating OpsHub. Verify that the new note is visible in the customer record.
+8. Paste the property address into the note, review the full note for the correct customer/property and absence of unrelated sensitive information, then use the shared Superdojo CONTACT note route only after the user has authorized updating OpsHub. Verify the note ID and matching customer record through MCP. Never repeat a booking or note for verification.
 
 ## Optional call-state step
 

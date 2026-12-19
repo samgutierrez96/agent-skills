@@ -74,6 +74,24 @@ def validate_draft(text, case):
 
 
 class EfficiencyChecks(unittest.TestCase):
+    def test_agent_submission_draft_including_blocked_lookup(self):
+        case = {"expected":{"reply_required":True, "note_contains":["offer"],
+                "forbid_outward":["time to call", "call you", "call back", "callback"],
+                "forbid_note":["follow up by phone", "confirm callback availability"]}}
+        def check(reply, note):
+            return validate_draft(f"{FENCE}\n{reply}\n{FENCE}\n\n{FENCE}\n{note}\n{FENCE}", case)
+        reply = "Enter the address at makeoffer.opendoor.com. Text any questions here."
+        note = "Agent asked how to submit an offer. Active-offer status unverified."
+        case["expected"]["forbid_outward"].append("homes@opendoor.com")
+        for portal in ("makeoffer.opendoor.com", "opendoor.com/makeoffer"):
+            check(f"Enter the address at {portal} to submit a backup offer.", note)
+        with self.assertRaises(ValueError):
+            check(reply + " If there is an active offer, email homes@opendoor.com instead.", note)
+        with self.assertRaises(ValueError):
+            check("What would be a good time to call you?", note)
+        with self.assertRaises(ValueError):
+            check(reply, "Offer question. Follow up by phone.")
+
     def test_preserved_rules_and_unapproved_freshness(self):
         records = json.loads((PACKAGE / "tests/efficiency-preservation.json").read_text())
         for rule in records["preserved_rules"]:
@@ -181,10 +199,22 @@ class EfficiencyChecks(unittest.TestCase):
         self.assertNotEqual(bad.returncode, 0)
 
     def test_synthetic_expected_drafts(self):
-        self.assertEqual(len(FIXTURES["cases"]), 15)
+        self.assertEqual(len(FIXTURES["cases"]), 18)
         for case in FIXTURES["cases"]:
             with self.subTest(case=case["id"]):
                 validate_draft(case["draft"], case)
+
+    def test_negative_sms_requires_context_and_verified_link(self):
+        cases = {c["id"]: c for c in FIXTURES["cases"]}
+        isolated = cases["standalone-negative-sms"]
+        for key in ("negative-sms-prior-question", "negative-sms-incomplete-history"):
+            with self.subTest(case=key), self.assertRaisesRegex(ValueError, "disappear|recommendation"):
+                validate_draft(isolated["draft"], cases[key])
+        with self.assertRaisesRegex(ValueError, "appendix"):
+            validate_draft(isolated["draft"].replace("/customers/", "/customer/"), isolated)
+        for claim in ("Ticket closed.", "Customer opted out.", "Issue resolved.", "Spam."):
+            with self.subTest(claim=claim), self.assertRaisesRegex(ValueError, "Unsupported"):
+                validate_draft(isolated["draft"].replace("exchange.", "exchange. " + claim), isolated)
 
     def test_output_validator_rejects_missing_box_and_preamble(self):
         case = next(c for c in FIXTURES["cases"] if c["id"] == "closing-thanks")
@@ -215,6 +245,15 @@ class EfficiencyChecks(unittest.TestCase):
         case = next(c for c in FIXTURES["cases"] if c["id"] == "unknown-stage")
         with self.assertRaises(ValueError):
             validate_draft(case["draft"].replace("Please let us know", "Your final offer is ready. Please let us know", 1), case)
+
+    def test_accepted_header_not_superseded_by_prior_offer(self):
+        case = next(c for c in FIXTURES["cases"] if c["id"] == "accepted-header-is-not-signed-contract")
+        for old, new in (("Current stage: Accepted", "Current stage: EXPIRED (requester-matched offer only)"),
+                         ("Current stage: Accepted", "Current stage: Offered"),
+                         ("/flip/test-current/acquisition", ""),
+                         ("Your final offer is available.", "Please refresh your offer.")):
+            with self.subTest(change=new), self.assertRaises(ValueError):
+                validate_draft(case["draft"].replace(old, new), case)
 
     def test_notice_note_cannot_invent_completed_opt_out_or_payment(self):
         case = next(c for c in FIXTURES["cases"] if c["id"] == "automated-notice-with-opt-out-footer")

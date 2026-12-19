@@ -55,10 +55,27 @@ verification run exhausting its time budget on model round trips.
 
 ## Evidence probes and final delivery
 
-Run the **exact unchanged file text** through `browser_execute_script({code})`:
+Use the official OpsHub read path for caller identity and saved status facts.
+The OpsHub probes below apply only to required UI-only evidence. Do not open
+a page, repeat a lookup or claim a browser checkpoint if the connector already
+verified the outcome. Keep the separate Alfred and credential procedures.
+For actual browser probes run the **exact unchanged file text** through
+`browser_execute_script({code})`:
 
 1. `read_customer.js` on the resolved OpsHub customer caches account identity
    and statuses without dumping communications/history.
+   For a confirmed same-person merge, run this on the freshly loaded survivor
+   after cleanup. Router binds the original duplicate lookup to the retained
+   identity and primary-email answers, then checks the exact UUID, phone, email
+   and both statuses against the merge runner's existing pair-bound result.
+   In a merge-first verification, the first fresh survivor read showing Allow
+   and Verified ends agent verification immediately. Return the Fixed outcome.
+   No second lookup, `final_customer.js`, credential search, Alfred case or
+   IDV note. Do not batch any such step behind the read. No new results pages
+   are required. If equivalent authoritative evidence already showed both
+   statuses during cleanup, stop there. Never repeat work to generate a badge.
+   A missing automatic binding is not a reason to start verification. Report
+   any actual evidence gap separately. Steps 2–3 below are for actual reviews.
 2. `read_case.js` on the matching Alfred case before closure binds the case.
    Run it again after saving to observe Case Closed and actual saved statuses.
 3. Complete and independently verify the required IDV note and normal XA

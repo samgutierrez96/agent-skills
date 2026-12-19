@@ -23,11 +23,12 @@ lookup unless evidence identifies an OpsHub record; not every form creates one.
 
 ## Direct connector reads
 
-Reuse callable tools/schemas. Router's configured local bindings are
-`mcp__opshub__call_operation` and `mcp__opshub__get_task`; bind only a missing exact
-tool under the consumer's existing rule. Do not substitute the separate home-ops
-remote connector or enumerate unrelated tools. Use captured read operations only.
-Another runtime needs its actual documented equivalent or a specific capability gap.
+Use the shared temporary XA routing. Reuse bound schemas and any matching
+official task, participant or report data. For a known hosted coverage gap
+select the scoped Superdojo task or ticket read below directly, including
+`get_task` for an exact ID or `SearchAcqTickets` for a supported acquisition
+ticket search with verified identifiers. No alternate call after a denial.
+Do not enumerate unrelated tools or repeat sufficient reads.
 
 - Known task ID: `get_task(task_id=...)`; verify its property/flip and issue,
   following only the source/detail needed to confirm the filed record.

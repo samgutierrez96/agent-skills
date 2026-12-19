@@ -52,9 +52,7 @@ authoritative [Public listings](../SKILL.md#public-listings) section/recipe inst
 
 - **Buyer asks how to place an offer:** Georgia requires a licensed agent; direct
   the buyer to work with one. Where direct buyer submission is available, use
-  the listing at `https://www.opendoor.com/buy`. Do not assume all other states
-  allow direct submission; confirm the location’s path when unknown. Preserve
-  listing-specific instructions: in special instances, a traditional listing at
-  `opendoor.com/buy` or `opendoor.com/homes` instructs the buyer to submit through
-  `homes@opendoor.com` or contact a licensed agent to place the offer. Follow those
-  instructions. These offer rules do not change the touring rules above.
+  the listing at `opendoor.com/buy` or `opendoor.com/homes`. The offer portal is for licensed agents only.
+  Never include portal links or email submission instructions for buyers, even
+  for backups or status. Do not assume representation or a direct offer option.
+  Confirm the location's path when unknown. Touring rules are unchanged.

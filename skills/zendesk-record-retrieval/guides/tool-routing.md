@@ -16,6 +16,13 @@ the playbook for guessed hosts, singular/plural paths or arbitrary URL patterns.
 If the route itself is missing, use the owning OpsHub routing reference once;
 never invent a link or fetch unrelated records just to fill the appendix.
 
+Apply the shared temporary XA routing to the read-only table below.
+Use official `opendoor-opshub` for supported evidence. Use Superdojo `opshub`
+directly for known gaps such as email/name lookup, CONTACT notes, customer
+events, SMS history, qualified flips and seller Showami contacts. Reuse current
+evidence and the selected recipe's limits. Never execute a mutation, even a
+preview, for ordinary drafting.
+
 <!-- preserved-rule: tool-map -->
 ## Tool map (this Codex setup)
 
@@ -40,7 +47,7 @@ its own narrowly scoped operation and verification reads.
 | Address ID / listing pin | OpsHub `list_properties` or `pds_search_by_address`; `resolveAddress` only when ambiguous |
 | Index fallback | `search_indextrious` only when OpsHub lacks a required customer, offer, or task fact |
 | Assessment status, completion, visit, or date/time | OpsHub `get_assessment_visits`, `list_properties`, `get_customer_profile`, or the exact TASK read named by the recipe |
-| Exact OpsHub Flags or Assessments page section | Only for a required remaining page fact: `browser-navigation` selects configured Agent 360 in Router while native worker access is unverified; supported native Chrome remains available in desktop chats |
+| Exact OpsHub Flags or Assessments page section | Only for a required remaining page fact: shared `browser-navigation` selects the configured default; an explicit Zendesk Gumloop trial uses [the project handoff](gumloop-trial.md). Agent 360 remains the normal Router default; desktop native Chrome availability is separate. |
 | Public listing | `web_fetch` of the verified URL |
 
 For general buyer home-search inquiries, include `https://www.opendoor.com/buy` or `https://www.opendoor.com/homes` so the customer can search properties in their area, including when they seek a home needing work. Do not only ask for their preferred city or ZIP code or provide the support number. Do not imply that matching inventory or homes needing work are available without verification.

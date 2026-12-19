@@ -1,6 +1,9 @@
 # Post-verification documentation
 
 Use after a supported Alfred outcome and refreshed OpsHub statuses are verified.
+An already-verified survivor with no new review does not trigger this two-note
+sequence. Preserve separate authorized call notes and prior review obligations;
+do not document a new IDV or Alfred action based on a merge.
 Sam's November 19, 2026 authorization makes these two customer notes part of
 future end-to-end agent verification, without another post confirmation or chat.
 This maintenance change never resumes the recorded case or any other old case.
@@ -91,7 +94,9 @@ removes ID only; it does not erase independently observed Phone/Email matches.
 - Leave **Notes:** blank. Put the normal call narrative in the separate XA note.
   Do not append the call note or replace either note with “Confirmed and verified.”
 
-Prefer a sufficient direct OpsHub connector. Use the owning XA posting method:
+Use the XA owner's temporary Superdojo CONTACT route. Keep IDV and XA
+bodies and receipts separate. Verify each saved ID and body with scoped
+`SearchAcqNotes` for the same CONTACT before continuing. The create path is:
 `CreateCustomerNote` with `contextType: "CONTACT"`, the verified caller UUID
 string as `contextIdentifier`, this exact completed plain-text body and the
 cached `whoami` operator token as `createdByToken`. The IDV body is intentionally

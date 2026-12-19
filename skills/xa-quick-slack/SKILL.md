@@ -5,6 +5,12 @@ description: Fast OpsHub notes and Slack escalation drafts for Opendoor XAs.
 
 # XA Quick Slack — runtime
 
+For required OpsHub work apply **Official OpsHub MCP** in
+`~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
+for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
+including CONTACT notes. Select before calling, never retry a denied or
+uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Follow its runtime-specific selection: configured
@@ -82,6 +88,11 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
 - Sending through the Slack MCP was verified in this project on 2026-10-26.
   Discover the live send tool when needed; do not claim sending is unavailable
   based on an older instruction. This command does not require Skill Router.
+- Before sending Slack for a flow that also requires a note, verify the
+  bound Superdojo `whoami` identity, `call_operation` availability and
+  applicable note permissions. If known unavailable, preserve the draft
+  and surface the blocker before sending. A tool listing alone is not proof
+  of authorization. Never send Slack again to fix a missing note.
 - For send-and-post, reuse every recipient, role, coverage, caller, property,
   channel, and message-format gate from the draft path. Replace the draft call
   with one send call; do not create a draft first. Fetch `whoami` alongside the
@@ -99,9 +110,11 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
   means Slack was already sent: find its permalink and post only the CONTACT
   note. Paste-only remains the default when no current escalation or other
   explicit action request is present.
-- Slack Connect remains draft-only. Workflow-form channels retain their form
-  gates below. If a tool or channel prevents sending, complete the safe work
-  available and report the specific blocker without claiming completion.
+- Slack Connect remains draft-only. Separate **new intake** from an
+  **existing Showami ticket reply** before applying the form gate. For that
+  verified reply, the authorized escalation itself requests an unsent Slack
+  draft, including after identity answers. Follow the Showami rule below.
+  Report concrete tool or channel blockers without claiming completion.
 - The XA authorizes joining the required escalation channel when they are not
   already a member. If membership blocks the workflow, join that exact channel
   through an available supported Slack tool and continue the authorized draft
@@ -193,6 +206,12 @@ send/post succeeded. This exception adds no reads or output to ordinary cases.
 
 ## Retained-draft Post it completion — November 17, 2026
 
+The shortcut below is specific to Superdojo dry runs. Never invoke hosted
+`flip_note_add` to prepare a draft: it posts immediately. With the official
+connector, keep the draft unsent and use the normal retained workflow after
+explicit posting authority and sent-message verification. Preserve existing
+receipts; never create a second post to obtain a shortcut receipt.
+
 For a confirmed, single-caller Shape A draft in Skill Router, prepare its exact
 note-only continuation after all identity, duplicate/merge, contact-cleanup,
 property, qualification, routing and coverage gates are satisfied. Call
@@ -245,7 +264,7 @@ duplicate profiles, never merge the caller with their agent/client. Deduplicate
 the destination UUIDs after any required merge.
 
 Within the current authorized send-and-post or note-only request, use one
-CreateCustomerNote call per distinct verified CONTACT UUID, with the same exact
+Superdojo `CreateCustomerNote` per distinct verified CONTACT UUID with the same exact
 note body and verified follow-up links. Retain a separate successful receipt for
 each page. A confirmed note on one page does not complete the other page; never
 repeat a successful post or resend Slack to recover the remaining note. If a
@@ -271,8 +290,7 @@ or evidence of current existence.
 
 - Before recreating anything, read the current Slack artifact at its exact
   channel/message/thread and the caller's CONTACT notes. For CONTACT reads,
-  use a captured notes-search operation such as `SearchAcqNotes` through
-  `call_operation`, with `contextType: "CONTACT"` and the verified customer UUID
+  use Superdojo `SearchAcqNotes` through `call_operation`, with `contextType: "CONTACT"` and the verified customer UUID
   in `contextIdentifiers`. Inspect returned note IDs and bodies; page as needed
   before concluding the original note and equivalent replacements are absent.
   A search miss, truncated page, access denial, or unavailable thread is not
@@ -355,8 +373,10 @@ ranking below. It does not reroute `post it` after Slack was already sent.
 2. Read the parent and replies with `slack_read_thread` for the strongest
    candidate(s), at most two. Verify the same property/customer and same
    underlying issue, its current status, channel, exact parent timestamp,
-   and permalink. A shared address alone, a bot post, or an unrelated old
-   issue is not a match. If a reply links the active discussion elsewhere,
+   and permalink. An address or bot hit alone is insufficient. Include bots
+   for Showami: a workflow parent can qualify when its details and thread
+   verify this appointment and incident, even if it reports the other side.
+   An unrelated old issue is not a match. If a reply links the active discussion elsewhere,
    follow that link within the two-thread read budget and prefer the ongoing
    discussion over the forwarding escalation. If no usable result appears,
    allow one shorter-key/property-UUID fallback search; do not keep searching.
@@ -646,7 +666,10 @@ These reads grant no new send/post authority or completed-action replay.
 For maintenance-only synthetic acceptance cases, see
 `reference/qualification-recovery-cases.json`; do not load it during live calls.
 
-Discover the required tools and the property fallback together, then work.
+Use the official MCP for supported caller, property and assignment facts.
+For the shared XA gaps select Superdojo directly. Post only to the verified
+caller CONTACT via its `whoami` and `CreateCustomerNote` contract. Never
+substitute a hosted flip append. Preserve independent Slack and note receipts.
 Use the exposed tool names: `user-opshub.*` may appear as
 `mcp__opshub__*`, and Slack tools as `mcp__codex_apps__slack_slack_*`.
 
@@ -978,8 +1001,13 @@ complete the applicable single-profile contact cleanup or unrelated-profile
 phone cleanup and verification. Applicable cleanup/merge gates precede the
 CONTACT note. If required input, an actual Admin merge, cleanup or verification
 is blocked, stop before CONTACT mutation and report the exact blocker; do not
-post merely because an email was selected. Keep the detailed steps and
-completion wording in `xa-admin-account-merge`.
+post merely because an email was selected. On **Continue unfinished work**
+with a pending pre-submit Admin navigation blocker, load the current
+`~/.codex/skills/xa-admin-account-merge/SKILL.md` and follow its continuation
+path in this turn. A previous request for manual navigation is not a new
+operator restriction or a read-only recheck. Retain the exact case, answers,
+action limits and receipts; resolve any uncertain writes first. Keep the
+detailed steps and completion wording in `xa-admin-account-merge`.
 
 **One-search rule for an already-posted Slack message:** Use
 `slack_search_public_and_private` with the named channel, address, phone, or
@@ -1048,8 +1076,9 @@ when the new call is materially separate; choose based on the ticket shape and
 the user's stated intent. Do not lose the prior escalation's context.
 
 Do not treat `#support-hsa-escalations` (`C025L6TL4CB`) as Slack Connect. Do
-not search Slack plugin docs when a draft is enough. Slack Connect / draft-only
-is only `#external-listings-mgmt` (`C02CKQDH2QG`).
+not search Slack plugin docs when a draft is enough. External listings
+(`#external-listings-mgmt`, `C02CKQDH2QG`) and existing Showami ticket replies
+are draft-only. New Showami requests use the workflow form.
 
 For `send and post it`, use the Workflow commands above. `draft it/post it`
 remains draft-only. When the XA says Slack is already posted and directly
@@ -1323,21 +1352,22 @@ boundary and continuation choices.
   is pending Sam's confirmation. Use `opendoor.com/buy` where direct buyer
   submission is available; preserve known location and listing exceptions.
   Do not infer statewide eligibility from an individual call.
-- Buyer offer submission (updated October 30, 2026): where direct submission
-  is available, find the home at `opendoor.com/buy` or `opendoor.com/homes` and
-  follow the listing's offer instructions. In special instances, a traditional
-  listing there instructs buyers to submit through `homes@opendoor.com` or
-  contact a licensed agent to place an offer; follow that listing's instructions.
+- Buyer offer submission (December 17, 2026): direct buyers to the home at
+  `opendoor.com/buy` or `opendoor.com/homes` and its available offer steps.
+  The offer portal is for licensed agents only. Never include portal links
+  in buyer replies, even for status or backup offers. Do not assume an agent,
+  an email route, or that a pending listing accepts direct submissions.
   Preserve separately saved location eligibility guidance, including Georgia;
   do not infer that all other states permit direct submission. This changes
   offer guidance only, not touring/access rules.
 - Licensed agents may also use `makeoffer.opendoor.com` for submission
   (December 10, 2026); `opendoor.com/make-offer` remains supported. Keep the
-  active-offer email exception and actual-action limits. The short link is not
+  actual-action limits. The short link is not
   independently verified for status/contact lookup.
 - Agents normally use `opendoor.com/makeoffer`: enter the property address and
-  follow the prompts to submit. When the home has an active offer, instruct the
-  agent to email `homes@opendoor.com`; this is not a blanket email alternative.
+  follow the prompts to submit. Backup offers go directly through the portal at
+  `makeoffer.opendoor.com` or `opendoor.com/makeoffer`, not email, even with an
+  active offer (Sam, December 17, 2026).
   Agents can also check offer status and find the listing agent's contact
   details at `opendoor.com/makeoffer` (Sam, November 2, 2026). Record only
   guidance actually given; this does not imply a completed lookup or contact.
@@ -1560,12 +1590,33 @@ does not turn an unverified explanation into a confirmed fact.
   Leave Agent Email blank when it is unavailable; use the verified property
   URL for OpsHub Link. This workflow overrides Shape A compose-box drafting,
   including when the XA says `draft it`. Do not create a regular Slack draft.
-- `#ext-showami-opendoor-support` (`C0B1Y15613R`) — **Opendoor to Showami**:
-  `Property Address`, `Request Details`. Keep customer detail minimal because
-  the channel is externally shared. For a filed-ticket `post it`, use this exact
+- `#ext-showami-opendoor-support` (`C0B1Y15613R`) — **Opendoor to Showami** ticket:
+  New intake only: `Property Address`, `Request Details`. Keep customer detail
+  minimal because the channel is externally shared. For a filed-ticket `post it`, use this exact
   channel ID, bot-inclusive detailed search and the bounded recent-history
   fallback under **Authoritative meaning of `post it`**, including when this
   chat prepared only the fields and the XA submitted the form manually.
+  - **Existing Showami ticket reply (Shape B)** is not intake. For a current
+    escalation or explicit Slack draft request, once one same-issue parent
+    and the caller, property, recipient and coverage checks are verified,
+    call `slack_send_message_draft` once with this `channel_id`, the verified
+    parent `thread_ts` and the reply as `message`. No second command, new
+    form, channel-level draft, live send or automatic CONTACT post.
+    A separate CONTACT-only cleanup blocker does not prevent this unsent
+    draft when identity is settled. Keep the blocker visible; never bypass
+    unresolved identity, conflicting facts about the target or uncertain writes.
+  - Add only new information, attributing disputed facts to the caller.
+    Keep the XA's latest supplied agent name and requested remedy together.
+    If asked to exclude that agent from this assessment, explicitly request
+    that a different agent complete it. A conduct review alone is not that
+    request. Do not imply a broader ban or a completed reassignment. The agent
+    is not a recipient. Omit private contact details and internal links.
+    Preserve paste/preview-only, lookup-only, note-only and no-action limits.
+  - Return the five-field note and verified thread link. With a `draft_id`,
+    report the reply saved in that thread, not sent; leave sending to the XA.
+    Without confirmation, show the specific blocker and copyable reply;
+    follow Draft safety, never duplicate or overwrite a draft. On later
+    `post it`, verify the actual new reply, not just the original ticket.
 - `#pricing-on-call` — **Pricing Team Questions**:
   `Flip Token`, `Full Address`, `Admin Link`, and `Question`.
   Omit `Question Type` from the paste-ready output because it is a dropdown in
@@ -1601,9 +1652,19 @@ substitute the OpsHub property page, Admin closing page, or customer link.
 - `#sign-install-triage` — signage workflow: include the matching category
   (`Signage never installed`, `Signage not removed on time`,
   `Missing-damaged signage`, or `Other`), property address, and request details.
-- `#hoa-communications` — HOA workflow: include the known requester, HPM/person
-  to action, request details, property address, and optional links. Leave any
-  unresolved required selector for the XA; do not guess.
+- `#hoa-communications` — **HOA Requests**. Keep the requester, request details,
+  property address and optional links. For every HOA field pack, including
+  non-violations, include the property's assigned HPM in a separate labeled
+  copy box: `Tag in Who Needs To Review`. This is a required reviewer lookup,
+  not an optional selector suggestion.
+  - Reuse verified participants for the exact property and current applicable
+    qualified flip, or fetch them once via `ListFlipParticipants`. In OpsHub
+    Property > Details > Participants, use `Reno Manager / Hpm / Estimator`,
+    not Portfolio Manager. Give the verified full name for Slack's people
+    picker. If missing or ambiguous, keep the field visible, flag the specific
+    gap for the XA and preserve the other fields. Never guess a person or handle.
+  - `Tag HPM for Violation Remedy` is separate and optional. Include the
+    verified HPM there only for violation remedies, never instead of review.
 - `#xa-spanish-team` — **Spanish Request**: customer link first, property link
   second, as bare URLs; use `N/A` when the form allows it and no property exists.
 - `#acq-cx-homes-escalation` — choose **CS to Homes** for Visits or **CS to VA
@@ -1804,6 +1865,7 @@ Shape B:
 - Closed homes: `#closed-homes-customer` `C3WHL29FC`
 - Tech support: `#tech-support` `C0A9LM99EBZ`
 - Key app: `#keyapp-escalations` `C09B9U17KR9`
+- Showami (new intake form or existing thread): `#ext-showami-opendoor-support` `C0B1Y15613R`
 - Seller disclosure: `#od-seller_disclosure-team` `C0B9C9DAPDY`,
   tag `<!subteam^SAFRUQQT1>`
 - Pricing: `#pricing-on-call` `C0A14ENTB8A`
@@ -2091,8 +2153,15 @@ guessing.
 
 ## Draft safety
 
-- Draft only for “draft it,” “put it in Slack,” `draft it/post it`, or
-  equivalent in this turn.
+- Draft only on an explicit Slack draft request or an authorized fallback
+  under Workflow commands, including an existing Showami ticket reply.
+  A thread lookup or a wording edit alone is not draft authorization.
+- Use this case's receipts and actual attempts, not an inventory of unsent
+  drafts. The connector cannot list them. When authorized and verified, with
+  no known draft, prior delivery or uncertain attempt, make one draft call.
+  A previous explicit hold before the call is not an attempt. Let Slack
+  reject an existing attached draft; never overwrite it. Missing confirmation
+  after a real call still requires the bounded recovery below.
 - If the XA corrects facts, update the note and rewrite the full current-shape
   Slack message. Reuse verified caller, property, target, coverage, and channel
   from this ticket. When the XA says they cleared the previous draft, create

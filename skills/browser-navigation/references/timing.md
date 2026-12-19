@@ -54,6 +54,28 @@ second run. It provides observational reliability/timing, not controlled A/B
 evidence. Report browser and workflow comparisons separately. Keep the preferred
 default until evidence and capability coverage justify a user-requested change.
 
+## Zendesk-only Gumloop comparison
+
+For separately authorized tests pair `gumloop` with `agent360` under project
+`zendesk`. Match runtime, planner, effort, account permissions, starting
+evidence, connector health, fixture and source revision. Never pair desktop
+with Router. Fix worker model/version within a private --data-dir cohort.
+Compare the whole workflow including worker cost, not bare browser engines.
+
+Use `listing-draft`, `activity-draft`, `assessment-draft` or `followup-draft`.
+Record measured submission-through-both-boxes with record `--workflow-ms` or
+begin/finish. Keep browser time separate. Set `--quality pass` only after checking
+literal evidence, current resolution, identity/stage, answer, next step, note
+and safety; otherwise fail or leave unknown. Record all attempts including
+failures, fallbacks, `--manual-recovery yes|no` and actual Gumloop `--credits`
+per request including failures. Count each session's cumulative cost once.
+Omit unavailable costs, never assume zero. No customer details.
+
+`workflow_target_met` requires at least five balanced warm pairs with known
+clocks, all successful and reviewed without manual recovery or fallback,
+complete timing and costs, and a Gumloop median at least 25% lower.
+Review exclusions and each scenario before recommending any default change.
+
 ## Commands
 
 Run from the installed skill directory, or use the script's absolute path.

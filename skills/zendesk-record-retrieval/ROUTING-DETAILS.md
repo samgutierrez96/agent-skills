@@ -263,7 +263,10 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 ## Required recent-resolution fallback
 
 - OpsHub MCP auth/read failure does not waive required recent-resolution checks.
-  Use the signed-in browser directly at `https://opshub.apps.opendoor.com/search?q=`
+  Use the shared Superdojo `opshub` CONTACT history and scoped activity
+  reads when needed, reusing matching evidence. Report a sign-in or permission
+  blocker without trying another route around it. Only for a permitted,
+  remaining UI-only fact use the signed-in browser at `https://opshub.apps.opendoor.com/search?q=`
   plus URL-encoded verified phone/email; open the observed result and read recent
   notes after loading. Use the shared `browser-navigation` skill's runtime-specific selection:
   configured Agent 360 for required Router UI while native worker access remains
