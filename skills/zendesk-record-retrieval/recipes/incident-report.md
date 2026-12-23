@@ -67,7 +67,7 @@ the supported route. No emergency dispatch is authorized by this card.
   `includeInvestigation` and `includeActions`. Inspect current labels/options and
   required facts; do not invent incident tags, injury answers, patrol status,
   source values, investigation/action flags or reporter details. The XA is the
-  submitting operator, not the external reporter. Use `whoami` for the operator.
+  submitting operator, not the external reporter. Use `get-current-human` for the operator.
 - A connector preview, dry-run, unreviewed-source gate, rejection or missing
   report token is not submission. Never alter the connector catalog/review
   marker, evade a restriction, or try another transport after an uncertain
@@ -90,6 +90,11 @@ verified. Filing does not prove that
 repairs, dispatch, investigation or resolution happened.
 
 ## Caller note and immediate drafts
+
+For an explicit edit or deletion of an existing OpsHub note, use the same
+note owner and ticket-bound receipt. Follow the shared official MCP preview
+and subsequent confirmation. Stop after verifying the note outcome, without
+refiling the report or submitting Zendesk drafts.
 
 For an explicitly authorized OpsHub note, use the registry-selected `xa-notes`
 owner for five-field content and its CONTACT posting, identity, supporting-link,

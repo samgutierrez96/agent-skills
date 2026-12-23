@@ -1,0 +1,17 @@
+XA LIVE 1.1 | Moving from nine project folders to three
+Finish any ongoing work first. Keep your current sign-ins. You do not need to reinstall Zendesk or redo your writing profile.
+
+Open the extracted XA Mac Live kit in a separate local setup chat. Send:
+“Read Upgrade.txt. Compare this kit with the XA folders I select. Keep my current sign-ins and writing preferences. Show me which three projects you will update and back up the affected files before I approve any changes. Leave my other folders and conversations untouched.”
+
+FOR THE ASSISTANT
+Only inspect the kit and the user-selected XA instructions and skill folders. No customer data, chat history, credential files, connector edits or sign-in checks. If access is missing ask for the three actual locations. Never assume paths from names. Apply this mapping:
+• Post-call Notes (formerly 01) → XA Post Call Notes. Includes caller answers, OpsHub context, agent verification, duplicate account review and Agent 360 routing.
+• Slack Escalations (formerly 02) → Escalations. Includes call notes, caller answers, OpsHub context and Agent 360 routing.
+• Zendesk Drafts (formerly 03) → Zendesk. Includes Zendesk merge review, OpsHub context, agent verification, caller answers and Agent 360 routing.
+
+Use the existing three main project folders in place if the teammate requests it, even if their names differ. Otherwise use only the new three. Do not move, merge, delete, rename or archive other folders or chats. Leave former helper-only workspaces and previous combined folders unused. Do not set up separate Agent 360, Caller Answers, OpsHub Context, Verification, Duplicate Account or Zendesk Merge projects. Do not install global copies.
+
+Preview the exact changes, preserve unrelated project rules, and keep a private backup outside active skill paths before authorized replacement. Reuse the chosen style block only. If profiles differ, ask which preferences to keep. No training rules, case details or role grants in the profile. Replace only verified old toolkit instructions and corresponding local skills with the matching new Projects/<project>/AGENTS.md and .agents/skills contents, including Agent 360 setup.txt. Never mix conflicting old and new toolkit rules. If ambiguous, stop and offer the isolated new project. For saved app projects use the matching Project instructions text from the inner kit. Do not claim to have changed inaccessible settings.
+
+Validate each selected project against the new kit, including its skills and profile. Report updated, unchanged or not verified. Test in new chats with “Mode?”. Expect three projects, not nine. In Zendesk, “Test Zendesk” verifies the read connection. If browser setup is pending, offer “Set up Agent 360” in the setup chat and guide the manual Chrome extension check. Never repeat a full audit for a missing extension.

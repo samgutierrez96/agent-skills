@@ -17,35 +17,20 @@ hit for this caller's qualified engagement.
 For a verified offer, use official `search-acq-tasks` scoped to its OFFER
 source with the required sorting rule, then `get-task-handoff-and-timing` on
 the exact matching task. Keep official `get-quality-control-handoff` for QC
-only. For missing seller assessment details, use Superdojo's captured
-`GetAssessmentSteps` via `call_operation` with `{flipToken: <qualified token>}`.
+only. For seller details use official `get-assessment-steps` with `{flipToken: <qualified token>}`.
 Match the active expert step by task and handoff IDs. Check `showamiHandoff`
 status, time, agentContactState and `agent.name` when needed; a generic
 Showami assignee is not the individual agent. Do not infer acceptance from
 a token or use canceled, completed or replaced assignments. If not returned,
-leave the agent unverified. The remaining scoped booking reads below use
-Superdojo only for unresolved facts.
+leave the agent unverified. Use `visit_search` only for related visit records; an empty result cannot rule out a booking.
 
-`get_assessment_visits(flip_token, address_token)` reads diligence, virtual,
-assessment-visit and completion data. Pass both verified identifiers. It does
-not read the Showami handoff tasks or the current exterior booking. Empty
-`assessment_visits.trippy.searchVisits.visits` is therefore not evidence that
-there is no booked IWT. A false completion flag under `completed_steps` is not a schedule.
-If an earlier same-call aggregate was empty, reuse that result; do not repeat it.
+When needed, confirm provider status and taskTiming.scheduledStart on the matched handoff.
 
-When the aggregate/retained evidence has not resolved the slot, use the loaded
-OpsHub `call_operation` tool for these bounded queries, once per needed source:
-
-- `operation_name: "GetAssessmentHandoffTasks"`,
-  `variables: {flipToken: <verified qualified flip token>}`.
-  Read `customerFacing.tasks.tasks[]`. A current task with `status: "CONFIRMED"`,
-  a nonempty `assessmentHandoff.id` or `handoff.id`, no completion, and
-  `taskTiming.scheduledStart` identifies the confirmed Showami appointment.
-  A task ID/label, pending status or a menu of available handoff slots alone
+- A task ID/label, pending status or a menu of available handoff slots alone
   does not establish provider confirmation. A current handoff's actual
   `taskTiming.scheduledStart` is still slot evidence; apply the distinction below
   rather than discarding that date/time because the task is open or pending.
-- `operation_name: "GetAssessmentSlots"`,
+- `get-assessment-slots`,
   `variables: {offerId: <current offer UUID for that same qualified flip>}`.
   Read `sellDirect.getAllExteriorAssessmentSlots.response.exteriorAssessmentSlots`.
   A nonempty `visitId` plus `currentInspectionTime` identifies the current
@@ -57,13 +42,13 @@ If the provider is unknown, read both current sources in one parallel batch;
 if an authoritative provider/current booking is already known, read only the
 needed source. Do not search unrelated history or request full transaction
 panels. If the current offer UUID is genuinely missing, one
-`call_operation` read of `GetAcqOfferByFlipToken` with
+`get-acq-offer-by-flip-token` query with
 `variables: {flipToken: <same verified qualified flip token>}` can resolve
 `sellDirect.getLead.lead.latestOffer.id`. Never pass a flip/address token as
 `offerId`. Reuse a sufficient offer read from this call.
 
 The operation names above are read queries, not booking actions. Do not call
-schedule/reschedule/cancel/ensure/create operations, whoami for draft-only
+schedule/reschedule/cancel/ensure/create operations, operator lookup for draft-only
 retrieval, availability menus or browser tools to discover a booked time.
 An access/schema/connection failure remains its concrete blocker; do not
 represent it as an empty result or probe guessed operations.

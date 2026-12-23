@@ -1,0 +1,58 @@
+AGENT 360   /   OPTIONAL FACILITATOR GUIDE
+Opendoor Experience assisted test   /   December 22, 2026
+
+Show this separately from the nine exercises. Do not paste this guide into project instructions. No browser setup is required for the practice skills. Skill 09 explains which route to use. It never controls Chrome.
+
+WHAT GOES WHERE
+Agent 360 is a Chrome extension, not a ChatGPT plugin. Its local connection is called browser-mcp. Admin and Alfred are websites, not connectors. People use them in the browser with their own work sign-in and role permissions. Browser automation is separate and requires approval. Don't search the plugin catalog for these three items. The official OpsHub server is a separate connection.
+
+WHAT TO SAY
+“Agent 360 connects an approved AI app to Chrome on this computer. It has two parts: an extension in Chrome and a small connection in the app called browser-mcp. Installing a skill does not install either part.”
+
+1. CHECK BEFORE INSTALLING
+Ask whether the teammate’s managed device, work profile, AI app and local connection are approved for this use. This guide is not approval. If unsure or blocked, stop at the explanation and ask IT. The teammate should perform their own installation and review their own prompts. Do not share a desktop containing customer work, other chats, passwords or pairing codes.
+
+Use the teammate’s approved computer and an isolated work test profile with only a public example open. Never pair a personal profile. This connection can act through a signed-in browser. Do not test in an active workflow or with customer information.
+
+2. SHOW THE CHROME EXTENSION
+In Chrome, open Extensions (the puzzle icon), then Manage Extensions. Look for Agent360 Browser MCP. If it is already enabled, do not install a second copy.
+
+If approved and not already managed, use this exact Chrome Web Store listing:
+https://chromewebstore.google.com/detail/agent360-browser-mcp/jdehgalffmffhfhmmhaokfbfnafnmgcl
+Check the name and listing ID, then choose Add to Chrome. Let the teammate review the permissions and choose Add extension only if permitted. Pin it from the puzzle menu so they can find it. Do not use a similarly named extension or bypass a managed restriction.
+
+3. SHOW THE CONNECTION IN THE AI APP
+Check for an existing browser-mcp entry first. If managed by IT, use that entry. Do not add a duplicate. The extension alone cannot connect.
+
+This requires a client that supports a LOCAL command-based MCP server (sometimes called stdio) on the same computer, with an approved Node.js installation and npx. If the app accepts only a remote URL or has no local server option, skip this section. Do not paste a command into a URL box, expose a local port or use a different account. The practice kit still works.
+
+For an approved ChatGPT desktop installation, click the profile icon at the bottom left. Choose Settings, then MCP servers. Look for browser-mcp. If it isn’t already there, and IT has approved the local connection, choose Add server, then STDIO. Use the local fields below. Don’t paste the OpsHub URL here. If you only see a remote URL field, stop and ask the facilitator.
+
+Facilitator reference for approved desktop setup:
+  Name: browser-mcp
+  Type: local command / stdio
+  Command: npx
+  Argument 1: -y
+  Argument 2: @agent360/browser-mcp@1.35.0
+
+This is a versioned example, not an instruction to replace a managed version. Use the package and version approved for the device. The example requires Node.js 20 or newer. If the client has just one arguments box, enter the two arguments separated by a space. Save in the app's connection settings, not the practice project. Start a fresh, separate session after setup. Use a fresh ChatGPT desktop chat once the server is saved.
+
+4. PAIR AND VERIFY WITHOUT CUSTOMER DATA
+In a separate blank test session, outside the practice skills, ask:
+“Use only the Agent 360 browser-mcp connection to open https://example.com in a new test tab. Report the heading only. Do not inspect other tabs, submit anything, use another browser tool or resume a previous task.”
+
+If the extension displays PAIR, pause screen sharing. The teammate opens the extension in the intended profile, enters the one-time pairing code from their own client within 10 minutes and selects Pair. Never ask them to send you the code. If the test stopped for pairing, repeat only the public example check. Older versions may have a different pairing flow.
+
+Check the app's tool activity for browser-mcp, a new example.com tab in the intended Chrome profile and the heading “Example Domain”. A text answer alone is not proof. Close only the test tab. This checks the connection, not authorization for customer work.
+
+IF SOMETHING DOESN’T MATCH
+• Not connected: confirm the intended Chrome profile, enabled extension, local server and pairing. Use Reconnect if available. Stop if an unexpected profile connects.
+• Disabled by policy, permissions missing, command unavailable, or unclear which tool ran: stop. Give IT only the app name, extension version and a sanitized error. Do not share tokens, config files, screenshots of customer work or pairing codes.
+• In the practice project, “no tools used” is the expected result. Pairing does not turn the exercise into live automation.
+
+WHEN TO USE IT
+Approved direct connectors come first. For OpsHub, use the official OpsHub MCP for supported reads, note history, creation, previews, edits, deletions and verification. Agent 360 is only for permitted browser-only steps. Never use it to get around a denial or retry an uncertain action. Reconnecting never resumes a pending task.
+
+VENDOR REFERENCES
+https://browsermcp.dev/docs/install-codex/
+https://github.com/agent360dev/browser-mcp

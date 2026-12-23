@@ -5,6 +5,8 @@ description: Resolve the customer and property currently in scope for an OpsHub 
 
 # OpsHub Context
 
+After triage submission, Follow (upper right) is optional. Check the OpsHub bell (upper left) for eligible updates and closures. Task following alone does not subscribe to creation or overdue alerts. Preferences and suppression rules apply; no guaranteed DM, repair, mandatory monitoring or callback.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -20,60 +22,115 @@ Slack, post a note, or invent a relationship between a customer and property.
 
 ## Official OpsHub MCP
 
-### Temporary XA routing, including Skill Router
+### Official routing for all XA workflows, including Skill Router
 
-Select **per operation**, before making a call. Use official `opendoor-opshub`
-for supported work. For the gaps below use the already configured Superdojo
-`opshub` connector (`mcp__opshub__*`, also called `user-opshub`) directly,
-only for work independently authorized for the signed-in operator. This
-temporary mapping overrides older connector preferences and UI directions
-in consumers, not their permissions or evidence requirements. Don't probe a
-known gap, run both versions for comparison, or open a browser for a covered
-step. Warm-ups, ordinary note drafts and ticket-only routes stay tool-free
-where previously specified. Honor explicit connector-only requests.
+Use only `opendoor-opshub` (`mcp__opendoor_opshub__*`) for OpsHub.
+The separate Zendesk connector stays in place. This mapping supersedes
+older tool names, payload examples and shortcuts in consumer recipes.
+Legacy names describe the evidence needed, not callable tools. Use current
+schemas, reuse sufficient reads, and keep no-tool draft and warm-up paths.
+Never probe a second provider or use UI after a denial or uncertain write.
 
-- **Official:** address, flip and listing identity, lifecycle, phone lookup,
-  exact UUID and typed contacts, agent/trust status, participant and matched
-  offer facts, viewing appointments, QC handoff and scoped acquisition task
-  queries. Use the hosted preview and approval flow for supported contact
-  changes. A blocked dedicated tool is not needed for a fact already supplied
-  by a supported read. Use the narrowest current schema.
-- **Superdojo:** exact email/name via `list_customers` and bounded
-  `global_search` under the existing recovery rules. For qualification use
-  `ListRankedFlipsByAddress(addressToken)` and explicit `isQualified`, not
-  ranking alone. For SMS use `get_thread(customer_uuid=...)`; for calls,
-  email and activity use scoped `ListEventsForCustomers(contactIds)` or
-  `get_activity(flip_token=...)` as appropriate. A subject is not an email body.
-- **Superdojo for missing detail:** registered task/ticket, visit, offer
-  history, document, listing photo and seller assessment reads. Prefer
-  `get_task`, `get_assessment_visits`, `get_property` or the relevant
-  transaction panels. For named captured queries use `call_operation` with
-  exact catalog names/variables. See the appointment and filed-record
-  references only when needed. Missing data stays unknown.
-- **Notes:** use Superdojo for caller CONTACT creation and note history.
-  Scope `SearchAcqNotes` to the exact context and identifiers. For an
-  authorized create verify the local `whoami` operator and use the owning
-  workflow's `CreateCustomerNote` with that token, caller UUID and final body.
-  Require a real returned note ID. Keep CONTACT, CASEY_TASK and WEB_FLIP
-  separate. For a verified original use the supported hosted in-place edit
-  with its required preview, or an existing independently authorized local
-  update path when that capability is absent before submission. Do not
-  change an edit to a create or mix provider argument formats.
+- Caller: `search-customers-by-phone` (phoneNumber); `search-customers`
+  (queryString = exact email or full name). Confirm the exact UUID with
+  `get-customer` (uuid); normalize and match typed primary/other contacts.
+  Search order, names and fuzzy results cannot establish identity. Keep the
+  existing bounded duplicate, caller versus property and survivor checks.
+- Recent evidence first: `get-sms-thread` (customerId), `list-events-for-customers`
+  (contactIds: [uuid]) for calls, voicemail, email and activity. Match events to
+  the caller and case; a subject is not a body. Use `get-saved-email-for-activity`
+  (id of the matched SavedEmail) only when needed. A truncated preview does not
+  prove absence, resolution or complete history. Immediately tell the operator
+  if missing context could change a decision or reply; hold the affected claim
+  or action until verified. Don't chase irrelevant older history.
+- Property: `property_address_lookup` (query), `property_get` (address_id),
+  `get-primary-flip-for-address` and `list-flips-for-address` (input.addressId;
+  follow flipsInput.after while pageInfo.hasNextPage). Match the exact property,
+  caller and current flip; require `hasQualifiedAcquisitionLead === true` on that
+  node. Newer denied flips cannot substitute. Multiple qualified flips still
+  require a unique current match. Qualification is not offer validity.
+- Use the narrowest applicable reads: `flip_lifecycle`, `get-acq-offer-by-flip-token`,
+  `get-acq-sell-direct-offer`, `acq-get-flip-participants`, `mls_listing_get`,
+  `flip_offer_history`, `flip_documents`, `mls_listing_photos`, `casey_search`,
+  `ticket_search`, `visit_search` or scoped `flip_context`. Filter address-wide
+  results by flip. Document/photo indexes are not contents. Work orders require
+  separate read permission: report unauthorized as unavailable, not empty.
+- Seller assessment: `get-assessment-steps` (flipToken); QC only:
+  `get-quality-control-handoff` (taskId). Match current task and handoff;
+  distinguish the confirmed Showami agent from the internal assignee.
+- CONTACT history: `search-acq-notes` with contextType CONTACT and
+  contextIdentifiers [verified caller UUID]. Check note IDs, bodies, timing,
+  pagination and context, especially after a merge or uncertain result.
+- Browser exceptions: Admin merges, required Alfred/agent verification and
+  external scheduling. For another genuinely UI-only required fact, use the
+  shared browser skill only if permitted by the workflow. Preserve Agent 360
+  and the explicit, isolated read-only Gumloop pilot; no browser for sufficient
+  MCP evidence, credential failures, access denials or mutation retries.
 
-If the requested field or tool is absent, the connector isn't exposed, or a
-read is incomplete, use only the permitted equivalent for the missing portion.
-Reuse verified identifiers and same-request receipts, check both connections
-represent the same operator when combining them, and never pass credentials
-between them. An explicit access, authentication, review or policy refusal
-stops that operation. Never bypass it, change accounts, override dry-run,
-downgrade a confirmation or substitute another transport. Stop on conflicting
-targets. Once a write was submitted or its outcome is unknown, reconcile
-read-only, never replay it. If neither route suffices, use only a permitted
-UI-only fallback via `browser-navigation` or report the exact blocker.
+### Authorized note and contact operations
 
-Retire each exception only after the deployed hosted operation and its
-required evidence work for the XA role. A PR, listed tool, preview or
-connection check is insufficient. Never resume old work to test a change.
+These instructions apply only under a write-authorized owning workflow.
+For an explicitly requested **new** caller note (including “Post it”), use
+official `flip_note_add` once after the existing target, content, permission,
+duplicate, link and merge gates. This is an immediate write: no preview,
+operator-token lookup or second confirmation. Pass contextType "CONTACT",
+contextIdentifier = verified surviving caller UUID string (never flip token),
+body = final plain text and idempotencyKey = stable opaque 8–200 character
+key unique to this request, target and version. Keep the same key for the
+same logical post. A separately authorized intentional repost is a new request.
+Verify production data.id and any returned target/body; retain the receipt.
+Never use a real append to test access. If denied, incomplete, ambiguous or
+uncertain, stop; do not switch actions, repost or bypass required review.
+Drafting alone never authorizes posting. WEB_FLIP Bot Tasks remain separate.
+
+**Edit or delete an existing note (all consumers, including Skill Router).**
+Use the official MCP, not a browser. Only an explicit operator request for
+that posted note starts this flow. A request to remove words is an edit;
+removing a draft, a chat or an account is not deleting an OpsHub note.
+A capability question, quoted text, status check, recovery or source change
+never starts a write. A new-note approval does not approve an edit or deletion.
+
+1. Retain the original request, caller/property, workflow and exact note
+   receipt. Match the current ID, context, target and full prior body via
+   `search-acq-notes` for that CONTACT or `flip_note_search` for that WEB_FLIP.
+   Page as needed. Don't select by recency or address. Stop on a mismatch,
+   missing evidence or multiple possible targets. Ask which note if needed.
+2. Describe the exact action with `opshub_describe_action`. CONTACT uses
+   `update-customer-note` or `delete-customer-note`. For an authorized Bot Task
+   WEB_FLIP note use `update-flip-note` or `delete-flip-note` only for a matching
+   notes-service record, never a webNote, task or lead-status artifact.
+   Variables: original note `id` (not the customer UUID or flip token) and
+   original `contextType`; include the full corrected `body` only for edits.
+3. Follow the generated preview gate below. Show the action, record link,
+   note ID and current full text, plus replacement text for edits. Ask
+   “Confirm this edit?” or “Confirm deletion of this note?” with separate
+   confirm and cancel options. Stop there. A generic Post it, proceed,
+   earlier approval or automatic continuation cannot confirm either action.
+   On approval recheck the same request, operator, target, ID and current
+   version before submission. Cancel or changed evidence invalidates approval.
+4. For edits require the matching returned note ID and check returned content.
+   For deletion the result may return only `notes.deleteNote.success`: require
+   literal true from the confirmed production operation bound to that exact ID,
+   reject conflicts/errors, and verify removal with a complete scoped read
+   covering the original note. An empty page or search miss alone is not proof.
+   Keep the original receipt as history and record deletion separately.
+   Never count a deleted ID as a current post or silently replace it.
+   Report an uncertain outcome as unconfirmed; reconcile read-only, never retry
+   automatically, change surfaces, or repeat related work.
+
+For `update-customer` preview only the planned contact delta and verify the
+fresh saved contacts on the intended UUID.
+
+For generated mutations only, use `opshub_execute_mutation` first without confirmed. Display the exact
+target and full proposed change even if the tool abbreviates it. Wait for
+explicit operator approval **after** this preview; a draft, initial request,
+old approval or different payload cannot authorize execution. Recheck binding,
+then call once with the same id and variables and confirmed: true. New target,
+body, operator, links or delta requires a new preview. Require a successful
+production result with the matching saved ID or the deletion proof above. Keep separate
+receipts, verify as required and reconcile uncertain outcomes read-only.
+Stop on denial, missing sign-in, human review or incomplete required evidence.
+Do not switch tools, replay a write, or resume pending work during maintenance.
 
 ### Hosted operations
 
@@ -89,7 +146,7 @@ connection check is insufficient. Never resume old work to test a change.
   Results are candidates, not verified numbers. Confirm the full normalized
   number on the returned UUID using `get-customer` with `uuid`, checking
   primary and other phones, emails and types as required. This action is
-  distinct from legacy `get_customer` (lead token). Reuse the same record;
+  different from a lead lookup. Reuse the same record;
   do not duplicate reads or broaden an ambiguous match. For appointments,
   check `get-viewing-appointments-by-customer` with `customerUUID` when applicable.
 
@@ -102,11 +159,6 @@ Never route excluded, blocked, irreversible, UI-guarded or attestation steps
 through an alternate tool. Leave required human actions to the operator.
 Preserve separate Admin, Alfred, Slack and booking procedures.
 
-Do not use the immediate hosted `flip_note_add` to test permissions or
-prepare a draft. While the XA exception applies, select the local CONTACT
-path above. Hosted `update-customer-note` requires the verified retained
-note ID and exact approved preview. A preview is never a saved note.
-
 ## Existing filed-record links
 
 When a consumer needs an already-filed OpsHub ticket, task, incident or HQI/Home
@@ -114,11 +166,11 @@ Feedback reference, follow [filed-record links](references/filed-record-links.md
 on demand: reuse verified same-case receipts, then read OpsHub before Slack.
 This does not trigger discovery on ordinary notes or authorize filing/posting.
 
-## Resolution order (legacy tool names denote equivalent evidence)
+## Resolution order
 
 1. Parse stable customer/property IDs from the supplied page URL or context.
 2. Resolve the active caller independently from an explicit caller phone with
-   `list_customers(phone=...)`, or from a caller customer ID. For an explicitly
+   `search-customers-by-phone` (phoneNumber), or from a caller customer ID. For an explicitly
    US caller, prefer ten digits without punctuation for this search tool; keep
    the original phone and normalize full numbers for identity comparisons.
    Reuse the verified surviving UUID/contacts from a merge of this same caller
@@ -126,13 +178,13 @@ This does not trigger discovery on ordinary notes or authorize filing/posting.
    If a successful
    phone search is empty, follow Empty phone lookup recovery below before
    requesting another identifier.
-3. Resolve an explicitly labeled full address with `list_properties(address=...)`.
+3. Resolve an explicitly labeled full address with `property_address_lookup` (query).
 4. When a property ID/address token is available, use
-   `get_customer_profile(address_token=...)` to resolve the seller/customer,
+   `list-leads-by-address` (addressUuid) to resolve the associated seller/customer,
    phone, lead, and experience partner.
-5. Enrich the unique customer/property with `get_customer_profile`,
-   `get_customer`, or `get_property` only when the consumer needs it.
-6. Use `global_search` only when no narrower lookup is possible.
+5. Enrich the unique customer/property with `get-customer`,
+   scoped engagement reads or `property_get` only when the consumer needs it.
+6. Use `global-search` only when no narrower lookup is possible.
 
 Run independent phone and address lookups in parallel when both are present.
 Keep the raw captured values and source URL in the result.
@@ -173,12 +225,12 @@ When the consuming workflow needs property status, lifecycle or stage-based next
 steps, resolve both the property's current process side and its exact OpsHub
 stage. Keep these separate from the caller's role: being a seller, buyer or agent
 does not establish Acquisition, Resale or a stage. Reuse sufficient same-property
-current evidence; otherwise read `get_property(address_token=...)` using the
+current evidence; otherwise read `property_get(address_id=...)` using the
 verified address token and the qualified-record gate above. Match the current
 transaction and chronology rather than choosing an old acquisition, a convenient
 search hit or the newest unrelated flip.
 
-Inspect actual response coverage, not the tool name: a `get_property` result may
+Inspect actual response coverage, not the tool name: a `property_get` result may
 contain only physical home characteristics and cannot then establish lifecycle,
 flips, qualification or absence of an offer. Reuse verified transaction IDs for
 the needed narrow read below, or follow the existing focused page fallback when
@@ -297,7 +349,7 @@ recently saved contact data may not yet appear in search. Do not assume an
 index delay is confirmed, and do not treat a tool error as an empty result.
 
 1. Preserve the captured phone and make one fresh
-   `list_customers(phone=..., limit=5)` retry. For an explicitly US number,
+   `search-customers-by-phone` retry. For an explicitly US number,
    use ten digits if the initial search included `+1`, or `+1` plus ten digits
    if the initial search used ten. Search representation is tool-specific:
    Indextrious `primary_phone_number` equality still requires `+1` plus ten
@@ -305,9 +357,9 @@ index delay is confirmed, and do not treat a tool error as an empty result.
    known punctuation/spacing only. Complete this bounded retry in the same
    turn, before asking for another identifier. No sleep or polling loop.
 2. If still empty and no supplied customer ID, email or name offers a narrower
-   lookup, make at most one `global_search(query=<normalized phone>, limit=5)`
+   lookup, make at most one `search-customers` (queryString = normalized phone, review at most five)
    fallback. Search hits are candidates, not verified callers. For each customer
-   candidate (at most five), use `get_customer_profile(customer_uuid=<UUID>)` to check
+   candidate (at most five), use `get-customer` (uuid) to check
    its complete normalized current phone, including associated/other phone
    fields when returned. A title, suffix, property owner, or historical event
    alone is not an exact current-phone match. Incomplete/truncated results do

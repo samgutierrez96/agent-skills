@@ -1,0 +1,24 @@
+XA Live 1.1 | THREE PROJECTS
+Use your own approved work account on your Mac. Keep your local copy private. Unzip the Mac kit. Never upload the whole kit, the Zendesk installer or a personalized folder.
+
+Already using XA Live? Keep your connections. Finish any Agent 360 setup in the same setup chat. For your projects, use Upgrade.txt. The ZIP does not change existing folders automatically.
+
+NEW SETUP
+Open the extracted XA Mac Live folder in Codex for setup. In a new setup chat, send:
+“Read 00 Personalize me.txt. Help me personalize my three XA projects together. Use one profile, and guide me through only the missing connections.”
+This folder is for setup only. When you're ready for daily work, open each of these three folders under Projects directly as a local project. The instructions and matching skills are already inside. Do not add the hidden skill folders as projects.
+
+XA Post Call Notes
+Enter call shorthand for a five-field note. Ask a caller question in the same project. OpsHub context, agent verification and duplicate account review support the call here.
+
+Escalations
+Describe who called, the issue and the escalation target. Get the call note and Slack draft together. Review the destination before any send.
+
+Zendesk
+Start a new chat and type Test Zendesk. A successful read check is not proof of merge permission. Then start another chat, enter just an authorized ticket number, and expect a customer draft and separate internal note. Stay here for follow-up questions and ticket merge review. Entering a number never sends a message or merges records.
+
+CHECK YOUR SETUP
+Ask “Mode?” inside each new project. Expect XA Live 1.1 and the matching project name. Use XA-Connect-All.txt only in a separate private setup conversation. For other approved apps use only XA-Skills-Live.zip in chat; save the three matching project instructions, not this setup guide. No chat attachment can grant company access.
+
+AGENT 360 | A skill, not a project
+In the kit's setup chat, say “Set up Agent 360 using Agent 360 setup.txt. Skip the audit.” Check your approved work Chrome profile under Extensions > Manage Extensions. The guide covers adding the extension, connecting Codex, pairing and testing on a public page. Admin and Alfred are websites. No customer records are needed for setup.

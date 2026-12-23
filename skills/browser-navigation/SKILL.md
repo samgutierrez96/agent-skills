@@ -14,12 +14,13 @@ rule. Do not replace sufficient OpsHub, Zendesk, Slack, Drive or other direct
 connector reads, or add browsing to warm-ups and note-only tasks.
 
 For OpsHub, consult **Official OpsHub MCP** in the shared `opshub-context`
-skill before browser setup. Use hosted `opendoor-opshub` for supported work
-and the registered Superdojo `opshub` for independently authorized gaps
-under that owner's temporary XA mapping. A page label in a recipe is
+skill before browser setup. Use only official `opendoor-opshub` for structured OpsHub work. A page label in a recipe is
 an evidence requirement, not a navigation requirement. Do not initialize,
 time or probe a browser for a connector-only workflow. Respect role denials,
-human checks and excluded actions. Only a genuinely UI-only permitted gap or
+human checks and excluded actions. Note history, create, edit, delete, preview
+and verification use the official connector under the owning skill's authority.
+Do not open Chrome for a second check or to get around a blocked or uncertain
+operation. Only a genuinely UI-only permitted gap or
 a separate application uses the browser rules below.
 
 ## Select once, preserve the workflow

@@ -94,17 +94,16 @@ removes ID only; it does not erase independently observed Phone/Email matches.
 - Leave **Notes:** blank. Put the normal call narrative in the separate XA note.
   Do not append the call note or replace either note with “Confirmed and verified.”
 
-Use the XA owner's temporary Superdojo CONTACT route. Keep IDV and XA
+Use the XA owner's official direct CONTACT route. Keep IDV and XA
 bodies and receipts separate. Verify each saved ID and body with scoped
-`SearchAcqNotes` for the same CONTACT before continuing. The create path is:
-`CreateCustomerNote` with `contextType: "CONTACT"`, the verified caller UUID
+`search-acq-notes` for the same CONTACT before continuing. The create path is:
+`flip_note_add` with `contextType: "CONTACT"`, the verified caller UUID
 string as `contextIdentifier`, this exact completed plain-text body and the
-cached `whoami` operator token as `createdByToken`. The IDV body is intentionally
+distinct request-bound idempotency key for each authorized note. The IDV body is intentionally
 not an XA five-field body. Submit once; retain the returned ID and verify that
-ID/body in the same customer's notes before proceeding. If connector readback
-is insufficient, inspect only the matching Notes panel through the existing
-bound background workflow, under the shared browser rules. Do not switch to the
-operator's window. If verification is blocked, report that specific blocker.
+ID/body in the same customer's notes before proceeding. Page the scoped MCP
+read as needed. If the note cannot be verified, preserve the receipt and
+report the blocker. Do not open a browser or repeat a write for readback.
 
 ## 2. Normal XA post-call note
 
@@ -167,12 +166,16 @@ the same call. If it fails, report **IDV note: posted; XA note: pending/unconfir
 as actually observed. Do not erase a successful first receipt, reopen a closed
 case, or repost the first note to retry the second. An authorized correction
 updates only the intended verified note ID under the owner's update rules;
+a separately requested deletion also requires the exact IDV or XA target.
+Both require the official MCP preview and subsequent confirmation. Keep a
+deleted note's receipt as history only, never automatically recreate it;
 a wording/source correction by itself authorizes no post or repost.
 
 ## Finish and interruption handling
 
-Run the terminal customer probe only after both notes are verified and no
-customer work remains. Closure/status evidence never proves either note saved.
+Only for required UI-only status evidence, run the terminal customer probe
+after both notes are verified and no customer work remains. Skip that probe
+when MCP is sufficient. Closure/status evidence never proves either note saved.
 If documentation is blocked, return the actual verified closure/status result
 and each note's separate pending/unconfirmed blocker, retaining that conversation
 for continuation. Do not call the terminal probe merely to clear unfinished work.

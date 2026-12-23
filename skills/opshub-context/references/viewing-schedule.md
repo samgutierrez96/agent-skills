@@ -12,22 +12,22 @@ Resolve only the caller and property already in scope with the shared context sk
 reads, reusing returned identifiers. Missing/ambiguous identity needs that
 identifying question; never use the currently open record or substitute the
 seller/listing agent for the caller. Explicit no-new-lookups still wins.
-For drafts, do not call `whoami`.
+For drafts, do not call `get-current-human`.
 
 Reuse already-returned caller events when sufficient. Otherwise use the official
 `get-viewing-appointments-by-customer` query for the verified caller, if supported,
 and apply the same property, time, cancellation and coverage checks. Stop on
 sufficient evidence. For a missing capability or field only, call the
-Superdojo `opshub` connector's `call_operation` once with:
+official `opshub_execute_action` once with:
 
-- `operation_name: "ListEventsForCustomers"`
+- `id: "list-events-for-customers"`
 - `variables: {contactIds: [<verified caller UUID>]}`
 
 Read `webCustomerEvent.listForCustomers.customerEvents[]`: `customerV2.uuid`,
 `eventType`, `eventableId`, `eventableType`, `metadata`, `content` and
 `timestamp`. These are documented fields of the configured connector's captured
 read query, not a guarantee that every appointment is present in its event feed.
-Reuse an equivalent sufficient `get_customer_profile(customer_uuid)` events
+Reuse an equivalent sufficient `list-events-for-customers` events
 result; do not repeat it or add property-wide/customer-wide history scans.
 An event's recorded `timestamp` is not its appointment time.
 
@@ -63,7 +63,15 @@ notes. Sufficient same-call evidence skips this fallback. A genuine permission,
 authentication or tool-policy restriction remains a blocker; do not evade it
 through another surface. An explicit no-new-lookups instruction still wins.
 
-Use the shared `browser-navigation` skill's configured runtime, separate
+Check the official `visit_search` first for Home Visits when the verified
+address ID is available (scope "addresses", addressIds [that ID]). Reuse any
+sufficient result. Follow nextCursor while needed; a date filter omits unscheduled
+visits. Apply the participant, type, status, cancellation and time checks below.
+An assignee is not necessarily the visitor. Stop on a complete verified match;
+an empty list or missing participant is not proof of absence. Do not use the
+browser for access denials or when this evidence resolves the required facts.
+
+Only for a remaining UI-only gap, use the shared `browser-navigation` skill's configured runtime, separate
 background window, focus protection and timing rules. Open the already-verified
 OpsHub property link, not the operator's current tab. Read only its Home Visits
 section and, when needed, the linked candidate visit detail. Follow an actual

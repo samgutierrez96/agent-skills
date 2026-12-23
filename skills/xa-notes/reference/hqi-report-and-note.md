@@ -73,9 +73,7 @@ Do not put actual door/lockbox/gate code values into the report or caller note.
 Prefer the official `opendoor-opshub` generated `start-triage-process` action
 if its live description permits the exact request. Use the variables below,
 preview and obtain explicit approval of that preview before confirmation.
-Use the returned task ID for a scoped `casey_get` when applicable. Only for a
-missing capability before submission, the legacy equivalents are
-`mcp__opshub__call_operation` and `mcp__opshub__get_task`. Do not bypass
+Use the returned task ID for a scoped `casey_get` when applicable. Stop if the required capability is missing. Do not bypass
 a blocked operation or replay a submission. Keep CONTACT posting separate.
 
 The same operation used by the Home Feedback Triage form is:
@@ -195,6 +193,6 @@ payload and /tasks/{taskId} route were checked that day against OpsHub master:
 `js/packages/opshub/src/features/Hold/components/ActionsPanel/ReportDialog.tsx`,
 `features/Hold/graphql/mutations/StartTriageProcessMutation.ts`, and
 `protobuf/homework/services/services.proto` in `opendoor-labs/code`.
-The local connector catalog contains StartTriageProcess; use its native returned
+For `start-triage-process` use the official connector's returned
 schema/errors, never unsupported speculative fields. Source inspection and
 offline fixtures do not prove a live submission, permission or latency result.

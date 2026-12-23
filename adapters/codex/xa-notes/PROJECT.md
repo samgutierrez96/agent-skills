@@ -25,9 +25,8 @@ each call.
 2. Start a chat in the project (or keep the shift chat if you did not just edit the skill)
 3. At the start of a shift, `@skills/xa-notes` **once**, or send `ready`. That is warm-up, not a note — expect only `Ready when you are.` (the complete authoritative skill must be available before Ready; an exact full-source attachment already satisfies preparation)
 4. Then paste shorthand only (rough bullets with no instruction still mean a formatted note). Do not re-@ every note.
-5. Paste the fenced five-field reply into OpsHub, **or** send `post` / `post
-   it` after the fence (or in the same paste). `post` alone is fine when the
-   street was already in the last message. The note is written on the
+5. Paste the fenced five-field reply into OpsHub, **or** say `Post it`
+   after the fence or in the same paste. The note is written on the
    **caller’s** customer page (agent, appraiser, inspector, seller — whoever
    called), never the property page and never another contact on the file.
    If you paste the caller’s phone, email, or name, that is who gets the
@@ -39,6 +38,11 @@ each call.
 
 Warm-up (`ready`, or attaching/`@`ing the skill / pasting `SKILL.md` with no call shorthand) → reply exactly: `Ready when you are.` No skill summary.
 
+To edit or delete a posted OpsHub note, select the original call and ask for
+that action. Review the current note and exact change, then confirm or cancel.
+Only a new post skips the preview. Supported note work uses the official MCP
+without opening a browser. Removing draft text is not deleting a posted note.
+
 ## Speed
 
 ### Optional HQI report and note
@@ -47,7 +51,7 @@ In the existing Call notes workflow, give the caller/property, actual issue,
 affected area, severity, appointment and troubleshooting results, then say:
 `File the HQI report and post it.`
 The owning skill completes all five report fields, submits through the existing
-local OpsHub MCP, verifies the report link and posts the same caller note.
+official OpsHub MCP, verifies the report link and posts the same caller note.
 It asks only for required missing facts. A report-only or draft-only request
 keeps its narrower scope; saying a report was already filed never creates one.
 Confirmed reports are reused if the note step needs a follow-up. Ordinary notes

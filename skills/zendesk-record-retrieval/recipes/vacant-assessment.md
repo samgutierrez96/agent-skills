@@ -6,7 +6,7 @@ For assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-recor
 read the matching full-playbook section before drafting; this card is the first lookup path.
 
 - **Seller SMS with a vacant home and lockbox for a same-day assessment:**
-  Zendesk MCP → `list_customers` on the inbound phone → `get_property` and
+  Zendesk MCP → official caller search and exact `get-customer` verification on the inbound phone → `property_get` and
   Assessments & Inspections. If the assessment is not showing completed, tell the
   customer to reschedule through the Opendoor dashboard using their email or
   provide a date and time for Opendoor to schedule, and ask them to include any

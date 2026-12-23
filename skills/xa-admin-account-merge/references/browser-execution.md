@@ -503,7 +503,11 @@ If full lists/types require Agent 360, load the current shared guard and
 setup call. Establish the separate unfocused task window under the shared
 browser skill first, opening the retained exact customer URL with
 `new_tab: true, eget_vindue: true, fokuser: false`; do not reuse an operator-owned
-editor or unsaved work. Then create its tested reader:
+editor or unsaved work. Before running the write helper, describe `update-customer` and use the
+planner's exact request.variables in an official unconfirmed mutation preview.
+Show the full per-contact delta. Set approvedPreview only from an explicit
+post-preview approval tied to this operator, request, survivor and exact plan.
+No approval means stop before cleanup.run. Then create its tested reader:
 
 ```javascript
 const readSavedContacts = cleanup.agent360Reader({tools, guard, probeSource,
@@ -516,7 +520,12 @@ const outcome = await cleanup.run({operationId: retainedRequestId,
   planner, readSavedContacts,
   updateCustomer: request => {
     text('OpsHub contact cleanup started — no account merge needed');
-    return tools.mcp__opshub__call_operation(request);
+    if (request.operation_name !== 'UpdateCustomer' || !approvedPreview ||
+        approvedPreview.id !== 'update-customer' ||
+        JSON.stringify(request.variables) !== JSON.stringify(approvedPreview.variables))
+      throw new Error('Review and approve this exact contact preview first');
+    return tools.mcp__opendoor_opshub__opshub_execute_mutation({
+      id: 'update-customer', variables: request.variables, confirmed: true});
   }});
 store('contactCleanupOutcome', outcome);
 text({state: outcome.state, reason: outcome.reason,
@@ -608,7 +617,7 @@ and `params.lastName`, submitted together when a name changes. The tested
 planner/runner supports that exact combined name/contact delta only for an
 explicitly confirmed pair; it never infers or chooses one. It omits Agent,
 Vendor and communication-preference writes and verifies their saved state.
-Use the registered OpsHub `call_operation` connector for this captured operation,
+Use only the official `update-customer` mutation under the shared preview/approval rules,
 not an in-page fetch, hidden API, generic `edit_customer.fields` guess or direct
 Admin request. Existing identity, authorization, destination and result guards
 still apply; this is the authorized contact cleanup, not permission to bypass

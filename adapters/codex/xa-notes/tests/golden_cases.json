@@ -278,8 +278,27 @@
   {
     "id": "rental-scam-facebook-money",
     "kind": "note",
-    "source": "recent XA edge-case run",
+    "source": "Synthetic completed-referral fixture aligned to December 16 SOP",
+    "input": "rental scam facebook $1,200 sent, gave callback number and told caller to ask Maddy to file report",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: Caller called to report a rental scam involving one of our properties.\n\nCustomer Concerns: Caller had been in contact with someone advertising the home for rent on Facebook and was worried about the money they had already sent.\n\nSolution Offered: Provided 1-888-352-7075 and advised the caller to ask Maddy to file a rental scam report and provide the fraudulent actor's contact details and information.\n\nFollow Up Link: N/A\n```"
+  },
+  {
+    "id": "rental-scam-no-action-stated",
+    "kind": "note",
+    "source": "Synthetic no-tools/no-invented-action fixture, December 22, 2026",
     "input": "rental scam facebook $1,200 sent",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: Caller called to report a rental scam involving one of our properties.\n\nCustomer Concerns: Caller had been in contact with someone advertising the home for rent on Facebook and was worried about the money they had already sent.\n\nSolution Offered: No action stated.\n\nFollow Up Link: N/A\n```",
+    "forbidden_phrases": [
+      "Transferred",
+      "Provided 1-888",
+      "Filed the report"
+    ]
+  },
+  {
+    "id": "rental-scam-explicit-past-transfer",
+    "kind": "note",
+    "source": "Synthetic historical-action preservation fixture, December 22, 2026",
+    "input": "rental scam facebook $1,200 sent, transferred caller to Maddie and explained fraudulent actor details for report",
     "expected": "```\nProperty Address: N/A\n\nReason for Call: Caller called to report a rental scam involving one of our properties.\n\nCustomer Concerns: Caller had been in contact with someone advertising the home for rent on Facebook and was worried about the money they had already sent.\n\nSolution Offered: Transferred the caller to Maddie to file the report and advised them to give Maddie the contact details of the fraudulent actor along with any information he presented.\n\nFollow Up Link: N/A\n```"
   },
   {
@@ -319,7 +338,8 @@
     "id": "timing-explicitly-stated",
     "kind": "shape",
     "input": "Seller called after the assessment. I told them the Final Offer takes 3 to 5 business days after assessment completion.",
-    "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called about the Final Offer after the assessment.\n\nCustomer Concerns: Seller wanted to know when the Final Offer would arrive.\n\nSolution Offered: Let the seller know the Final Offer takes 3 to 5 business days after assessment completion.\n\nFollow Up Link: N/A\n```",
+    "expected": "```\nProperty Address: N/A\n\nReason for Call: Seller called about the offer after the assessment.\n\nCustomer Concerns: Seller wanted to know when the offer would arrive.\n\nSolution Offered: Let the seller know the offer takes 3 to 5 business days after assessment completion.\n\nFollow Up Link: N/A\n```",
+    "forbidden_phrases": ["Final Offer"],
     "required_phrases": [
       "3 to 5 business days",
       "assessment completion"

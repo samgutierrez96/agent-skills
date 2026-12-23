@@ -7,9 +7,16 @@ description: Detect and resolve duplicate customer profiles or extra contacts du
 
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Return note actions to the originating workflow with the verified survivor
+and receipt. Merge authority never authorizes an edit, deletion or repeat merge.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -65,13 +72,13 @@ Omitted optional fields are unknown, not a conflict or proof of empty lists;
 report only that no conflict was observed, never that a full audit was verified.
 
 Reuse current caller evidence. If a required identity/contact fact is missing,
-use one exact-caller MCP read: `call_operation` with
-`operation_name: "GetRespondToSmsCustomer"`, `variables: {"uuid": "<retained caller UUID>"}`.
+use one exact-caller MCP read: `opshub_execute_action` with
+`id: "get-customer"`, `variables: {"uuid": "<retained caller UUID>"}`.
 Verify `customerService.get.customer.uuid` and the needed name, `isAgent`,
 `primaryEmail.address.value`, `primaryPhoneNumber.number.value` and
 `otherPhoneNumbers[].number.value`. This query omits secondary emails and phone
 types; that limitation alone does not trigger browser work or block a routine
-post. Do not repeat a sufficient read. An activity-only `get_customer_profile`
+post. Do not repeat a sufficient read. An activity-only `list-events-for-customers`
 is not saved-contact evidence; do not scan event history or guess a query.
 
 An XA-reported duplicate/contact problem, observed distinct extra contact values,
@@ -129,7 +136,7 @@ not blank; do not audit optional fields just to trigger discovery.
 
 Reuse retained caller facts and already-known relevant property/customer links.
 If they already establish the distinct candidate, skip name search. Otherwise
-use one `list_customers(name=<known full name>, limit=5)` call. Deduplicate UUIDs;
+use one `search-customers` call (queryString = exact full name; review at most five candidates, stop if ambiguous). Deduplicate UUIDs;
 inspect only plausible matching-name results, reusing returned contacts or batching
 needed exact-UUID CONTACT reads. Do not fetch full contact lists for dismissed
 candidates, repeat the phone search, try name variants, paginate, use global
@@ -161,7 +168,7 @@ blank, and alone does not trigger this check.
 
 Reuse the original caller UUID/phone, verified property and already-returned
 seller links. If that evidence is insufficient, use one scoped
-`get_customer_profile(address_token=<matched property token>)` read under the
+`list-leads-by-address` (addressUuid = matched property UUID) read under the
 shared context resolver; resolve a supplied full address with the existing
 property lookup first when needed. Inspect only distinct relevant seller
 customer UUIDs from that property, using sufficient retained evidence or the
@@ -479,14 +486,10 @@ Potential Duplicates list, or lack of a shared phone does not rule out a distinc
 email-linked/property-linked account. Reuse complete current evidence rather than
 starting discovery again on continuation.
 
-For a required exact-email check, follow the shared temporary XA routing.
-Use Superdojo directly for the known email-search gap until hosted support
-is verified. Do not probe both.
+For exact email or full-name discovery use official `search-customers` (queryString); verify by UUID via `get-customer`. Do not infer identity from rank.
 Use only returned query IDs (action search limit 25); do not infer an email
 action from the phone action or treat a human login as a customer match.
-If the hosted catalog lacks exact customer email search, use the permitted
-read-only `list_customers(email=<observed address>, limit=5)` equivalent when
-available in this runtime. Reuse the results and verify exact contact ownership
+Reuse the results and verify exact contact ownership
 on each relevant UUID with `get-customer`. A denial, failed or incomplete
 lookup is not an empty result. Do not bypass access controls or change accounts.
 

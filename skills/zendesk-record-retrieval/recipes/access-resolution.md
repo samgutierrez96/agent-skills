@@ -2,17 +2,13 @@
 
 Apply project rules. Check resolution before drafting or expanding retrieval.
 
-1. Exact Zendesk ticket → `list_customers` using requester phone or email.
+1. Exact Zendesk ticket → official phone or email search and `get-customer` verification.
    Add ticket comments only if the latest intent or conversation is missing.
 2. Read recent notes/activity for that verified customer and the same property.
-   With a verified flip token, use `get_activity(full:false, limit:10)`; never
-   pass a customer UUID as `flip_token`. `get_thread` supports SMS evidence but
-   does not substitute for call notes. When only a verified WebCustomer UUID is
-   available, use `get_customer_profile(customer_uuid: ..., full:false)` for
-   recent call events and notes before browser fallback. It requires no flip
-   token. Retain its response and emit focused recent evidence rather than the
-   full history. Do not call sell-direct `get_customer`
-   for a vendor's WebCustomer UUID.
+   Use `list-events-for-customers` with contactIds [verified UUID] and
+   `search-acq-notes` for CONTACT. For SMS use `get-sms-thread` with customerId.
+   Neither a text nor an email subject substitutes for the relevant call note.
+   Surface material gaps immediately. Denied or expired access is a blocker.
 3. If structured reads cannot expose required customer notes, use OpsHub customer
    search by the verified phone/email, open the matching profile, and read recent notes
    and activity. Use observed URLs; verify the displayed identity. For required

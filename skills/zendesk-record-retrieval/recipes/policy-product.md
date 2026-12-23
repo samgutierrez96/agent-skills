@@ -1,5 +1,13 @@
 # Policy/product question
 
+For in-contract acquisition closings, the redesigned dashboard covers direct sellers, agents and partner referrals. Only OSN customers see the extra OSN title and escrow tasks. Check the actual dashboard; missing OSN tasks with external title do not establish a blocker. For a verified redesign blocker include Alejandro Martinez Jr in the authorized escalation, not for ordinary closing questions.
+
+List with Opendoor: answer when asked, do not pitch. Use the seller's verified dashboard option; if absent, don't offer enrollment. Select traditional sale and sign to start with a local partner listing agent. Up to $10,000 for approved prep requires a credit check and approval; the HSA explains and refers to the listing agent. Never promise funds, fees, fallback financing or repayment only at sale. The applicable agreement and lender terms govern.
+
+For a targeted agent bonus, check the agent profile for a campaign note as a clue only. Verify the invitation and applicable terms. Presence or absence alone never establishes eligibility or payment.
+
+For residential water, check Water and HOA payment and its cited clause for the exact home. Distinguish HOA pays, HOA provides (payer unconfirmed), owner pays, and unknown/conflicting. Bundled utilities, irrigation or submetering alone do not prove payment.
+
 Apply the packaged entry contract and project rules before this recipe.
 The focused full-playbook rule is [Policy and product questions](../SKILL.md#policy-and-product-questions).
 Read it with `python3 skills/zendesk-record-retrieval/scripts/read_playbook.py
@@ -41,11 +49,12 @@ read the matching full-playbook section before drafting; this card is the first 
   payout, price change or retroactive agreement amendment. Source:
   https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 - **Seller closing-date availability:** read the full Closing bullet and shared
-  year-end reference's December 6 evidence hold. A December 4 governing-thread
-  reply reports normal defaults from December 5, conflicting with the saved
-  November cohort rule. Owner/rollout and fee-window anchor remain unverified.
-  Verify actual offer/calendar/charges and signed terms; do not promise either
-  formula, a date, fee or waiver. Preserve baseline ranges and action/routing
+  year-end reference. From December 5, 2026, new closing defaults use the earliest available date
+  in the normal window. The first 30 days are free of the late-checkout fee;
+  it applies thereafter through the window end. The November early-date fee
+  is not a new-offer default. Older offers can retain their terms. Never guess
+  the calculation anchor or override a signed date. Verify the actual current offer,
+  calendar, charges and signed terms; no promised date, charge or waiver. Preserve baseline ranges and action/routing
   guards. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
 For a Home Loans application/incentive/contact branch, read the current governing
 policy in parallel with this exact separate local selection when needed:

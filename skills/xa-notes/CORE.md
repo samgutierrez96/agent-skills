@@ -90,13 +90,16 @@ skill is present, do not read this summary; the first caller reuses that source.
 - A direct command to post the selected note, such as `Post it` or
   `post the corrected note please`, authorizes OpsHub lookup and posting for
   that retained caller and draft. Direct fix/correct/update/edit commands for
-  this call's verified already-posted note authorize only Part 11's in-place
-  update. Without its receipt, revise the draft only. Source saves, draft-only
+  this call's verified already-posted note start Part 11's edit preview.
+  Explicit deletion uses `delete-customer-note` for the same verified original.
+  Both require separate approval after preview. No browser or replacement post.
+  Without its receipt, revise drafts only. Source saves, draft-only
   requests and quoted or reported commands do not authorize a write.
 - On a post, use the caller's customer page, not merely the property owner;
-  use one parallel lookup batch, reuse `whoami`, then create a new note.
+  use one parallel lookup batch, then append via `flip_note_add` with the verified CONTACT
+  and stable request key. No redundant approval for requested new notes.
   An explicitly posted correction instead updates the verified original
-  same-call note using `UpdateCustomerNote` under Part 11; reuse its receipt,
+  same-call note using `update-customer-note` under Part 11; reuse its receipt,
   avoid repeated unchanged-context lookups, and never fall back to create/delete
   or automatically retry an unconfirmed update. Empty
   phone results must take the full skill's bounded shared-context recovery

@@ -5,11 +5,38 @@ description: "Retrieval playbook for Opendoor Zendesk ticket drafting — Zendes
 
 # Zendesk record retrieval, Opendoor XA
 
+For in-contract acquisition closings, the redesigned dashboard covers direct sellers, agents and partner referrals. Only OSN customers see the extra OSN title and escrow tasks. Check the actual dashboard; missing OSN tasks with external title do not establish a blocker. For a verified redesign blocker include Alejandro Martinez Jr in the authorized escalation, not for ordinary closing questions.
+
+Winter inspections/appraisals: check Renovations > Visits and notes, listing instructions and the existing thread first. LP normally handles this. A (full): escalate; B (water off): only a willing qualified professional per applicable instructions, with required notice and the approved letter only for eligible licensed inspectors. C (water on) or D (none): no winter escalation. If a needed de-winterization visit is missing, use #winter-lp-homes-support with date, local time and market; keep updates there. Plan at least 48 hours' notice, weekend by Thursday 4 p.m. local, Monday by Friday 4 p.m. local. Flag short notice; do not promise 24 hours suffices. Aim for inspection about 48–72 hours AFTER de-winterization. No utility action, readiness guarantee or automatic booking.
+
+List with Opendoor: answer when asked, do not pitch. Use the seller's verified dashboard option; if absent, don't offer enrollment. Select traditional sale and sign to start with a local partner listing agent. Up to $10,000 for approved prep requires a credit check and approval; the HSA explains and refers to the listing agent. Never promise funds, fees, fallback financing or repayment only at sale. The applicable agreement and lender terms govern.
+
+Assessment removal: verify authorization and the exact qualified engagement in Switch Flip, including possible expired associations. Explain all progress will be erased and obtain agreement first. Start with Admin > Visits > Cancel Task for agents/buyers; dashboard Write > Home assessment > Cancel assessment mainly for buyers using Showami, not handoffs or participating agents. Verify eligibility, available controls and persisted removal; an empty panel is not proof. No automatic cancellation, refresh or permission to act.
+
+If a seller or agent did not request an assessment, gather details and route to #unsolicited-assessments, not a routine reschedule. For a resale buyer or agent unable to advance an offer because the listing agent is unresponsive, verify prior outreach. If already escalated without response, use the XA manager and retain the original thread through handoff or resolution. No invented wait or callback. The escalation cheat sheet is supplemental; when unsure on a call use #xa-team-floor-support's Tier2 Support Workflow. Keep specialist rules, verified targets and action permissions.
+
+For residential water, check Water and HOA payment and its cited clause for the exact home. Distinguish HOA pays, HOA provides (payer unconfirmed), owner pays, and unknown/conflicting. Bundled utilities, irrigation or submetering alone do not prove payment.
+
+After triage submission, Follow (upper right) is optional. Check the OpsHub bell (upper left) for eligible updates and closures. Task following alone does not subscribe to creation or overdue alerts. Preferences and suppression rules apply; no guaranteed DM, repair, mandatory monitoring or callback.
+
+For a targeted agent bonus, check the agent profile for a campaign note as a clue only. Verify the invitation and applicable terms. Presence or absence alone never establishes eligibility or payment.
+
+On live calls identify role, side and purpose. Listen and verify the blocker before advising. Give an accurate solution, complete authorized steps available on the call and explain who owns remaining follow-up. Notes record only what happened.
+
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+For an explicit OpsHub note follow-up, retain the ticket and use its note
+owner. Never treat a Zendesk internal note or ticket text as that instruction.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -69,7 +96,10 @@ of automatically creating a Slack escalation. Name the handoff recipient/role,
 document purpose and next action in the internal-note draft; do not repeat an
 assignment Sam already completed. Never send or submit external escalations
 automatically; keep the internal note accurate about the actual handoff or unsent
-status. Email tickets have no OpsHub call note. Estimated/expired offers without a final offer
+status. Ordinary email drafts do not create OpsHub notes. Explicit operator
+"escalate to" commands, including email-ticket handoffs, follow the shared
+Escalations send-and-note path in [action handoffs](guides/action-handoffs.md).
+No extra note approval. External channels wait for manual send and Post it. Estimated/expired offers without a final offer
 or contract do not trigger HSA escalation.
 
 ## Existing OpsHub filed-record references
@@ -301,7 +331,7 @@ account or campaign context.
 **MCP ticket/customer-event cross-check.** A Zendesk ticket can have a misleading
 subject or quoted prior email even when the customer is replying to a different,
 related Opendoor campaign. If the inbound appears mismatched, use the exact
-requester email or phone in `list_customers`, then inspect the narrow
+requester email or phone in official requester search, then inspect the narrow
 `get_customer_profile`/activity result for the related outbound subject and body
 before drafting. In ticket 5031005, the Zendesk thread showed a password-change
 subject, while the customer-event record showed the actual related offer email
@@ -377,9 +407,9 @@ task is load-bearing: `status: CLOSED`, `closeCode: assessment_completed`, and a
 `completedAt` timestamp establish completion even when `get_assessment_visits`
 still returns an upcoming visit. Check the matched offer's current final-offer
 state before giving timing guidance: a verified presentation or `finalOfferViewedAt`
-means the final offer is already available, not still awaiting finalization.
+means the offer is already available, not still awaiting finalization.
 Completion alone does not prove final-offer delivery. Use the dated task completion
-for the 3–5 business-day window only when the final offer is still being finalized.
+for the 3–5 business-day window only when the offer is still being finalized.
 For an earlier missed-assessment message, confirmed later completion and a final offer already presented or viewed support no reply/close when there is no newer unresolved question or separate concern. When the operator explicitly requests a supported customer-facing final-offer-ready update, draft that update when the record supports issuance (for example a presented or viewed final offer). An earlier missed-visit concern already resolved, or the absence of a newer customer-written question, does not by itself require retaining no-reply or close instead of that operator-requested notification. Assessment completion and final-offer issuance remain separate facts; do not describe the offer as ready when the record only supports finalizing or other prepared-but-unreleased status. Preserve any independent complaint or explicit customer request for a reply; do not close unrelated work merely because the assessment is complete.
 
 Internal notes must contain only operationally useful customer context, verified
@@ -464,7 +494,7 @@ ask with its own recipe after applying this rule.
 
 Use this index to choose the first retrieval budget. The detailed recipe below
 still governs, and any returned record can override the apparent ticket shape.
-Here and below, **CUSTOMER** means OpsHub `list_customers`. After that lookup,
+Here and below, **CUSTOMER** means OpsHub official requester search. After that lookup,
 use the narrowest recipe-named read, but treat `get_property` as a tabbed record,
 not as a single assessment field. Inspect the relevant property tabs in that read
 when the ticket requires them: Assessments & Inspections, Showami/visit status,
@@ -508,12 +538,12 @@ generic status: they may determine different next steps and wording.
   tenant-occupied ticket 4941136.
 - **Buyer’s agent asking if compensation is offered / the amount:** Glean → CUSTOMER on the inbound phone + one listing pin, then Help Center BBC. No Chrome, no former-seller lookup, no commission %.
 - **Buyer / BA asking if a named listing has laundry / washer / dryer:** pin the listing, read MLS laundry vs appliances, then `get_addenda` for a signed exclusion. Laundry location is not convey. Checked washer/dryer can be named; empty boxes are not proof they were taken.
-- **Offer-status SMS inside the window:** Glean → `list_customers`, then one
+- **Offer-status SMS inside the window:** Glean → official requester search, then one
   status read. Use `get_sent_offer` for sent/open/expiry status; use exact TASK
   for a post-assessment pricing/underwriting pipeline. Add
   `get_customer_profile` only when the stage, address, or flip cannot otherwise
   be established. No Chrome.
-- **Seller email “when is the all-cash / final offer?” quoting an expiry / Book walkthrough campaign:** Glean already has street + campaign. `list_properties` on that street, then `get_sent_offer`. If `PRELIM_OFFER_SENT` and no inspection, point at the campaign walkthrough. No Chrome, no dual profile dumps, not a final-offer wait.
+- **Seller email “when is the all-cash / final offer?” quoting an expiry / Book walkthrough campaign:** Glean already has street + campaign. `property_address_lookup` on that street, then `get_sent_offer`. If `PRELIM_OFFER_SENT` and no inspection, point at the campaign walkthrough. No Chrome, no dual profile dumps, not a final-offer wait.
 - **Seller wants to speak about a presented final offer:** Verify the assigned Home Sale Advisor and expiry on the matching qualified acquisition. When a final offer is already available, advise the customer to discuss valuation, fee, property-detail, or revised-offer concerns with their Home Sale Advisor rather than submitting the issue to Pricing. For expiration more than one day away, include the listed regular HSA’s verified Final offer call link in the reply and also offer help scheduling; do not substitute a generic invitation to connect; an Agent HSA, including a verified assigned HSA absent from the fully checked directory, uses an outreach escalation to that advisor. An offer expiring today or tomorrow (one day out), takes urgent advisor escalation rather than routine future scheduling. See the per-type recipe; do not redirect to (888) 352-7075.
 - **Touring/access:** Glean → CUSTOMER, then read the property Flags before
   offering any path. Add only the browser pages the detailed recipe requires.
@@ -521,7 +551,7 @@ generic status: they may determine different next steps and wording.
   recipe below, not Flags.
 - **Showing scheduling failure with a requested time, phone-support reply only:**
   For an SMS such as “not on Aligned Showings,” use Zendesk `get_ticket` →
-  `list_properties` → `get_property`, with one focused browser fallback for
+  `property_address_lookup` → `get_property`, with one focused browser fallback for
   Flags if structured data omits them. Add comments only for a needed thread or
   newest inbound. When the reply only directs the requester to phone support
   for verification and availability, skip customer/profile/activity/trust reads:
@@ -556,22 +586,22 @@ generic status: they may determine different next steps and wording.
   confirm” reply when the resale page contains those fields. Do not surface the
   listing price unless the customer asks for it. Buyers check the public listing.
   Only licensed agents get the address-entry status link at opendoor.com/makeoffer.
-- **Agent same-day keypad / lockbox SMS:** Glean → `list_customers` +
-  `get_activity`. If a same-day access call was handled or a Tour complete
+- **Agent same-day keypad / lockbox SMS:** Glean → official requester search +
+  `list-events-for-customers`. If a same-day access call was handled or a Tour complete
   email landed, no-send. No `get_customer`, no profile dump, no property pin,
   no code in the ticket.
-- **Showing-late SMS:** Glean → `list_customers` + `get_activity`. If the
+- **Showing-late SMS:** Glean → official requester search + `list-events-for-customers`. If the
   tour already completed, no-send; Zendesk note must say the tour completed.
   Pin / Visits only if activity does not show completed.
 - **Seller SMS “what day and time” after assessment matching / claim-wait:**
-  Glean → `list_customers` → `get_thread`. If a confirmation or reminder
+  Glean → official requester search → `get-sms-thread`. If a confirmation or reminder
   already names the slot after the inbound, confirm that date and time. No
-  `get_customer`, no `get_activity`, no property pin. Verified on Searcy AR
+  `get_customer`, no `list-events-for-customers`, no property pin. Verified on Searcy AR
   ticket 4941123.
 - **Bare “hi” / `initial_greeting_sms` after an assessment confirmation in
-  the same thread:** Glean → `list_customers` → `get_thread`. If the thread
+  the same thread:** Glean → official requester search → `get-sms-thread`. If the thread
   already names street + address uuid, do **not** stop with “How can we
-  help?” Check OpsHub completion next (`list_properties` / profile
+  help?” Check OpsHub completion next (`property_address_lookup` / profile
   `initialInspectionAt` / `get_assessment_visits`). If the assessment is
   complete, use the inside-window offer-status send. `get_customer` 404 is
   not a skip. Verified on Lakeville MN ticket 4955112.
@@ -586,8 +616,8 @@ generic status: they may determine different next steps and wording.
   operator has already done that. The load-bearing answer is still the
   inspection, not a Home Details count dispute.
 - **Seller email sending remaining photos after a completed assessment:** Glean
-  → `list_customers` → `list_properties` → `get_customer_profile` by address →
-  `get_activity` on the relevant flip/customer timeline when a current refresh
+  → official requester search → `property_address_lookup` → `get_customer_profile` by address →
+  `list-events-for-customers` with the verified customer UUID when a current refresh
   matters. If the property shows a prior completed assessment/underwriting and
   the activity shows a newer `Offer was sent` event, treat the email as
   supplemental photos during a refreshed offer cycle. Acknowledge the email
@@ -598,17 +628,17 @@ generic status: they may determine different next steps and wording.
   refreshed offer is visible on its newer recorded date. If the customer asks
   about the offer itself, switch to
   the applicable offer-status recipe and do not surface the amount unless
-  permitted. When a refreshed offer is visible but the final offer is still
+  permitted. When a refreshed offer is visible but the offer is still
   pending, tell the customer to allow **3–5 business days** to receive the
-  final offer. A customer found by `list_customers` may still 404 in
+  final offer. A customer found by official requester search may still 404 in
   `get_customer`; report that connector gap and do not invent or retry
   identifiers.
 - **Cancel on an estimated / expired offer (no final offer, never under
-  contract):** Glean → `list_customers` → `get_customer_profile` to confirm the
+  contract):** Glean → official requester search → `get_customer_profile` to confirm the
   stage. Add `get_sent_offer` only when final-offer status remains unclear. XA
   confirms we will not move forward. Do **not** Slack the home sale advisor or
   sales support. If the operator asks for a Slack channel update on a different
-  email ticket, use `xa-quick-slack` with Slack only (no OpsHub note).
+  email ticket, follow [action handoffs](guides/action-handoffs.md) for the requested scope.
   When the customer has not accepted an offer, explain that they can simply let
   the offer expire when it arrives; do not ask them to cancel a preliminary
   offer or imply that a signed agreement must be terminated.
@@ -628,7 +658,7 @@ After this playbook is loaded, keep a new ticket to three normal lookup rounds:
 3. Run independent OpsHub calls in one parallel block. A dependent identifier or
    missing load-bearing fact may justify one additional call.
 
-Never inspect `user-opshub` without an exact tool name.
+Never inspect `opendoor-opshub` without an exact tool name.
 
 ## Speed and token budget
 
@@ -657,7 +687,7 @@ also unverified. Preserve all evidence and safety gates.
 - **Do not fetch comments automatically:** A complete initial SMS description
   with no support exchange does not need `get_ticket_comments` merely because
   the ticket was updated. Retrieve comments when the thread or newest inbound is
-  needed, as required by AGENTS.md. Do not add `get_thread` when the verified
+  needed, as required by AGENTS.md. Do not add `get-sms-thread` when the verified
   address and identity are already available unless its content is required.
 - **Compact at the first response:** Store large connector responses before
   emitting them. Inspect their structure in memory and print a focused view of
@@ -716,7 +746,7 @@ also unverified. Preserve all evidence and safety gates.
   evidence view once. Preserve identity, property, timestamps, handlers, relevant
   message bodies, newer resolutions, contradictions and pagination. Compacting
   output must not hide unresolved evidence. `limit` is a request, not proof the
-  response is bounded: `get_thread` returned substantial history despite limit 10.
+  response is bounded: `get-sms-thread` returned substantial history despite limit 10.
 - For Slack history, read the exact relevant thread, retain human updates and
   relevant bot status assertions, and omit repeated boilerplate, unrelated
   account identifiers and attachment inventories. Do not trust a bot's all-on
@@ -734,8 +764,7 @@ also unverified. Preserve all evidence and safety gates.
   For a recent-notes fallback, use one verified phone or email search, one bounded
   wait, and one content read. If no usable result appears, report that the notes
   could not be checked; do not alternate identifiers or troubleshoot the browser
-  merely to complete this check. An expired OpsHub MCP cookie does not waive the
-  required recent-resolution check: the signed-in browser can still retrieve it.
+  merely to complete this check. Expired authentication or an explicit denial is a blocker, not a browser fallback.
   Never navigate to `opshub.opendoor.com`; that obsolete host is not evidence that
   the current OpsHub browser session is unavailable. If the required history
   remains unreadable, withhold the customer reply and record the exact blocker
@@ -904,18 +933,7 @@ from a file that was not read.
 OpsHub MCP is the default after the Zendesk ticket read. Chrome is not a faster way to read a
 customer or offer. Do not list tabs, inspect browser schemas, or confirm Chrome
 at startup unless the chosen recipe still requires an exact Zendesk or OpsHub
-**page** fact after structured reads. Use OpsHub `list_customers`,
-`list_properties`, `get_customer` / `get_customer_profile`, `get_thread` /
-`get_activity`, `get_property`, `get_assessment_visits`, and `get_sent_offer`
-first, but load only the calls the recipe needs. `get_property` often returns
-dwelling facts only; that is not a reason to open Chrome. Stage, sent/expiry,
-and inspection dates come from `list_properties` + `get_sent_offer` /
-`get_assessment_visits`.
-
-`get_special_flags` is not the OpsHub page's **Flags** block and cannot establish
-`Traditional listing`. Use `get_assessment_visits`, `list_properties`,
-`get_customer_profile`, or the exact TASK read named by the recipe for assessment
-status, completion, scheduling, and dates. If the reply still depends on an exact
+**page** fact after structured reads. Use the shared official OpsHub map and [tool routing](guides/tool-routing.md) for the exact evidence. Verify qualification, stage and current offer separately from property characteristics. If the reply still depends on an exact
 page-only `Traditional listing` or Assessments & Inspections fact that structured
 OpsHub does not return, use one targeted browser page read. Required recent
 customer notes or Home Visits that structured reads cannot expose also permit
@@ -924,10 +942,10 @@ verified phone/email and verify the displayed identity; never substitute a selle
 acquisition activity for the requester's notes. Do not replace these safeguards
 with inference.
 
-For a required page, prefer the new ChatGPT Chrome integration through the shared
-`browser-navigation` skill: bind the page, wait for the required visible section,
-and read only that section. Use Agent 360's `browser_navigate` → `browser_wait` →
-`browser_get_page_content` only for a concrete native capability/runtime gap;
+For a required page, follow shared `browser-navigation`: use configured Agent
+360 in Router while worker-native Chrome is unverified, supported native Chrome
+on desktop, or the explicitly selected read-only pilot within its scope.
+Bind the page, wait for the required visible section and read only that section;
 record the reason and reuse the selected surface. If Chrome is unavailable, say so plainly, name what could not be
 checked, and diagnose the connection fix without asking Sam to paste the needed
 OpsHub/Zendesk section. Do not quietly
@@ -972,7 +990,7 @@ assessment was already confirmed.
    “might” be missing. **Email:** Glean often
    dumps the campaign body and hides requester email. That is **not** a Chrome
    trigger when the quoted campaign already names a street (or Glean has a
-   first and last name): go to OpsHub `list_properties` / `list_customers`.
+   first and last name): go to OpsHub `property_address_lookup` / official requester search.
    Open Chrome for identity only if Glean left both the requester email **and**
    the street missing and the recipe actually needs them. Never open Chrome
    “just in case.” Ticket 4940804 wasted a round on the Zendesk page after
@@ -984,14 +1002,14 @@ assessment was already confirmed.
    OpsHub or the property page when the thread itself already answers the ticket.
    For a required ticket page, navigate, wait for the ticket content, then read the
    rendered page.
-2. **Customer identity.** Use OpsHub `list_customers` on the inbound E.164 phone
+2. **Customer identity.** Use OpsHub official requester search on the inbound E.164 phone
    or email. Then make only the one next read the selected recipe names.
    `get_customer` or `get_customer_profile` is for engagement, stage, address,
    flip, assigned advisor, or cross-deal detail—not a default profile dump.
    Phone on the ticket beats address resolution. Duplicate matches remain
    ambiguous; prefer the populated record but never infer a missing engagement.
-3. **Conversation or history, only when load bearing.** Use `get_thread` for the
-   SMS exchange or `get_activity` for calls, notes, email subjects, trust changes,
+3. **Conversation or history, only when load bearing.** Use `get-sms-thread` for the
+   SMS exchange or `list-events-for-customers` for calls, notes, email subjects, trust changes,
    and state transitions. Do not retrieve both unless one leaves a material gap.
 4. **Property or assessment, only when load bearing.** Use `get_property` for the
    flip/property record and `get_assessment_visits` for visit history. For offer or
@@ -1004,7 +1022,7 @@ assessment was already confirmed.
 5. **Exact page fallback.** If `get_property` does not expose the required OpsHub
    **Flags** or **Assessments & Inspections** fact, read that one section in Chrome.
    OpsHub `get_special_flags` is not a substitute for the Flags block.
-6. **Only if OpsHub left a gap:** `list_properties`,
+6. **Only if OpsHub left a gap:** `property_address_lookup`,
    `pds_search_by_address`, `resolveAddress`, `get_property_agent_info`, or exact
    Indextrious CUSTOMER / TASK / `SELL_DIRECT_OFFER` filters.
 
@@ -1026,7 +1044,7 @@ announcements result is a valid stop, not a reason to keep searching.
 ## Per-type recipes
 
 In these recipes, an "OpsHub customer read" means the narrowest of `get_customer`,
-`get_customer_profile`, `get_thread`, or `get_activity`, not a browser page by
+`get_customer_profile`, `get-sms-thread`, or `list-events-for-customers`, not a browser page by
 default. A "property read" means `get_property` first, with one targeted browser
 read only for a required Flags or Assessments & Inspections fact it does not return.
 
@@ -1107,7 +1125,7 @@ the shape, the record wins, see "Stage gates the playbook".
   inquiry, ask for team/business details, and offer internal escalation.
 - **Bare-keyword SMS ("Help", "Hi", "Yes") tagged `initial_greeting_sms`.** Glean the
   ticket for the two phone numbers, CUSTOMER filtered on `primary_phone_number`, then
-  `get_thread` (or one OpsHub customer-page read). **Do not treat the inbound as
+  `get-sms-thread` (or one OpsHub customer-page read). **Do not treat the inbound as
   ambiguous until you have read past it.** **The answer is very often a same-day
   inbound phone call that already resolved it**, so read the Calls rows and the
   operator post-call note. When the note says the request was handled, the reply is
@@ -1116,13 +1134,13 @@ the shape, the record wins, see "Stage gates the playbook".
   that scored sent as-is.
   **Exception: the SMS thread already names a confirmed assessment** (street,
   date/time, dashboard address uuid). That is not an open greeting. Next read is
-  OpsHub completion, not “How can we help?” `list_properties` on the street, or
+  OpsHub completion, not “How can we help?” `property_address_lookup` on the street, or
   `get_customer_profile` with that `address_token`, or `get_assessment_visits` once
   the flip token is in hand. `get_customer` 404 (Lead not found) is common
   pre-final-offer and is **not** a reason to skip this. If `initialInspectionAt` is
   set, underwriting is in draft/open, or `ACQUISITION_UNDERWRITING` is ACTIVE, the
   assessment is complete even when `DIRECT_OFFER` still reads `PRELIM_OFFER_SENT`.
-  Draft the inside-window offer-status send: assessment is complete, final offer is
+  Draft the inside-window offer-status send: assessment is complete, the offer is
   with pricing, 3 to 5 business days from assessment completion. Do not invent a
   reschedule, and do not mention sibling flips. Verified on Lakeville MN ticket
   4955112 (17940 Headwaters Dr; inbound “hi” 9/23; inspection 9/22 18:06Z).
@@ -1192,7 +1210,7 @@ the shape, the record wins, see "Stage gates the playbook".
   line).
 - **Showing-late / running behind SMS** (agent or visitor names the street and a
   delay on a same-day tour). Same budget as keypad: Glean, then
-  `list_customers` + `get_activity`. When activity already shows the named tour
+  official requester search + `list-events-for-customers`. When activity already shows the named tour
   **completed** (Visit completed, Tour complete email, or operator note),
   recommend close and do not send. Do **not** pin the home or open Visits on
   that no-send. Pin / Visits only if activity does not show completed. The
@@ -1202,15 +1220,15 @@ the shape, the record wins, see "Stage gates the playbook".
   Anthony Brooks late; tour completed).
 - **Agent SMS asking for a lockbox / keypad code on a named same-day tour.** Two
   dependent lookups after Glean. Glean the ticket (tags + phones). In the next
-  block, discover `list_customers` + `get_activity` together and call
-  `list_customers` on the inbound E.164. Next turn is **only** `get_activity`
+  block, discover official requester search + `list-events-for-customers` together and call
+  official requester search on the inbound E.164. Next turn is **only** `list-events-for-customers`
   on that uuid (calls, notes, email subjects). **Stop** when a same-day inbound
   access call was already handled (operator post-call note) **or** a Tour
   complete email landed after the SMS.
   Fence no-send; Zendesk note names who handled access and the street. Do
   **not** `get_customer` (agent records often 404 as sell-direct Lead not
   found). Do **not** `get_customer_profile` (long-tenured agents dump thousands
-  of events). Do **not** `list_properties` on the inbound street, including a
+  of events). Do **not** `property_address_lookup` on the inbound street, including a
   misspelling; the call note already names the home. Never paste a code from an
   earlier access SMS into the ticket or the note. If activity shows the ask is
   still open (no handled call, no tour complete), fall through to touring /
@@ -1427,7 +1445,7 @@ the shape, the record wins, see "Stage gates the playbook".
   days from assessment completion. Do not promise pricing will use the
   attached report, and do not quote the prelim amount. Verified on Winston
   Salem NC ticket 4910633 (1700 Polo Oaks Ct) that scored sent as-is.
-- **Customer asks whether an inspection report is needed while the final offer is
+- **Customer asks whether an inspection report is needed while the offer is
   still being finalized.** Let them know the report is not needed at this stage.
   They may still attach it when replying to the email if they would like to share
   it. Do not imply that the report is required for final-offer completion or that
@@ -1493,6 +1511,20 @@ the shape, the record wins, see "Stage gates the playbook".
   only if the follow-up is touring or a code. Verified on Suffern NY ticket
   4911400 (951 Haverstraw Rd) that scored sent as-is.
 - **Buyer’s agent asking for extra listing docs on an Opendoor-owned home**
+  **HVAC missing-age exception, December 21 guide:** when the disclosure is
+  missing or lacks HVAC age, do not stop at the public listing. Use the shared
+  KB's `hvac-age-evidence-2026-12.md`: verify a completed system replacement
+  during Opendoor ownership in Work Orders before Seller Inputs. Repair/service
+  does not establish replacement. Match the requested system; missing evidence
+  remains unconfirmed. In this details conversation, agent offer interest or
+  persistent unknown home details can need LP follow-up, not a universal LP-first
+  offer route. Preserve accepted buyer/agent submission paths and action gates.
+  Sam confirmed December 22 that this guide supersedes the older conflicting
+  Zendesk wording in this scope. If no Opendoor replacement is documented, use the
+  guide's required prior-ownership attribution, current-seller nonverification
+  disclaimer and independent-inspection wording from the shared reference.
+  Do not present a prior-owner-only year as independently verified. Unknown stays
+  unknown; do not disclose the prior owner's identity or private acquisition facts.
   (survey, ILC, roof age, or other files we do not keep besides the seller’s
   disclosure). Glean the ticket, CUSTOMER on the inbound phone, pin the
   listing, then fetch the public listing. Answer from what is actually in
@@ -1656,14 +1688,12 @@ the shape, the record wins, see "Stage gates the playbook".
 - **Seller SMS asking “what day and time” after an assessment matching /
   claim-wait outbound** (often tagged `initial_greeting_sms`; inbound may
   land seconds after “still looking for someone to claim”). Two dependent
-  lookups after Glean. Discover `list_customers` + `get_thread` together;
-  call `list_customers` on the inbound E.164. Next turn is **only**
-  `get_thread` on that customer uuid. **Stop** when a confirmation or
+  lookups after Glean. Discover official requester search + `get-sms-thread` together;
+  call official requester search on the inbound E.164. Next turn is **only**
+  `get-sms-thread` with customerId = that verified UUID. **Stop** when a confirmation or
   reminder after the inbound already names street, date, and time. Draft the
   slot; do not reschedule unless they asked. Do **not** `get_customer`
-  (Lead not found is common pre-FO). Do **not** `get_activity` (it needs a
-  **flip token**, not the customer uuid; that call fails and wastes a
-  round). Do not pin the property. Verified on Searcy AR ticket 4941123
+  (Lead not found is common pre-FO). Skip extra activity reads if the matched SMS is sufficient. Do not pin the property. Verified on Searcy AR ticket 4941123
   (910 W Academy Ave; inbound 16:58Z; reminder 17:15Z Sep 22 12:15 PM).
 - **Direct seller SMS to the confirmation number: vacant / lockbox / "I won't be
   there" on a same-day confirmed assessment.** Three calls. Glean the ticket
@@ -1722,7 +1752,7 @@ the shape, the record wins, see "Stage gates the playbook".
   (`complete_underwriting_valuation` OPEN, or CLOSED with
   `acquisition_uw_pricing_decision` OPEN). Engagement `domain_state` may still
   read `PRELIM_OFFER_SENT`; that is not a completion check. Draft: assessment is
-  complete, the final offer is with pricing, 3 to 5 business days from
+  complete, the offer is with pricing, 3 to 5 business days from
   assessment completion. Do not quote the headline price. Do **not** open
   OpsHub, do **not** open the property page for Assessments, and do **not**
   query LISTING or `SELL_DIRECT_OFFER` unless TASK is missing or contradicts the
@@ -1733,7 +1763,7 @@ the shape, the record wins, see "Stage gates the playbook".
   “Book walkthrough”, “Show us your home by scheduling a walkthrough”). Glean
   first. If Glean already has the inbound plus the quoted campaign with a named
   street, do **not** open ticket Chrome for requester identity. Next block:
-  `list_properties` on that street, then `get_sent_offer` on the live flip.
+  `property_address_lookup` on that street, then `get_sent_offer` on the live flip.
   **Stop** when `DIRECT_OFFER` is `PRELIM_OFFER_SENT`, the sent offer is SENT
   with a preliminary expiry, and inspection is empty (`initialInspectionAt`
   null / assessment not completed). Draft: they already have a **preliminary**
@@ -1767,7 +1797,7 @@ the shape, the record wins, see "Stage gates the playbook".
   taken into account in the final offer. We’ll reply here once the review is
   complete.” Do not add “you’re right” or similar validation language, and do
   not promise a timeline.
-- **Seller SMS that the final offer is past the 3 to 5 business day window.**
+- **Seller SMS that the offer is past the 3 to 5 business day window.**
   Escalate to pricing to see if the offer is stuck. Do **not** tell the customer
   the team is delayed, that the offer is still being finalized, that there is no
   completion time, or to check the dashboard. Customer-facing is only that we
@@ -1786,11 +1816,10 @@ the shape, the record wins, see "Stage gates the playbook".
   Do **not** escalate to the home sale advisor or sales support. That Slack
   path is for a presented final offer or a signed contract, not a prelim
   estimate. When the operator does want a Slack channel update from a
-  Zendesk **email**, use `xa-quick-slack` and skip the OpsHub note (there
-  was no call). Verified on Daleville AL ticket 4929095 (14 Brown Ave;
+  Zendesk **email**, apply [action handoffs](guides/action-handoffs.md); distinguish a draft from an explicit escalation. Verified on Daleville AL ticket 4929095 (14 Brown Ave;
   expired estimated offer; operator correction: no home sale advisor
   Slack).
-- **Seller wants to speak with someone about their final offer** (`FINAL_OFFER_SENT`,
+- **Seller wants to speak with someone about their offer** (`FINAL_OFFER_SENT`,
   including “I missed a call” / “I would like to speak to someone about our home”).
   **Advisor type and expiry choose the path (Sam, updated December 3, 2026).** Reuse
   verified ticket/customer context and the narrow assigned-advisor read for the
@@ -1847,7 +1876,7 @@ When a seller says they entered the wrong kitchen type (standard, luxury, or
 similar home-detail choice) during the initial offer-request questionnaire,
 reassure them that the entry is part of the initial estimated offer. Do not
 treat it as a presented-final-offer dispute or promise that the estimate will
-be changed. Explain that an assessment comes next and that the final offer is
+be changed. Explain that an assessment comes next and that the offer is
 based on the assessment. No property lookup is needed when the ticket only
 asks whether the initial entry is concerning.
 
@@ -1990,22 +2019,15 @@ Measured on a real five-ticket session that ran roughly 3 million effective toke
 - **Count round trips, not just tokens.** Wall-clock time is dominated by sequential
   dependent calls. Batch anything independent into one block, and cut any call whose
   result would not change the draft. Ticket-number SMS minimum after Glean is two
-  lookups: `list_customers`, then the **one** feed the recipe names. Keypad /
-  showing-late: `get_activity` on a **flip token**. Seller “what day and time”
-  on an assessment slot: `get_thread` on the **customer uuid**. After Glean
-  chooses the recipe, discover **every remaining tool in that same next block**.
-  Call `list_customers` there. The following turn is **only** that feed. Do not
-  insert `get_customer` or `get_customer_profile` between them. Never pass a
-  customer uuid to `get_activity`. Sequential schema discovery
-  (`list_customers` → `get_customer` → profile dump) is what made ticket 4940692
-  take ~52s. Ticket 4941123 wasted two failed calls (`get_activity` with
-  customer uuid, then `get_customer` 404) before `get_thread` already had the
-  confirmed slot. Ticket 4955112 stopped at `get_thread` after “hi” even though
+  steps: verify the requester, then read the needed evidence. For keypad and
+  showing-late use `list-events-for-customers` with contactIds [customer UUID].
+  For assessment time use `get-sms-thread` with customerId. Batch independent
+  checks and stop on sufficient evidence. For example, if
   the thread already named 17940 Headwaters Dr and the address uuid; completion
   was already on OpsHub (`initialInspectionAt`). When that confirmation is in
   the thread, the next read is completion, not a greeting draft. In a reused
   shift chat, skip rediscovery. A same-ticket follow-up that only needs the new inbound plus facts
-  already in chat should draft in one Glean (or one `get_thread`); extra visit
+  already in chat should draft in one Glean (or one `get-sms-thread`); extra visit
   lookups on ticket 4940704 added about two minutes and did not change the send.
 - **Do not inspect whole connector catalogs.** Load only exact tools named by the
   chosen recipe. Datadog, Data Hub, Offers, code search, and OpsHub write tools are
@@ -2024,7 +2046,7 @@ Measured on a real five-ticket session that ran roughly 3 million effective toke
   listing fetch. Do not open OpsHub for trust on an Opencomm mint when the
   reply will only send the public listing URL.   A recognized seller "status of
   the offer" SMS inside the window is the same budget: Glean, then
-  `list_customers` plus one status read—`get_sent_offer` for sent/expiry state,
+  official requester search plus one status read—`get_sent_offer` for sent/expiry state,
   or exact TASK for post-assessment pricing/underwriting progress. Add a profile
   read only when the stage, address, or flip remains unclear; do not open Chrome.
   A buyer’s-agent compensation ask on a named listing is
@@ -2037,12 +2059,12 @@ Measured on a real five-ticket session that ran roughly 3 million effective toke
   when announcements are empty; Help Center then a recent ticket is enough.
   Ticket 4941136 was correct from recent XA sends; announcements had no
   superseding post. An agent same-day keypad / lockbox SMS is the same budget:
-  Glean, then `list_customers` + `get_activity`. Stop on a handled access call
+  Glean, then official requester search + `list-events-for-customers`. Stop on a handled access call
   or Tour complete. Do not `get_customer`, do not dump `get_customer_profile`,
   do not pin the street. Showing-late is the same path; pin / Visits only if
   activity does not show the tour completed. A seller email asking when the
   all-cash / final offer lands, quoting an expiry campaign that already names
-  a street, is the same budget: Glean, then `list_properties` on that street
+  a street, is the same budget: Glean, then `property_address_lookup` on that street
   plus `get_sent_offer`. Do **not** open ticket Chrome when Glean already
   showed first name, street, and the Book walkthrough copy. Do **not**
   `get_customer` both sibling profiles then dump `get_customer_profile` after
@@ -2081,15 +2103,15 @@ Measured on a real five-ticket session that ran roughly 3 million effective toke
 - **`get_customer` is sell-direct lead-shaped.** On `is_agent` / buyer-tour
   records it often returns Lead not found. Do not treat that 404 as a reason to
   dump `get_customer_profile`. For “was this already handled?” use
-  `get_activity`.
+  `list-events-for-customers`.
 - **`get_customer_profile` on a long-tenured agent is a token bomb** (ticket
   4940692: ~237KB / 4k lines). Use it only when the recipe needs cross-deal
-  history or assigned Home Sale Advisor. For same-day SMS, `get_activity` and
+  history or assigned Home Sale Advisor. For same-day SMS, `list-events-for-customers` and
   **read the head of the dump first** (newest-first, about the newest 30–50
   events / first ~80 lines). Stop when the inbound SMS plus anything after it
   is in hand (call, note, Tour complete). Grep the rest only if that slice is
   missing the inbound. Do not scan thousands of lines by default.
-- **Do not pin a property** (`list_properties`, PDS, Flags, Visits) on a
+- **Do not pin a property** (`property_address_lookup`, PDS, Flags, Visits) on a
   no-send whose activity already names the street and shows a handled access
   call, completed tour, or listing-agent confirm. Same for thanks/close at
   ticket level. Do not “correct” a misspelled inbound street with a property
@@ -2112,9 +2134,9 @@ Measured on a real five-ticket session that ran roughly 3 million effective toke
 
 ## Reading the OpsHub customer record
 
-Start with the narrow structured read: `list_customers` for the uuid, then the
-one feed the recipe needs. `get_activity` for calls, notes, email subjects,
-trust changes, and “already handled.” `get_thread` for the SMS exchange.
+Start with the narrow structured read: official requester search for the uuid, then the
+one feed the recipe needs. `list-events-for-customers` for calls, notes, email subjects,
+trust changes, and “already handled.” `get-sms-thread` for the SMS exchange.
 `get_customer` for sell-direct identity and engagements. `get_customer_profile`
 only for cross-deal or assigned Home Sale Advisor. Do not call all four by
 default, and do not fall through `get_customer` 404 → full profile on an agent
@@ -2443,8 +2465,8 @@ availability or override a verified **Finalizing / Sent Finalizing Offer** statu
 Use this shortcut only for an explicit refresh-only problem, not a request to
 resend an unseen or expired offer. For a resend/visibility request, follow the
 normal offer-status checks, including assessment completion and property
-Flags/status. If the final offer is being finalized, say so; do not describe a
-preliminary offer as available, direct the customer to view it, or request an
+Flags/status. If the offer is being finalized, say so; do not describe an
+estimated offer as available, direct the customer to view it, or request an
 access-error screenshot. Give dashboard access guidance only when current
 viewability is supported. Do not tell them to refresh again or that Opendoor
 cannot offer based on an older expired/unqualified/denied lead. Absence of a tag
@@ -2586,7 +2608,7 @@ the one normalized retry is a house-number/street search followed by exact
 unit/city/state/ZIP matching, not a series of `#`/`Unit`/`Apt` substitutions.
 The reference also defines the single browser-search fallback and stop condition.
 
-**Use OpsHub `list_properties` on the plaintext address first.** When it returns
+**Use OpsHub `property_address_lookup` on the plaintext address first.** When it returns
 one exact current property, use its address/property identifiers and flip context.
 Use its `addressToken` with `get_property`, and open the verified current property
 page when required Flags or Home Access facts are omitted by MCP. Expand
@@ -2745,7 +2767,7 @@ the assessment and writes in asking us to deal with the owner directly.
 
 ## CUSTOMER index filters (fallback only)
 
-Prefer OpsHub `list_customers` by phone or email, then `get_customer` or
+Prefer OpsHub official requester search by phone or email, then `get_customer` or
 `get_customer_profile`. Use these Indextrious paths only when OpsHub is unavailable,
 ambiguous, or missing the required engagement field.
 
@@ -2764,6 +2786,15 @@ documented paths above or report the connector gap. Do not code-search schemas
 mid-ticket.
 
 ## Public listings
+
+For HVAC age missing from the disclosure, the evidence sequence and required
+wording in `recipes/buyer-condition.md` take precedence over the generic
+listing-only stop. Do not assume a repair establishes replacement or age.
+
+Internal projects, objectives, scale and resale strategy are confidential and
+must not be disclosed externally. Share only authorized public facts; keep
+Sam's verified-status-only wording for temporary off-market questions. See
+shared KB `internal-project-confidentiality-2026-12.md`.
 
 For a named resale home's original builder or similar listing fact, use the same
 evidence requirements with every browser. After the requester, exact property,
@@ -2907,7 +2938,7 @@ never surfaced.
 
 ## Timing answers
 
-- Final offer: **3 to 5 business days**, varying 1 to 2 days with volume. Measured
+- Post-assessment offer: **3 to 5 business days**, varying 1 to 2 days with volume. Measured
   from the clock that actually started this wait, not from the date of the reply.
   A **fresh assessment** starts the clock at **assessment completion**. If the
   assessment was completed a while ago and they are waiting on a "finalizing"
@@ -2927,7 +2958,7 @@ never surfaced.
   business days of assessment completion”** (or “of that refresh” for a
   refreshed offer), never “within 3 to 5 business days” by itself.
 - When explaining this timeline to a customer, say it is the time **for them
-  to receive their final offer**; do not leave the timing framed only as an
+  to receive their offer**; do not leave the timing framed only as an
   internal underwriting duration.
 - The Help Center's 4 to 6 business days is stale, superseded by the pricing update
   of 2026-08-11. Prefer #xa-announcements over the article.
@@ -2955,14 +2986,9 @@ https://opendoor.slack.com/archives/C02K6JVSNUF/p1794252711113129.
 
 **Resolution check first:** Follow [resolution-first access](recipes/access-resolution.md)
 before property/status research or drafting a record-specific access or appointment
-reply. Recent verified notes resolving the same concern end retrieval. Use a
-verified flip token for `get_activity`; older examples that pass a customer UUID
-to that tool are superseded. With a verified WebCustomer ID and no flip token,
-use `get_customer_profile(customer_uuid: ..., full:false)` for recent customer
-events, call handlers, and notes before browser fallback. Live verified October
-23, 2026: this returns vendor/appraiser call notes by customer UUID, including
-Stefi Fluchaire's appraisal-access resolution. A missing flip token does not
-require a browser. Retain the response and emit only relevant recent events,
+reply. Recent verified notes resolving the same concern end retrieval. Use `list-events-for-customers` (contactIds: [verified customer UUID])
+and `search-acq-notes` for the caller CONTACT. No flip token is needed for those
+reads. Flag incomplete history immediately if it could change the response. Retain the response and emit only relevant recent events,
 newer inbound, contradictions, and pagination evidence; even `full:false` can
 return extensive history. Use the verified customer search UI only if this
 structured read omits the required evidence.
@@ -3050,6 +3076,14 @@ It must not provide a code, remote unlock, direct entry instructions, or claim
 that an appointment is scheduled.
 
 ## Rental scams
+
+The December 16 live-call SOP is separate from these written-ticket routes.
+For a live-call preparation or review, use shared KB evidence in
+`rental-scam-live-calls-2026-12.md`: access/move-in/damage uses OpsHub incident
+intake, lock/home damage also needs Home Feedback, and simple no-issue intake
+uses Maddy's callback number with narrow pushback handling. Do not replace
+written Zendesk report links with a compulsory phone referral. No report,
+callback or follow-up is completed merely because a draft describes a route.
 
 **Simple rental-question fast path:** If the exact ticket contains only a rental
 availability question or a rental ad report, with no prior support exchange,
@@ -3270,7 +3304,7 @@ reason to omit dashboard self-schedule or help-scheduling. Verified on ticket
 4879098; operator correction on ticket 4940495.
 
 The customer dashboard is an instruction surface for the next step; it is not
-where the assessment is completed. For a direct seller with a preliminary offer,
+where the assessment is completed. For a direct seller with an estimated offer,
 refer them to the dashboard for the applicable instructions, then state that the
 assessment is completed either through the **Opendoor Key App** or by scheduling
 an in-home walkthrough. The agent-only Key App restriction is internal routing
@@ -3308,7 +3342,7 @@ its structured equivalent, not `domain_state` alone, before replying. A prelimin
 estimate is comps and public records only, with nobody having seen the home, and
 the final can come back different once the assessment captures actual condition.
 Give them a reason to keep going, and explain the applicable next steps—especially **how to complete**
-the assessment toward the final offer—rather than asking whether they want to continue
+the assessment toward the offer—rather than asking whether they want to continue
 exploring an offer or similar yes/no continuation questions. Do not imply the final will be higher.
 
 An explicit STOP or equivalent request to stop sending messages or offers is a
@@ -3521,7 +3555,7 @@ or assume retroactive amendment of an existing agreement. Product changes were
 reported shipped the prior night; verify actual customer terms/options. Fee and
 buyback percentage restrictions remain separate. Source: https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 
-- Cash: assessment, then final offer, presented as a **net proceeds** figure after
+- Cash: assessment and underwriting, then offer, presented as a **net proceeds** figure after
   closing costs. Highest and best, non-negotiable, no counteroffers. An HSA can
   request a pricing re-review only if material information was missed, and the
   price may not move.
@@ -3537,12 +3571,11 @@ buyback percentage restrictions remain separate. Source: https://opendoor.slack.
 - For a post-contract repair or condition-change report, request photos of the
   damage when needed for review. Do not ask the customer for repair quotes unless
   the record or reviewing team specifically requires them.
-- Closing: The December 4 governing implementation-thread reply reports a return to normal
-  closing defaults from December 5, with 30 days free then a late-checkout fee
-  until the normal window closes. This materially conflicts with the saved
-  November 19 cohort split. Responsible-owner/rollout confirmation and the
-  fee-window anchor remain unverified; do not apply either calendar/fee formula
-  as a definitive universal current rule. Verify the actual current offer,
+- Closing: From December 5, 2026, new closing defaults use the earliest available date
+  in the normal window. The first 30 days are free of the late-checkout fee;
+  it applies thereafter through the window end. The November early-date fee
+  is not a new-offer default. Older offers can retain their terms. Never guess
+  the calculation anchor or override a signed date. Verify the actual current offer,
   calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
   21–120 day baselines separate from a case-specific availability promise.
   Existing signed dates, legacy fee questions, advisor/closing-side routing and

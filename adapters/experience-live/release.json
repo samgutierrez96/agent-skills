@@ -1,0 +1,89 @@
+{
+  "version": "1.1",
+  "workflows": [
+    {
+      "label": "01 Post-call Notes",
+      "slug": "xa-live-notes",
+      "owner": "xa-notes"
+    },
+    {
+      "label": "02 Slack Escalations",
+      "slug": "xa-live-escalations",
+      "owner": "xa-quick-slack"
+    },
+    {
+      "label": "03 Zendesk Drafts",
+      "slug": "xa-live-zendesk",
+      "owner": "zendesk-record-retrieval"
+    },
+    {
+      "label": "04 Caller Answers",
+      "slug": "xa-live-answers",
+      "owner": "kb-answer-for-callers"
+    },
+    {
+      "label": "05 Agent Verification Review",
+      "slug": "xa-live-verification",
+      "owner": "agent-verification"
+    },
+    {
+      "label": "06 Duplicate Account Review",
+      "slug": "xa-live-accounts",
+      "owner": "xa-admin-account-merge"
+    },
+    {
+      "label": "07 Zendesk Merge Review",
+      "slug": "xa-live-ticket-merge",
+      "owner": "zendesk-ticket-merge"
+    },
+    {
+      "label": "08 OpsHub Context Review",
+      "slug": "xa-live-context",
+      "owner": "opshub-context"
+    },
+    {
+      "label": "09 Agent 360 Routing",
+      "slug": "xa-live-routing",
+      "owner": "browser-navigation"
+    }
+  ],
+  "combined": "xa-experience-live",
+  "profile": "xa-live-profile",
+  "projects": [
+    {
+      "name": "XA Post Call Notes",
+      "skills": [
+        1,
+        4,
+        8,
+        5,
+        6,
+        9
+      ],
+      "focus": "Call shorthand produces the complete five-field note only. A caller question gets a source-backed answer, not a fabricated call. Resolve OpsHub context, verification and duplicate profiles here as needed without switching projects. Never merge or close anything from a lookup alone."
+    },
+    {
+      "name": "Escalations",
+      "skills": [
+        2,
+        1,
+        4,
+        8,
+        9
+      ],
+      "focus": "For a Slack escalation, prepare the call note and Slack draft together. An authorized task about an existing thread stays in that thread. Use the call-note rules for the note, not to suppress Slack output. Use caller answers and context for supporting evidence. Stop for an unresolved identity conflict; do not merge from this project."
+    },
+    {
+      "name": "Zendesk",
+      "skills": [
+        3,
+        7,
+        8,
+        5,
+        4,
+        9
+      ],
+      "focus": "In a new chat, a ticket number alone starts a read of that exact ticket, then a customer draft followed by an internal-note draft. A merge request or a follow-up about duplicates uses ticket merge review here in this same project. Preserve the current ticket binding; never create or merge a ticket from a number alone. Use context, knowledge and verification only when relevant. No customer-account merge from a ticket review."
+    }
+  ]
+}

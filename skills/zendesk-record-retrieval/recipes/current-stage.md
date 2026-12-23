@@ -1,13 +1,14 @@
 # Lifecycle stage
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 **Qualified flips only:** Verify the exact address/unit and one current transaction
 in OpsHub's **Qualified flips** before using lifecycle, offer, assessment, Flags
 or assigned-role evidence. Exclude **Unqualified flips** even if newer or primary.
 An unqualified denial never overrides a qualified expired offer or triggers denial.
 Recency, `ACTIVE`, `is_latest_offer`, primary or `domain_state` alone cannot prove
-qualification. Use explicit qualification and current ranking (e.g. a unique
-highest-ranked result explicitly marked qualified from `ListRankedFlipsByAddress` for the verified
-address token). If omitted, check Qualified flips in Switch flip. Missing,
+qualification. Match `get-primary-flip-for-address` to the verified property and require
+`hasQualifiedAcquisitionLead: true` in `list-flips-for-address`. If omitted, check Qualified flips in Switch flip. Missing,
 ambiguous or conflicting evidence means unresolved, not denial/no offer.
 Keep selection internal across recipes and fallbacks.
 
@@ -24,21 +25,19 @@ use verified expiry guidance without promising eligibility or a new offer.
 
 **Current process side and exact stage:** Establish both before choosing a reply.
 Caller role is separate. Reuse sufficient current evidence or check
-`get_property(address_token=...)`. Match the qualified transaction and chronology.
+`property_get` (address_id) and `flip_lifecycle`. Match the qualified transaction and chronology.
 Historical listings, Sold At, terminated deals, customer claims, email subjects,
 URL tabs and broad labels don't establish current stage. Retain actual hold,
 renovation, completion and closing facts. History can answer historical questions.
 Never default an unclear side to Acquisition.
 
 **Resale:** Use the current Resale header and listing, buyer-offer or closing
-evidence. For gaps use `get_resale_transaction` with the verified `flip_token`
-or `listing_offer_id`, never a customer UUID or address token. Confirmed Sold
+evidence. For gaps use `mls_listing_get` or `flip_offer_history` with the verified flip, never a customer UUID or address token. Confirmed Sold
 means post-purchase help, not touring. Never reuse an old Acquisition or
 interpret Resale as seller final-offer availability.
 
 **Acquisition only:** Use the current qualified Acquisition header or structured
-equivalent. For gaps use `get_acquisition_transaction` with the verified flip
-and only needed panels. When reading `GetAcqOfferByFlipToken`, use the matched qualified
+equivalent. For gaps use only relevant official task and offer reads for the verified flip. When reading `GetAcqOfferByFlipToken`, use the matched qualified
 lead's `latestOffer.id` or legacy `latestOfferId`, never the token. Reject
 conflicting IDs. Verify `GetAcqSellDirectOffer` matches that ID, address UUID,
 lead token and `isLatestOffer: true`. Keep both state and progress, including
@@ -65,7 +64,7 @@ send/post or record change is authorized by a check.
 
 For **seller/acquisition** work, `property_engagements.domain_state` describes
 a CUSTOMER engagement, not necessarily the current transaction. For needed
-engagement history use OpsHub `get_customer` / `get_customer_profile`, then
+engagement history use OpsHub `get-customer` and matched customer engagement actions, then
 the CUSTOMER index filtered on `id` with the customer UUID if missing.
 
 **Offer stage precedence:** Matching the requester confirms whose offer was
@@ -107,7 +106,7 @@ received and underwriting has started. The stage is not a completion check. Read
 Assessments & Inspections for that.
 
 When the OpsHub assessment/status section or page tag reads **Sent Finalizing**,
-the customer has a current preliminary offer and the final offer is being
+the customer has a current estimated offer and the offer is being
 finalized. Treat this as a load-bearing stage signal even when the engagement still
 displays `PRELIM_OFFER_SENT`. Do not force a fixed phrase into every reply: read
 the customer's actual question and describe only the status details that answer
@@ -124,15 +123,15 @@ status or assessment fact is missing or contradictory, name the specific gap
 before one focused page fallback. Never infer an absent restriction from an
 omitted field. A lifecycle record
 reading `SENT` or an email event saying an offer was sent does not establish that
-the final offer was presented. If the property page reads **Sent Finalizing
-Offer**, the final offer is not ready and must not be described as sent or
+the offer was presented. If the property page reads **Sent Finalizing
+Offer**, the offer is not ready and must not be described as sent or
 available to view. If Assessments & Inspections says the assessment was
 completed, use that recorded completion date as the start of the 3–5 business-day
 window. When the property page header or status reads **Finalizing**, treat that
-as the load-bearing current status: the final offer is being finalized. A
+as the load-bearing current status: the offer is being finalized. A
 confirmed assessment-completion date and the property-page **Finalizing** status
 take precedence over a stale `PRELIM_OFFER_SENT` lifecycle label; do not
-downgrade the reply to “preliminary offer stage.”
+downgrade the reply to “estimated offer stage.”
 
 If the ticket contains no property address and the customer has multiple
 associated properties, use a compact customer lookup to confirm the ambiguity
@@ -144,10 +143,10 @@ When the requester's own current offer is verified expired and they ask what
 happened or what to do next, tell them the next step is to refresh the offer; do
 not frame it as starting an unrelated new offer request.
 
-When the assessment is completed and the final offer is actively being finalized,
-do not mention the preliminary offer in the customer reply. The preliminary offer
+When the assessment is completed and the offer is actively being finalized,
+do not mention the estimated offer in the customer reply. The estimated offer
 may no longer be visible in the customer's internal dashboard; say only that the
-final offer is being finalized and will be shared when ready, unless the customer
+offer is being finalized and will be shared when ready, unless the customer
 specifically asks about the earlier offer. When OpsHub shows the assessment complete
 and the acquisition header is finalizing, do not ask whether the customer still
 wants to redo or replace the recording or pursue a reset; acknowledge finalization
@@ -156,13 +155,13 @@ Opendoor will let them know if anything further is needed.
 Helpful access guidance may still be included when appropriate, such as directing
 the customer to check their email for updates or call (888) 352-7075 for help
 accessing the offer.
-When the assessment completion date is available, tell the customer the final offer
+When the assessment completion date is available, tell the customer the offer
 should be ready **3–5 business days after the assessment is completed**. Always use
 that relative wording in the customer reply; never calculate or include a calendar-date
 window. If the date is not available, retain the same relative wording without
 inventing a date.
 
 When current presentation is verified, `FINAL_OFFER_SENT` is safe to reference
-as "your final offer has been presented". Unlike the Acquisition header,
+as "your offer has been presented". Unlike the Acquisition header,
 the Transactions table reading **Accepted**, and any "Offer was
 accepted" FlipEvent, are flip-side and stay internal.

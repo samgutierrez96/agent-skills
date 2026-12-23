@@ -251,7 +251,8 @@ class EfficiencyChecks(unittest.TestCase):
         for old, new in (("Current stage: Accepted", "Current stage: EXPIRED (requester-matched offer only)"),
                          ("Current stage: Accepted", "Current stage: Offered"),
                          ("/flip/test-current/acquisition", ""),
-                         ("Your final offer is available.", "Please refresh your offer.")):
+                         ("Your offer is available.", "Your final offer is available."),
+                         ("Your offer is available.", "Please refresh your offer.")):
             with self.subTest(change=new), self.assertRaises(ValueError):
                 validate_draft(case["draft"].replace(old, new), case)
 

@@ -8,6 +8,12 @@ small compatibility notes or wrappers when a host needs them.
 
 ## Current scope
 
+`toolkit-maintenance` checks the Experience toolkit against its local baseline,
+flags affected lessons, and stages verified local packages, release notes and
+an unsent announcement. Run `python3 scripts/toolkit.py audit` from the skill
+folder. See the skill for review and acceptance boundaries. The release helper
+uses the Python standard library and expects the separate local toolkit workspace.
+
 `customer-outreach` prepares proactive contact from a Slack request. It checks
 the current customer, property, prior outreach and relevant case status before
 offering a call script or Zendesk email and a separate locked Slack preview.

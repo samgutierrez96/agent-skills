@@ -1,5 +1,7 @@
 # Offer-status questions on any channel
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 Apply the packaged entry contract and project rules before this recipe.
 The full playbook remains authoritative: [Stage gates the playbook, not the customer's wording](../SKILL.md#stage-gates-the-playbook-not-the-customers-wording); [Lifecycle stage](../SKILL.md#lifecycle-stage); [Offers](../SKILL.md#offers); [Timing answers](../SKILL.md#timing-answers).
 
@@ -47,8 +49,8 @@ exception or explicit gap. Photo/access, history, disputes and separate
 substantive asks retain their own recipes.
 
 For the routine newly completed assessment with a verified Finalizing header,
-answer that the final offer is being finalized, with the supported relative
-assessment-completion window below. Do not redirect to a preliminary offer, ask
+answer that the offer is being finalized, with the supported relative
+assessment-completion window below. Do not redirect to an estimated offer, ask
 for another assessment, calculate calendar endpoints, or imply delivery/contract
 execution. A refreshed offer uses its verified refresh clock; a possibly elapsed
 window or unclear clock takes the timing exception rather than this shortcut.
@@ -71,7 +73,7 @@ boxes. Do not add history, assessor-name or display-only reads.
   underwriting alone does not establish that an offer is viewable. Resend and
   visibility requests retain the normal assessment and property Flags/status
   checks below. A verified **Finalizing / Sent Finalizing Offer** status wins:
-  say the final offer is being finalized; do not redirect to a preliminary offer
+  say the offer is being finalized; do not redirect to an estimated offer
   or request an access-error screenshot. Assessment/Flags browser research for
   a genuine refresh-only request is conditional on a separate claim that needs it.
 
@@ -80,7 +82,7 @@ boxes. Do not add history, assessor-name or display-only reads.
   then tailor the reply to the customer's actual question. Do not default to
   “checking on the offer” when the property record provides a specific stage; do
   not force every status detail into the reply. If the assessment is complete and
-  the final offer is being finalized, do not mention the preliminary offer because
+  the offer is being finalized, do not mention the estimated offer because
   it may no longer be visible in the customer's dashboard. When the completion date
   is available, give only the relative timing of 3–5 business days after completion;
   never calculate or include a calendar-date window. Never repeat the
@@ -97,17 +99,13 @@ boxes. Do not add history, assessor-name or display-only reads.
   should be claimed when OpsHub Photos & Media shows no assessment photos; ask the
   customer to clarify the property and, if it is that address, explain that a new
   assessment is needed.
-  Before drafting, verify the required property tags/Flags and authoritative
-  assessment status through OpsHub MCP first. Use the verified current flip's
-  `get_acquisition_transaction` with only the needed `tasks`, `offer`, or
-  `flip_details` panels, reusing fields already retained. Exact structured
-  records satisfy these checks; do not open Chrome merely because this recipe
-  names page sections. Missing or contradictory required fields justify a focused
-  page fallback, not a browser search or duplicate checks of supported facts.
+  Verify required Flags and assessment status on the qualified flip via
+  official offer, task and assessment reads. Reuse exact evidence. Only a
+  missing required UI fact permits a focused page check, never after denial.
   An empty visit list or null inspection date does not establish an outstanding
   assessment. `SENT` lifecycle data or an offer email
   does not prove that the final offer was presented. **Sent Finalizing Offer**
-  means the final offer is not ready; an assessment completion date starts the
+  means the offer is not ready; an assessment completion date starts the
   3–5 business-day customer-facing window. If the property page header/status
   reads **Finalizing**, use that current status in the reply and do not let a
   stale `PRELIM_OFFER_SENT` lifecycle label override it.
@@ -120,9 +118,9 @@ boxes. Do not add history, assessor-name or display-only reads.
   what happened or what to do next, tell them the next step is to refresh the
   offer; do not frame it as starting an unrelated new offer request.
   When they ask to refresh the offer, request a new offer, or similar but the
-  verified qualified record still shows a preliminary offer stage with the
+  verified qualified record still shows an estimated offer stage with the
   assessment not complete, tell them they are in the preliminary-offer stage
-  and that completing the assessment is the next step toward the final offer.
+  and that completing the assessment is the next step toward the offer.
   Do not stop at acknowledgment or pending verification when a narrow status
   read already establishes that stage and path; follow the applicable
   preliminary/assessment guidance rather than the refresh-only shortcut.
@@ -136,7 +134,7 @@ boxes. Do not add history, assessor-name or display-only reads.
   or secondary address entry, say that processing likely happened because another
   number or address variant was entered, not because the primary address is accepted
   on the site.
-  If `get_assessment_visits` is stale, the linked acquisition transaction's
+  If `visit_search` is stale, the linked acquisition transaction's
   `seller_full_assessment` task is load-bearing: `CLOSED` plus
   `assessment_completed` and `completedAt` confirms completion and starts the
   3–5 business-day window.
@@ -151,7 +149,7 @@ boxes. Do not add history, assessor-name or display-only reads.
   finalized offer and make the update accurately.
   A visible `Complete` status in the OpsHub **Assessments & Inspections** section
   is authoritative completion evidence and overrides an empty or false narrow
-  `get_assessment_visits` / `isAssessmentCompleted` response.
+  `visit_search` / `isAssessmentCompleted` response.
   A `Complete` status alone does not prove that home photos exist. If photo
   presence matters, use the OpsHub MCP to inspect the Photos section and confirm
   photos explicitly labeled as coming from the assessment.

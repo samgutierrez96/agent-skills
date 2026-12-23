@@ -3,6 +3,11 @@
 Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
 
 <!-- preserved-rule: policy-intent -->
+Keep internal projects/programs, objectives, size and resale strategy out of
+customer-facing wording, including information about already-launched internal
+projects. Verified public listing facts remain separate. Follow shared KB
+`internal-project-confidentiality-2026-12.md`; Sam's stricter no-off-market-reason
+wording remains. An internal announcement is not external-disclosure approval.
 Read the sender/agency, subject, customer-written body and relevant prior exchange
 together before choosing a business route. A fire-station sender and fire-investigation
 subject are investigative-request signals, not a generic seller/buyer inquiry;

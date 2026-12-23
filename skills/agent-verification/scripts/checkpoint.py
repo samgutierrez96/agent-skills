@@ -150,6 +150,9 @@ class Observer:
         if (event.get('type') != 'item.completed' or item.get('type') not in {'mcp_tool_call', 'mcpToolCall'}
                 or item.get('status') != 'completed' or item.get('error')):
             return None
+        if (item.get('server') == 'opendoor-opshub' and item.get('tool') == 'opshub_execute_action'
+                and (item.get('arguments') or {}).get('id') in ('search-customers','get-customer')):
+            return self.resolve(item)
         if item.get('server') == 'opshub' and item.get('tool') == 'list_customers':
             return self.resolve(item)
         if item.get('server') != 'browser-mcp' or item.get('tool') != 'browser_execute_script':
@@ -244,8 +247,24 @@ class Observer:
             return
         try:
             data = json.loads(blocks[0]['text'])
+            if item.get('server') == 'opendoor-opshub':
+                if (data.get('environment')!='production' or data.get('tool')!='opshub_execute_action'
+                        or result.get('structuredContent') not in (None,data)
+                        or any(data.get(k) for k in ('errors','error','truncated','preview'))):
+                    return
+                data = data['data']
+                if any(data.get(k) for k in ('errors','error','truncated','preview')):
+                    return
+                if item['arguments']['id']=='get-customer':
+                    person = data['customerService']['get']['customer']
+                    if person['uuid']!=item['arguments']['variables']['uuid']:
+                        return
+                    data = {'web':{'searchCustomers':[{'uuid':person['uuid'],
+                        'email':((person.get('primaryEmail') or {}).get('address') or {}).get('value'),
+                        'phone_numbers':[((phone or {}).get('number') or {}).get('value') or ''
+                            for phone in [person.get('primaryPhoneNumber'),*(person.get('otherPhoneNumbers') or [])]]}]}}
             candidates = data['web']['searchCustomers']
-        except (ValueError, TypeError, KeyError):
+        except (ValueError, TypeError, KeyError, AttributeError):
             return
         if not isinstance(candidates, list) or not (self.emails or self.phones):
             return

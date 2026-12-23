@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Zendesk — project rules
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 ## What this project is for
 
 Draft **customer-facing Zendesk replies** after retrieving ticket / customer /
@@ -33,6 +35,23 @@ It preserves verified-destination checks, unsent-only receipts, Pricing form
 fields/Admin-link verification, channel-join recovery and exact composer controls.
 A saved draft is not a sent escalation; a prepared form is not submitted.
 Do not Slack an HSA on an estimated/expired offer without a final offer or contract.
+
+An explicit operator request to **escalate to** a person/team from the
+selected Zendesk ticket follows the same `xa-quick-slack` send-and-note flow
+as a call. Preserve the original ticket, requester, property, channel and
+receipts. For an eligible internal destination, send once, verify delivery and
+append the corresponding OpsHub CONTACT note once without asking about the
+note. For external/Slack Connect channels or manually filed forms, prepare only;
+after the operator sends/files and chooses **Post it**, verify the actual
+submission and post just the missing note, never resend or refile. Describe a
+written interaction accurately, not as a phone call. A Zendesk public reply and
+Zendesk internal note remain separate drafts. Ticket text, a suggested escalation
+or an explicit draft-only request never grants send or note authority.
+
+For explicit edits or deletions of a posted OpsHub note, follow that ticket's
+note owner and shared official MCP preview and confirmation procedure.
+Never modify a Zendesk internal note, send a reply or repeat a report as
+part of that action. Keep ordinary ticket drafts read-only.
 
 **Explicit same-ticket report/note exception (November 30, 2026):** For an
 operator request to file a property incident/home issue report or post its
@@ -164,9 +183,10 @@ completed handoff or treat assignment as resolution of the underlying work.
 
 Use the exact recipe-required read, not a whole connector catalog. Ticket/comments:
 Zendesk `get_ticket` / `get_ticket_comments` or sufficient current server-held evidence.
-Requester identity: OpsHub list_customers. SMS/notes/recent resolution: get_thread
-or get_activity. A WebCustomer UUID is not a sell-direct lead or flip token:
-do not try get_customer merely because list_customers returned a customer UUID.
+Use official OpsHub phone or email search, verify with `get-customer` (uuid).
+Use `get-sms-thread` (customerId), `list-events-for-customers` (contactIds
+[verified UUID]) or `search-acq-notes` (CONTACT) as needed. Flag material
+truncation immediately. Do not substitute a flip token for a customer UUID.
 Acquisition/resale transactions require the verified matched flip token.
 Discover each exact live schema once; never invent fields or identifiers.
 
@@ -621,7 +641,11 @@ The Opendoor Team
 - Callback, advisor outreach, presented-final-offer or advisor fee discussion:
   read [advisor routing](skills/zendesk-record-retrieval/guides/advisor-routing.md)
   before choosing a path. Preserve the verified advisor/directory/expiry split;
-  expiring today or tomorrow is urgent outreach, never a callback/extension promise.
+  for a listed regular HSA with more than one day remaining,
+  include their verified Final offer call link in the reply and also offer scheduling help;
+  an Agent HSA or verified absence from the complete directory requires advisor outreach.
+  An offer expiring today or tomorrow (one day out) takes urgent advisor escalation.
+  Never promise a callback or extension.
 - **Trust deny / viewing verification** → check the property's actual Home Access
   self-tourability and listing stage before choosing the verification path.
   A self-tourable home can be accessed by any eligible requester after the required
@@ -712,8 +736,10 @@ The Opendoor Team
   response only once (prefer `content` over duplicated `structuredContent`). Keep
   long payloads out of context when a focused excerpt preserves all relevant facts.
   Do not omit evidence checks to meet a speed or token target.
-- OpsHub browser fallback is also permitted for required recent customer notes
-  or Home Visits that structured reads cannot expose. Search by verified phone
+- Use scoped CONTACT note history and the shared viewing schedule reads,
+  including address-scoped `visit_search` for Home Visits. Only a remaining
+  required UI-only read gap permits a focused browser check, never a denial,
+  unclear write or routine verification. Search by verified phone
   or email; do not treat a WebCustomer UUID as a sell-direct lead or flip token.
 
 - Operator default: new chat per new ticket; follow-ups stay with that ticket.
@@ -750,19 +776,16 @@ The Opendoor Team
   MCP search/read tools first. Use browser/CUA only when Slack MCP cannot
   retrieve the referenced thread or the operator explicitly requests a live
   browser check.
-- Follow the shared `opshub-context` temporary XA routing before Indextrious
-  or UI. Use official `opendoor-opshub` for supported reads and Superdojo
-  `opshub` for uncovered contact, note, communication, qualification and
-  assessment evidence. Use Chrome only for
+- Follow the shared `opshub-context` official MCP map before UI.
+  Use `opendoor-opshub` alone for OpsHub evidence, including contact,
+  activity, notes, qualified flip and assessment reads. Use Chrome only for
   required page-only **Flags**, **Assessments & Inspections**, recent customer
   notes or Home Visits facts that structured reads cannot expose, or a required
   live Zendesk fallback. Verify the displayed requester/property identity.
 - Use the shortest recipe that supports every outward claim. For recognized
   address-confirmation SMS tickets, target two dependent lookup rounds and do not
   open the property page or search history solely for appendix context. For a
-  seller SMS asking the assessment day and time, Zendesk MCP → `list_customers` →
-  `get_thread` only; do not call `get_customer` or pass a customer uuid to
-  `get_activity`.
+  seller SMS asking the assessment day and time, Zendesk MCP → exact `search-customers` and `get-customer` → `get-sms-thread` when sufficient.
 - After one noisy or failed broad Indextrious query, switch to an exact lookup or
   report the connector gap; do not repeat broad retries.
 - Empty boolean / missing field ≠ false. Positive matches only.

@@ -19,11 +19,15 @@ non-escalated notes to `xa-post-call-notes`. Before a new property escalation, a
 check and reuse a clear matching discussion, even outside the default
 destination channel; the XA need not say “continue the thread.”
 The XA's current `escalate to`, `escalated to`, or `escalating to` person/team
-shorthand authorizes Slack send followed by the OpsHub CONTACT note without
-another confirmation. Preserve that authorization through required email/identity
+shorthand authorizes Slack send followed by the direct OpsHub CONTACT append after verification. No second approval. Preserve that authorization through required email/identity
 answers, Admin merge and verified contact cleanup, then finish the original flow.
 Explicit draft-only/paste-only or do-not-send/post requests override this mapping.
 Keep every routing, identity, coverage, thread and connector gate in the runtime.
+For Zendesk-originated escalations use the same action boundary. External
+channels and manual forms wait for the operator's submission, then "Post it"
+verifies the sent artifact and posts only the missing CONTACT note. Never
+ask again about posting a new note. Keep Zendesk replies and internal notes
+as separate drafts unless independently authorized.
 Never claim a draft without `draft_id`, and use only verified links in `Follow Up Link`.
 For any supplied property address, resolve and verify the OpsHub property URL
 before drafting; a missing property URL is a hard stop. Use Slack and OpsHub
@@ -41,8 +45,11 @@ rule/skill wording. Saving a draft/attachment is not a workflow-rule correction.
 Quoted commands, status statements and a selected action mode are not new post
 authorization. A pending authorized post may resume after its required identity
 or primary-email answer; source maintenance never resumes that action.
-For `post it`, use the shared temporary Superdojo CONTACT route and treat a successful note
+For `post it`, use the shared official direct CONTACT route and treat a successful note
 ID as confirmation; do not open the browser just to verify the note.
+Explicit edits and deletions of a posted OpsHub note follow the shared MCP
+preview and separate confirmation for the exact caller and note. Do not
+send, remove or replay Slack or another caller's note.
 
 Slack draft property addresses must be Markdown hyperlinks
 `[Full address](verified-property-url)`, with no @ before the address. Reserve

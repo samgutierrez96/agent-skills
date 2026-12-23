@@ -1,5 +1,200 @@
 # Skill manifest
 
+## Experience team live distribution, December 22, 2026
+
+Use adapters/experience-live/release.json for the nine approved live workflows
+and their active source owners. The team versions are self-contained, scoped
+adaptations. Personal preauthorizations, workstation paths and unsanctioned
+workflows do not transfer. XA Live 1.1 ships exactly three workspaces:
+XA Post Call Notes, Escalations and Zendesk. The projects map in release.json
+assigns multiple skills to each. Adding a skill never creates a new project.
+The xa-experience-live library is a build input, not an installable project.
+Generate each AGENTS.md and portable project text from its assigned sections,
+include those matching local skills under .agents/skills/<name>/ and keep
+the individual skill archives as optional imports, not extra workspaces.
+The profile helper is setup only. A ticket number in Zendesk starts a
+read-only lookup and two drafts, not a send or merge. A connector test
+checks views, not tickets. Use fictional cases only when explicitly requested.
+
+Agent 360 setup.txt is the single guide for extension installation, local
+registration and a public-only browser test. Include it with the routing
+skill in all three projects, its native skill export, quick start and Connect
+all. Show a manual Chrome check even if OS inspection is unavailable.
+Keep audits read-only. For requested Agent 360 setup, guide the current click
+without a routine verbal IT or manager attestation. Preserve user consent,
+real permission prompts, managed blocks and applicable policy requirements.
+
+The private Production/live/build_live.py builds the Mac folder and the
+chat-only skills kit in a fresh staging directory. Review the underlying
+owners before updates; verify bindings, profile and connector handoffs and
+run isolated checks before distributing. Keep the approved work appendix,
+installer, profiles, archives and customer data out of the repository.
+The older assisted-install and experience-pilot packages below are training
+artifacts only. Do not overlay either one on a live installation.
+
+## Assisted connection check, December 22, 2026
+
+The assisted-install/guides/Connector check.txt source is for a separate
+private setup conversation, not a skill, router override or production role.
+The local XA-Connect-All.txt export appends reviewed internal work links from
+the separate local production folder. Never publish that appendix, credentials,
+profiles, installation state or session data. START HERE routes explicit
+connection requests before the interview. This is a read-only metadata check
+plus user-driven sign-in guidance. The nine workflows remain practice only.
+Distinguish managed plugins, the direct official OpsHub remote server,
+the Agent 360 Chrome extension with a local browser-mcp connection, and
+Admin/Alfred website permissions. Default to ChatGPT desktop for this group.
+A missing plugin entry is not a role denial or an installation test.
+The separately owned local Zendesk server supplies both ticket and guarded
+merge tools. Check for both on a single registration. Never ship the private
+server patch, installer or session in a chat attachment or this repository.
+Keep the facilitator build identifier in the local work appendix only.
+
+## Shared shorthand and assisted batch setup, December 22, 2026
+
+For the video-free test, use adapters/assisted-install/guides/Business shorthand.txt
+for the shared vocabulary and phrase reference, derived from the 22 rows of the
+active XA Notes acronym table and 38 shorthand index groups. Synchronize the
+embedded vocabulary in every practice adapter and guided export. Preserve FO
+stage qualification, HODW scope and distinctions between requests and actions.
+The interview collects only new, optional aliases, never the business list.
+The guided setup provides a single private project and first task immediately
+after the profile. The combined/xa-experience-test package is an alternative
+to nine separate workflows, not a tenth workflow. Export its body to the two
+combined project files and embed it in both onboarding routes. Never install
+both forms or claim automatic installation from an attachment. Profiles and
+case data stay out of distribution. Individual ZIPs remain available for
+selective testing. The separate interactive pilot still covers setup and Notes.
+
+## Assisted installation test, December 22, 2026
+
+adapters/assisted-install owns the video-free writing-profile helper and
+eight scoped test adapters. The ninth workflow, xa-notes-practice, uses
+adapters/experience-pilot unchanged. The separate assisted package ships
+only those ten entries plus the alternative combined format above. Registered copies live in the assisted Skill folders.
+Project text and AGENTS.md exports remove frontmatter; the profile interview
+adds a start cue. Keep the profile separate from workflow instructions.
+These are fictional drafting and evidence-review exercises, not production
+installations or active permissions. The separate 0.3 training baseline,
+its shipping list and its live source owners are unchanged. Review assisted
+adapters against their matching workflow owners before re-exporting. Keep
+generated archives and any personal profiles out of this repository.
+
+The assisted-install/guides folder owns START HERE.txt and Agent 360 setup.txt.
+Both ship at the root of the assisted ZIP, outside individual skill packages.
+The latter is optional, for an approved facilitator-led connection demo only.
+It is not a skill, does not grant access and never enables browser actions in
+practice. Keep the provider instructions separate from the writing profile.
+For a new approved workflow, review its active owner, create a test adapter,
+register its source and mirror, and add its project exports and fictional
+check to the assisted release list. Recheck the browser routing exercise and
+provider references if the approved provider changes. The interactive pilot
+has its own release list and baseline.
+
+Guided assisted setup: place START HERE.txt first in the distribution.
+Use the same bytes for the standalone text fallback. It contains an app-first
+interview and a passive library of the nine numbered project texts, followed
+by the fictional exercise key. Verify each block against the registered
+adapter and corresponding project export before shipping. Keep the ten
+individual skill archives synchronized with their source. A chat attachment guides the person;
+only the individual native skill ZIP belongs in a skill importer. No live
+tools, external configuration or automatic installation in this flow.
+
+## Toolkit Distribution & Maintenance, December 22, 2026
+
+Canonical source: skills/toolkit-maintenance. Install the complete folder at
+the matching personal Codex skills path. This operator-only skill is not an
+Experience pilot adapter, a customer workflow, or part of any teammate ZIP.
+Its local 0.3 baseline is established against the existing reviewed source
+list and all five verified release archives. Source and training drift trigger
+review. Local candidates and their unsent drafts require explicit acceptance
+before changing the private baseline. No external notifications or automatic
+publication. Keep the toolkit workspace, release metadata and media out of Git.
+
+## Official OpsHub note actions and MCP-first reads, December 22, 2026
+
+The shared opshub-context owner covers new notes, previewed in-place edits
+and separately confirmed deletion. CONTACT receipts stay distinct from Bot
+Task WEB_FLIP notes and from Slack, Zendesk and booking outcomes. The Notes,
+Escalations, Bot Tasks and Zendesk adapters point to these rules. Verification,
+merge and scheduling retain their existing limits. Draft-only outreach and
+callback preparation grant no writes. Supported notes, history and appointment
+evidence use the official connector before any permitted UI-only gap. The
+separate Skill Router repository owns selected-chat transport and receipts.
+Older independent desktop installs retain their own wording; only relevant
+routing instructions are aligned. Practice adapters remain fictional only.
+
+## Experience practice adapters, December 22, 2026
+
+The two independent skill folders in adapters/experience-pilot are canonical
+sources for the private setup interview and the limited, fictional-only Notes
+exercise. The inventory's source paths identify matching local release copies.
+The exercise adapts routine formatting, shorthand and caller continuity from
+skills/xa-notes, not the complete production playbook. It omits live tools,
+personal defaults, external references, reporting, posting and standing policy
+answers. Missing facts require clarification. These are opt-in training materials,
+not replacements for installed skills or entries in the Router registry.
+Keep training media, reviews, profiles and release archives outside this repo.
+Pilot 0.2 introduces a choice of writing samples and a guided setup handoff
+for the chosen app. Package only the Notes exercise and reviewed style in the
+private practice space. Keep the setup interview separate. No production access.
+Pilot 0.3 clarifies the official OpsHub MCP and the distinction between an
+explicit new post, a previewed edit and a separately confirmed deletion.
+These explanations confer no authority. Never connect, look up records or
+perform live actions during practice. Keep the five fields nonempty and use
+N/A for missing address and link. Rebuild the practice prompts, native skill
+archives and embedded copy buttons together. The separate connected recording
+is for observation only. Local walkthrough media stays out of this repository.
+The setup adapter's references/workflow-boundaries.md covers all nine scoped
+workflows as training guidance only. Its local plain-text export is OpsHub
+and skills.txt. Check each active owner and the current shared OpsHub context
+before refreshing that reference. No production skill installation is implied.
+
+## Official-only OpsHub migration, December 22, 2026
+
+Supersedes the December 18 temporary split. The shared OpsHub context package
+maps official reads, explicit qualified-flip selection, recent history coverage
+and direct CONTACT appends for an explicit posting request, without a second
+prompt. Generated edits still require approval of the exact preview. Consumers keep draft/identity gates and
+separate CONTACT, task and flip targets. No work-order permission change.
+Existing Zendesk, Admin, verification, scheduling and browser pilot paths
+remain independent. Historical operation labels are not connector selections.
+Only the inventory-selected packages and adapters are distributed; no private
+settings, customer records or archived providers are bundled.
+
+The local-only Escalations maintainer guide and regression checklist follow
+the compact XA runtime and shared OpsHub contract for new caller notes.
+The official CONTACT append attributes the signed-in operator automatically.
+The inventory tracks the detailed guide by hash, not as a second runtime.
+
+## December 22 canonical XA review
+
+Reconciled acquisition wording and closing defaults across active owners,
+adapters, installed variants and tested examples. Preserve internal labels,
+legacy terms, authorization and no-tools note drafting. Updated supporting
+call, assessment, triage, listing and inspection guidance. The reviewed
+lifecycle fingerprint covers the wording change; qualification, stage source
+and presentation gates remain required. Local-only review guidance, evidence
+and the history index are not distribution content. Publication remains separate.
+
+## December 22 announcement reconciliation, local
+
+Rental-scam live-call evidence now distinguishes callback intake from OpsHub
+access/move-in/damage reports and the separate damage Home Feedback issue.
+Notes records only supplied actions; ordinary drafting remains no-tools.
+Written Zendesk report links retain their separate scope. Shared discovery,
+callbacks/outreach and escalation sources retain confidentiality and action gates.
+
+HVAC missing-age guidance adds completed-system-replacement evidence before
+Seller Inputs and bounded LP follow-up, not a universal offer-routing change.
+Sam confirmed the guide's required prior-owner/nonverification wording as
+canonical on December 22, superseding the older conflicting Zendesk wording
+within the guide's scope. The earlier hold is resolved. Call Co-Pilot evidence is local-only,
+not installation, security or live-behavior acceptance. The closing dashboard
+redesign remains planned. Topic evidence/history stay local; public packages
+carry only required workflow guidance and reference hooks. Existing branches,
+unrelated edits and the 7 p.m. publication boundary are preserved.
+
 ## Admin agent status and duplicate discovery, December 18, 2026
 
 The merge observer reads Admin's labelled Material dropdown on each card.

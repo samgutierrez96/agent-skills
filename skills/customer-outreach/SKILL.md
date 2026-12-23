@@ -5,10 +5,16 @@ description: Prepare proactive Opendoor customer contact from a Slack thread, su
 
 # Customer Outreach
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 Treat the Slack request as a reason to research, not permission to act. Work
 read-only, even for "send it" or "proceed". Return editable text here. Never
 call, create a ticket (creation sends email), save external drafts, send,
 post, schedule, edit records, start monitoring or touch a live composer.
+
+Use official OpsHub MCP for required prior notes and outreach history.
+Skip browser setup when sufficient. Creating, editing or deleting an OpsHub
+note belongs to its original note workflow, not this draft-only task.
 
 ## Establish the request
 
@@ -29,7 +35,7 @@ post, schedule, edit records, start monitoring or touch a live composer.
 
 ## Check the case before drafting
 
-1. Use the shared `opshub-context` read path (official plus Superdojo for gaps) with the exact IDs or address and unit. Independently
+1. Use the shared `opshub-context` read path (official OpsHub only) with the exact IDs or address and unit. Independently
    verify the intended customer, role, relationship to this property, and
    current relevant transaction. A linked agent, co-owner, old lead or open
    tab cannot stand in for the intended recipient. Read that customer's own
@@ -59,6 +65,15 @@ post, schedule, edit records, start monitoring or touch a live composer.
    case-wide contact prohibition, or material evidence gap stops new outreach. Explain
    the precise hold and smallest next check, without customer or success copy.
    Never interpret a failed search as no matches.
+
+Keep internal projects/programs, objectives, size and resale strategy out of
+customer-facing wording, including information about already-launched internal
+projects. Verified public listing facts remain separate. Follow shared KB
+`internal-project-confidentiality-2026-12.md`; Sam's stricter no-off-market-reason
+wording remains. An internal announcement is not external-disclosure approval.
+
+For an actual HVAC missing-age answer or live rental-scam route, use the matching
+shared KB topic evidence without changing this draft-only workflow.
 
 ## Choose one contact method
 

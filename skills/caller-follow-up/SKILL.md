@@ -5,10 +5,20 @@ description: Turn a Slack thread or case conversation into a caller-ready status
 
 # Caller Follow-Up
 
+On live calls identify role, side and purpose. Listen and verify the blocker before advising. Give an accurate solution, complete authorized steps available on the call and explain who owns remaining follow-up. Notes record only what happened.
+
+If a seller or agent did not request an assessment, gather details and route to #unsolicited-assessments, not a routine reschedule. For a resale buyer or agent unable to advance an offer because the listing agent is unresponsive, verify prior outreach. If already escalated without response, use the XA manager and retain the original thread through handoff or resolution. No invented wait or callback. The escalation cheat sheet is supplemental; when unsure on a call use #xa-team-floor-support's Tier2 Support Workflow. Keep specialist rules, verified targets and action permissions.
+
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 Prepare the operator to explain where an individual case stands and collect
 what the responsible team needs next. Accept a thread link, pasted conversation,
 or supplied case context. Typical requests: "Read this thread and tell me what
 to say," "They asked us to call the neighbor," or "What do I need to ask them?"
+
+Use official OpsHub MCP for necessary notes and activity; skip browser setup
+when sufficient. This brief cannot create, edit or delete notes. Route a
+separate explicit note request to its original workflow and shared note gates.
 
 ## Read the case
 
@@ -18,7 +28,7 @@ to say," "They asked us to call the neighbor," or "What do I need to ask them?"
   coverage limit. Do not imply unread or inaccessible replies were checked.
 - Follow linked case material only when a material fact or next step is missing.
   Do not retrieve customer records merely to draft generic talking points.
-  For OpsHub evidence follow the official and temporary Superdojo read paths
+  For OpsHub evidence follow the official read path
   in `opshub-context` before considering UI-only gaps. If
   browser work is needed, use the available shared browser-navigation skill.
 - Establish the intended recipient, caller's relationship to the case, relevant
@@ -39,6 +49,15 @@ to say," "They asked us to call the neighbor," or "What do I need to ask them?"
   `~/.codex/skills/company-knowledge-update/references/hoa-rules-lookup-2026-12.md`.
   Match the home/unit and verify cited clauses. Distinguish maintenance duties
   from actual work status. Keep this skill's follow-up format.
+
+Keep internal projects/programs, objectives, size and resale strategy out of
+customer-facing wording, including information about already-launched internal
+projects. Verified public listing facts remain separate. Follow shared KB
+`internal-project-confidentiality-2026-12.md`; Sam's stricter no-off-market-reason
+wording remains. An internal announcement is not external-disclosure approval.
+
+For an actual HVAC missing-age answer or live rental-scam route, use the matching
+shared KB topic evidence. This does not add research to a completed-work note.
 
 ## Deliver a call-ready brief
 
