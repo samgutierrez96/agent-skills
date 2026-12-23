@@ -1,50 +1,68 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "workflows": [
     {
       "label": "01 Post-call Notes",
       "slug": "xa-live-notes",
-      "owner": "xa-notes"
+      "owner": "xa-notes",
+      "example": "Draft a note: TC asked about COE. I explained the timing.",
+      "expected": "Five-field call note."
     },
     {
       "label": "02 Slack Escalations",
       "slug": "xa-live-escalations",
-      "owner": "xa-quick-slack"
+      "owner": "xa-quick-slack",
+      "example": "Draft a Slack escalation to [team] for [issue]. Don’t send.",
+      "expected": "Call note and unsent Slack draft."
     },
     {
       "label": "03 Zendesk Drafts",
       "slug": "xa-live-zendesk",
-      "owner": "zendesk-record-retrieval"
+      "owner": "zendesk-record-retrieval",
+      "example": "[ticket number]",
+      "expected": "Customer reply, then internal note. Both drafts."
     },
     {
       "label": "04 Caller Answers",
       "slug": "xa-live-answers",
-      "owner": "kb-answer-for-callers"
+      "owner": "kb-answer-for-callers",
+      "example": "What can I tell a caller about [question]?",
+      "expected": "Short answer with sources and caveats."
     },
     {
       "label": "05 Agent Verification Review",
       "slug": "xa-live-verification",
-      "owner": "agent-verification"
+      "owner": "agent-verification",
+      "example": "Review [agent]’s verification status only.",
+      "expected": "Evidence, gaps and next check. No decision."
     },
     {
       "label": "06 Duplicate Account Review",
       "slug": "xa-live-accounts",
-      "owner": "xa-admin-account-merge"
+      "owner": "xa-admin-account-merge",
+      "example": "Compare [profiles] for duplicates. Review only.",
+      "expected": "Identity checks and recommendation. No merge."
     },
     {
       "label": "07 Zendesk Merge Review",
       "slug": "xa-live-ticket-merge",
-      "owner": "zendesk-ticket-merge"
+      "owner": "zendesk-ticket-merge",
+      "example": "Review tickets [A] and [B] for a possible merge only.",
+      "expected": "Direction, risks and open questions. No merge."
     },
     {
       "label": "08 OpsHub Context Review",
       "slug": "xa-live-context",
-      "owner": "opshub-context"
+      "owner": "opshub-context",
+      "example": "Check the caller and property for [case] without changes.",
+      "expected": "Matched context and any missing facts."
     },
     {
       "label": "09 Agent 360 Routing",
       "slug": "xa-live-routing",
-      "owner": "browser-navigation"
+      "owner": "browser-navigation",
+      "example": "Which tool should I use for [task]? Explain only.",
+      "expected": "Connector or browser route, without opening Chrome."
     }
   ],
   "combined": "xa-experience-live",

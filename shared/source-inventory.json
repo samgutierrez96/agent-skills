@@ -3,117 +3,117 @@
   "scope": "Custom skills, shared browser selection/timing, project adapters and registered runtime dependencies",
   "files": [
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-notes/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-notes/SKILL.md",
       "destination": "adapters/experience-live/xa-live-notes/SKILL.md",
-      "sha256": "abea07afc660434c2059f79f1a76f8fc8e9ca16d99074938f59b049a66efa86d",
+      "sha256": "7a757cae20d203e7104c8504fe2ce3e3716b9efa5aafd55b511bc24107476d3a",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-escalations/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-escalations/SKILL.md",
       "destination": "adapters/experience-live/xa-live-escalations/SKILL.md",
-      "sha256": "19f01cb6ae1c0083c5b9471ff6f2d62260f5f23d4d9bda93b76c2e58b71933f6",
+      "sha256": "0c5da78ef65984f0dcfefbf7cdcbb4c41495646f3760c0e65f9f73c3c68e6ada",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-zendesk/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-zendesk/SKILL.md",
       "destination": "adapters/experience-live/xa-live-zendesk/SKILL.md",
-      "sha256": "7e1496a3dc55dd28b479e4dd9e8657d9a8834c80b9bb548de5b0fb12f88e61df",
+      "sha256": "5bcc272972c4eef638ecd4e8173b1f3ff7aa4d5d4af985dad824c7b18f037a0a",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-answers/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-answers/SKILL.md",
       "destination": "adapters/experience-live/xa-live-answers/SKILL.md",
-      "sha256": "45dba665bddb1af38b5b576f4442c2e655b1e8532de344f923b2360d8cacf0b1",
+      "sha256": "179326cf6d26824a9aa22f92b6a94cf0a767f4ffe51ef8fd6ddb6092172ce9c0",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-verification/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-verification/SKILL.md",
       "destination": "adapters/experience-live/xa-live-verification/SKILL.md",
-      "sha256": "2c7a4e8725013bab1847f4e5b9ea4bcc86956d077774298c7fd0622c15891467",
+      "sha256": "901b57378f3c8a7362d389f656ce9f7aa00073cb7d4e650541ebc9e9031cca1e",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-accounts/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-accounts/SKILL.md",
       "destination": "adapters/experience-live/xa-live-accounts/SKILL.md",
-      "sha256": "ff42d8ded8aee80cc2518ab69eed8eb33b3e96be26b4ca5bdc2923367ecab64d",
+      "sha256": "199a2410844cde9ff75dbeeae6b5197ea562fe0fc98faa31cc3a71ad19bc0b8b",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-ticket-merge/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-ticket-merge/SKILL.md",
       "destination": "adapters/experience-live/xa-live-ticket-merge/SKILL.md",
-      "sha256": "0aa2dc4614facd2d030ba639a0fe8a30a73f7c67c14e4fe903502efa1fafffd9",
+      "sha256": "e7751465850c616c7469ecf30131f542ac30884d95ccd1b4d8bc13bae66c7283",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-context/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-context/SKILL.md",
       "destination": "adapters/experience-live/xa-live-context/SKILL.md",
-      "sha256": "06fb96caf312e5de5e9642470566c13cc19d472ffd150b62a51fb98a90dd8a57",
+      "sha256": "dd44256d880f8cb90cc5fbfbb03109b8fbe49e6df0420225f5bec089b3a75545",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-routing/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-routing/SKILL.md",
       "destination": "adapters/experience-live/xa-live-routing/SKILL.md",
-      "sha256": "b3a2c91e7277139dbe7046193c86b73fa0357ffc46aa45c90b6c67dc3968357a",
+      "sha256": "0f4d664ee67f7b7616c58b9382346445252cdd03f7f24fb364f39a72a59111fa",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Skill folders/xa-live-profile/SKILL.md",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-profile/SKILL.md",
       "destination": "adapters/experience-live/xa-live-profile/SKILL.md",
-      "sha256": "e0ef69016721bb54cd208512d08129484ca034ccf9b590051f02edb9b5bd33ed",
+      "sha256": "8c54e12cb46a955eb596ae2a93ef0e1f42a3b225d3d5e7ba7ede9fa936c29114",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Production/live/shared-library.md",
+      "source": "Documents/XA AI Toolkit Releases/Production/live/shared-library.md",
       "destination": "adapters/experience-live/xa-experience-live/SKILL.md",
-      "sha256": "628c14e00109e77d12bd4935141e0d03b572e9f26ebb69751184d4057a8c4f0a",
+      "sha256": "ed73860caca7c8fcb9cf731b17bd3d718088fa5dc57f280f15ae5fa3c3ccc347",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Mac Live/START HERE.txt",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA AI Toolkit/START HERE.txt",
       "destination": "adapters/experience-live/Start.txt",
-      "sha256": "335a99b7546b08e0cdcc6a7e1ba574d6a1f4f6cef291776c059f035024155be3",
+      "sha256": "f5e0f2e4235a6bf5f0f3c4df1dc8a547e9f0881e0bc47f3cd6a2e56dd8c56fdc",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Upgrade.txt",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Upgrade.txt",
       "destination": "adapters/experience-live/Upgrade.txt",
-      "sha256": "3907a53e2c3d8114ec9e02eca42ac19a2ea8fba7530e26da4141ea37e9597ceb",
+      "sha256": "69287fc1053c69cb29af17d1fad23586253e0c273553530b34d6c2df5ad0e6df",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/My profile template.txt",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/My profile template.txt",
       "destination": "adapters/experience-live/Profile.txt",
       "sha256": "eefaaafe1e9fff85fb50d307cc44b804ebc948b757b5ba583ffe249e0e698f8c",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/START HERE.txt",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/START HERE.txt",
       "destination": "adapters/experience-live/Chat setup.txt",
-      "sha256": "ee0c943438dc5df188b2305b809711dc288517d9a15afbc96f7aaa2d1e204f48",
+      "sha256": "b28d20c615826b3cb6d6279a1bde7bf8f8c333dd798de0ee0b0b3cc1b8acf922",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Business shorthand.txt",
+      "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Business shorthand.txt",
       "destination": "adapters/experience-live/Business shorthand.txt",
       "sha256": "ac222883d5b9360be059041022d1a7c04347a29d55b315dac14de5d87958d541",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Live install/XA Live/Agent 360 setup.txt",
+      "source": "Documents/XA AI Toolkit Releases/Production/live/Agent 360 setup.txt",
       "destination": "adapters/experience-live/Agent 360 setup.txt",
-      "sha256": "6839b70d27b1bff9a7a667418db698612c77cdd213f2f9f426a34dfd7f9d111e",
+      "sha256": "a1df86e20acde12ed290c3a1e64c5079ee0baba5c35b4f84c79a8adc04a6f833",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
-      "source": "Documents/XA AI Toolkit/Production/live/release.json",
+      "source": "Documents/XA AI Toolkit Releases/Production/live/release.json",
       "destination": "adapters/experience-live/release.json",
-      "sha256": "8494bb52d6d718d3b37fe6579297b4b63c96d7368ddb656c15eca0c564d87634",
+      "sha256": "aea02b412331ba4662b239b92e00fbe271883caf5dbf395b275f27cbcd30ef88",
       "provenance": "XA Live distribution source. Internal setup appendix and server remain outside Git."
     },
     {
-      "source": "Documents/XA AI Toolkit/Production/live/Connector check.txt",
+      "source": "Documents/XA AI Toolkit Releases/Production/live/Connector check.txt",
       "destination": "adapters/experience-live/Connector check.txt",
-      "sha256": "4c4656e20f8e2617792c3d76063fb383d89c08d603056cc0bb564d5a589d01a8",
+      "sha256": "98105846be8c8a912a23312cc6492c52827d780b5f51bc4ae8cc1f196dbff66f",
       "provenance": "XA Live distribution source. Internal setup appendix and server remain outside Git."
     },
     {
@@ -203,7 +203,7 @@
     {
       "source": ".codex/skills/toolkit-maintenance/SKILL.md",
       "destination": "skills/toolkit-maintenance/SKILL.md",
-      "sha256": "580476bc2308b89cb772dcc6fb7d67079eaa9a4ef2ee1360860080a168e8e87a",
+      "sha256": "d0c85da09f2fd69d74d87b3229be39194f8d9051f144b7adb211614afe22c914",
       "provenance": "December 22, 2026: canonical authoring in skills/toolkit-maintenance. Offline maintainer tool; release state, team media and drafts remain private. Not part of teammate ZIPs."
     },
     {
@@ -215,7 +215,7 @@
     {
       "source": ".codex/skills/toolkit-maintenance/scripts/test_toolkit.py",
       "destination": "skills/toolkit-maintenance/scripts/test_toolkit.py",
-      "sha256": "d3b102ab86718938af195d8a0e509ca7b2711f11a282d5716a9c0087fc90cc76",
+      "sha256": "9f343e3e1a33aec3228b09fe07570eab117501bd132d95ccc4a0bb92505cc453",
       "provenance": "December 22, 2026: canonical authoring in skills/toolkit-maintenance. Offline maintainer tool; release state, team media and drafts remain private. Not part of teammate ZIPs."
     },
     {
@@ -835,7 +835,7 @@
     {
       "source": ".codex/skills/browser-navigation/SKILL.md",
       "destination": "skills/browser-navigation/SKILL.md",
-      "sha256": "d30604fd5e5867367ff4e88e5837d863653eae609500826789e18d0b873b7f9f",
+      "sha256": "e2f7fb329d0f9ad57648be9b7f3b61a1e773245ff335c63640c2560c678e3f62",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {

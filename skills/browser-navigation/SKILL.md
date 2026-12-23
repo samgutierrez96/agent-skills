@@ -96,6 +96,11 @@ a separate application uses the browser rules below.
 - Preserve user tabs. Clean up only agent-created task tabs/windows according
   to the surface's documented lifecycle; keep a handoff only when necessary.
 
+### Agent 360 | Background window required
+Use sufficient direct connectors first. For every authorized Agent 360 task, including setup tests, create a new, separate, unfocused Chrome window in the paired work profile. Do not ask the operator to find a window. Check the current browser_navigate schema; require new_tab=true, eget_vindue=true, fokuser=false together. Start on a permitted neutral page with no case data. Never reuse an operator window. A tab, tab group or active=false alone is not proof.
+
+Before reading content or acting, verify from returned metadata that the tool created its own window and it is unfocused (fokuseret=false or equivalent). Bind its window and tab handles to this task only. Recheck after redirects, pairing, sign-in, popups or focus changes and before input. If unsupported, ambiguous, focused or lost, stop and report the exact blocker. Never bring Chrome forward, switch to the user's tabs, request focus or retry a write. Pause for private sign-in. Close only verified task-owned test windows when safe; preserve unrelated work.
+
 ## Maintenance must not interrupt live work
 
 Debugging or skill/project maintenance does not authorize operating customer

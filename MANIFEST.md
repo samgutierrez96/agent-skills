@@ -1,31 +1,58 @@
 # Skill manifest
 
-## Experience team live distribution, December 22, 2026
+## Experience team live distribution, December 23, 2026
 
 Use adapters/experience-live/release.json for the nine approved live workflows
 and their active source owners. The team versions are self-contained, scoped
 adaptations. Personal preauthorizations, workstation paths and unsanctioned
-workflows do not transfer. XA Live 1.1 ships exactly three workspaces:
+workflows do not transfer. XA Live 1.2 ships exactly three workspaces:
 XA Post Call Notes, Escalations and Zendesk. The projects map in release.json
 assigns multiple skills to each. Adding a skill never creates a new project.
 The xa-experience-live library is a build input, not an installable project.
 Generate each AGENTS.md and portable project text from its assigned sections,
 include those matching local skills under .agents/skills/<name>/ and keep
 the individual skill archives as optional imports, not extra workspaces.
+Project quick help is generated only from the assigned release.json entries.
+Keep examples passive. Do not include the separate Academy development
+workspace, training material, media or reviews in either live archive.
 The profile helper is setup only. A ticket number in Zendesk starts a
 read-only lookup and two drafts, not a send or merge. A connector test
 checks views, not tickets. Use fictional cases only when explicitly requested.
 
-Agent 360 setup.txt is the single guide for extension installation, local
-registration and a public-only browser test. Include it with the routing
-skill in all three projects, its native skill export, quick start and Connect
-all. Show a manual Chrome check even if OS inspection is unavailable.
+Agent 360 setup.txt owns extension installation, local registration, the public
+browser test and the separate, requested work-site checks. The public test
+verifies the browser only. Check Admin Customers, Alfred User Reviews and the
+blank credential form without records; distinguish site access, role evidence
+and untested actions. Never infer merge or closure rights. The local builder
+appends private entry points from Production/live/Site entries.txt to the
+guide only for internal distribution. Keep that appendix out of Git.
+Include the guide with routing, account and verification skills, project
+exports, both setup paths and Connect all. Show a manual Chrome check
+even if OS inspection is unavailable.
 Keep audits read-only. For requested Agent 360 setup, guide the current click
 without a routine verbal IT or manager attestation. Preserve user consent,
 real permission prompts, managed blocks and applicable policy requirements.
+The permanent Agent 360 background-window contract is authored in
+skills/browser-navigation/SKILL.md. Keep it identical in all active XA
+workflow skills, the workflow library, the setup guide and connector prompt.
+The live builder checks this contract against the owner for every project
+and blocks missing, stale or tab-only defaults. Setup does not authorize
+site access. Existing installations need a scoped upgrade, not re-pairing.
 
-The private Production/live/build_live.py builds the Mac folder and the
-chat-only skills kit in a fresh staging directory. Review the underlying
+The Mac-only Production/live/agent360-node.sh helper checks local Node,
+npm and npx first. Ship only in the outer Mac kit. Verify its digest against
+the guide. Check both official Mac archive hashes on version updates.
+Use the user's own absolute npx path and server-specific PATH. Do not
+overwrite an existing runtime or change a system or shell configuration.
+
+Keep private live release inputs and mirrors under XA AI Toolkit Releases,
+separate from the same-named end-user folder XA AI Toolkit. The December 23
+onboarding refresh uses Production/live/refresh_setup.py with the pinned
+previous ZIP for unchanged files and the private appendix only. Both starts
+and the Academy use the same onboarding and connection-resume prompts.
+First-time setup guides manual OpsHub registration inline after the profile.
+Do not rebuild from personalized project folders. The full build_live.py
+workspace is separate and must be located before a full rebuild. Review the underlying
 owners before updates; verify bindings, profile and connector handoffs and
 run isolated checks before distributing. Keep the approved work appendix,
 installer, profiles, archives and customer data out of the repository.
@@ -105,8 +132,12 @@ tools, external configuration or automatic installation in this flow.
 Canonical source: skills/toolkit-maintenance. Install the complete folder at
 the matching personal Codex skills path. This operator-only skill is not an
 Experience pilot adapter, a customer workflow, or part of any teammate ZIP.
-Its local 0.3 baseline is established against the existing reviewed source
-list and all five verified release archives. Source and training drift trigger
+The original 0.3 baseline requires the reviewed source list and all five
+verified release archives. The end-user XA AI Toolkit installation is not
+that private workspace. Missing legacy release copies are not new owners:
+retain the canonical assisted-install and experience-pilot adapters. Do not
+re-create a private baseline from them. The offline test uses synthetic
+archives and verifies drift independently. Source and training drift trigger
 review. Local candidates and their unsent drafts require explicit acceptance
 before changing the private baseline. No external notifications or automatic
 publication. Keep the toolkit workspace, release metadata and media out of Git.

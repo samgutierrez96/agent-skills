@@ -1,4 +1,4 @@
-"""Offline integration test. Only registered files are copied, never customer chats."""
+"""Offline lifecycle test with synthetic inputs, never a private release baseline."""
 from pathlib import Path
 import json
 import subprocess
@@ -13,11 +13,9 @@ import toolkit as t
 
 class Release(unittest.TestCase):
     def test_lifecycle(self):
-        real=Path.home().resolve()
         with tempfile.TemporaryDirectory(prefix="toolkit-check-") as temp:
             home=Path(temp).resolve()
-            def copy(rel):
-                data=t.read(real,rel)
+            def put(rel,data):
                 f=home/rel
                 f.parent.mkdir(parents=True,exist_ok=True)
                 f.write_bytes(data)
@@ -25,25 +23,51 @@ class Release(unittest.TestCase):
             repo="Documents/agent-skills/"
             path="Documents/XA AI Toolkit/"
             root=home/path
-            baseline=copy(path+"Maintenance/baseline.json")
-            base=json.loads(baseline.read_bytes())
-            index=copy(repo+"shared/source-inventory.json")
-            catalog=json.loads(index.read_bytes())
+            baseline=root/"Maintenance/baseline.json"
+            catalog={"files":[]}
+            def register(dest,src,data):
+                put(repo+dest,data)
+                put(src,data)
+                catalog["files"].append({"source":src,"destination":dest,"sha256":t.sha(data)})
+            for name in t.NAMES:
+                rel=name+"/SKILL.md"
+                register("skills/"+rel,".codex/skills/"+rel,("Fictional "+name).encode())
+            ref="".join(f"{i}. Workflow {i}\nSynthetic boundary {i}\n" for i in range(1,len(t.NAMES)+1))
+            prompts={t.P1:"Synthetic setup",t.P2:"XA post-call notes practice"}
+            for pkg,key in [(t.SETUP,t.P1),(t.NOTES,t.P2)]:
+                rel=pkg+"/SKILL.md"
+                register(t.PILOT+rel,path+t.ALL+"/Skills/"+rel,
+                         ("---\nname: "+pkg+"\n---\n\n"+prompts[key]).encode())
+            rel=t.FILES[t.SETUP][1]
+            register(t.PILOT+rel,path+t.ALL+"/Skills/"+rel,ref.encode())
+            index=put(repo+"shared/source-inventory.json",t.encode(catalog))
             def run(*args,ok=True):
                 proc=subprocess.run([sys.executable,"-B",str(Path(t.__file__).resolve()),*args,
                         "--home",str(home)],capture_output=True,text=True)
                 self.assertEqual(proc.returncode==0,ok,proc.stderr+proc.stdout)
                 return json.loads(proc.stdout) if proc.stdout else {}
-            for row in catalog["files"]:
-                if t.scoped(row["destination"]):
-                    copy(repo+row["destination"])
-                    if not row["destination"].endswith("/references/claude-original.md"):
-                        copy(row["source"])
+            prompts[t.P1]+="\n\nBegin with the two sample sentences and wait for my choice."
+            html=json.dumps(prompts[t.P1])+"\n"+json.dumps(prompts[t.P2])+"\n"+ref
+            examples={**prompts,t.REF:ref,t.START:html,"App guide.html":html}
             for pkg in (t.ALL,t.GUIDE,t.DEMO):
                 for f in t.FILES[pkg]:
-                    copy(path+pkg+"/"+f)
-                    if pkg!=t.ALL: copy(path+t.ALL+"/"+pkg+"/"+f)
-            for spec in base["archives"].values(): copy(path+spec["path"])
+                    data=examples.get(f,"Synthetic asset: "+f).encode()
+                    put(path+pkg+"/"+f,data)
+                    if pkg!=t.ALL: put(path+t.ALL+"/"+pkg+"/"+f,data)
+            files=t.inputs(root,home/repo)
+            archives={}
+            for pkg in t.FILES:
+                archives[pkg]=t.archive(t.contents(pkg,files,archives))
+                name={t.SETUP:t.ALL+"/"+t.OPTION+t.SETUP,t.NOTES:t.ALL+"/"+t.OPTION+t.NOTES,
+                      t.ALL:t.ALL+" 0.3"}.get(pkg,pkg)
+                put(path+name+".zip",archives[pkg])
+            reviewed={row["destination"]:row["sha256"] for row in catalog["files"]}
+            put(path+"Checks/ops-0.3/reviewed-sources.json",t.encode(reviewed))
+            run("audit",ok=False)
+            self.assertFalse(baseline.exists())
+            run("init")
+            run("init",ok=False)
+            base=json.loads(baseline.read_bytes())
             current=run("audit")
             self.assertEqual(current["status"],"current")
             before=baseline.read_bytes()
@@ -55,6 +79,8 @@ class Release(unittest.TestCase):
             target["sha256"]=t.sha(file.read_bytes())
             index.write_bytes(t.encode(catalog))
             change=run("audit")
+            self.assertEqual(change["status"],"review")
+            self.assertEqual(baseline.read_bytes(),before)
             self.assertIn("Workflow reference: xa-quick-slack",change["review"])
             self.assertEqual(change["source_changes"],[target["destination"]])
             source_only=run("build","--version",str(int(base["version"].split(".")[0])+5)+".0",
