@@ -74,14 +74,16 @@ blank. Explicit posts use resolved caller/property values.
   including `Post it` or `post the corrected note please`, permits the posting
   workflow. Reuse the retained caller and exact current draft; do not ask for
   already-saved identifiers again. A direct `fix/correct/update/edit the note`
-  also authorizes Part 11's in-place update of this call's verified posted note,
+  starts Part 11's preview for an in-place edit of the verified posted note,
   not a new note or repost. Without that original receipt, revise the draft only.
   Bare `post`, source-save requests, draft-only edits, quoted commands and
   reported caller wording do not authorize posting.
+- Explicit deletion of this call's posted OpsHub note uses Part 11, not draft
+  editing, history removal or posting. For edits and deletions, use the official
+  connector, show the matched note and exact action, then wait for confirmation.
+  Never replay related actions or open a browser to verify a supported note action.
 - On an explicit post, follow Part 11 of the skill: use one parallel lookup
-  batch. Use official reads where supported and Superdojo `opshub` for
-  CONTACT creation/history under the shared temporary routing. Operator
-  token lookup and the local post payload belong to Superdojo only.
+  batch. Use the shared official direct CONTACT append without a second confirmation.
   For an authorized correction to a verified posted note, use Part 11's
   `UpdateCustomerNote` path with the retained same-call note ID instead;
   no duplicate create/delete or repeated unchanged-context lookups. Keep
@@ -118,7 +120,7 @@ blank. Explicit posts use resolved caller/property values.
   from the caller-matched qualified lead's `experiencePartner.name`; check that
   the outgoing note body includes the resolved name, not only the role. Reuse
   that returned value without another profile/participant read or model turn.
-  On the legacy connector only, reuse the cached operator token and run the required property and caller lookups in parallel before creating the note. On an explicit repost under Posting guardrails, or when the retained draft says the XA filed a report, ticket, or document and no verified report link is already retained, also run the skill's bounded filed-report link lookup in the same parallel batch before create.
+  Run the required property and caller lookups in parallel before creating the note. On an explicit repost under Posting guardrails, or when the retained draft says the XA filed a report, ticket, or document and no verified report link is already retained, also run the skill's bounded filed-report link lookup in the same parallel batch before create.
 - Do not edit the skill during ordinary call drafting. Explicit operator
   corrections follow the owning-source save workflow below; use fresh
   instruction context afterward without replaying a completed post.
@@ -126,10 +128,9 @@ blank. Explicit posts use resolved caller/property values.
 ## Posting guardrails
 
 - If I report an error and explicitly say `post it again` or otherwise directly
-  request a repost, create the note again immediately, even if the supplied
-  address or five-field body matches the prior post. This explicit instruction
-  overrides the shared skill's duplicate-post skip rule; do not make me repeat
-  it or ask for another confirmation. Reuse verified caller/property context
+  request a repost, use a new request-bound key and append once after
+  verification. This overrides only the same-body duplicate skip, not an
+  uncertain outcome. Reuse verified caller/property context
   unless I changed it; resolve any changed identity or property before posting.
   A correction or save request without an explicit repost command never
   authorizes another post, and maintenance must not replay a completed repost.

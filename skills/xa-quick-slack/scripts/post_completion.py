@@ -1,8 +1,7 @@
 """Evidence-bound note-only completion. No I/O; Router supplies guarded MCP calls.
 
-An explicit dry-run after the workflow's identity/merge/routing gates binds the
-exact note, CONTACT and operator to a confirmed draft. It is not a post receipt.
-Unknown shapes, edits, multiple contacts and unmatched messages fail closed.
+Historical previews are for matching only. The Router uses an approval-aware
+workflow for the final note. Unknown shapes, edits, multiple contacts and unmatched messages fail closed.
 """
 import copy
 import hashlib
@@ -189,7 +188,7 @@ def posted_body(body, slack_url, property_url):
 
 
 def complete(snapshot, call, before_write, confirmed, now=None):
-    """One lexical lookup and one exact CONTACT post; no model or write retry."""
+    """Match the original draft; only an independent approved callback may submit."""
     now = time.time() if now is None else now
     if (snapshot.get('version') != 1 or digest(snapshot.get('body', '')) != snapshot.get('body_sha256')
             or snapshot.get('snapshot_sha256') != fingerprint(snapshot)
@@ -202,16 +201,11 @@ def complete(snapshot, call, before_write, confirmed, now=None):
         'sort':'timestamp', 'response_format':'detailed', 'natural_language_query':''})
     url = match_message(result, snapshot, now)
     body = posted_body(snapshot['body'], url, snapshot['property_url'])
-    args = {'operation_name':'CreateCustomerNote', 'dry_run':False, 'variables':{
-        'contextType':'CONTACT', 'contextIdentifier':snapshot['customer_uuid'],
-        'body':body, 'createdByToken':snapshot['operator']}}
-    before_write(args, url)
-    result = call('opshub', 'call_operation', args)
-    value = data(result)
-    try:
-        identity = value['notes']['createNote']['note']['id'] if value and not value.get('_dry_run') else None
-    except (KeyError, TypeError):
-        identity = None
+    # Historical draft evidence cannot authorize a changed note. The injected
+    # reviewer must verify the final preview and journal before submitting.
+    variables = {'contextType':'CONTACT', 'contextIdentifier':snapshot['customer_uuid'],
+                 'body':body, 'createdByToken':snapshot['operator']}
+    identity = before_write({'id':'create-customer-note', 'variables':variables}, url)
     if not isinstance(identity, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,200}', identity):
         raise ValueError('The note-posting outcome is unconfirmed. Verify OpsHub before retrying; no second post was attempted.')
     receipt = {'note_id':identity, 'customer_url':'https://opshub.apps.opendoor.com/customers/' + snapshot['customer_uuid'],

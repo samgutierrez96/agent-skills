@@ -1,5 +1,7 @@
 # General buyer interest in a named listing
 
+If a seller or agent did not request an assessment, gather details and route to #unsolicited-assessments, not a routine reschedule. For a resale buyer or agent unable to advance an offer because the listing agent is unresponsive, verify prior outreach. If already escalated without response, use the XA manager and retain the original thread through handoff or resolution. No invented wait or callback. The escalation cheat sheet is supplemental; when unsure on a call use #xa-team-floor-support's Tier2 Support Workflow. Keep specialist rules, verified targets and action permissions.
+
 Apply the packaged entry contract and project rules before this recipe.
 This self-contained card covers ordinary buyer/investor interest and first-offer
 inquiries. Do not also load all of `Public listings` or `guides/case-wording.md`
@@ -12,8 +14,8 @@ authoritative [Public listings](../SKILL.md#public-listings) section/recipe inst
 - Reuse fresh supplied ticket evidence; a latest-reply check still requires current
   comments with enough prior exchange to identify the ask and any later resolution.
   Discover only the next required tool, once; batch independent source/schema reads.
-- Use one exact address lookup (`list_properties` or `pds_search_by_address`) and
-  retain its exact address and address token. Skip `get_property`, customer history,
+- Use one exact address lookup (`property_address_lookup` or `pds_search_by_address`) and
+  retain its exact address and address token. Skip `property_get`, customer history,
   private flips and Flags when answering only ordinary interest with public listing
   information; access/availability/record-specific claims retain their own checks.
 - Open the verified Opendoor property URL once. If a URL is not returned, construct

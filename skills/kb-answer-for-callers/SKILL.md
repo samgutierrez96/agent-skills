@@ -17,13 +17,24 @@ treating old skill text, a prior ticket, or model memory as current policy.
 
 ## Find and read evidence
 
+- For missing HVAC age/disclosure details, read
+  `~/.codex/skills/company-knowledge-update/references/hvac-age-evidence-2026-12.md`.
+  It records the work-order/Seller Inputs sequence, scoped LP follow-up and
+  required prior-owner/nonverification wording, confirmed by Sam December 22
+  to supersede the older conflicting Zendesk wording. Do not turn a reported
+  age into verified fact or replace all offer-submission routes with LP outreach.
+- Rental-scam live-call routing and internal-project confidentiality have saved
+  evidence below. Keep live-call intake separate from written Zendesk report
+  links. Never disclose confidential internal projects, objectives or scale to
+  nonemployees; public product information has its own approved scope.
+
 - For any HOA question or reply about an Opendoor home, use **Opendoor HOA Rules**
   before answering or drafting. This includes association rules about leasing,
   maintenance duties, signs or approvals even when the question omits “HOA”. Read
   `~/.codex/skills/company-knowledge-update/references/hoa-rules-lookup-2026-12.md`
   for the dashboard and evidence procedure. Match the exact address/unit or
   verified flip ID and association. Inspect the relevant field and cited clauses.
-  Missing, unstated or conflicting evidence is unknown, not permission or a ban.
+  Distinguish water provider from payer. Missing, unstated or conflicting evidence is unknown, not permission or a ban.
   If the reference is unavailable, find the Operations “HOA rules lookup” launch
   in Glean for the dashboard. Keep internal links out of customer replies.
   Preserve OpsHub checks, document referrals and separate dues-payment routing.
@@ -149,9 +160,24 @@ customer-record verification gates and existing permissions for sends or writes.
 
 ## Saved topic evidence, not a second knowledge base
 
+Official XA announcements are canonical in scope. Check targeted owner follow-ups
+beyond the XA thread for corrections or phased launches. A lack of replies is
+not evidence that plans did or did not change. No extra operator approval is
+needed to use current guidance. Preserve the separate save and action boundaries.
+
 The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
+- Assessment removal, winter inspection, listing prep funds, live-call coaching,
+  unsolicited assessments and escalation handoffs: `xa-workflow-updates-2026-12.md`.
+- HVAC age/disclosure evidence and Sam-confirmed required prior-owner wording:
+  `hvac-age-evidence-2026-12.md`.
+- Rental-scam live-call intake, access/damage and pushback exceptions:
+  `rental-scam-live-calls-2026-12.md`.
+- Confidential internal projects and external disclosure limits:
+  `internal-project-confidentiality-2026-12.md`.
+- Call Co-Pilot launch/setup evidence, not installation or action authority:
+  `call-copilot-launch-2026-12.md`.
 - Routine property Slack-bot lookups before HPM outreach, with urgent and
   missing/wrong/decision exceptions: `routine-property-bot-routing-2026-12.md`.
 - Internal MLS, agent-on-file and home-fact lookup after Wally deprecation:
@@ -161,21 +187,21 @@ the following topic evidence. This is a routing map, not policy text:
   Leads expansion: `digital-checkout-key-scan-2026-12.md`.
 - Buy with Opendoor Texas MLS tours/cashback intake and pending in-house flow:
   `buy-with-opendoor-texas-2026-12.md`.
-- Acquisition offer communications (Maddie estimate and pending terminology):
+- Acquisition offer communications (Maddie estimate and corrected stage labels and closing dashboard):
   `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
 - Vendor payments and HOA Accounts Payable contact: `vendor-ap-follow-up-2026-11.md`.
 - Cash Now, More Later pricing, initial-price cap and uncertain second payout:
   `cnml-pricing-second-payout-2026-12.md`.
-- Year-end closing cohorts: `year-end-closing-dates-2026-11.md`.
+- December 5 closing reset and legacy cohorts: `year-end-closing-dates-2026-11.md`.
 - Pricing valuation: `pricing-valuation-scope-2026-10.md`.
 - Final-offer discussion / regular versus Agent HSA routing:
   `final-offer-advisor-routing-2026-11.md`.
 - Patrol dispatch: `patrol-dispatch-2026-11.md`.
-- OpsHub task notification preferences and pending Follow scope:
+- OpsHub task notification preferences and eligible task Follow events:
   `opshub-task-notifications-2026-12.md`.
 - ShowingTime/static-code access, failed tours and ticket macro: `failed-tour-access-2026-11.md`.
-- Thanksgiving assessment coverage (unresolved date advisory): `holiday-assessment-coverage-2026-11.md`.
+- Thanksgiving assessment coverage (expired advisory): `holiday-assessment-coverage-2026-11.md`.
 - Safehaven agent lockbox troubleshooting: `safehaven-access-2026-11.md`.
 - App Stripe ID/selfie verification and support scope: `app-identity-verification-2026-11.md`.
 - Qualified flips: `qualified-flips-only-2026-11.md`.

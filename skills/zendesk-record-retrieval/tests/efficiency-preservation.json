@@ -5,7 +5,7 @@
     {
       "id": "tool-map",
       "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "f0d00a6aabe36e558e961519f80ef4c1cd38f5869e1f5938d51ca0ad94165904"
+      "sha256": "4fe0e5b4b6736df7b778fbba0920c1c9019b769c30d8204ed14506c19d0914d4"
     },
     {
       "id": "ticket-consolidation",
@@ -30,7 +30,10 @@
     {
       "id": "policy-intent",
       "path": "skills/zendesk-record-retrieval/guides/policy-intent.md",
-      "sha256": "f9195ad28210ae8ec0bf19ac98ede644da73d396438a74650578518a4144e767"
+      "sha256": "1cb6c59165975844141ef942670224e70719950a9379809a2310002905c961eb",
+      "previous_sha256": "f9195ad28210ae8ec0bf19ac98ede644da73d396438a74650578518a4144e767",
+      "reviewed_on": "2026-12-22",
+      "review": "Official XA confidentiality reminder adds an external-disclosure guard. Preserve current-source research, scope, accepted operator direction, conflict handling and separate save/action authority. No existing rule removed."
     },
     {
       "id": "advisor-routing",
@@ -45,7 +48,7 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "ac6f2f054455528ec4924c0154bef6e347aa43d829f9dee181500c3df1bbfa9e",
+      "sha256": "9df63494972ba20815244e146cc5554b9a4345feb9b2727d174195a6100a27cf",
       "whole_file": true,
       "previous_sha256": "56052969896300f29ddef30007bcf027716f5f7d0933e99802690fe119844fb3",
       "reviewed_on": "2026-12-17",

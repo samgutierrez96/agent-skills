@@ -5,11 +5,22 @@ description: Draft concise OpsHub Bot Task notes from an XA's completed task or 
 
 # Bot Task Notes
 
+Record only reported actions and explanations. Distinguish a removal request from verified cancellation after the progress-loss warning and agreement, and an unsolicited assessment from a reschedule. For a winterized home, the 48–72 hours is after de-winterization, not a guaranteed turnaround. Follow alerts do not prove a repair. Prep funds need credit approval; a campaign note is not a bonus award. OSN-only title tasks are not expected for external title. Never add these facts to unrelated notes or start a lookup for shorthand.
+
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the WEB_FLIP append below to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Use only the verified acquisition WEB_FLIP and its own receipt. Do not
+substitute CONTACT, close a task or change lead status.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -93,9 +104,8 @@ only when separately requested, with the exact task verified.
 
 1. Resolve the scoped task/property/customer using available OpsHub MCP tools.
    Use the shared opshub-context skill when available. A full address is enough
-   to start with list_properties(address=...). Prefer an explicit task link or
-   stable ID; use get_task for task context and get_customer_profile or
-   get_property only as needed to confirm the associated engagement.
+   to start with `property_address_lookup` (query). Prefer an explicit task link or
+   stable ID; use `casey_get`, `get-customer` and `property_get` as needed.
 2. Verify the intended qualified engagement/flip and customer association. Use
    only **Qualified flips**, never **Unqualified flips**, for property status,
    next steps or flip-targeted posting. Follow opshub-context's qualification gate;
@@ -104,16 +114,14 @@ only when separately requested, with the exact task verified.
    not proof of denial/no offer. Do not assume the property owner was a third-party caller,
    or post across ambiguous matches. Ask only for the missing discriminator.
 3. Read the current tool schema. For an acquisition engagement's internal note,
-   use Superdojo `create_acq_note(body=..., flip_token=..., category="NOTE")`
-   on the verified acquisition flip only. This is not a caller CONTACT write.
-   Never substitute a different context or test a hosted append. Send the plain
-   note text without Markdown fences. log_status_note updates a lead's status
-   note and is not an interchangeable append-note tool. If a different note
-   surface was requested, verify a supported tool instead of redirecting it.
+   use only the supported official WEB_FLIP context on the verified acquisition
+   flip, never CONTACT or lead status. Check the current schema and authority
+   before `flip_note_add`: this is an immediate append, not a preview. Use an
+   idempotency key for this exact request. Never test a write or switch targets.
 4. Post once. Inspect the result for an actual mutation receipt, not a dry-run,
    advisory, authentication error, or operation-not-captured response.
 5. Read back the note through the matching record's note/activity surface
-   (get_activity for the verified flip when appropriate), confirming target
+   (`flip_note_search` for the verified flip), confirming target
    and exact body. If a write times out or the result is uncertain, check
    read-only evidence before retrying. Do not blindly create a duplicate.
 6. Confirm briefly with the verified record link or note receipt when available.
@@ -122,10 +130,4 @@ only when separately requested, with the exact task verified.
 
 ## MCP connection fallback
 
-Do not equate missing native tools with an absent OpsHub installation.
-Read [the connection reference](references/local-mcp.md) only when native
-tools lack a required capability before submission, not for an authentication
-or policy failure. It records the locally verified
-absolute-path launch and its limits. Discover current schemas and use the same
-authorized MCP tools through the local client when available. Do not rewrite
-configuration, retrieve secrets into chat, or substitute an undocumented API.
+See [connection checks](references/local-mcp.md) if the official connection is unavailable.

@@ -14,12 +14,13 @@ rule. Do not replace sufficient OpsHub, Zendesk, Slack, Drive or other direct
 connector reads, or add browsing to warm-ups and note-only tasks.
 
 For OpsHub, consult **Official OpsHub MCP** in the shared `opshub-context`
-skill before browser setup. Use hosted `opendoor-opshub` for supported work
-and the registered Superdojo `opshub` for independently authorized gaps
-under that owner's temporary XA mapping. A page label in a recipe is
+skill before browser setup. Use only official `opendoor-opshub` for structured OpsHub work. A page label in a recipe is
 an evidence requirement, not a navigation requirement. Do not initialize,
 time or probe a browser for a connector-only workflow. Respect role denials,
-human checks and excluded actions. Only a genuinely UI-only permitted gap or
+human checks and excluded actions. Note history, create, edit, delete, preview
+and verification use the official connector under the owning skill's authority.
+Do not open Chrome for a second check or to get around a blocked or uncertain
+operation. Only a genuinely UI-only permitted gap or
 a separate application uses the browser rules below.
 
 ## Select once, preserve the workflow
@@ -94,6 +95,11 @@ a separate application uses the browser rules below.
   cookies or authenticated fetch tricks. Use supported locator/UI actions.
 - Preserve user tabs. Clean up only agent-created task tabs/windows according
   to the surface's documented lifecycle; keep a handoff only when necessary.
+
+### Agent 360 | Background window required
+Use sufficient direct connectors first. For every authorized Agent 360 task, including setup tests, create a new, separate, unfocused Chrome window in the paired work profile. Do not ask the operator to find a window. Check the current browser_navigate schema; require new_tab=true, eget_vindue=true, fokuser=false together. Start on a permitted neutral page with no case data. Never reuse an operator window. A tab, tab group or active=false alone is not proof.
+
+Before reading content or acting, verify from returned metadata that the tool created its own window and it is unfocused (fokuseret=false or equivalent). Bind its window and tab handles to this task only. Recheck after redirects, pairing, sign-in, popups or focus changes and before input. If unsupported, ambiguous, focused or lost, stop and report the exact blocker. Never bring Chrome forward, switch to the user's tabs, request focus or retry a write. Pause for private sign-in. Close only verified task-owned test windows when safe; preserve unrelated work.
 
 ## Maintenance must not interrupt live work
 

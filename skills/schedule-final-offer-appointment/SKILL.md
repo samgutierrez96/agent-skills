@@ -5,11 +5,19 @@ description: "Arrange a seller's final-offer discussion: share or book a listed 
 
 # Schedule Final Offer Appointment
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Changing only a note never books, reschedules or cancels the appointment.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -85,7 +93,7 @@ the advisor/expiry gate above; link-only and escalation paths stop before slots.
 4. In Calendly, select the requested date and an available time. If no requested time is available, stop and ask the user whether to choose another slot; do not make an unrequested booking.
 5. Fill the Calendly booking form with the runtime customer name, email, phone, and property address. Review all fields and the date/time before selecting `Schedule Event`.
 6. Before the booking mutation, ensure the user has authorized scheduling for this customer. Select `Schedule Event` only after that confirmation is established. Verify that Calendly shows a confirmation page or equivalent booked state. Retain the confirmed calendar date, time/window and displayed time zone for this exact customer/event; a selected or requested slot alone is not a booking receipt.
-7. Return to the matching OpsHub customer record and prepare a note in this structure:
+7. Reuse the verified OpsHub caller and MCP evidence without reopening the page. Prepare a note in this structure:
 
    ```text
    Property Address: <property address>
@@ -110,7 +118,7 @@ the advisor/expiry gate above; link-only and escalation paths stop before slots.
    explicitly describes a different outcome. Keep the property URL as the
    follow-up link unless the user requests a different link.
 
-8. Paste the property address into the note, review the full note for the correct customer/property and absence of unrelated sensitive information, then use the shared Superdojo CONTACT note route only after the user has authorized updating OpsHub. Verify the note ID and matching customer record through MCP. Never repeat a booking or note for verification.
+8. Paste the property address into the note, review the full note for the correct customer/property and absence of unrelated sensitive information, then use the shared official direct CONTACT note route only after the user has authorized updating OpsHub. Verify the note ID and matching customer record through MCP. Never repeat a booking or note for verification.
 
 ## Optional call-state step
 

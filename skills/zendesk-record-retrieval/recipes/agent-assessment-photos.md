@@ -36,7 +36,7 @@ could change the answer. Preserve required related-ticket checks.
 2. Verify the agent/requester relationship to this property and select its
    current **Qualified flips** record. Agent status alone is not association.
    Inspect that flip's stage and assessment task, preferably with
-   `get_acquisition_transaction` and only the needed `flip_details`, `tasks` or
+   official qualified flip and task reads or
    `offer` panels. A returned task ID can be read directly when its state is the
    missing fact; do not begin a separate customer/profile/property ladder.
 3. The narrow outstanding-assessment branch requires `is_agent: true`,

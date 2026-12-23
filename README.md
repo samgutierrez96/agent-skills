@@ -8,6 +8,21 @@ small compatibility notes or wrappers when a host needs them.
 
 ## Current scope
 
+Use the [official OpsHub connection](skills/opshub-context/SKILL.md) first
+for supported reads. Keep no-lookup drafts local. Only use a browser for
+an explicitly permitted UI gap, never as a substitute for a denied request
+or to retry an uncertain write. New CONTACT notes, edits and deletions have
+distinct authorization and receipt requirements. See the [manifest](MANIFEST.md)
+for XA Live 1.2, its three workspaces and separate setup instructions.
+
+`toolkit-maintenance` checks the Experience toolkit against its local baseline,
+flags affected lessons, and stages verified local packages, release notes and
+an unsent announcement. Run `python3 scripts/toolkit.py audit` from the skill
+folder. See the skill for review and acceptance boundaries. The release helper
+uses the Python standard library and expects the separate local toolkit workspace.
+The offline lifecycle test uses fictional data and does not certify the private
+training baseline or authorize a release.
+
 `customer-outreach` prepares proactive contact from a Slack request. It checks
 the current customer, property, prior outreach and relevant case status before
 offering a call script or Zendesk email and a separate locked Slack preview.

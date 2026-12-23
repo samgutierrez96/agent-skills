@@ -53,18 +53,20 @@ leave a comment in the Showami showing so they are compensated. Not an escalatio
 
 ## Rental scams
 
-### Intake goes to Maddie
+### Live-call intake, December 16 SOP
 
-Callers reporting a rental scam are **transferred to Maddie**, the AI bot, which
-files the report. Tell the caller to have ready the contact details of the
-fraudulent actor and any information he presented.
+Provide 1-888-352-7075 for Maddy intake only when there is no move-in,
+damage or access issue. Explain what to ask Maddy to do; do not default to
+transferring. Move-in, damage or access issues use OpsHub incident intake.
+Lock/home damage also needs a separate Home Feedback issue. Pushback can be
+taken on the call with Jira limited to non-move-in/no-damage cases; the OpsHub
+access-issue route still controls access. Preserve empathy and stated actions.
 
-**Exception — the victim has already moved in.** That is not a Maddie transfer.
-File an Incident Report in OpsHub. XAs do not dispatch patrol; Trust & Safety
-handles patrol dispatch after the report. Concerns about an active situation
-go to a team lead or manager. Never record dispatch as completed without
-confirmation. Source: Chris Lewis, #xa-announcements, November 12, 2026,
-https://opendoor.enterprise.slack.com/archives/C02K6JVSNUF/p1794506389341569.
+XAs do not dispatch patrol; Trust & Safety does. Active safety concerns retain
+their safety/lead route. Do not turn conditional follow-up into guaranteed
+contact or resolution. Notes record actual completed actions only, with no
+ordinary-note research or filing. Source and exact scope:
+`~/.codex/skills/company-knowledge-update/references/rental-scam-live-calls-2026-12.md`.
 
 ### Deny profile notes
 

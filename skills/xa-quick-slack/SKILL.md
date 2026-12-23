@@ -5,11 +5,34 @@ description: Fast OpsHub notes and Slack escalation drafts for Opendoor XAs.
 
 # XA Quick Slack — runtime
 
+For in-contract acquisition closings, the redesigned dashboard covers direct sellers, agents and partner referrals. Only OSN customers see the extra OSN title and escrow tasks. Check the actual dashboard; missing OSN tasks with external title do not establish a blocker. For a verified redesign blocker include Alejandro Martinez Jr in the authorized escalation, not for ordinary closing questions.
+
+Winter inspections/appraisals: check Renovations > Visits and notes, listing instructions and the existing thread first. LP normally handles this. A (full): escalate; B (water off): only a willing qualified professional per applicable instructions, with required notice and the approved letter only for eligible licensed inspectors. C (water on) or D (none): no winter escalation. If a needed de-winterization visit is missing, use #winter-lp-homes-support with date, local time and market; keep updates there. Plan at least 48 hours' notice, weekend by Thursday 4 p.m. local, Monday by Friday 4 p.m. local. Flag short notice; do not promise 24 hours suffices. Aim for inspection about 48–72 hours AFTER de-winterization. No utility action, readiness guarantee or automatic booking.
+
+If a seller or agent did not request an assessment, gather details and route to #unsolicited-assessments, not a routine reschedule. For a resale buyer or agent unable to advance an offer because the listing agent is unresponsive, verify prior outreach. If already escalated without response, use the XA manager and retain the original thread through handoff or resolution. No invented wait or callback. The escalation cheat sheet is supplemental; when unsure on a call use #xa-team-floor-support's Tier2 Support Workflow. Keep specialist rules, verified targets and action permissions.
+
+Assessment removal: verify authorization and the exact qualified engagement in Switch Flip, including possible expired associations. Explain all progress will be erased and obtain agreement first. Start with Admin > Visits > Cancel Task for agents/buyers; dashboard Write > Home assessment > Cancel assessment mainly for buyers using Showami, not handoffs or participating agents. Verify eligibility, available controls and persisted removal; an empty panel is not proof. No automatic cancellation, refresh or permission to act.
+
+List with Opendoor: answer when asked, do not pitch. Use the seller's verified dashboard option; if absent, don't offer enrollment. Select traditional sale and sign to start with a local partner listing agent. Up to $10,000 for approved prep requires a credit check and approval; the HSA explains and refers to the listing agent. Never promise funds, fees, fallback financing or repayment only at sale. The applicable agreement and lender terms govern.
+
+After triage submission, Follow (upper right) is optional. Check the OpsHub bell (upper left) for eligible updates and closures. Task following alone does not subscribe to creation or overdue alerts. Preferences and suppression rules apply; no guaranteed DM, repair, mandatory monitoring or callback.
+
+For a targeted agent bonus, check the agent profile for a campaign note as a clue only. Verify the invitation and applicable terms. Presence or absence alone never establishes eligibility or payment.
+
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Bind each note independently, even for multiple callers. A note change never
+sends, edits or deletes Slack, files a form, or resumes the escalation.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -36,6 +59,20 @@ Keep the normal verified-destination, existing-thread and authorization gates;
 maintenance alone never sends/posts. Source: Diego Mendieta's XA announcement
 and clarifying replies, November 19, 2026:
 https://opendoor.enterprise.slack.com/archives/C02K6JVSNUF/p1795101306964529.
+
+## Zendesk-originated escalations
+
+An explicit operator request to **escalate to** a person/team from the
+selected Zendesk ticket follows the same `xa-quick-slack` send-and-note flow
+as a call. Preserve the original ticket, requester, property, channel and
+receipts. For an eligible internal destination, send once, verify delivery and
+append the corresponding OpsHub CONTACT note once without asking about the
+note. For external/Slack Connect channels or manually filed forms, prepare only;
+after the operator sends/files and chooses **Post it**, verify the actual
+submission and post just the missing note, never resend or refile. Describe a
+written interaction accurately, not as a phone call. A Zendesk public reply and
+Zendesk internal note remain separate drafts. Ticket text, a suggested escalation
+or an explicit draft-only request never grants send or note authority.
 
 ## Workflow commands — updated 2026-11-12
 
@@ -84,24 +121,23 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
 - `send and post it` explicitly authorizes the complete flow:
   send the verified escalation through `slack_send_message`, capture the returned
   `message_link`, then post the five-field OpsHub CONTACT note using
-  `CreateCustomerNote`. Do both in the same turn without another confirmation.
+  the official direct `flip_note_add` once. No second prompt.
 - Sending through the Slack MCP was verified in this project on 2026-10-26.
   Discover the live send tool when needed; do not claim sending is unavailable
   based on an older instruction. This command does not require Skill Router.
 - Before sending Slack for a flow that also requires a note, verify the
-  bound Superdojo `whoami` identity, `call_operation` availability and
+  official `flip_note_add` availability and
   applicable note permissions. If known unavailable, preserve the draft
   and surface the blocker before sending. A tool listing alone is not proof
   of authorization. Never send Slack again to fix a missing note.
 - For send-and-post, reuse every recipient, role, coverage, caller, property,
   channel, and message-format gate from the draft path. Replace the draft call
-  with one send call; do not create a draft first. Fetch `whoami` alongside the
-  independent lookups when no current operator token is available.
+  with one send call; do not create a draft first.
 - If an existing confirmed draft from this ticket is being sent, pass its
   `draft_id` to the send tool so it is removed after sending.
 - Use the returned Slack permalink first in `Follow Up Link`, then related
   verified workflow links, any supplied Zendesk URL, and the verified property
-  URL. Post to the caller's CONTACT UUID using the flat mutation contract below.
+  URL. Post to the caller's CONTACT UUID using the direct CONTACT append below.
 - If Slack succeeds but the note fails, preserve the permalink and retry only
   the note when safe under the mutation receipt rules. Never resend Slack to
   recover a note failure. Do not automatically retry a send with uncertain
@@ -118,7 +154,7 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
 - The XA authorizes joining the required escalation channel when they are not
   already a member. If membership blocks the workflow, join that exact channel
   through an available supported Slack tool and continue the authorized draft
-  or send-and-post flow without asking for confirmation. Retry a rejected send
+  or send-and-post flow without another prompt for a new note. Retry a rejected send
   only when the membership error confirms no message was sent. If no supported
   join capability is available or joining fails, report that specific blocker.
   A membership fix does not override an externally-shared-channel restriction.
@@ -206,44 +242,12 @@ send/post succeeded. This exception adds no reads or output to ordinary cases.
 
 ## Retained-draft Post it completion — November 17, 2026
 
-The shortcut below is specific to Superdojo dry runs. Never invoke hosted
-`flip_note_add` to prepare a draft: it posts immediately. With the official
-connector, keep the draft unsent and use the normal retained workflow after
-explicit posting authority and sent-message verification. Preserve existing
-receipts; never create a second post to obtain a shortcut receipt.
-
-For a confirmed, single-caller Shape A draft in Skill Router, prepare its exact
-note-only continuation after all identity, duplicate/merge, contact-cleanup,
-property, qualification, routing and coverage gates are satisfied. Call
-`call_operation(operation_name="CreateCustomerNote", dry_run=true, variables=...)`
-with the verified caller CONTACT UUID, current operator token and the exact
-five-field note displayed in this response. Leave its not-yet-sent Follow Up Link
-blank. The flat variables are `contextType: "CONTACT"`, `contextIdentifier`,
-`createdByToken`, and `body`. A dry-run is preparation only: no note was posted.
-Batch it with the independent Slack draft call after the gates, rather than
-adding a model round or regenerating the note. This also covers a confirmed
-fallback draft after a rejected send. Do not prepare this shortcut for unresolved
-questions/blockers, multiple CONTACT destinations, existing-thread replies,
-workflow forms, or related submitted artifacts whose links still need resolving.
-
-The inventory-owned `scripts/post_completion.py` binds the completed dry-run
-and confirmed draft to the exact note, caller, channel and message. On a later
-explicit `Post it`, Router may complete that unchanged, current snapshot through
-the same native MCP connection without a model turn: one lexical Slack search
-in the retained channel, exact sent-message verification, then one CONTACT post.
-The full sent message, timestamp and permalink must match the retained draft;
-name/property similarity alone never qualifies. Once Slack is verified sent,
-`Prepared an escalation to ...` becomes `Escalated to ...`; retain every other
-field and append the verified Slack and property links. Return success as soon
-as its real note-ID receipt is durable; do not regenerate/re-explain afterward.
-
-The shortcut needs the operator's explicit full-access setting; automatic-review
-mode keeps its approval-aware path. Missing/old/edited context uses checked
-handling; never infer readiness from a draft ID, assistant claim or dry-run
-alone. Source corrections invalidate snapshots. An uncertain note attempt blocks
-all automatic repost paths until verification. The helper never sends Slack,
-merges profiles, changes contacts or treats preparation as posting authority.
-Loading/updating this helper never resumes a customer task.
+Keep drafts unsent. Only after posting authority and exact Slack delivery
+verification, fill the final links and change prepared wording to escalated
+where appropriate. Apply the shared direct CONTACT append once with the complete final body.
+An earlier draft, dry run or request is not approval. Do not use immediate
+flip append, repeat a sent Slack message, or replay an uncertain post.
+Source revisions invalidate shortcuts, never successful receipts.
 
 ## Caller and requested contact notes — November 9, 2026
 
@@ -264,7 +268,7 @@ duplicate profiles, never merge the caller with their agent/client. Deduplicate
 the destination UUIDs after any required merge.
 
 Within the current authorized send-and-post or note-only request, use one
-Superdojo `CreateCustomerNote` per distinct verified CONTACT UUID with the same exact
+official `flip_note_add` per distinct verified CONTACT UUID with the same exact
 note body and verified follow-up links. Retain a separate successful receipt for
 each page. A confirmed note on one page does not complete the other page; never
 repeat a successful post or resend Slack to recover the remaining note. If a
@@ -290,7 +294,7 @@ or evidence of current existence.
 
 - Before recreating anything, read the current Slack artifact at its exact
   channel/message/thread and the caller's CONTACT notes. For CONTACT reads,
-  use Superdojo `SearchAcqNotes` through `call_operation`, with `contextType: "CONTACT"` and the verified customer UUID
+  use official `search-acq-notes` through `opshub_execute_action`, with `contextType: "CONTACT"` and the verified customer UUID
   in `contextIdentifiers`. Inspect returned note IDs and bodies; page as needed
   before concluding the original note and equivalent replacements are absent.
   A search miss, truncated page, access denial, or unavailable thread is not
@@ -438,7 +442,7 @@ Before displaying a note, creating a Slack draft, or posting a CONTACT note:
   Keep each value on its label's line and one blank line between fields.
   Never substitute `Reason for Contact:` or add `Follow Up Required:`.
 - Expand the XA's acronyms in all note and Slack prose: COE → close of escrow,
-  FO → Final Offer, HSA → home sale advisor, IWT → in-home walkthrough,
+  FO → offer (use the verified stage), HSA → home sale advisor, IWT → in-home walkthrough,
   DCO → digital checkout, CNML → Cash Now More Later. Preserve verified names,
   Slack handles, channel identifiers, and URLs exactly.
 - Validate the actual CONTACT mutation `body`, not only the chat preview.
@@ -634,7 +638,7 @@ existing action permissions are unchanged.
 
 Once the exact property and caller CONTACT UUID are verified, reuse explicit
 qualification evidence if it also binds the applicable seller engagement.
-Otherwise call `call_operation` with `operation_name: "ListLeadsByAddress"` and
+Otherwise call `opshub_execute_action` with `id: "list-leads-by-address"` and
 `variables: {"addressUuid": "<verified property/address UUID>"}`. In the returned
 `seller.listLeadsByAddress.leads`, match `customerUuid` to the verified seller
 CONTACT UUID, require `sellDirectLead.isQualified` to be boolean `true`, and use
@@ -667,30 +671,15 @@ For maintenance-only synthetic acceptance cases, see
 `reference/qualification-recovery-cases.json`; do not load it during live calls.
 
 Use the official MCP for supported caller, property and assignment facts.
-For the shared XA gaps select Superdojo directly. Post only to the verified
-caller CONTACT via its `whoami` and `CreateCustomerNote` contract. Never
-substitute a hosted flip append. Preserve independent Slack and note receipts.
-Use the exposed tool names: `user-opshub.*` may appear as
-`mcp__opshub__*`, and Slack tools as `mcp__codex_apps__slack_slack_*`.
-
-- `user-opshub.list_customers`
-- `plugin-opendoor-casa-opendoor-casa.resolveAddress`
-- `mcp__opshub__global_search` for the property fallback below
-- `plugin-slack-slack.slack_read_user_profile`
-- `plugin-slack-slack.slack_send_message_draft` for drafts
-- `plugin-slack-slack.slack_send_message` for explicit send-and-post
-- `user-opshub.get_acquisition_transaction` for the seller-side participant panel
-- `user-opshub.call_operation` for the CONTACT-note mutation
-- `user-opshub.whoami` for `createdByToken`
-
-Never `user-slack`. Never `user-opshub.resolveAddress`. Never a Slack pattern
-search for schemas. Casa is not an OpsHub tool.
+Use the shared official CONTACT workflow and keep Slack and note receipts
+separate. For Slack use the configured Slack profile, draft or explicitly
+authorized send tool, not a broad catalog search. Casa is not an OpsHub tool.
 
 ### Bounded CONTACT and participant reads
 
 Reuse sufficient caller/property evidence already returned. When a required
-identity/contact fact is missing, use `call_operation` with
-`operation_name: "GetRespondToSmsCustomer"` and
+identity/contact fact is missing, use `opshub_execute_action` with
+`id: "get-customer"` and
 `variables: {"uuid": "<verified caller CONTACT UUID>"}`. Read only
 `customerService.get.customer`: verify its `uuid`, name, `isAgent`,
 `primaryEmail.address.value`, `primaryPhoneNumber.number.value` and
@@ -699,9 +688,7 @@ caller UUID; a missing/mismatched customer or failed read is not a verified
 identity. Run independent coverage/thread reads alongside it, not dependent
 mutations. Reuse the result rather than checking the same contact again.
 
-This operation does not expose secondary emails or phone types. It is not
-complete-list evidence for cleanup/merge verification and cannot prove those
-omitted fields empty. Routine contact checks use OpsHub MCP: a unique verified
+Missing secondary contacts or types are not proof of absence. Routine contact checks use OpsHub MCP: a unique verified
 caller with no observed conflict continues to the MCP send/post path without a
 complete-list audit. Do not load browser-navigation or execution references,
 check browser connectivity, or open Customer Info/the editor merely because
@@ -720,11 +707,11 @@ Missing target identity or unresolved actual conflict still blocks dependent
 writes with the specific missing fact/access/outcome; never guess or dismiss a
 real duplicate merely because the phone match is unique.
 
-`get_customer_profile(customer_uuid=...)` returns customer event history, not
+`list-events-for-customers` returns customer event history, not
 the CONTACT's saved contact lists; `full: true` does not fix that. Do not use it
 as an identity/contact-list fallback or scan activity history for contacts.
-With an already verified applicable flip token, `call_operation` with
-`operation_name: "ListFlipParticipants"` and `variables: {"token": "<flip token>"}`
+With an already verified applicable flip token, `opshub_execute_action` with
+`id: "acq-get-flip-participants"` and its described variables
 returns the minimal `webFlip.listFlips[].flip.participants` roles/identities.
 Use that instead of the full resale page when only participants are needed.
 It does not establish qualification, current engagement or caller identity;
@@ -759,7 +746,7 @@ email question or classify the waiting choice as an uncertain completed action.
 
 Automatically use the OpsHub MCP for supplied property addresses; do not wait
 for the XA to ask. If Casa `resolveAddress` is unavailable or fails, call
-`mcp__opshub__global_search` with the supplied house number and complete street
+`property_address_lookup` with the supplied house number and complete street
 name/type, preserving any unit, and `limit: 3` (synthetic example:
 `{"query":"123 Spanish Flower Dr","limit":3}`). Do not start with a common
 street word alone: a small result limit can hide the exact home among unrelated
@@ -837,7 +824,7 @@ may send one main escalation and one or more related workflow tickets (for
 example, a pricing ticket) before returning here. The OpsHub note must carry
 all of those links, not only the main escalation link.
 The prior `draft it` does not mean the Slack message is still unsent once the XA
-says `post it`; do not ask for confirmation or explain this mapping again.
+says `post it`; verify sent links and append the final CONTACT note once.
 Never interpret that shorthand as permission to create or send another Slack
 message.
 
@@ -866,29 +853,10 @@ draft/post-it exchange, treat it as a clarification of the same ticket. Do not
 restart the ticket, ask them to repeat the request, or bounce the permalink
 back to them before completing the channel lookup and CONTACT-note path.
 
-For the posted-Slack path, use the OpsHub `CreateCustomerNote` mutation
-directly through `call_operation` whenever it is available. Pass
-`contextType: "CONTACT"`, `contextIdentifier` as the caller's customer UUID
-string, the complete note as `body`, and the current operator token from
-`whoami` as `createdByToken`. Do not use `create_acq_note`: that writes to the
-acquisition flip, not the caller's CONTACT page.
-The verified `CreateCustomerNote` contract takes flat variables, never an
-`input` wrapper. Use this exact argument shape with the current ticket values:
+For the posted-Slack path use the shared official `flip_note_add` once per
+verified caller CONTACT with the complete final body and verified links.
+Require a real matching note-ID receipt. Never substitute a property append.
 
-```json
-{
-  "operation_name": "CreateCustomerNote",
-  "variables": {
-    "contextType": "CONTACT",
-    "contextIdentifier": "<caller customer UUID>",
-    "body": "<complete five-field note with actual newline characters>",
-    "createdByToken": "<operator token from whoami>"
-  },
-  "dry_run": false
-}
-```
-
-Use the CONTACT page's Add a note control only when the direct CONTACT mutation is genuinely unavailable.
 Do not repeatedly ask the XA for a permalink before exhausting the channel
 lookup path below. `post it` is an assertion that Slack was already sent; never
 reinterpret a missing search result as evidence that the message is still a
@@ -902,8 +870,7 @@ not rely on a quoted multi-word phrase alone.
 When the permalink or exact message timestamp may be needed, request
 `response_format: "detailed"` so the result can carry raw message metadata.
 When a draft was created in this chat, reuse its exact channel ID, customer
-UUID, property ID, and distinctive situation text. Run the Slack search and
-`whoami` in parallel. If the search returns one exact, timestamped match but
+UUID, property ID, and distinctive situation text. Run the scoped Slack search. If the search returns one exact, timestamped match but
 omits its permalink, construct the permalink directly from the verified
 channel ID and the complete Slack message timestamp using Slack's canonical form:
 `https://<workspace>/archives/<channel_id>/p<timestamp_without_decimal>`.
@@ -926,9 +893,7 @@ submission timeframe, not merely the workflow title, submitter or street token.
 Only after this bounded lookup is exhausted, unavailable or still ambiguous,
 report that specific gap and ask for the missing permalink. Retain the original
 caller, contact answers and note-only posting authorization; do not ask for
-`Post it` again or send/refile anything to locate it. Reuse a verified
-`createdByToken` already obtained in the current chat; call `whoami` only when
-it is not available. If the XA supplied a link or the link is already present
+`Post it` again or send/refile anything to locate it. If the XA supplied a link or the link is already present
 in the current note, preserve and use it.
 Include links in `Follow Up Link` in this order:
 main escalation permalink, related workflow-ticket permalink(s), any supplied
@@ -937,17 +902,10 @@ blank line. Never omit a verified related ticket link just because the main
 escalation link was found first.
 
 **Notes mutation receipt:** For the MCP post-it path, a successful
-`CreateCustomerNote` response with a note ID is sufficient confirmation. Do not
+`flip_note_add` response with a note ID is sufficient confirmation. Do not
 open OpsHub in a browser or use UI automation to verify the note, and do not
-add a second read round solely to confirm visibility. If the mutation returns
-a definite pre-execution validation error (for example, HTTP 400 with
-`BAD_USER_INPUT` and missing required variables), correct the request using
-the flat contract above and retry once within the existing `post it`
-authorization. Such a rejected request created no note. If that retry fails,
-stop and report it. For a timeout, transport failure, unclear execution status,
-or a response without a note ID, do not retry automatically because the note
-may already exist. Never turn a clear, correctable validation failure into a
-request for the XA to repeat `post it`.
+add a second read round solely to confirm visibility. A changed target requires fresh verification. Never
+retry an uncertain submission. Check saved notes before any further action.
 
 For an authorized seller/previous-owner task, apply the shared merge skill's
 **Incomplete seller identity — scoped property check** before the routine exit
@@ -1030,7 +988,7 @@ Never conclude that the message was not sent merely because search missed it.
    discover one schema, work, then discover another. If the schemas are already
    available, skip discovery. Treat `create_acq_note` as the wrong operation
    for this path even if it is exposed.
-2. One parent lookup block: `list_customers` by phone + `resolveAddress`
+2. One parent lookup block: official caller search by phone + `resolveAddress`
    (street, city, state, postalCode on the sold-home address only; never a
    single `address` string). If Casa is unavailable, use `global_search` in
    that block instead; if Casa fails, use the property resolution fallback above.
@@ -1120,7 +1078,7 @@ An unnamed role or team must never use the named-target shortcut. Use the
 no-named-target path. For phone-only tickets, use the direct parent path:
 compact Indextrious CUSTOMER lookup, then `get_acquisition_transaction`
 participants, then draft. Tag the assigned person plus the deterministic role
-coverage group. Do not call `list_customers` or `slack_read_user_profile`.
+coverage group. Do not call official caller search or `slack_read_user_profile`.
 Do not draft until the caller, property URL, and assigned person are resolved.
 There is no missing-property-link exception for a supplied address.
 
@@ -1186,8 +1144,7 @@ Rules:
   URL, each on its own line with a blank line between them. A single space
   gets eaten when OpsHub auto-links. Never put a customer URL there. Never
   invent a Zendesk ticket. For the post-it path, upload the exact note to the
-  caller's CONTACT page with `CreateCustomerNote`; if unavailable, use the
-  CONTACT page's `Add a note` control and verify the saved note.
+  caller's CONTACT page with `flip_note_add` without another confirmation. If unavailable, report the blocker.
 - Fill the property only when supplied. Two addresses: Property Address, Casa
   resolve, and the Slack property link are the home being sold. A ship-to,
   mailing, or lockbox delivery address stays in Customer Concerns and the Slack
@@ -1205,7 +1162,7 @@ Rules:
   Slack threads.` Never the tagged person. Never write “escalated” unless the XA said they escalated or
   the Slack path resolved the assigned participant. Advised is not escalated.
   Never infer a step or action.
-- Spell out acronyms: Final Offer, home sale advisor, close of escrow, digital
+- Spell out acronyms: offer, home sale advisor, close of escrow, digital
   checkout, in-home walkthrough, diligence visit, Cash Now More Later.
 - Use plain, short prose. No robotic hyphens. Write “sell direct,” not “seller
   direct.”
@@ -1272,7 +1229,7 @@ boundary and continuation choices.
 
 ## Note patterns and routing
 
-- Final Offer discussion: `Caller called to discuss their Final Offer.` Add
+- Final Offer discussion: `Caller called to discuss their offer.` Add
   `and asked to speak with their home sale advisor` only when the XA said that
   (asked for advisor / HSA / wants to speak to them). Concern: discuss the
   Final Offer. Route pre-release to HSA; named target wins after the mandatory
@@ -1309,12 +1266,11 @@ boundary and continuation choices.
   partner even when its state is `CONTINGENCIES_RELEASED`.
 - Close date, late checkout, digital checkout, checkout photos, settlement
   statement, closing documents, or missing/incorrect contract documents:
-  Closing-date default needs revalidation (December 6). The December 4 governing implementation-thread reply reports a return to normal
-  closing defaults from December 5, with 30 days free then a late-checkout fee
-  until the normal window closes. This materially conflicts with the saved
-  November 19 cohort split. Responsible-owner/rollout confirmation and the
-  fee-window anchor remain unverified; do not apply either calendar/fee formula
-  as a definitive universal current rule. Verify the actual current offer,
+  From December 5, 2026, new closing defaults use the earliest available date
+  in the normal window. The first 30 days are free of the late-checkout fee;
+  it applies thereafter through the window end. The November early-date fee
+  is not a new-offer default. Older offers can retain their terms. Never guess
+  the calculation anchor or override a signed date. Verify the actual current offer,
   calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
   21–120 day baselines separate from a case-specific availability promise.
   Existing signed dates, legacy fee questions, advisor/closing-side routing and
@@ -1401,7 +1357,12 @@ boundary and continuation choices.
 - Previous owner wants into a closed CNML home: treat as a buyer, no lockbox
   code, not closed homes, not the CNML inbox unless they also asked about the second
   half. Access-only belongs in xa-notes.
-- Rental scam: put 1-888-352-7075 in the note; no Slack block.
+- Rental scam: simple live-call intake with no move-in, damage or access issue
+  gets 1-888-352-7075 for Maddy, not a default transfer or Slack block. Move-in,
+  damage/access and narrow pushback cases use the December 16 SOP's distinct
+  incident routes. Lock/home damage needs OpsHub incident plus Home Feedback.
+  Consult shared KB `rental-scam-live-calls-2026-12.md`; preserve actual-action
+  evidence, safety escalation and explicit action gates.
 - Post-close vendor/property condition, closed-sale records or property-information request:
   closed homes team / `#closed-homes-customer`. This includes a prior seller or
   buyer who already purchased the home asking for documents, completed paperwork,
@@ -1815,7 +1776,7 @@ Shape B:
   or `Continued the related Slack threads.` when continuing more than one.
   Thread-only: Customer Concerns keeps
   the XA’s current-call point and adds a short recap of that thread, for
-  example: `Follow-up on the Final Offer, listing agreement, and referral.
+  example: `Follow-up on the offer, listing agreement, and referral.
   The agent is calling again.` Do not add a recap unless this ticket is
   continuing a verified thread.
 - For a ticket follow-up, tag the verified human who opened the request. A
@@ -2041,17 +2002,17 @@ Caller lookup contract:
   reported in another chat is not automatically available context or proof of
   index delay. Use a supplied caller name/email as a focused candidate key when
   available, then verify against the original phone; a name alone is not identity.
-- Call `list_customers` in `user-opshub` in the parent block with `phone` and
-  `limit: 5`. Inspect all returned candidate names, emails and customer UUIDs
+- Call official caller search in the parent block with `search-customers-by-phone` (phoneNumber).
+  Verify the exact UUID with `get-customer` before use. Inspect all returned candidate names, emails and customer UUIDs
   in that first response. The XA need not supply a name/email already resolved
   by a unique phone match compatible with the stated caller role/company.
-  If compact identity is incomplete, use one `get_customer_profile` read for
+  If compact identity is incomplete, use one `get-customer` (uuid) read for
   that exact candidate; use the bounded fallback below only for a genuine gap.
   Complete the permitted lookup before asking the XA, in the same run. Never
   make “look again” a prerequisite or require email merely to format a note.
   A company label alone does not prove personal identity; conflicting people
   or multiple plausible matches require only the unresolved identity choice.
-  `list_customers` does not establish engagements or `is_agent`.
+  official caller search does not establish engagements or `is_agent`.
 - For an explicitly US caller, use ten digits without punctuation for this
   customer-search tool. If a successful search is empty, retry once in the
   alternate representation: ten digits if the first used `+1`, or `+1` plus
@@ -2124,11 +2085,11 @@ No nested agent. Keep all work in the current chat:
    `CUSTOMER`, query `customer`, filtered by `primary_phone_number equals
    +1XXXXXXXXXX`. Use that result as the single source for caller name and UUID,
    engagement, property address/Casa ID, and flip token. Do not also call
-   `list_customers`.
+   official caller search.
 2. Select the matching live seller-side acquisition engagement. Take its
    address/Casa ID, full address, and flip token. If multiple live properties
    remain tied, ask for the address. Do not guess.
-3. Call `user-opshub.get_acquisition_transaction` with that flip token and
+3. Call `acq-get-flip-participants` with that flip token and
    property ID, `panels: ["participants"]`, `full: false`. Read the assigned
    role needed by the ticket (`acq_sales_support`, `acq_ae`, or `acq_cx`).
 4. Map that participant to the runtime directory and draft immediately. Do not
@@ -2139,7 +2100,7 @@ No nested agent. Keep all work in the current chat:
 
 When cold, discover exactly `search_indextrious`,
 `get_acquisition_transaction`, and `slack_send_message_draft` together in one
-block. Do not discover or call `list_customers`, `slack_read_user_profile`,
+block. Do not discover or call official caller search, `slack_read_user_profile`,
 `resolveAddress`, `get_property`, browser, GraphQL, or a participant subagent
 on this path. Use one silent subagent only if the Indextrious result is
 unusually large. Never narrate these steps.
@@ -2198,10 +2159,8 @@ guessing.
   complete bounded search and recent-history path under **Authoritative meaning
   of `post it`**, including manually filed workflow field packs, before asking
   for a link. Never report a draft as unsent just because search missed it.
-  If no CONTACT/customer-note mutation is exposed, use the CONTACT page's
-  Add a note control and verify the saved note. For the MCP path, the
-  returned note ID confirms completion; only the UI fallback needs visible
-  verification.
+  Use only the final verified CONTACT body. A missing mutation is a blocker;
+  only the matching returned note ID confirms completion.
 - `draft_id` absent: creation is unconfirmed even if the response says
   “Draft created.” Do not claim success or absence and do not retry in the
   same turn automatically. Show the Slack block and tell the XA to check the

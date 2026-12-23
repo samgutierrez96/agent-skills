@@ -1,6 +1,6 @@
 ---
 name: xa-notes
-description: Generates exact five-field OpsHub post-call notes from XA shorthand. Use automatically whenever the user provides call bullets or mentions assessments, IWT, Final Offers, access, dashboards, agents, vendors, scams, walks, cancellations, checkout, disclosures, incidents, CNML, COE, tenants, commissions, listing agreements, or asks for a post-call note.
+description: Generates exact five-field OpsHub post-call notes from XA shorthand. Use automatically whenever the user provides call bullets or mentions assessments, IWT, Final Offers, access, dashboards, agents, vendors, scams, walks, cancellations, checkout, disclosures, incidents, CNML, COE, tenants, commissions, listing agreements, or asks for a post-call note. Also handles requests to create, edit or delete posted OpsHub call notes.
 ---
 
 # XA Notes Loader
@@ -46,6 +46,10 @@ summary, not an additional preparation read.
    caller’s page (agent, appraiser, seller, or whoever called), never the
    property owner just because of the street.
 
+For explicit edits or deletions of a posted OpsHub note, use Part 11's
+official MCP preview and separate confirmation, never the new-note path.
+This exception allows showing the preview and reporting the actual outcome.
+
 ## Performance contract
 
 - Warm-up is text-only after the authoritative skill is loaded; never reread it
@@ -55,18 +59,10 @@ summary, not an additional preparation read.
 - Empty phone results use Part 11's bounded shared-context recovery before
   requesting another identifier; this is the exception to the single-batch
   and no-additional-skill-read fast path.
-- An explicit post otherwise uses one parallel lookup batch followed by one
-  `CreateCustomerNote` call. If no street was supplied and the caller has one
-  clear active property, resolve it before creating the note; otherwise keep
-  `N/A` and stop rather than exploring additional records.
-- Run `whoami` at most once per chat and reuse its token. Use compact limits and
-  payloads, no schema inspection unless a call fails for schema reasons, and
-  only one retry.
+- Use the shared official OpsHub map for necessary reads and the verified caller CONTACT append. No second prompt for requested new notes. No automatic mutation retries.
 - Do not edit the skill during a live note. Keep timing and lookup metrics
   internal and out of the note.
 
 This one-time read is mandatory when the authoritative skill is absent. It is the
-only ordinary-note exception to the project's no-tool rule. On post, use Part
-11 payloads directly; inspect the five exact allowed OpsHub tools together only
-if a first call fails because its schema is unavailable. Never use a pattern
-inspect.
+only ordinary-note exception to the project's no-tool rule. Use Part 11's
+current official connector bindings for required actions; never test a write.

@@ -83,7 +83,7 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
   This shortcut is only for explicit refresh-only trouble, not resending an
   unseen or expired offer. Resend/visibility requests keep normal assessment
   and property Flags/status checks. **Finalizing / Sent Finalizing Offer** wins:
-  say the final offer is being finalized, not that a preliminary offer is
+  say the offer is being finalized, not that an estimated offer is
   available to view. Do not replace current
   status with an old SMS-linked lead's expired/denied status. Use a narrow
   address-scoped profile / transaction offer read, then sent-offer state if needed.
@@ -144,7 +144,7 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
    disposition is not resolution. Confirmed cancellation/unavailability with no
    superseding resolution supports rescheduling or Opendoor Key App instructions,
    not a generic question about whether help is still needed.
-   With only a verified WebCustomer UUID, use `get_customer_profile(full:false)`
+   With only a verified WebCustomer UUID, use `list-events-for-customers` (contactIds: [uuid]) and `search-acq-notes` (CONTACT)
    to read recent call events and notes before browser fallback; no flip token
    is needed for that tool. Emit focused recent evidence from the retained response.
 
@@ -204,8 +204,7 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 ## Structured property evidence and listings
 
 5. For routine offer/assessment status, use the verified current flip's OpsHub
-   `get_acquisition_transaction` with only required `tasks`, `offer`, or
-   `flip_details` panels before browser fallback. Exact structured assessment,
+   official task, offer and flip reads before browser fallback. Exact structured assessment,
    status and Flags evidence satisfies its corresponding page check; do not
    navigate or search the browser to verify the same facts again. Missing fields
    remain unknown: name the specific required gap before one focused browser path.
@@ -237,7 +236,7 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
    is complete. See "Public listings" for the readiness and handoff safeguards.
    When requested disclosures, records, repair history or transaction details
    remain unanswered, verify and include the assigned listing agent/contact from
-   OpsHub `get_acquisition_transaction(panels:["participants"], full:true)` for
+   OpsHub `acq-get-flip-participants` for
    the verified flip, selecting `RESALE_AGENT`. Internal participants take priority
    over public co-listing attribution; do not substitute a brokerage number. This
    focused lookup is permitted; do not promise records or a response.
@@ -263,7 +262,7 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 ## Required recent-resolution fallback
 
 - OpsHub MCP auth/read failure does not waive required recent-resolution checks.
-  Use the shared Superdojo `opshub` CONTACT history and scoped activity
+  Use the official `search-acq-notes` CONTACT history and scoped activity
   reads when needed, reusing matching evidence. Report a sign-in or permission
   blocker without trying another route around it. Only for a permitted,
   remaining UI-only fact use the signed-in browser at `https://opshub.apps.opendoor.com/search?q=`

@@ -16,12 +16,10 @@ the playbook for guessed hosts, singular/plural paths or arbitrary URL patterns.
 If the route itself is missing, use the owning OpsHub routing reference once;
 never invent a link or fetch unrelated records just to fill the appendix.
 
-Apply the shared temporary XA routing to the read-only table below.
-Use official `opendoor-opshub` for supported evidence. Use Superdojo `opshub`
-directly for known gaps such as email/name lookup, CONTACT notes, customer
-events, SMS history, qualified flips and seller Showami contacts. Reuse current
-evidence and the selected recipe's limits. Never execute a mutation, even a
-preview, for ordinary drafting.
+Use only the shared official OpsHub route. Treat older tool names anywhere
+in this playbook as evidence labels and use the live official schema instead.
+Prioritize relevant recent evidence and flag material truncation immediately.
+Never run a mutation or preview for ordinary drafting.
 
 <!-- preserved-rule: tool-map -->
 ## Tool map (this Codex setup)
@@ -38,15 +36,15 @@ its own narrowly scoped operation and verification reads.
 | Ticket / comments | Zendesk MCP `get_ticket` for an exact ID; add `get_ticket_comments` only when the full thread or newest inbound is needed; use `search_tickets` only for non-exact searches |
 | Help Center / #xa-announcements | Glean `search` (`num_results: 3`) |
 | Linked Slack thread / policy context | Slack MCP search/read tools first; browser only if the connector cannot retrieve the needed thread |
-| Customer by phone/email | OpsHub `list_customers`, then follow the selected recipe's narrowest read: use `get_customer` for sell-direct identity/engagement facts, `get_customer_profile(full:false)` only for cross-deal or assigned-advisor facts, and never broaden from a failed call without a recipe-required field |
-| SMS, calls, notes, activity | OpsHub `get_thread` or `get_activity` |
+| Customer by phone/email | `search-customers-by-phone` or `search-customers` with queryString, verify `get-customer` by uuid |
+| SMS, calls, notes, activity | `get-sms-thread`, `list-events-for-customers`, `search-acq-notes`, matched `get-saved-email-for-activity` |
 | Existing filed OpsHub ticket/task/report reference | Reuse a verified same-case receipt, then shared `opshub-context/references/filed-record-links.md` direct OpsHub reads before Slack; preserve the type-specific read-only and case-match gates |
-| Property / assessment visit | OpsHub `get_property` or `get_assessment_visits`; acquisition status/tasks via `get_acquisition_transaction` with only the needed panels |
-| Buyer/resale or post-purchase stage | OpsHub `get_property` for the matched current flip; `get_resale_transaction` for missing resale/closing/participant facts using that verified flip token or listing-offer ID |
-| Sent offer status | OpsHub `get_sent_offer`; never surface the amount unless the playbook explicitly permits it |
-| Address ID / listing pin | OpsHub `list_properties` or `pds_search_by_address`; `resolveAddress` only when ambiguous |
-| Index fallback | `search_indextrious` only when OpsHub lacks a required customer, offer, or task fact |
-| Assessment status, completion, visit, or date/time | OpsHub `get_assessment_visits`, `list_properties`, `get_customer_profile`, or the exact TASK read named by the recipe |
+| Property / assessment visit | `property_get`, `list-flips-for-address`, `visit_search`, `casey_search`, `get-assessment-steps` or QC `get-quality-control-handoff` |
+| Buyer/resale or post-purchase stage | `flip_lifecycle`, `mls_listing_get`, `flip_offer_history` on verified qualified flip |
+| Sent offer status | `get-acq-offer-by-flip-token` and `get-acq-sell-direct-offer`; withhold amounts unless explicitly permitted |
+| Address ID / listing pin | `property_address_lookup` then verify exact unit and property |
+| Index fallback | Only scoped official `global-search` for a missing read, never after denial |
+| Assessment status, completion, visit, or date/time | Shared assessment procedure; distinguish assignment, confirmation and completion |
 | Exact OpsHub Flags or Assessments page section | Only for a required remaining page fact: shared `browser-navigation` selects the configured default; an explicit Zendesk Gumloop trial uses [the project handoff](gumloop-trial.md). Agent 360 remains the normal Router default; desktop native Chrome availability is separate. |
 | Public listing | `web_fetch` of the verified URL |
 
@@ -80,14 +78,14 @@ inspect unrelated tools speculatively, and never use OpsHub write tools
 (`send_sms`, complete/cancel task, status note, or record edits) from this
 drafting project outside the explicit report/CONTACT-note exception above.
 
-Never inspect the whole `user-opshub` catalog.
+Never inspect the whole `opendoor-opshub` catalog.
 
 Address lookup budget: use one complete plaintext address query first. If it
 returns no usable positive match, make one normalized retry. For a unit address,
 search the house number and street without the unit suffix, then match the
 returned unit number, city, state and ZIP exactly; `#`, `Unit` and `Apt` may not
 match the search index interchangeably. Never select a sibling unit. Use the
-verified address token with `get_property` and the matching current flip for the
+verified address token with `property_get` and the matching current flip for the
 property page. Required Flags and Home Access facts omitted by MCP still require
 opening that page in the browser; a successful customer-page read is not a
 property-page read. See `ROUTING-GATES.md` → `Address lookup budget` for the bounded

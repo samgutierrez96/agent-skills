@@ -23,19 +23,12 @@ lookup unless evidence identifies an OpsHub record; not every form creates one.
 
 ## Direct connector reads
 
-Use the shared temporary XA routing. Reuse bound schemas and any matching
-official task, participant or report data. For a known hosted coverage gap
-select the scoped Superdojo task or ticket read below directly, including
-`get_task` for an exact ID or `SearchAcqTickets` for a supported acquisition
-ticket search with verified identifiers. No alternate call after a denial.
-Do not enumerate unrelated tools or repeat sufficient reads.
+Use only official scoped reads. Reuse bound schemas and verified receipts. Stop on denial.
 
-- Known task ID: `get_task(task_id=...)`; verify its property/flip and issue,
+- Known task ID: `casey_get`; verify its property/flip and issue,
   following only the source/detail needed to confirm the filed record.
-- HQI/Home Feedback or another Casey task without an ID: captured `SearchTasks`
-  through `call_operation`, scoped to the verified address UUID and filing window.
-  The current `list_tasks` wrapper has no address argument; it is not a substitute.
-- Incident report: captured `ListIncidentReportsByFlip` with `{"flipToken":
+- HQI/Home Feedback or another Casey task without an ID: `casey_search` scoped to the verified address UUID and filing window.
+- Incident report: `list-incident-reports-by-flip` with `{"flipToken":
   "<verified flip>"}`. Match token, description, property and filing time. If the
   operator's informal "incident" is actually stored as Home Feedback, use its
   matching task instead; preserve the stored type and never reclassify/refile it.
@@ -43,25 +36,12 @@ Do not enumerate unrelated tools or repeat sufficient reads.
   the scoped Home Feedback/task search before Slack; an empty incident list does
   not cover the other OpsHub report store.
 - Other support tickets/records: use their current documented property-scoped
-  read or known-ID detail. `SearchTickets` is distinct from Casey `SearchTasks`.
+  read or known-ID detail. `ticket_search` (scope address, addressId) is distinct from `casey_search`.
   Use only supported arguments, not guessed filters or an all-operators queue
   scan. An unsupported record type takes the bounded fallback with that actual gap.
 
-The verified local `SearchTasks` variables are:
-
-```json
-{
-  "searchFilters": [{
-    "addressIds": ["<verified address UUID>"],
-    "minActivatedAt": "<filing-window start, ISO-8601 UTC>",
-    "maxActivatedAt": "<filing-window end, ISO-8601 UTC>",
-    "sorting": {"primarySortingRule": {
-      "field": "ACTIVATED_AT", "direction": "DESCENDING"
-    }}
-  }],
-  "pagination": {"first": 20, "after": "", "last": 0, "before": ""}
-}
-```
+Use `casey_search` with scope `all`, one searchFilters object in an array
+containing addressIds, activatedAtFrom and activatedAtTo, and pagination.first 20.
 
 Use actual supplied/retained filing-time evidence. For "just filed" with no exact
 time, start 30 minutes before the original request through the read time, not
@@ -69,8 +49,8 @@ midnight or another call's clock. Use a stated older date/window when applicable
 Do not filter to the current operator, open statuses or one guessed task type:
 filed work can be bot-owned, closed or stored under a different informal label.
 
-Inspect `tasksV1.search.tasks`, candidate `addresss`, `sources`, type and activation
-time, and `paginationResponse.hasNextPage`. A page/truncated result is not full
+Inspect `tasks`, candidate `addresss`, `sources`, type and activation
+time, and `pagination.hasNextPage`. A page/truncated result is not full
 coverage. Permit one scoped search page and one targeted refinement/page if needed,
 plus at most two candidate detail reads. With no known window, scope to the known
 case/date and newest records; retain incomplete coverage rather than calling an

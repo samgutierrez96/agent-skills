@@ -1,5 +1,7 @@
 # Shared reports, signed-document or counteroffer follow-up
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 ## Appraisal or inspection report intake
 
 A report-sharing message is a record-specific request even when it contains no
@@ -21,7 +23,7 @@ question mark. Before a generic acknowledgment or proposed handoff:
   badge for Accepted or infer actual message delivery/contract execution from it.
 - On the same verified acquisition, a presented/viewed final offer, or completed
   finalization with the completed `send_final_offer_ready_email` workflow step,
-  supports saying the final offer is ready to review in the dashboard. Give that
+  supports saying the offer is ready to review in the dashboard. Give that
   useful current status alongside thanks for sharing the report; do not repeat
   an already-finished assessment path or an obsolete waiting window. A prepared,
   Finalizing or unreleased offer is not ready. Use only stage-appropriate next

@@ -14,10 +14,10 @@ _Last condensed: 2026-09-10 for Codex transfer._
 - **Final Offer clock:** 3–5 business days from assessment **completion**, not the call date.
 - **Refreshed offer clock:** confirming a refresh always includes 3–5 business days **from the day the offer was refreshed** (not the call date, not assessment completion). Do not wait for the XA to restate the timeline.
 - **Withdrawn offer refresh:** tell the seller the assessment has to be completed again (expired refresh does not get this line).
-- **COE window:** retain Sam's standard 21–60 / homebuilder 21–120 day baselines, but use actual current options/charges and Part 6's December 6 evidence hold. A later governing-thread reply reports normal defaults from December 5; owner/rollout and fee anchor remain unverified. Neither the saved November cohort split nor the reported fee formula is definitive universal current guidance. Signed terms/routing/action gates remain separate; no promised date, fee or change.
+- **COE window:** From December 5, 2026, new closing defaults use the earliest available date in the normal window. The first 30 days are free of the late-checkout fee; it applies thereafter through the window end. The November early-date fee is not a new-offer default. Older offers can retain their terms. Never guess the calculation anchor or override a signed date. Verify the actual current offer, calendar, charges and signed terms. Keep standard 21–60 and homebuilder 21–120 day baselines distinct. Record only what was discussed.
 - **Utilities:** stay on 3+ days past **move-out day**, not COE date.
 - **Home must be vacant by close of escrow** (tenant questions → vacancy line, not auto-escalation).
-- **Maddie** files rental-scam reports (XA transfers). Exception: victim already moved in → OpsHub incident, not Maddie. XAs do not dispatch patrol; Trust & Safety handles dispatch after the report. Active-situation concerns go to a team lead/manager (November 12, 2026 XA announcement).
+- Rental-scam live calls use the December 16 SOP: no move-in/damage/access issue gets the Maddy callback-number referral, not a default transfer. Move-in/damage/access uses OpsHub incident intake; lock/home damage also needs Home Feedback. Narrow pushback Jira handling is separate. Notes preserve only stated actions and ordinary no-tools behavior. Trust & Safety handles patrol. See shared `rental-scam-live-calls-2026-12.md` evidence.
 - **Identity / access deny:** "confirm with our trust and safety team" (XA team) — never "identity team," never an escalation by itself.
 - **Cash Now, More Later second half:** **advise** seller to email `cashnowmorelater@opendoor.com` — never "Escalated to."
 - **Closed CNML home, previous owner wants in:** they are no longer the owner; Opendoor is. Treat as a **buyer**, go through access guidelines, **never give the lockbox code**. Thank them for feedback; we own the home now and are selling it. Not the CNML inbox, not closed-homes.
@@ -73,7 +73,7 @@ _Last condensed: 2026-09-10 for Codex transfer._
 ## Outdated / do not use here
 
 - Skills: `xa-post-call-note`, `xa-quick`, `xa-quick-slack`
-- Retired phrases: "identity team," "filed the report" (rental scam), "provided access information," "directed them accordingly," reassurance Sam did not say ("on track")
+- Retired phrases: "identity team," "provided access information," "directed them accordingly," reassurance Sam did not say ("on track"). Rental-scam report completion is stated only when the XA actually filed the applicable report, never inferred.
 - Do not auto-load full session history from the old brain; skill is source of truth
 
 ## Open / expect correction

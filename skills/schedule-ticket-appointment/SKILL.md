@@ -5,10 +5,18 @@ description: Schedule a Showami assessment from verified Zendesk customer, prope
 
 # Schedule a ticket appointment
 
+Assessment removal: verify authorization and the exact qualified engagement in Switch Flip, including possible expired associations. Explain all progress will be erased and obtain agreement first. Start with Admin > Visits > Cancel Task for agents/buyers; dashboard Write > Home assessment > Cancel assessment mainly for buyers using Showami, not handoffs or participating agents. Verify eligibility, available controls and persisted removal; an empty panel is not proof. No automatic cancellation, refresh or permission to act.
+
 Turn verified ticket context into an authorized appointment, then a matching
 unsent reply. Showami is the first supported provider. Home visits and other
 appointment types need their own demonstrated/provider-specific procedure;
 do not apply Showami controls or requirements to them.
+
+Use the shared `opshub-context` official MCP reads for missing customer,
+qualified transaction and assessment facts before any UI-only fallback.
+Provider booking remains separate. A Zendesk draft never creates, edits or
+deletes an OpsHub note. Route any explicit OpsHub note request back to the
+ticket's note owner with its original binding and confirmation requirements.
 
 ## Context and scope
 

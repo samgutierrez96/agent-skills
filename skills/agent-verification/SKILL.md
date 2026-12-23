@@ -7,9 +7,16 @@ description: Check agent verification, including the surviving account after a d
 
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Distinguish IDV from XA by receipt. Ask which if unclear. A note change
+never repeats verification, closes Alfred or rewrites the other note.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -47,7 +54,7 @@ selectors or returning to the model after each field, click and status read.
 
 ### 1. Resolve once (budget: 0–20 seconds)
 
-- Use the official phone search or Superdojo `list_customers` for a missing email-search capability, under the shared temporary routing. Normalize the full phone and deduplicate repeated UUIDs before classifying. Select a unique exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
+- Use the official phone search or `search-customers` (queryString) for an exact email, then verify with `get-customer`. Normalize the full phone and deduplicate repeated UUIDs before classifying. Select a unique exact matching record and cache its UUID, name, phone, and email. Do not select a similarly named person.
 - Distinct UUIDs sharing that exact phone with compatible names or a small name-spelling variation are **possible same-person duplicate profiles**, not automatically different callers. Reuse their returned names, emails and UUIDs; do not ask for an email already listed as if it were unknown. Apply the registry-selected `xa-admin-account-merge` skill's detection and identity gates within this retained verification request. A shared phone or near-matching spelling alone does not confirm ownership, choose a keeping email or authorize a merge. Retain a prior explicit same-person confirmation; otherwise ask that genuinely missing identity decision with its own listed **Yes—same person**, **No—not the same person**, **I’m not sure** answers. If the keeping email is also unresolved, ask it in the same response as a separate question followed by a blank line and a bullet list of the actual candidate names and emails. Offer a needed name choice separately under the merge skill; selecting an email never answers identity or name questions. Resolve only missing facts, then return to the post-merge check before continuing any outstanding verification or documentation. Unrelated identities remain separate, and draft-only, lookup-only and maintenance limits still apply.
 - A retained **Allow + Verified** choice survives the duplicate-profile handoff with the original caller, keeping UUID/email, independent identity/name answers, Alfred case, credential/IDV evidence and completed-action receipts. Use the merge owner's **Admin access readiness** procedure before declaring its Okta transition a login blocker. Once access, merge and contact cleanup are verified, check the survivor first. If verification remains necessary, resume only this case's outstanding steps without another Allow decision or repeating successful actions. A genuine authentication/access blocker does not authorize skipping the merge or claiming completion. Manual completion reported during maintenance does not resume the case.
 - Use a customer-detail MCP read only if it supports that resolved identifier and returns the needed agent fields. `get_customer` previously interpreted a customer UUID as a lead token and failed: do not repeat that call with a UUID unless its contract is corrected. `get_customer_profile(full=true)` previously returned a large activity history, not the needed agent fields: do not use it for this lookup.

@@ -1,15 +1,26 @@
 ---
 name: "xa-notes"
-description: "Use whenever an XA drops call shorthand or asks for a post-call / OpsHub note — e.g. 'iwt reschedule', 'fo question no advisor', 'appraiser access', 'rental scam facebook 1200 sent', 'seller wants to walk', 'tenants still in the home', 'lennar agent called to confirm they were attached', 'vendor called to see if they can work with us'. Turns rough bullets into a finished five-field OpsHub note. Covers non-escalated call types (IWT, Final Offer, assessment, access, dashboards, rental scams, incidents, walks, status, checkout, disclosures, commission, listing agreements, COE/tenants, vendors, Lennar) and the process-change template. Also handles an explicit request to file an HQI/Home Feedback report and then post the caller note. Never Slack messages."
+description: "Use whenever an XA drops call shorthand or asks for a post-call / OpsHub note — e.g. 'iwt reschedule', 'fo question no advisor', 'appraiser access', 'rental scam facebook 1200 sent', 'seller wants to walk', 'tenants still in the home', 'lennar agent called to confirm they were attached', 'vendor called to see if they can work with us'. Turns rough bullets into a finished five-field OpsHub note. Covers non-escalated call types (IWT, Final Offer, assessment, access, dashboards, rental scams, incidents, walks, status, checkout, disclosures, commission, listing agreements, COE/tenants, vendors, Lennar) and the process-change template. Also handles an explicit request to file an HQI/Home Feedback report and then post the caller note. Never Slack messages. Also handles requests to create, edit or delete posted OpsHub call notes."
 ---
 
 # XA Post-Call Note
 
+Record only reported actions and explanations. Distinguish a removal request from verified cancellation after the progress-loss warning and agreement, and an unsolicited assessment from a reschedule. For a winterized home, the 48–72 hours is after de-winterization, not a guaranteed turnaround. Follow alerts do not prove a repair. Prep funds need credit approval; a campaign note is not a bonus award. OSN-only title tasks are not expected for external title. Never add these facts to unrelated notes or start a lookup for shorthand.
+
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
-for supported steps and Superdojo (`opshub`) for its temporary XA gaps,
-including CONTACT notes. Select before calling, never retry a denied or
-uncertain write elsewhere. Keep evidence, authorization and no-tool gates.
+as the only OpsHub connector. Earlier tool labels are evidence descriptions,
+not dispatch instructions. Keep no-tool drafts and identity checks. Use
+the shared direct CONTACT append to create authorized new notes without a second
+prompt. For an explicit request to edit or delete a posted note, use the
+shared **Edit or delete an existing note** procedure. Preview the exact
+action and wait for separate operator confirmation before execution.
+Only change this call's verified original. Without its receipt, edit drafts
+only. Do not replace a deleted note without a separate explicit repost request.
+Use MCP for supported reads, writes and verification. No browser for
+sufficient evidence, denial or uncertain writes. Stop on unresolved outcomes.
 
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
@@ -118,7 +129,7 @@ This safeguard applies to every skill used in this workflow.
 ## LATENCY-CRITICAL POST FAST PATH
 
 For a routine authorized post, resolve caller/property in the parallel
-lookup batch, reuse the operator token, resolve mentioned assigned roles under
+lookup batch, resolve mentioned assigned roles under
 Part 11, and inspect the caller/contact facts already returned by OpsHub MCP.
 A seller/previous-owner with a confirmed missing personal name or primary email
 and a specific property takes the shared merge skill's **Incomplete seller
@@ -214,7 +225,7 @@ contact-cleanup details out of the five-field note unless the XA explicitly
 asks to document them, and only include them after successful verification.
 Internal cleanup must not replace the solution communicated to the caller.
 
-This trigger is detected from the `list_customers` result even when the
+This trigger is detected from the official caller search result even when the
 original shorthand does not mention duplicate accounts. After the XA supplies
 the primary email, run the merge skill’s classification and applicable cleanup
 path first; an email choice is not same-person confirmation. If a required
@@ -223,7 +234,7 @@ resume the original note and posting workflow against the surviving customer
 UUID, not the pre-merge search result or retained URL. A merge invalidates the
 cached posting target: resolve the customer record once and retain its returned
 UUID with the verified full email/phone lists. An old customer URL may open the
-surviving profile without changing its URL; the URL and `list_customers` hit do
+surviving profile without changing its URL; the URL and official caller search hit do
 not override the resolved record's UUID. Use a sufficient structured customer
 read, or the shared browser workflow when that identity is unavailable through
 the connector. If the surviving UUID cannot be verified, keep posting pending.
@@ -241,7 +252,7 @@ emails, or post before the merge and contact cleanup are verified.
 
 For a direct `Post it`, reuse callable tools and loaded schemas; do not
 rediscover them or reread this file when the current paste is already-written prose. Format the
-five fields from the paste. Follow Part 11's temporary connector selection; use one
+five fields from the paste. Follow Part 11's official connector selection; use one
 parallel lookup batch and only necessary dependent reads. For a verified
 existing note, use the in-place correction path instead. An empty phone result
 must take the bounded recovery path in Part 11 before asking for more identity.
@@ -255,20 +266,15 @@ merge/cleanup execution and verification.
 Bounded empty-phone recovery remains scoped to resolving the posting target,
 not a general full-contact audit.
 
-The first `CreateCustomerNote` attempt always uses this exact payload shape:
-`operation_name: "CreateCustomerNote"` and
-`variables: { contextType: "CONTACT", contextIdentifier: <caller UUID string>,
-body: <complete five-field note>, createdByToken: <cached whoami token> }`.
-Never use `CUSTOMER`, `CUSTOMER_V2`, or a nested customer object for
-`contextIdentifier`. Do not retry or inspect schemas when this exact shape is
-already available.
+Use the shared official `flip_note_add` once for the verified caller CONTACT
+and final five-field body. A direct request needs no second approval. Never infer a caller UUID from a property or retry a write.
 
 If a warm-up has already loaded this skill, the next post must not reread it.
 If the paste supplies a street and a caller identifier, use the street's
-`address_token`, the verified caller UUID, and the cached operator token directly;
+`address_token`, the verified caller UUID directly;
 do not fetch the profile unless an assigned person or an ambiguous customer
 match must be resolved. For the filed-report link lookup below, or an explicit
-request to include an existing Slack thread link, one minimal `get_customer_profile`
+request to include an existing Slack thread link, one minimal the scoped lead/participant read
 lookup during an authorized post is also allowed to
 recover the current Slack permalink; never pass `full: true`.
 
@@ -283,7 +289,7 @@ note as soon as the required facts and exact template are known.
 Do not run filesystem discovery (`find`, `ls`, glob search) to locate this
 skill. If you cannot immediately see an answer, scroll your own context. Do
 not reach for a tool for anything the shorthand index already points to here,
-except silent `list_properties` when Part 4 needs listing type and a street
+except silent `property_address_lookup` when Part 4 needs listing type and a street
 is in the paste.
 
 After warm-up, do not Read, grep, search, or slice this file for a normal note
@@ -338,17 +344,17 @@ Before drafting any sentence:
 5. Apply Part 2's confirmed scheduling details check, then return the fenced
    note immediately, with no commentary. Tool exceptions are
    Part 2's bounded read-only appointment-slot checks, the silent
-   `list_properties` listing-type check in Part 4, and the bounded read-only
+   `property_address_lookup` listing-type check in Part 4, and the bounded read-only
    filed-report link lookup in Part 11. Other ordinary notes remain tool-free.
 
 **One index hit is the answer when there is one ask.** If two tokens appear but
 one is only context (renters, a callback later, a no-show that already
 happened), that is not a second call type. Write from the bullets and stop.
-Weighing Key app vs walkthrough vs tenants vs the Final Offer timeline is
+Weighing Key app vs walkthrough vs tenants vs the offer timeline is
 over-routing and it makes the note late.
 
 **Two distinct asks are two call types.** HOA documents plus how to place an
-offer, commission plus a dashboard, listing agreement plus a Final Offer: copy
+offer, commission plus a dashboard, listing agreement plus an offer: copy
 the standing info from both templates. Do not keep the first thread and write
 the second from the bullets only.
 
@@ -391,7 +397,7 @@ that into the five fields.
 - Clean the typing (punctuation, "they're," product names). Do not add a
   standing line they did not use. Do not "complete" the call with access
   verification, return-with-a-licensed-agent, Key app next steps, or the
-  Final Offer timeline unless they used that token or that standing line is
+  offer timeline unless they used that token or that standing line is
   required **and** they did not already give a solution.
 - **Required contacts still go in.** "Through email," "by email," or "the
   support inbox" is a description. If the Contacts table (or listing-agreement
@@ -561,7 +567,7 @@ they never used.
 **2. Solution Offered contains only what the XA stated.** Never infer a step, an
 escalation, a callback, or an access method. Three things said means three things
 in the note. On the shorthand path, the only exception is a standing line: the
-Final Offer timeline and the caller-type verification wording when they used
+offer timeline and the caller-type verification wording when they used
 `verified info`. On the already-written path there is no extra standing line.
 Everything else they have to have said. On the optional HQI action path, a
 successful, case-matched action receipt also supports the report/note action
@@ -604,7 +610,7 @@ access to the property" for them unless the XA says access was given.
 | Shorthand | Write in the note |
 |---|---|
 | IWT | in-home walkthrough |
-| FO | Final Offer |
+| FO | offer (use the verified stage) |
 | HODW | explained how Opendoor works |
 | TOM | temporarily off market |
 | COE | close of escrow |
@@ -634,7 +640,7 @@ the initial estimated offer" unless the XA said so, and **never render it as
 anything about a dashboard.** If a dashboard walkthrough happened, the XA said
 dashboard.
 
-Product names are capitalized: Final Offer, Assessment, Opendoor Key app, Cash
+Product names are capitalized: Assessment, Opendoor Key app, Cash
 Now More Later. Descriptive phrases are not: "explained how Opendoor works,"
 "the in-home walkthrough."
 
@@ -724,7 +730,7 @@ a required evidence check before asking the XA, not an optional step after clari
 or only after a posting command. It applies to draft-only notes too when the
 operator supplied a property/caller identifier or verified same-call context.
 Draft-only is not no-lookups; an explicit no-new-lookups instruction still wins.
-Do not call `whoami` for a draft, browse, inspect unrelated history, book/rebook,
+Do not call `get-current-human` for a draft, browse, inspect unrelated history, book/rebook,
 or post merely to retrieve a slot. Missing/ambiguous case identity needs only
 its identifying question, never a guess from the currently open record.
 
@@ -785,7 +791,7 @@ what guidance was given.
 what the caller needed or expressed. No explicit worry means the practical need
 implied by the call. A caller escalating something has a concern by definition.
 
-**Only write "escalated" when the XA says they escalated.** A Final Offer or an
+**Only write "escalated" when the XA says they escalated.** An offer or an
 advisor coming up in conversation is not an escalation.
 
 **When the shorthand covers two call types, cover both**, in the order they
@@ -798,10 +804,10 @@ sentence and the place-an-offer contacts.
 **A scheduling constraint is not a second call type.** Checking with renters on
 a time, a spouse, or "they'll call back once they know" is why scheduling did
 not happen on this call. Do not also run the tenants/close of escrow template,
-the Key app vs walkthrough next-steps template, or the Final Offer timeline.
+the Key app vs walkthrough next-steps template, or the offer timeline.
 
 **Adding an agent is not assessment next steps.** If they added the agent and
-the assessment is already complete, cover the add and the Final Offer timeline.
+the assessment is already complete, cover the add and the offer timeline.
 Do not run the Key app vs walkthrough next-steps template.
 
 **A scheduled in-home walkthrough is not assessment next steps.** If the
@@ -809,7 +815,7 @@ appointment is already on the books and they are asking about it (vacant
 property, can they still complete it), name that scheduled appointment in
 Reason for Call and Customer Concerns. Write what they did. Do not drop
 "scheduled." Do not run Key app vs walkthrough next steps, and do not add the
-Final Offer timeline unless they stated it.
+offer timeline unless they stated it.
 
 **Every note is written from its own call**, except a follow-up that does not
 name a caller. That is the same call: keep the prior details and add the new
@@ -890,7 +896,7 @@ never "given access to the account." A seller reaching their dashboard is
 word for doors.
 
 **Verification belongs to access calls only.** An agent asking about assessment
-next steps, a Final Offer, commission, or a dashboard gets none, even though
+next steps, an offer, commission, or a dashboard gets none, even though
 they are an agent. Include it only when the call was about getting into a
 property, or the XA says they verified.
 
@@ -971,7 +977,7 @@ they will call back when ready) to that line.
 This and Part 2's bounded scheduling check are the ordinary-note OpsHub exceptions.
 Do not post. Do not write the lookup into the note. Tools stay silent.
 
-1. `list_properties` with `address` (the street they typed), `limit` 5.
+1. `property_address_lookup` with query = supplied street; verify exact ownership/engagement separately.
 2. **Opendoor listing** if engagements include `INVENTORY`, `RESALE_INVENTORY`,
    `RESALE_LISTING`, or `RESALE_BUY_DIRECT` on an Opendoor-owned home.
 3. **Traditional listing** if the XA said traditional listing, or OpsHub shows
@@ -1052,18 +1058,18 @@ granted." An unverified caller is also not added to the property.
 
 # PART 5 — Assessment, offers, timelines
 
-**Sequence:** initial estimated offer, then assessment, then Final Offer.
+**Sequence:** initial estimated offer, then assessment and underwriting, then offer. Only after inspection and re-signing: final offer.
 
 - Initial estimated offer appears in the dashboard within 24 hours.
-- Final Offer arrives within 3 to 5 business days **from the date the assessment
+- The offer arrives within 3 to 5 business days **from the date the assessment
   was completed**, not the call date.
-- After an offer is refreshed, the Final Offer arrives within 3 to 5 business
+- After an offer is refreshed, the offer arrives within 3 to 5 business
   days **from the day the offer was refreshed**, not the call date.
 
 Include the 3 to 5 business day line when a seller calls for assessment next
-steps, anyone checks on a Final Offer after the assessment is complete, a seller
+steps, anyone checks on an offer after the assessment is complete, a seller
 schedules or reschedules a walkthrough, a seller's agent asks on their behalf, a
-refreshed Final Offer is pending, or anyone confirms the offer was refreshed.
+refreshed offer is pending, or anyone confirms the offer was refreshed.
 
 ### Offer refresh (refresh, withdrawn, expired)
 
@@ -1075,10 +1081,10 @@ requested a refreshed offer, or that they want one.
 If they (the seller) already refreshed it, and the XA is confirming that
 ("I see they refreshed it yesterday," "I let them know it was"), write the
 confirmation. Do not write "I refreshed," and do not drop the confirmation.
-Always include the Final Offer timeline from the refresh date. Do not wait for
+Always include the offer timeline from the refresh date. Do not wait for
 the XA to restate it:
 
-> Let the agent know the offer was refreshed. Let them know we should have a Final Offer in 3-5 business days from the day the offer was refreshed.
+> Let the agent know the offer was refreshed. Let them know we should have an offer in 3-5 business days from the day the offer was refreshed.
 
 Swap in seller if the caller was the seller. If they named expired or
 withdrawn, keep that status. If they named when it was refreshed
@@ -1103,7 +1109,7 @@ if the XA only said they refreshed it, stop at the refresh sentence. Add the
 3-5 business day sentence only when they stated that timing.
 
 **Confirming a refresh that already happened is different.** Always include
-the Final Offer timeline from the day the offer was refreshed. Do not wait
+the offer timeline from the day the offer was refreshed. Do not wait
 for the XA to restate it, and do not use the assessment-completion clock.
 
 #### Withdrawn
@@ -1120,9 +1126,9 @@ Solution Offered, when the XA said they refreshed it:
 
 > I refreshed the withdrawn offer. Let them know the assessment has to be completed again since this was a withdrawn offer that was refreshed.
 
-When they also stated the Final Offer timeline, add it as a second beat:
+When they also stated the offer timeline, add it as a second beat:
 
-> I refreshed the withdrawn offer. Let them know the assessment has to be completed again since this was a withdrawn offer that was refreshed. Let them know we should have a Final Offer in 3-5 business days.
+> I refreshed the withdrawn offer. Let them know the assessment has to be completed again since this was a withdrawn offer that was refreshed. Let them know we should have an offer in 3-5 business days.
 
 #### Expired
 
@@ -1136,7 +1142,7 @@ Customer Concerns:
 
 Solution Offered, when the XA said they refreshed it and gave the timeline:
 
-> I refreshed the expired offer and let them know we should have a Final Offer in 3-5 business days.
+> I refreshed the expired offer and let them know we should have an offer in 3-5 business days.
 
 If they only said they refreshed it:
 
@@ -1144,7 +1150,7 @@ If they only said they refreshed it:
 
 If they were confirming a refresh the seller already did:
 
-> Confirmed the expired offer was refreshed yesterday. Let them know we should have a Final Offer in 3-5 business days from the day the offer was refreshed.
+> Confirmed the expired offer was refreshed yesterday. Let them know we should have an offer in 3-5 business days from the day the offer was refreshed.
 
 The timeline sentence is required on this path. Swap in the refresh timing they
 actually said. Do not write "I refreshed" on that path.
@@ -1163,7 +1169,7 @@ note, and do not swap in Key app next steps.
 
 **If the assessment is already complete, do not add Key app or walkthrough next
 steps.** Adding the agent does not reopen the assessment. Write the add, then
-the Final Offer timeline from the date the assessment was completed.
+the offer timeline from the date the assessment was completed.
 
 Assessment photos are taken inside the Opendoor Key app and cannot be uploaded
 separately. An assessment completed in the field but showing "not started" goes
@@ -1399,19 +1405,18 @@ agent who is **not yet** attached.
 
 ## Close of escrow (coe)
 
-**Closing-date default needs revalidation (December 6).** The December 4 governing implementation-thread reply reports a return to normal
-closing defaults from December 5, with 30 days free then a late-checkout fee
-until the normal window closes. This materially conflicts with the saved
-November 19 cohort split. Responsible-owner/rollout confirmation and the
-fee-window anchor remain unverified; do not apply either calendar/fee formula
-as a definitive universal current rule. Verify the actual current offer,
+From December 5, 2026, new closing defaults use the earliest available date
+in the normal window. The first 30 days are free of the late-checkout fee;
+it applies thereafter through the window end. The November early-date fee
+is not a new-offer default. Older offers can retain their terms. Never guess
+the calculation anchor or override a signed date. Verify the actual current offer,
 calendar, charges and signed terms. Keep Sam's standard 21–60 / homebuilder
 21–120 day baselines separate from a case-specific availability promise.
 Existing signed dates, legacy fee questions, advisor/closing-side routing and
 contract-change authorization remain separate. No invented date, fee amount,
 waiver, refund, repricing or completed change. Source: https://opendoor.slack.com/archives/C0CFM2EMTHQ/p1796428332482329.
 Notes record only what the XA actually discussed; ordinary drafting adds no
-research or action. See the shared year-end reference for the evidence hold.
+research or action. See the shared year-end reference for the December 5 reset.
 
 **Baseline windows outside a verified temporary restriction depend on seller
 type and are not interchangeable.**
@@ -1657,7 +1662,7 @@ contractor who needs to get into a property** stays with Part 4.
 
   Noting the agreement exists is not enough. Do not stop at "have their agent
   call us." Do not use this line when the seller has no agent, or when they
-  only asked when a Final Offer arrives after assessment with no listing-agent
+  only asked when an offer arrives after assessment with no listing-agent
   redirect.
 - Agent asks to be added and the agreement is on file → **every XA can add an
   agent directly.** Write it as a completed action, never a request, never an
@@ -1829,7 +1834,7 @@ office." **Out of office is not the same as no advisor assigned.**
 |---|---|
 | Final Offer delayed or stuck in queue | Status/queue checks stay in OpsHub; Pricing only for a separate eligible valuation or unexpire review, not delay alone |
 | Discuss a Final Offer **already issued** | Listed regular HSA, expiration more than one day away: verified Final offer call link plus offer of scheduling help; Agent HSA / verified directory absence: outreach escalation to assigned advisor; expires today or tomorrow (one day out): urgent advisor escalation. Record only actual actions; separate valuation disputes keep their existing review route. |
-| Seller simply waiting on a Final Offer after assessment | **No escalation.** Give the 3 to 5 business day timeline. |
+| Seller simply waiting on an offer after assessment | **No escalation.** Give the 3 to 5 business day timeline. |
 | Closing-side: close of escrow changes, late checkout, closing documents | Sales support, not the HSA |
 | Cash Now, More Later second-half offer/process | **No escalation.** Use the confirmed line in Part 6. |
 | Previous owner requesting access to a closed Cash Now, More Later home | **No escalation.** Use the Part 4 previous-owner line. Never the closed homes team. Never a lockbox code. |
@@ -1890,16 +1895,23 @@ control, on a listing site or social media.
 write "their property." **Property Address is `N/A` on rental scam notes**,
 and Follow Up Link is `N/A` unless they pasted a URL.
 
-**Intake goes to Maddie**, the AI bot. Solution Offered has both parts:
+**Live-call route, December 16 SOP:** lead with empathy and record only the
+XA's stated actions. With no move-in, damage or access issue, the current default
+is to provide 1-888-352-7075 and explain that the caller should ask Maddy to file
+a rental-scam report. Do not invent a transfer or report completion. Preserve a
+transfer explicitly reported as a past action rather than rewriting history.
 
-1. Transferred the caller to Maddie to file the report.
-2. Advised the caller to give Maddie the contact details of the fraudulent actor
-   and any information he presented.
+Move-in, property damage or an access issue uses an OpsHub incident report.
+Lock/home damage also needs a separate Home Feedback issue. If the caller
+resists redirection, the XA can take the report on the call; Jira is limited to
+non-move-in/no-damage cases and does not replace the OpsHub access-issue route.
+Do not universally say the XA never files reports. Trust & Safety, not the XA,
+dispatches patrol. Record referral/report/follow-up only when actually stated.
+This is note-source maintenance, not authority to research, file or contact.
 
-Do not write "Filed the report." The XA no longer files it.
-
-**Exception, someone already moved in:** not a Maddie transfer. The XA handles it
-as an OpsHub incident report.
+Evidence and conditional follow-up wording:
+`~/.codex/skills/company-knowledge-update/references/rental-scam-live-calls-2026-12.md`.
+Ordinary note drafting keeps its no-tools fast path.
 
 Money amounts get a dollar sign and a comma: $1,200. Not "1200 dollars."
 
@@ -1974,7 +1986,7 @@ Reason for Call: The in-home walkthrough needed to be rescheduled.
 
 Customer Concerns: Seller needed a new time for the walkthrough.
 
-Solution Offered: Rescheduled the in-home walkthrough appointment with Showami and let the seller know the Final Offer follows within 3 to 5 business days once the assessment is complete.
+Solution Offered: Rescheduled the in-home walkthrough appointment with Showami and let the seller know the offer follows within 3 to 5 business days once the assessment is complete.
 
 Follow Up Link: N/A
 ```
@@ -2017,7 +2029,7 @@ Solution Offered: I refreshed the withdrawn offer. Let them know the assessment 
 Follow Up Link: N/A
 ```
 
-If they also stated the Final Offer timeline, add: "Let them know we should have a Final Offer in 3-5 business days."
+If they also stated the offer timeline, add: "Let them know we should have an offer in 3-5 business days."
 
 ## Confirming an offer was refreshed (refresh, confirm refreshed)
 
@@ -2032,23 +2044,23 @@ Reason for Call: Agent called to confirm the offer was refreshed.
 
 Customer Concerns: Agent wanted confirmation that the offer had been refreshed.
 
-Solution Offered: Let the agent know the offer was refreshed. Let them know we should have a Final Offer in 3-5 business days from the day the offer was refreshed.
+Solution Offered: Let the agent know the offer was refreshed. Let them know we should have an offer in 3-5 business days from the day the offer was refreshed.
 
 Follow Up Link: N/A
 ```
 
 Swap in seller if the caller was the seller.
 
-## Assessment complete, Final Offer pending (fo)
+## Assessment complete, offer pending (fo)
 
 ```
 Property Address: N/A
 
-Reason for Call: Seller called to check on their Final Offer after completing the assessment.
+Reason for Call: Seller called to check on their offer after completing the assessment.
 
-Customer Concerns: Seller wanted to know when the Final Offer would arrive.
+Customer Concerns: Seller wanted to know when the offer would arrive.
 
-Solution Offered: Let the seller know the Final Offer arrives within 3 to 5 business days from the date the assessment was completed, and that we are reviewing the results.
+Solution Offered: Let the seller know the offer arrives within 3 to 5 business days from the date the assessment was completed, and that we are reviewing the results.
 
 Follow Up Link: N/A
 ```
@@ -2062,7 +2074,7 @@ Reason for Call: Seller called for next steps to complete the assessment.
 
 Customer Concerns: Seller was unsure how to move forward with the assessment.
 
-Solution Offered: Went over the next steps with the seller, either downloading the Opendoor Key app to complete the assessment virtually or scheduling an in-home walkthrough. Let them know the Final Offer follows within 3 to 5 business days once the assessment is complete.
+Solution Offered: Went over the next steps with the seller, either downloading the Opendoor Key app to complete the assessment virtually or scheduling an in-home walkthrough. Let them know the offer follows within 3 to 5 business days once the assessment is complete.
 
 Follow Up Link: N/A
 ```
@@ -2076,7 +2088,7 @@ Reason for Call: Agent called for next steps to complete the assessment.
 
 Customer Concerns: Agent was unsure how to move forward with the assessment.
 
-Solution Offered: Let the agent know the assessment is completed by downloading the Opendoor Key app. The Final Offer follows within 3 to 5 business days once the assessment is complete.
+Solution Offered: Let the agent know the assessment is completed by downloading the Opendoor Key app. The offer follows within 3 to 5 business days once the assessment is complete.
 
 Follow Up Link: N/A
 ```
@@ -2116,7 +2128,7 @@ Reason for Call: Agent called to be added to the property.
 
 Customer Concerns: Agent needed to be added to the account and wanted to know the next steps to complete the assessment.
 
-Solution Offered: Added the agent to the account after they confirmed a listing agreement is in place and will be sent over by email. Let them know the assessment is completed by downloading the Opendoor Key app, and that the Final Offer follows within 3 to 5 business days once the assessment is complete.
+Solution Offered: Added the agent to the account after they confirmed a listing agreement is in place and will be sent over by email. Let them know the assessment is completed by downloading the Opendoor Key app, and that the offer follows within 3 to 5 business days once the assessment is complete.
 
 Follow Up Link: N/A
 ```
@@ -2134,7 +2146,7 @@ Reason for Call: Agent sent in the listing agreement to be added to the property
 
 Customer Concerns: Agent needed to be added to the account.
 
-Solution Offered: Received the listing agreement from the agent and added them to the property. Let them know the Final Offer arrives within 3 to 5 business days from the date the assessment was completed.
+Solution Offered: Received the listing agreement from the agent and added them to the property. Let them know the offer arrives within 3 to 5 business days from the date the assessment was completed.
 
 Follow Up Link: N/A
 ```
@@ -2293,7 +2305,7 @@ Solution Offered: Let the agent know the buyer's agent commission on the resale 
 Follow Up Link: N/A
 ```
 
-## Final Offer question, no advisor assigned (fo)
+## Offer question, no advisor assigned (fo)
 
 Only when the XA said no advisor is assigned. There is no default advisor, so
 never name a person here.
@@ -2301,7 +2313,7 @@ never name a person here.
 ```
 Property Address: N/A
 
-Reason for Call: Seller called with questions about their Final Offer.
+Reason for Call: Seller called with questions about their offer.
 
 Customer Concerns: Seller wanted to discuss the offer amount directly with an advisor.
 
@@ -2348,8 +2360,8 @@ Follow Up Link: N/A
 
 The standard window remains 21 to 60 days for a non-homebuilder seller;
 Lennar/homebuilder partners retain the separate 21 to 120 day baseline in Part 6.
-Use the actual current offer's options and Part 6's December 6 evidence hold,
-not the November cohort split or the newly reported fee window as a universal
+Use the actual current offer's options and Part 6's December 5 reset,
+not the November cohort split or the case-specific fee window as a universal
 current rule. Do not default an unrelated call to January-only wording.
 
 Choose only the example that matches what the XA actually told the caller.
@@ -2392,7 +2404,7 @@ Follow Up Link: N/A
 Seller wanted to schedule (usually the assessment) but could not pick a time on
 the call. They will check with renters or someone else, then call back. Nothing
 was scheduled, so do not write that it was, and do not add next-steps options or
-the Final Offer timeline.
+the offer timeline.
 
 ```
 Property Address: N/A
@@ -2479,7 +2491,7 @@ Follow Up Link: N/A
 
 ## Access — traditional listing (licensed agent)
 
-Use this only when the XA said traditional listing, or silent `list_properties`
+Use this only when the XA said traditional listing, or silent `property_address_lookup`
 shows Opendoor does not own the home. Never on an Opendoor inventory listing.
 
 ```
@@ -2549,6 +2561,11 @@ Follow Up Link: N/A
 
 ## Rental scam (rental scam, rsv)
 
+Use only when the XA states this referral was given. A bare scam report does
+not prove a referral, transfer or filing; keep unstated actions unconfirmed.
+For bare shorthand without an action, use `Solution Offered: No action stated.`
+Do not research the caller or add a referral solely to complete the note.
+
 ```
 Property Address: N/A
 
@@ -2556,7 +2573,7 @@ Reason for Call: Caller called to report a rental scam involving one of our prop
 
 Customer Concerns: Caller had been in contact with someone advertising the home for rent on Facebook and was worried about the money they had already sent.
 
-Solution Offered: Transferred the caller to Maddie to file the report and advised them to give Maddie the contact details of the fraudulent actor along with any information he presented.
+Solution Offered: Provided 1-888-352-7075 and advised the caller to ask Maddy to file a rental scam report and provide the fraudulent actor's contact details and information.
 
 Follow Up Link: N/A
 ```
@@ -2684,7 +2701,7 @@ uploaded for the digital checkout."
     described.
 14. Buyer's agent commission on the resale side is negotiated in the offer.
 15. **Close of escrow guidance matches the verified current options and
-    seller type.** Respect Part 6's December 6 evidence hold; do not invent a
+    seller type.** Respect Part 6's December 5 reset; do not invent a
     cohort/formula, availability promise, January-only case fact or 14 days.
 16. Every acronym spelled out, product names capitalized, HODW never about a
     dashboard.
@@ -2706,7 +2723,7 @@ uploaded for the digital checkout."
     Write the add only when the XA said they added them. Shared in a Slack
     thread for the thread to handle it gets that standing line only.
 25. **Agent added with the assessment already complete does not get Key app
-    next steps.** Cover the add and the Final Offer timeline from the date the
+    next steps.** Cover the add and the offer timeline from the date the
     assessment was completed.
 26. **A previous owner on a closed Cash Now, More Later home was treated as a
     buyer.** No lockbox code. The Part 4 previous-owner standing line is in
@@ -2720,7 +2737,7 @@ uploaded for the digital checkout."
 28. **The fence was not delayed** by reconciling incident vs home issue, an
     unknown acronym, or two standing answers. What the XA filed or did is in
     Solution Offered.
-29. **Confirming an offer was refreshed always includes the Final Offer
+29. **Confirming an offer was refreshed always includes the offer
     timeline from the day the offer was refreshed.** Do not wait for the XA to
     restate 3-5 business days. Do not use the assessment-completion clock on
     that path.
@@ -2741,7 +2758,7 @@ uploaded for the digital checkout."
     from that customer page when they gave a phone/email/name and no street.
     Phone-only did not grep the profile dump or walk historical streets. The
     current applicable qualified lead was the file, not an unqualified/newest
-    record selected by recency alone. At most one `list_properties` after profile
+    record selected by recency alone. At most one `property_address_lookup` after profile
     when the token was missing, then create.
 
 # PART 11 — Corrections and voice
@@ -2789,9 +2806,8 @@ When a message has **no call shorthand** and is not a **post**:
    file to find Part 11. Never open `.cursor/skills/xa-notes/SKILL.md`
    with tools. If that loader is the first path you would read, stop and
    read this file in those two chunks instead. On a **post**, that same
-   turn also runs the lookup batch (`list_properties` if they typed a
-   street, `list_customers` if they gave a phone, email, or name, and
-   `whoami`). Do not `CreateCustomerNote` until the next turn.
+   turn also runs the lookup batch (`property_address_lookup` if they typed a
+   street, official caller search for a phone, email or name). Never post on warm-up.
 2. Reply with exactly:
 
 > Ready when you are.
@@ -2804,13 +2820,18 @@ message is the real one and should not need another file read.
 
 ## Post to the customer OpsHub page
 
-Use the shared temporary XA routing for this entire card. Keep supported
-identity and property reads on the official MCP. Select Superdojo `opshub`
-for CONTACT history and authorized creation before attempting a post.
-Bind `whoami` and `call_operation` on that connector and use its existing
-`CreateCustomerNote` contract below. Never submit through both connectors.
-Keep the verified original note ID for edits. Retain every caller, prior
-receipt, duplicate, approval and readback guard.
+Use only the shared official OpsHub MCP map. Keep every identity, duplicate,
+post-merge, receipt and readback guard. An explicit new-note request authorizes the direct CONTACT append once all gates pass.
+
+**Delete an already-posted note.** This is separate from authoring, editing,
+reposting and removing draft text. On an explicit deletion request, follow
+the shared existing-note procedure with this call's verified CONTACT receipt,
+`delete-customer-note` and only `{id, contextType: "CONTACT"}`. Show the
+full matched note, customer link and ID for confirmation. Stop for the
+operator's answer before submitting. After verified deletion report the
+outcome instead of drafting or posting another note. Keep the historical
+receipt separate from current status. On ambiguity or missing proof, stop.
+Never delete as part of a correction, duplicate check or source change.
 
 **Correct an already-posted note in place.** A direct instruction such as
 `fix the note`, `correct the note`, or `update the note` authorizes editing the
@@ -2820,9 +2841,7 @@ Without a verified original, correct the draft only; never create a note from
 edit intent. Draft/preview-only requests, negated or quoted commands, process
 questions and source-only maintenance authorize no record update. For
 hosted edits use the shared `update-customer-note` preview and approval.
-For a source-bound local correction or unsupported hosted capability only,
-use one authorized Superdojo `call_operation` with `operation_name: "UpdateCustomerNote"` and
-`variables: { id: <verified original note ID>, contextType: "CONTACT",
+Use `variables: { id: <verified original note ID>, contextType: "CONTACT",
 body: <complete corrected five-field plain-text note> }`. Reuse the successful
 post's note ID and caller customer URL retained for this exact call, including
 after a reload when the verified receipt is available. Do not repeat caller,
@@ -2868,14 +2887,12 @@ already-posted note follow the in-place path above, not new-note creation. A pen
 authorized post may continue after its required identity/email choice; a
 maintenance turn must not resume it. Without an authorized post, return the
 fence with **zero OpsHub**, except Part 2's bounded read-only scheduling check
-and silent `list_properties` when Part 4 needs listing type and a street is in
+and silent `property_address_lookup` when Part 4 needs listing type and a street is in
 the paste. A street, phone, or email in the
 paste is not a post. Not on `ready`. Do not auto-post.
 
-**Direct command means execute.** When the XA directly says `Post it`, that is
-authorization to submit the note immediately. Do not ask for confirmation,
-permission, or a second “go ahead.” Use the OpsHub MCP workflow below only;
-never switch to browser automation.
+**Direct post command.** Verify the caller and final note, then append once without
+another prompt. Do not switch to browser automation.
 
 **The caller's customer page is always the posting target.** Never create the
 note on a property page, property record, flip, or any other contact merely
@@ -2885,8 +2902,7 @@ property. If the note appears on a property page afterward, that is only the
 linked display of a note posted on the caller's customer page.
 
 **Same-message post counts.** The first paste in a chat can include the
-shorthand **and** the direct command `Post it`. Post **this** note. Do not wait for a
-second message after a fence. Do not treat "post it" as something the caller
+shorthand **and** the direct command `Post it`. Post **this** note once verified. Do not treat "post it" as something the caller
 said. Strip the direct `Post it` command from Reason, Concerns, and Solution Offered.
 If they told the caller to send a listing agreement (or anything else) and
 the paste ends with "they said they would post it," write that the caller
@@ -2897,96 +2913,36 @@ seller, or whoever called). Never the seller, listing agent, or other contact
 merely associated with the property. A phone number, email, or name supplied
 with the call identifies the caller and therefore the target customer page.
 
-Temporary Superdojo tools, namespace **`user-opshub`**: `list_properties`,
-`list_customers`, `get_customer_profile`, `whoami`, `call_operation`.
-`get_assessment_visits` and the named read-only `call_operation` queries in
-[assessment schedule read](reference/assessment-schedule.md) are additionally
-allowed when Part 2's missing-IWT/assessment-slot check applies. Reuse sufficient
-evidence; an empty visit aggregate requires the scoped current-booking checks,
-not the same question again. Neither reads nor their identity resolution require
-post authority. Reuse loaded bindings; if deferred, bind only the missing tool's
-exact runtime name and documented schema once under the post card below,
-without a speculative call. The named `ListEventsForCustomers` query in
-[showing/access schedule read](reference/viewing-schedule.md) is also allowed
-for Part 2's missing-showing/access-slot check, including drafts. Its one-caller
-events are appointment evidence only when explicitly matched to this property
-and call, not a full activity/contact audit. These read exceptions never permit
-a booking mutation.
-`global_search` and `get_customer` are additionally allowed only for the
-bounded empty-phone recovery below; they do not authorize posting.
+Use [assessment schedule read](reference/assessment-schedule.md) and
+[showing/access schedule read](reference/viewing-schedule.md) only for scoped
+missing appointment evidence under Part 2. They do not authorize booking.
 
 **Silent tools.** No visible sentence until the fence plus the one-line post
-result, or a required caller/identity question when posting must wait. A tool turn has **no** assistant text, including “I’ll load the note
+result, required edit approval, or a required caller/identity question when posting must wait. A tool turn has **no** assistant text, including “I’ll load the note
 skill,” “Looking up the property,” “Skill file is large,” and “I’ll inspect.”
 
-**Superdojo post card: bind once, then call.** Use the current runtime’s documented
-call surface, not an assumed `CallDynamicTool`. When a required tool is already
-callable, use it directly with the exact arguments below. If tools are deferred
-in an `exec` runtime, match only the required exact names
-`mcp__opshub__list_properties`, `mcp__opshub__list_customers`,
-`mcp__opshub__whoami`, `mcp__opshub__get_customer_profile` and
-`mcp__opshub__call_operation` in `ALL_TOOLS`, never the whole catalog or broad
-patterns. For a required read whose schema is already supplied here or by the
-runtime and `typeof tools[matched.name] === "function"`, resolve the unique
-exact-name match and invoke it in the SAME awaited call. Do not print known
-metadata and wait another model round. If that binding or its declaration is
-still unavailable in this call, expose only the missing exact-name metadata
-once and invoke after the runtime makes it callable; never invoke an undefined
-function or repeat the already-successful lookups. Missing/ambiguous tools
-retain the existing fallback/blocker path, never a guessed alternative. This
-binding grants no lookup or mutation beyond the current request. Later turns
-reuse the callable tools, schemas and cached `whoami` token. A missing binding
-or schema never authorizes retrying a submitted or uncertain mutation.
+**Official post card.** Bind only the exact official tools required. Reuse
+loaded schemas and the current session's operator identity. Keep read batches
+independent of writes. Missing tools, expired sessions, review requirements
+and uncertain submissions stop the operation. Never replay a mutation.
 
 **Fast follow-up post.** When a direct `Post it` follows a five-field note
 already drafted in this chat, treat the skill as loaded and reuse that note.
 Do not reread `SKILL.md`, re-check templates, or rediscover callable tools.
 Use the binding rule above only if a required deferred tool is not yet callable.
-Run only the required lookup batch, reuse the cached operator, and create the
+Run only the required lookup batch, and create the
 customer note after the existing identity and merge gates.
-
-**Phone/email/name and no street:** after one verified `list_customers` UUID, the
-next call **must** be `get_customer_profile` with `customer_uuid` only. Never
-pass `full: true`. Do **not** `CreateCustomerNote` until that returns. Fill
-Property Address and Follow Up Link from the current property on that page.
-`N/A` only if that page has no property. Never post `N/A` first and look up
-later.
 
 **Project convention: no street means no property.** When the XA omits a
 property address from an explicit post, treat that omission as intentional.
 Use `N/A` for both Property Address and Follow Up Link and do not call
-`get_customer_profile` or inspect historical customer activity to search for a
+the scoped lead/participant read or inspect historical customer activity to search for a
 property. A property is in scope for posting only when the XA supplies its
 street address (or a URL that identifies it).
 
-**That profile is often a long event list, not a clean property object.** Do
-not scan historical events to choose a file by recency. Use the verified current
-applicable qualified engagement for the scoped property, not simply the newest
-event with an address. If qualification or the match is missing, follow the
-qualification gate above rather than substituting an unqualified record.
-Older streets on an agent or repeat-seller page are history, not a second
-current property. If that payload has no `address_token`, the next call is
-`list_properties` with that street (`limit` 5), then `CreateCustomerNote`.
-No other tool in between except Part 2's required scheduling read or the shared
-merge skill's applicable incomplete-seller/property check. Reuse any sufficient
-property read for that check;
-do not add a fourth lookup round merely to repeat known evidence.
-
-**Then the fence, in this order:** (1) lookup batch below, (2)
-`get_customer_profile` with the caller's `customer_uuid` whenever that UUID
-is known and they did **not** type a street, so the note can use the
-property on that customer page; also `address_token` when a seller /
-previous-owner post has two or more named `list_customers` hits and a
-street (step 3), or the shared merge skill's incomplete-seller/property check
-requires that one scoped read, or when the XA mentions an assigned internal position whose
-name belongs in the note (Home Sale Advisor, Agent Home Sale Advisor, Listing
-Partner, listing/resale agent, transaction coordinator, escrow officer,
-experience partner, support specialist, or another exact assigned role), (3)
-`list_properties` on the verified qualified engagement's street **only when** the
-profile did not return an `address_token`, (4)
-`CreateCustomerNote`. Do not add a notes search in between. Do not skip
-the profile call just because `list_customers` already returned one verified
-UUID. Do not hunt the rest of the event history.
+Use the supplied street or property ID with the verified qualified engagement.
+A historical event does not establish a current match. Keep scoped seller
+identity, duplicate and assigned-role checks before posting.
 
 **Assigned position named on a post:** include the verified person's name in
 Solution Offered when the XA refers to a property-associated Opendoor role
@@ -3000,13 +2956,12 @@ not another lead's advisor. A populated matching name is resolved, not missing
 because the JSON field says `experiencePartner` rather than `HSA`. Do not fetch
 participants, a directory or the same profile merely to relabel that person.
 If the name is missing from retained context, after the lookup batch use one
-`get_customer_profile` with the matched `address_token` when a street was
-supplied, or the caller's `customer_uuid` when no street was supplied under the
-existing role-resolution exception. Do not repeat an unchanged lookup or search
+matched `list-leads-by-address` read (addressUuid) for a supplied street,
+or a verified caller engagement for the existing role-resolution exception. Do not repeat an unchanged lookup or search
 a directory by job title. "Scheduled with their HSA" becomes "Scheduled an
 appointment for the seller to speak with their home sale advisor, [name]."
-Before `CreateCustomerNote`/an authorized `UpdateCustomerNote`, check the exact
-outgoing `variables.body`: its Solution Offered must contain that verified name
+Before `flip_note_add`/an authorized `update-customer-note`, check the exact
+outgoing `body`: its Solution Offered must contain that verified name
 beside the role when resolved. Correct a generic role-only body locally before
 the first write; never post generically and then make a second corrective write.
 "Gave the listing agent's number" names the verified listing agent without
@@ -3020,40 +2975,15 @@ ask only when the missing identity blocks the authorized action. Name enrichment
 does not change the caller's CONTACT posting target, authorize an escalation,
 or add lookups to an ordinary non-posted note.
 
-Copy these arguments:
+Use official `flip_note_add` with the shared CONTACT arguments and request-specific idempotency key.
 
-- `list_properties`: `address` (the street they typed), `limit` 5
-- `whoami`: no arguments. Once per chat. Reuse `session.web.userSession.human.token`
-  as `createdByToken`
-- `get_customer_profile`: `customer_uuid` from the caller match when filling
-  the property from that customer page. `address_token` from the matched
-  property when they typed a street, for the seller two-named-hits case, or
-  when resolving an assigned internal position named by the XA. Never pass
-  `full: true`.
-- `list_customers`: the caller's `phone`, `email`, or `name`, plus `limit` 5,
-  whenever one of those identifiers was supplied. The matching caller UUID is
-  the posting target even when the property belongs to someone else.
-- `call_operation` takes exactly two arguments. Never put the note fields
-  on the tool call itself.
-  - `operation_name`: `CreateCustomerNote`
-  - `variables.contextType`: `CONTACT`
-  - `variables.contextIdentifier`: the customer UUID **as a string** (example:
-    `"07223f21-1632-43fc-a497-faac7565bf3b"`). Never
-    `{ customer_id: "..." }` — GraphQL rejects that object
-  - `variables.body`: the complete five-field note
-  - `variables.createdByToken`: the operator token from `whoami`
-  A validation error that `operation_name` or `variables` is missing means
-  retry once with this shape. Do not inspect schemas.
-
-Then:
-
-1. **Lookup round (one batch):** `list_properties` (address, `limit` 5);
-   `list_customers` with the caller's phone, email, or name (`limit` 5) when
-   supplied; and, on the first post only, `whoami`. If this batch already
-   returned in the skill-read turn, do not run it again. Reuse that operator
-   for later posts; do not call `whoami` again in this chat. The property is
+1. **Lookup round (one batch):** Resolve supplied address via
+   `property_address_lookup`, supplied caller via official phone or
+   email/name search.
+   Verify caller UUID and current contacts with `get-customer`. Reuse
+   sufficient results. The property is
    lookup context only; **never write the note on the property or flip**. The
-   verified caller UUID is the `contextIdentifier` for `CreateCustomerNote`
+   verified caller UUID is the `contextIdentifier` for `flip_note_add`
    only after any required duplicate-profile merge has completed. After a merge,
    replace stale search/URL/cache IDs with the verified resolved record UUID
    under the post-merge identity/Notes verification above.
@@ -3080,7 +3010,7 @@ Then:
    If the shared skill is unavailable, report that blocker rather than
    claiming the customer does not exist or guessing the recovery procedure.
 2. **Customer is the caller.** When a caller phone, email, or name was
-   supplied, post to the verified matching customer UUID from `list_customers`
+   supplied, post to the verified matching customer UUID from official caller search
    or the bounded empty-phone recovery above, unless a merge resolved that
    identity to a surviving UUID; the verified surviving UUID takes precedence.
    Always post to the caller record matched by the supplied phone or email.
@@ -3095,13 +3025,8 @@ Then:
    Caller type is a required sanity check: an appraiser call goes on the
    appraiser's page, an **agent call on the agent's page**, an inspector on
    the inspector's, a seller on the seller's. Never substitute the property
-   owner or an attached agent for a different caller. If that identifier
-   returned **one** verified UUID and they did **not** type a street, call
-   `get_customer_profile` with that `customer_uuid` only (never `full: true`)
-   **before** `CreateCustomerNote`, and fill Property
-   Address plus Follow Up Link from the **current property on that
-   customer page**. Do not skip this. Do not post `N/A` and look up later. If no caller identifier was
-   supplied, use the matched address token with `get_customer_profile`
+   owner or an attached agent for a different caller. If no caller identifier was
+   supplied, use the matched address token with the scoped lead/participant read
    only when the caller is the seller; otherwise ask which customer page
    to use. **Do not write the phone or email into the note.** It is
    lookup-only unless they said to put it in the note.
@@ -3120,10 +3045,10 @@ Then:
    the phone or email. Do not ask which one. **Same phone, two or more real
    customer records with distinct emails or a named matching-phone profile with
    compatible identity / prior XA same-person confirmation, even without email:** do not ask yet. Do not add
-   `get_customer_profile` to the first
+   the scoped lead/participant read to the first
    lookup batch. If the caller is the seller (or previous owner) and there is
-   a matched `address_token`, call `get_customer_profile` with that token
-   only, then post to the `list_customers` UUID that is that property's
+   a matched `address_token`, call the scoped lead/participant read with that token
+   only, then post to the official caller search UUID that is that property's
    customer after the duplicate-profile workflow is complete. If none of
    those UUIDs match, or more than one does, or the caller is not the seller,
    or there is no street: ask for the primary email if needed, adding a customer
@@ -3153,25 +3078,21 @@ Then:
    Address and Follow Up Link. Do not leave them empty. **A phone-only
    post is not this case** when that customer page has a property.
    **Never** `opshub.opendoor.com` — that host is dead and the link will not open.
-5. Skip `CreateCustomerNote` only when this chat already posted that same
+5. Skip `flip_note_add` only when this chat already posted that same
    five-field body, or the XA said they already posted it. If it is a skip,
    return the fence, then one short line:
    `Already on the customer OpsHub page. Skipped the duplicate.`
-6. **Never call `SearchCustomerNotes`.** It is not captured on this OpsHub
-   connection. That call only adds a failed round. Do not treat a different
-   call on the same customer as a duplicate.
-7. If it is not a skip, `call_operation` with `operation_name`
-   `CreateCustomerNote` and the `variables` above. If the first create fails
-   because `contextIdentifier` was an object, or because `operation_name` or
-   `variables` was missing, retry once with the UUID string inside `variables`.
-   Do not re-inspect.
+6. For duplicate or uncertain outcomes use `search-acq-notes` scoped to
+   this verified CONTACT, call time and body. Different calls are distinct.
+7. If not a skip, append once as above. Require a real
+   returned `data.id` before reporting success.
 8. Return the updated fence, then one short line: `Posted to the customer
    OpsHub page.` If no unique match exists, return the fence and ask which
    property/customer to use instead.
 
 Two notes in one turn: post only the notes this chat has not already posted.
 
-If a post fails or a Follow Up Link is wrong, retry with **only** the allowed
+If a post fails or a Follow Up Link is wrong, reconcile read-only using the allowed
 OpsHub tools plus this skill, with the read-only report-link exception below.
 If that is not enough, ask the XA. Do not open
 Zendesk skills, Data Hub, offers, Casa, browser, or company code search.
@@ -3311,7 +3232,7 @@ from a previous caller.
 This bounded lookup is an exception to ordinary notes' zero-tool fast path and
 the OpsHub-only posting boundary, not permission for any additional mutation.
 **The supporting link is a posting prerequisite, not a best-effort extra.** Before
-`CreateCustomerNote` or an authorized `UpdateCustomerNote`, inspect the exact
+`flip_note_add` or an authorized `update-customer-note`, inspect the exact
 outgoing five-field body: every stated completed item that requires a link must
 have its verified matching URL in that body. For an incident with no exposed
 direct URL, retrieve the matching Slack report permalink under the shared

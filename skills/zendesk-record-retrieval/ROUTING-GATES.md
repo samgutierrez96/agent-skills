@@ -31,16 +31,12 @@ Avoid verbose or full connector payloads when compact fields support the answer;
 extract only the needed status fields and draft without printing or re-reading large
 responses.
 
-**Customer lookup rule:** After `list_customers`, follow the selected recipe's
-narrowest read. A WebCustomer UUID is not a sell-direct lead or transaction token.
-Use `get_customer` only with the verified sell-direct identifier its live schema
-requires, never as a trial read for any returned customer UUID. Same-concern
-SMS/call/note resolution uses the recipe's narrow get_thread/get_activity read.
-Use `get_customer` for verified sell-direct identity or engagement facts;
-use `get_customer_profile(full:false)` only for cross-deal history or an assigned
-advisor. Never broaden from a failed customer call unless the recipe requires a
-specific missing field, and never dump a long-tenured agent's profile for a
-same-day activity question.
+**Customer lookup rule:** Use official phone search or `search-customers`
+(queryString) then `get-customer` (uuid). For the same concern, read only
+the needed recent evidence: `get-sms-thread` (customerId),
+`list-events-for-customers` (contactIds [uuid]) or `search-acq-notes` (CONTACT).
+Use lead and flip identifiers only for verified transaction queries. Report
+material gaps immediately; do not broaden a failed or denied request.
 
 ## Targeted playbook reads
 
@@ -169,7 +165,7 @@ alone is not sufficient.
 ## Tool boundaries
 
 - Apply the shared OpsHub context rules: official `opendoor-opshub` reads
-  for supported facts and Superdojo `opshub` for the remaining gaps. A page-only fallback requires a genuine remaining UI-only fact,
+  for all structured evidence. A page-only fallback requires a genuine remaining UI-only fact,
   not a denied action or sign-in problem.
 - Treat `get_property` as a tabbed OpsHub record, not a single assessment check.
   For Showami or assessment questions, use appointment/visit status, attendance,

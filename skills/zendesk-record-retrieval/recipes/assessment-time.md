@@ -5,4 +5,4 @@ The full playbook remains authoritative: [Assessment reschedules and confirmatio
 For assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
 read the matching full-playbook section before drafting; this card is the first lookup path.
 
-- **Seller asking for assessment day/time:** Zendesk MCP → `list_customers` → `get_thread`.
+- **Seller asking for assessment day/time:** Zendesk MCP → official caller search and exact `get-customer` verification → `get-sms-thread` (customerId).

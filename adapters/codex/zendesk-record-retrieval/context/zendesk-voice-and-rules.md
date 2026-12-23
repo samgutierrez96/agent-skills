@@ -1,5 +1,7 @@
 # Zendesk Voice & Rules
 
+Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
+
 On-demand operational reference for drafting Zendesk replies. Do not load it on
 every ticket. If it conflicts with
 `skills/zendesk-record-retrieval/SKILL.md` or `AGENTS.md`, those
@@ -69,7 +71,7 @@ If a draft contains none of these, it isn't in voice.
 
 **V1 — "We see…" to report state.** The most distinctive tic. State what the record shows before anything else.
 - `We see you completed the assessment on July 26th, …`
-- `We see your final offer has expired, did you want us to refresh this for you?`
+- `We see your offer has expired, did you want us to refresh this for you?`
 
 Not "I checked and…", not "It looks like…", not "Our records indicate…".
 
@@ -89,12 +91,12 @@ Not "I checked and…", not "It looks like…", not "Our records indicate…".
 `I`/`I've` for personal actions. `We`/`Opendoor` for company positions and system state. Consistent.
 
 **V4 — Concrete timelines with a calendar guess attached.** Never leave a timeline abstract.
-- `please allow 3-5 business days for the final offer to arrive. We are looking for this to appear today or Monday`
+- `please allow 3-5 business days for the offer to arrive. We are looking for this to appear today or Monday`
 - `We're thinking around Monday or Tuesday.`
 - `We should have this for you early next week.`
 
 **V5 — Comma splices are the native rhythm.** Clauses join with commas where a period belongs. **Preserve this.** Correcting it makes the reply read as someone else.
-- `We see you completed the assessment today, please allow 3-5 business days for the final offer to arrive.`
+- `We see you completed the assessment today, please allow 3-5 business days for the offer to arrive.`
 - `I went ahead and canceled this walkthrough for you, let us know when you'd like to reschedule.`
 
 **V6 — Warm one-line closers.**
@@ -118,7 +120,7 @@ There is no `I understand how frustrating this must be`. Ever.
 - `Just to let you know this is the initial estimated offer.`
 
 **V10 — "Not to worry," for light reassurance.** When the customer is alarmed but the record is fine: reassure, give the lookup result, one-clause apology if warranted, then a timeline.
-- `Not to worry, I see you are the primary point of contact… We are sorry about the experience you've had, we do see the final offer is being finalized. We'll get that over to you in about 3-5 business days.`
+- `Not to worry, I see you are the primary point of contact… We are sorry about the experience you've had, we do see the offer is being finalized. We'll get that over to you in about 3-5 business days.`
 
 **V11 — Refusals always carry a redirect.** Never refuse bare. Standard construction is `What we recommend is…` plus the next step.
 - `Since this offer has expired we are unable to provide documentation for this. What we recommend is to refresh the initial estimated offer so that way we can proceed with the next steps for you.`
@@ -127,7 +129,7 @@ There is no `I understand how frustrating this must be`. Ever.
 When a refusal has a reason, it is the **actual record-based reason**, never an inferred policy rationale. Do not invent the reason.
 
 **V12 — No deal-saving, no persuasion.** When someone says they're going elsewhere, acknowledge and close warmly.
-- `Whenever you're ready to complete the assessment we'll be ready to get that final offer over to you. Have a great day and thanks for reaching out to Opendoor.`
+- `Whenever you're ready to complete the assessment we'll be ready to get that offer over to you. Have a great day and thanks for reaching out to Opendoor.`
 
 ## 6. Mechanics
 
@@ -190,7 +192,7 @@ These came from operator correction. They are **not** derivable from the writing
 
 The characteristic reply does not act on the customer's account of the problem. It checks the record, states what the record shows, and **frequently concludes no action is needed at all**.
 
-- `Not to worry, I see you are the primary point of contact on this property and the final offer will go to you, not this person.`
+- `Not to worry, I see you are the primary point of contact on this property and the offer will go to you, not this person.`
 - `That is correct, we have the assessment complete for [address A]. The assessment hasn't been submitted for [address B] yet.`
 
 **Do not propose a fix until the record confirms a problem exists.** This was the most common failure across blind testing — drafts invented helpful-sounding remedies for problems that didn't exist.
@@ -237,7 +239,7 @@ Answer availability, state the public offer status, and point to the correct off
 
 The four public offer states are the vocabulary: *no active offers* / *seller is considering offers* / *an offer is active* / *this home is under contract*. This cannot be read programmatically; use `[NEEDS: public offer status]`.
 
-**Hard ceiling.** Share only authorized public facts. Buyers use the public listing, not the agent portal. Internal acquisition records — what Opendoor paid, the prior owner, close-of-escrow dates, internal offer state — are never repeated outward, however available they are internally.
+**Hard ceiling.** Share only authorized public or specifically approved property facts. Buyers use the public listing, not the agent portal. Keep acquisition prices, prior-owner identities, acquisition closing dates and internal offer states private. The Sam-confirmed HVAC missing-age guide permits only its required prior-ownership replacement-year attribution and disclaimer, not disclosure of private acquisition records.
 
 **Closed CNML home, previous owner wants in.** They are a buyer for access. `Opendoor is the owner of the property.` Never a lockbox code in the reply. Thank them for the feedback; we own it now and we are doing our best to sell it. Direct viewing through buyer access rules (licensed agent / app / 888-352-7075), not seller access.
 
@@ -280,9 +282,9 @@ Both take the refusal-plus-redirect shape (V11):
 
 ## R9 — Pricing and fees stay high-level
 
-Never quote a fee percentage. The service charge is variable and presented as a dollar amount. Pricing methodology is comps plus condition; detail belongs to the HSA on the final offer call.
+Never quote a fee percentage. The service charge is variable and presented as a dollar amount. Pricing methodology is comps plus condition; detail belongs to the HSA on the offer call.
 
-The final offer is **highest and best and non-negotiable**. A licensed HSA may request a Pricing re-review only if material information was missed (unreflected square footage, comps not used). **Expectation-setting is mandatory:** the price may not change as a result.
+The presented offer is **highest and best and non-negotiable**. A licensed HSA may request a Pricing re-review only if material information was missed (unreflected square footage, comps not used). **Expectation-setting is mandatory:** the price may not change as a result.
 
 ## R10 — Home sale contingency: state both conditions
 
@@ -378,7 +380,13 @@ Add **only** the matching follow-up block when they push it. Do not stack unused
 >
 > We are committed to selling homes that are safe, clean, and overall functional. We encourage and welcome buyers to have their own inspection performed on the home once their offer is accepted.
 
-**Seller's disclosure facts on Opendoor listings.** When Opendoor is the seller, answer questions about installation years, condition history, or similar facts from the seller's disclosure and other shareable listing records. Do not say the prior owner reported something that the seller has not verified, or otherwise contrast a prior owner's claim with an unverified seller. Opendoor is the seller on these listings; that framing reflects poorly on us. State what the disclosure lists, attach or offer the disclosure when appropriate, and say plainly what remains unconfirmed without implying we are passing along unverified prior-owner statements.
+**Seller's disclosure facts on Opendoor listings.** Answer from the seller's disclosure and other shareable property evidence. State what the disclosure lists, attach or offer it when appropriate, and identify what remains unconfirmed. For HVAC age when the disclosure is missing or omits that system's age, the December 21 Seller's Disclosure Team guide controls, confirmed by Sam December 22. Check completed system replacement during Opendoor ownership first, then Seller Inputs. If only prior ownership reported the replacement year, use the guide's required prior-ownership attribution, current-seller nonverification disclaimer and inspection wording. The older blanket prohibition on that framing is superseded within this scope. Do not extend this exception to the prior owner's identity or other private acquisition details.
+
+December 22 resolution: Sam explicitly accepted the HVAC guide as canonical
+over the older conflicting wording. Use shared KB
+`hvac-age-evidence-2026-12.md` for its exact required scripts.
+Do not assert a prior-owner-only year as verified; attribute it as the guide
+requires. Unknown ages remain unknown. Other disclosure/offer routes stay scoped.
 
 ### Condition / age-of-systems questions
 > The previous seller has never occupied this property, so we encourage an independent, professional home inspection to verify the condition of the property and determine the cost of repairs, if any.
@@ -404,7 +412,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Offer status check (email)**
 > Hi [First],
 >
-> We see you completed the assessment on July 26th, please allow 3-5 business days for the final offer to arrive. We are looking for this to appear today or Monday, please reach back to us for any other questions. Have a great day!
+> We see you completed the assessment on July 26th, please allow 3-5 business days for the offer to arrive. We are looking for this to appear today or Monday, please reach back to us for any other questions. Have a great day!
 >
 > Best,
 > Sam
@@ -413,7 +421,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Expired offer, offering the fix (SMS)**
 > Hi [First],
 >
-> We see your final offer has expired, did you want us to refresh this for you?
+> We see your offer has expired, did you want us to refresh this for you?
 >
 > Best,
 > Sam
@@ -431,7 +439,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Action already taken (email)**
 > Hi [First],
 >
-> I went ahead and updated the correct email address for you to be able to view the initial estimated offer and the next steps to get your final offer. Sign in with [email] to view the offer.
+> I went ahead and updated the correct email address for you to be able to view the initial estimated offer and the next steps to get your offer. Sign in with [email] to view the offer.
 >
 > Best,
 > Sam
@@ -439,7 +447,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Correcting an assumption (SMS)**
 > Hi [First],
 >
-> Just to let you know this is the initial estimated offer. The next steps would be to complete the assessment through our Opendoor Key App or to reschedule an appointment to have a licensed agent complete this. Once completed we would have the final offer over to you in 3-5 business days.
+> Just to let you know this is the initial estimated offer. The next steps would be to complete the assessment through our Opendoor Key App or to reschedule an appointment to have a licensed agent complete this. Once completed we would have the offer over to you in 3-5 business days.
 >
 > Best,
 > Sam
@@ -482,7 +490,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Assessment already valid, none needed (email)**
 > Hi,
 >
-> Thank you for reaching out. The assessment for [address] was completed back on March 4th and it's still valid, so a new one isn't needed which is why it isn't showing in the app for you. The offer is with our pricing team now and we'll get the final offer over to you once that's complete.
+> Thank you for reaching out. The assessment for [address] was completed back on March 4th and it's still valid, so a new one isn't needed which is why it isn't showing in the app for you. The offer is with our pricing team now and we'll get the offer over to you once that's complete.
 >
 > Best,
 > Sam
@@ -491,7 +499,7 @@ Agents enter the property address and follow the prompts. Backup offers go direc
 **Routing a re-review request (email)**
 > Hi [First],
 >
-> Thank you for reaching out and for sending the floor plan over. I'll get this to the Home Sales Advisor handling this offer so they can request a second look from our pricing team on the additional finished square footage, they'll be able to go over it with you on the final offer call. Just to let you know the final offer is our highest and best so the price may not change as a result of the review.
+> Thank you for reaching out and for sending the floor plan over. I'll get this to the Home Sales Advisor handling this offer so they can request a second look from our pricing team on the additional finished square footage, they'll be able to go over it with you on the offer call. Just to let you know the offer is our highest and best so the price may not change as a result of the review.
 >
 > Best,
 > Sam
