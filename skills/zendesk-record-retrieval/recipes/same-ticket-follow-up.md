@@ -2,7 +2,9 @@
 
 Apply the packaged entry contract and project rules before this recipe.
 The full playbook remains authoritative: [Per-type recipes](../SKILL.md#per-type-recipes).
-For assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
+For a simple existing-photo question use the matching seller or agent photo
+card in FAST-INDEX.md, reusing the verified exchange. For other
+assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
 read the matching full-playbook section before drafting; this card is the first lookup path.
 For a required current process/qualification/header check, read the complete
 [current-stage card](current-stage.md) once instead of three Lifecycle packets.

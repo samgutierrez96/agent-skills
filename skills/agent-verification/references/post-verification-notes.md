@@ -75,7 +75,14 @@ removes ID only; it does not erase independently observed Phone/Email matches.
   **Phone / Email / ID / Agent Credentials**, omitting only unsupported methods.
   Caller-bound phone and email matches in the live credential result or the
   corresponding Ekata “Match to name: Match” fields support **Phone** and
-  **Email** respectively. A source saying the raw contact is “Not stored in
+  **Email** respectively only when consistent with the reviewed findings.
+  Before posting, compare each method with the current decision rationale
+  and Red Flags. Never list a method identified as mismatched or unverified,
+  even if a name association or lookup matched. A denial does not by itself
+  remove a different, independently verified method. When none were verified,
+  keep the literal line `Verified via:` with nothing after the colon. Do not
+  substitute Phone, None or N/A. Unknown evidence is still a blocker.
+  A source saying the raw contact is “Not stored in
   ekata” does not cancel its separately displayed match result. Mere stored
   contact values or their use as search inputs are not match evidence. **ID**
   accompanies the qualifying Mitek result above; a verified license/agent match
@@ -144,8 +151,7 @@ action; it never authorizes booking or changing a visit.
 
 If no usable call narrative has been supplied, verify/save the IDV note first
 and ask one concise text-entry request in this conversation, such as:
-“Verification is complete. Add the call details for the XA note—what did you
-help the agent with?” Ask only for a genuinely missing fact needed for the
+“What did you tell the agent during the call?” Ask only for a genuinely missing fact needed for the
 requested note; do not require a field-by-field interview, repeated caller
 phone/address, another chat, or a second posting approval for the already
 authorized end-to-end workflow. A bare “proceed” supplies no missing call facts.
@@ -197,6 +203,10 @@ Review these without live customer writes:
   supported saved Allow: N; Phone / Email / Agent Credentials; Red Flags: None.
 - Settled missing/N/A Mitek + verified license only + supported saved Allow:
   N; Agent Credentials only. Stored phone/email alone never adds either method.
+- Reviewed Deny, settled absent Mitek, phone and email mismatched, no verified
+  credentials: N; leave `Verified via:` blank even with a phone-to-name match.
+  Record the mismatches in Red Flags. If only email was independently verified
+  and not disputed, list Email only.
 - Raw contacts “Not stored in ekata” with the caller-bound corresponding match
   fields showing Match: retain the supported Phone/Email methods.
 - Initial Unknown Customer/N/A placeholder followed by matching COMPLETE

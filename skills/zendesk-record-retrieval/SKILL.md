@@ -1,6 +1,6 @@
 ---
 name: "zendesk-record-retrieval"
-description: "Retrieval playbook for Opendoor Zendesk ticket drafting — Zendesk MCP ticket/comments, address resolve, OpsHub customer page, Assessments & Inspections, lifecycle stage and offers, then a paste-ready reply. Auto-apply on any ticket paste, Zendesk id, SMS/email thread, customer message, or when the operator sends an address, phone, or email and needs a draft. Do not wait to be named."
+description: "Opendoor Zendesk drafting: verify the ticket and use OpsHub MCP for customer, property, assessment, transaction status and offer facts, then draft a paste-ready reply. Auto-apply on any ticket paste, Zendesk id, SMS/email thread, customer message, or when the operator sends an address, phone, or email and needs a draft. Do not wait to be named."
 ---
 
 # Zendesk record retrieval, Opendoor XA
@@ -52,9 +52,12 @@ much faster, not adding another lookup requirement. Use the shortest sufficient
 retrieval path, batch independent required reads, reuse loaded rules and schemas,
 and extract only relevant facts from retained responses. Avoid overlapping recipe
 reads, speculative tool discovery, full-history dumps, and appendix-only research.
-Stop and draft as soon as the required evidence gates are satisfied. Prefer
-OpsHub MCP for record facts; browser remains a focused fallback for required
-missing facts. Preserve verification, but do not expand a straightforward ticket
+Stop and draft as soon as the required evidence gates are satisfied. Throughout
+this playbook, references to opening OpsHub pages, tabs, Flags and badges mean
+verify their data through official MCP, including exact status labels. Use a
+matching enabled query before concluding a field is UI-only. Apply AGENTS.md's
+material-gap test before browser navigation, never for display alone.
+Preserve verification, but do not expand a straightforward ticket
 into a broad investigation. The under-25-second routine target is an aim, not
 permission to skip checks or a reason to claim unmeasured performance.
 
@@ -1019,12 +1022,11 @@ assessment was already confirmed.
    answer is that Opendoor walked away from the offer, without explaining why.
    Use `get_sent_offer` only when sent/expiry status matters; the returned amount
    stays internal unless an explicit rule permits it.
-5. **Exact page fallback.** If `get_property` does not expose the required OpsHub
-   **Flags** or **Assessments & Inspections** fact, read that one section in Chrome.
-   OpsHub `get_special_flags` is not a substitute for the Flags block.
-6. **Only if OpsHub left a gap:** `property_address_lookup`,
-   `pds_search_by_address`, `resolveAddress`, `get_property_agent_info`, or exact
-   Indextrious CUSTOMER / TASK / `SELL_DIRECT_OFFER` filters.
+5. **Missing field:** A property summary alone does not exhaust OpsHub MCP.
+   Use the specific [official read](guides/tool-routing.md) for the missing
+   fact. Special condition flags cannot establish listing restrictions.
+6. **UI-only gap:** Only if a material fact is still unavailable through MCP
+   and fallback is permitted, verify that section on the matched page.
 
 OpsHub pages render in stages. Navigate, wait for a load-bearing label in the
 section the recipe needs, then read the rendered page once. Re-read only when the
@@ -1583,18 +1585,18 @@ the shape, the record wins, see "Stage gates the playbook".
   date and time. Do not offer a self-tour, a code, or any access path, even with
   trust Allow, until the home is identified. Verified on Mescal AZ ticket
   4899168 that scored sent as-is.
-- **Direct seller SMS or email: "I have pictures / can I send you the pictures / how do I
-  upload / I'm not at the property," assessment still outstanding.** Never draft
+- **Direct seller SMS or email: existing pictures, assessment outstanding.**
+  For simple possession or upload questions use the complete
+  [seller photo route](recipes/preliminary-next-steps.md) and stop.
+  If away from the property or asking for alternatives, never draft
   "yes, send them" on SMS or email. Explain why existing or online photos are
   insufficient: assessment photos must be taken live through the **Opendoor Key
   App** so the required current angles and condition can be captured; they are
   not a gallery drop. A legacy digital-checkout upload exception does not
   apply to an enrolled D2C move-out scan; see Digital checkout capture below.
   An outstanding assessment is live Opendoor Key App photos or an in-home
-  walkthrough. Glean the ticket, CUSTOMER on the **requester** phone (Glean SMS
-  often lists the Opendoor support line first), one OpsHub customer read, then the
-  property record for assessment status and the page Flags fallback before offering
-  any path. If a banner says a newer flip exists, verify its membership in
+  walkthrough. Reuse current Zendesk evidence. Verify the requester, assessment
+  status and relevant restrictions via OpsHub MCP. If a newer flip exists, verify its membership in
   **Qualified flips** before using Flags/pipeline; never follow an unqualified
   primary. See "stale flip vs primary" under Sellers with an outstanding assessment.
   Draft: existing photos cannot be uploaded because the assessment requires live
@@ -1810,6 +1812,10 @@ the shape, the record wins, see "Stage gates the playbook".
   CANCEL”, stop the offer request). Confirm stage first. If there is **no
   final offer**, the assessment was **not completed**, and the home was
   **never under contract**, XA handles it: confirm we will not move forward.
+  When the seller withdraws because the verified estimated offer is too low,
+  clarify that it is not a final offer and that the home assessment must be
+  completed before a final offer can be provided. Respect their decision,
+  thank them for considering Opendoor and wish them all the best.
   If the customer has not accepted an offer, they may instead let the offer
   expire when it arrives; use that guidance for a request to remove the home
   from the website when no contract exists.
@@ -2221,10 +2227,9 @@ HOA/management contacts for documents or unresolved details. State uncertainty
 plainly. Keep internal links, IDs and clause verification notes in operator context.
 Requests for Opendoor to pay dues still go to `HOAAP@opendoor.com`.
 
-**Verify the authoritative assessment record, MCP first.** Start with retained
-`get_property` / `get_assessment_visits` evidence; when the exact assessment
-record is missing, use the verified current flip's `get_acquisition_transaction`
-`tasks` panel before Chrome. Inspect the matched assessment task's state,
+**Verify the authoritative assessment record, MCP first.** Reuse sufficient
+matched evidence or read `get-assessment-steps` for the verified current flip.
+Use visit or task detail only as needed. Inspect the matched assessment task's state,
 completion event/date and coverage, including contradictory/newer records.
 Exact structured records satisfy the corresponding **Assessments & Inspections**
 check; do not open the page merely to repeat them. If MCP still omits a required
@@ -2270,8 +2275,9 @@ flags such as `Remote Market - App Only`, and **`Traditional listing`**. **A
 home is traditional only when that Flags tag is present.** Do not infer
 traditional from the public listing tour button. When `Traditional listing` is
 on the flip, buyer touring is licensed-agent-only; do not ask for a showing
-time. **Read Flags before offering any path** so pipeline and market context
-shape the reply. Reading Flags is not the same as banning a path: `Remote
+time. **Verify relevant Flags via MCP before offering a path they can affect.**
+Do not chase unrelated Flags for basic photo capture instructions.
+Reading Flags is not the same as banning a path: `Remote
 Market - App Only` does not by itself block a direct seller from dashboard IWT
 self-schedule or asking us to help schedule (see Sellers with an outstanding
 assessment).
@@ -2917,15 +2923,19 @@ incidental prose in the description; do not recite competing figures or expose
 Opendoor source discrepancies to the customer. For 2437 Lynn Rd SE, the verified
 listing details show a 1,840 sq ft home and a 9,409 sq ft lot.
 
-**Texas Buy with Opendoor MLS tours/cashback (December 5):** Use the shared
-`company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md` evidence
-and current announcement for this distinct flow. Capture the listing, blocked
-step/error and actual booking confirmation; verify missing/uncertain credit
-information before quoting. The reported prequalification-to-TurboHome flow
-is not a universal Opendoor self-tour requirement; the Showami/AI/central-LP
-version is still being built. Existing identity, Trust, property/appointment,
-listing-stage and code-sharing gates remain. No guaranteed cashback, lender
-match, booking, wider-market rollout or new escalation destination is inferred.
+**Texas expanded home search and listing-action requests (December 23):** Read
+`company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md` and the
+current governing announcement for tour, agent-contact and offer-request scope.
+Capture the exact listing, actual surface, blocked step/error and confirmation.
+Keep a request separate from a booked tour, completed handoff or submitted offer.
+Verify the applicable rebate versus list-price treatment before answering an
+incentive question; do not carry a dated incentive into this flow by assumption.
+Keep quiet-launch/internal details out of external drafts and unsolicited pitches.
+Do not assume an app surface is live from web availability or an app referral.
+Existing identity, Trust, property/appointment, listing-stage and code-sharing
+gates remain. This scoped flow does not impose prequalification on every
+Opendoor self-tour or change other markets, seller assessments, licensed-agent
+portal rules or the separately deferred in-house version.
 
 List price on an Opendoor-owned listed home is public and shareable. Do **not**
 volunteer the "Buy with Opendoor" incentive price unless asked. Do not volunteer the
@@ -3273,7 +3283,7 @@ in-app help. Direct sellers have three assessment paths when photos are owed:
 (1) Opendoor Key App live photos at the home, (2) self-schedule an in-home
 walkthrough from the dashboard, (3) reply here or call (888) 352-7075 and we can
 help get one scheduled. In customer copy, always write **Opendoor Key App**. Never promise a callback. If the inbound already says they are not at
-the property or only have existing photos, offer all three in the **same** first
+the property or asks for alternatives, offer all three in the **same** first
 reply. "Push the app first" applies when they are trying the app and stuck, not
 when they already said they cannot be there. `Remote Market - App Only` does
 **not** remove (2) or (3). IWTs are scheduled with a third party vendor, never
@@ -3298,8 +3308,10 @@ an enrolled D2C move-out scan, which requires fresh in-app capture. See
 Digital checkout capture for the separate closing-stage process.
 Pre-assessment, photos are taken live in the Opendoor Key App (or an in-home walkthrough).
 Write **Opendoor Key App** in the reply, not
-"the Key app". For a direct seller with an outstanding assessment,
-offer the three paths in one reply. Do not treat `Remote Market - App Only` as a
+"the Key app". For a simple existing-photo question use the
+[short seller route](recipes/preliminary-next-steps.md). If away from the
+property or asking for alternatives, offer the three paths in one reply.
+Do not treat `Remote Market - App Only` as a
 reason to omit dashboard self-schedule or help-scheduling. Verified on ticket
 4879098; operator correction on ticket 4940495.
 

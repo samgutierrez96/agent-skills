@@ -5,6 +5,13 @@ Apply AGENTS.md and the packaged entry contract. This card carries the existing
 by exact heading when not loaded. For an exception not covered here, read only the
 matching per-type passage; do not search repeatedly through the entire playbook.
 
+For authorized repair-history research, use the shared `opshub-context` XA
+work-order reads on the verified flip. Check the matched line scope and
+completion evidence, not just a vendor message. If access or coverage is
+incomplete, flag the gap and hold the claim. Never pass internal notes,
+costs or vendor correspondence to the requester. This does not authorize
+releasing records or replace public-listing and referral rules.
+
 **HVAC missing-age exception, December 21 guide:** when the disclosure is
 missing or lacks HVAC age, do not stop at the public listing. Use the shared
 KB's `hvac-age-evidence-2026-12.md`: verify a completed system replacement

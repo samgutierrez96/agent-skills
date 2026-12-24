@@ -127,6 +127,11 @@ report it without recommending closure on this basis.
 
 ## Always-required gates
 
+- OpsHub MCP first for every supported fact, including exact transaction labels.
+  A page name is an evidence requirement, not a browser step. Use the relevant
+  dedicated read or enabled generated query, not just a property summary.
+  Apply AGENTS.md's material-gap test before any UI fallback. Never recheck a
+  verified field or open a browser just to complete the appendix.
 - Match requester, exact property and current **Qualified flips** before private
   status/next-step claims. Unqualified denial/primary/recency is not qualification.
 - For record-grounded property work, verify current process side (Acquisition or
@@ -154,8 +159,9 @@ report it without recommending closure on this basis.
   draft-only/read-only overrides standing composer/draft-preparation exceptions.
 - STOP/spam cannot swallow privacy, partnership or another substantive ask.
   Unsubscribe footers alone are neither a STOP request nor proof of spam.
-- Read matching playbook guidance for photos/video/app/walkthrough/completion;
-  the self-contained agent-assessment-photos card satisfies only its narrow branch.
+- The self-contained seller and agent photo routes below satisfy the matching
+  playbook read only for their own narrow branches. Other photo/video/app/
+  walkthrough/completion questions still require the matching playbook guidance.
 - Uncertain/stale/conflicting business guidance → shared kb-answer-for-callers;
   inspect source content, scope and effective guidance, not just snippets/old sends.
   Unresolved claims stay uncertain; research alone never authorizes a save/action.
@@ -174,6 +180,10 @@ asks. Read a linked detailed section only for the condition named on that line.
   After report verification return the customer-reply/internal-note drafts in
   this ticket; keep report, OpsHub note and customer sending separate.
 
+- Seller has existing pictures or asks to send/upload them for an outstanding
+  assessment → [seller photos](recipes/preliminary-next-steps.md) first, including
+  latest-reply checks. An offer notification subject alone does not add offer
+  status or policy research. Submitted photos or attachments are a separate check.
 - Agent existing assessment photos → [agent photos](recipes/agent-assessment-photos.md).
 - Requested merge, split conversation or same-episode duplicate already answered
   elsewhere → [ticket consolidation](recipes/ticket-merge.md). No-reply does not

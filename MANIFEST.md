@@ -1,11 +1,41 @@
 # Skill manifest
 
+## Texas expanded-search source routing, December 23, 2026
+
+Shared KB discovery, Zendesk's full playbook and policy/tour/buyer-listing
+cards, and XA Notes route current Texas listing-action scope to the existing
+local-only topic reference. Preserve actual request/booking/offer distinctions,
+internal-source confidentiality, no unsolicited incentive pitch, other-market
+rules and access checks. Notes keeps its no-tools drafting path. The detailed
+business evidence and policy-history migration stay local; no Router overlay,
+customer action or publication is part of this reconciliation.
+
+## XA work-order and listing reads, December 23, 2026
+
+Supersedes the work-order limitation in the December 22 migration. The
+inventory-selected opshub-context skill owns read-only work-order, vendor
+thread, disclosure, listing readiness and pre-list evidence for Skill Router
+and direct workflows. Zendesk tool routing, buyer-condition research and
+caller answers use this owner. No new write authority, automatic research
+for note drafts, bulk monitoring or alternate browser path.
+
+The XA Live 1.2 library carries compact guidance in section 08 for all three
+projects. Standalone workflows 03 and 08 carry the scoped read instructions.
+The private refresh_setup.py checks the pinned original and reviewed source
+digests, updates both project formats and the two individual skill ZIPs,
+and stages a separate local candidate. Preserve the approved archives.
+The retired practice builder and Academy exercises are not live installers.
+
 ## Experience team live distribution, December 23, 2026
 
 Use adapters/experience-live/release.json for the nine approved live workflows
 and their active source owners. The team versions are self-contained, scoped
 adaptations. Personal preauthorizations, workstation paths and unsanctioned
-workflows do not transfer. XA Live 1.2 ships exactly three workspaces:
+workflows do not transfer. Onboarding uses two Work chats, not two more
+daily projects. Implementation is for setup, sign-in guidance and fixes.
+Test starts after OpsHub is saved. Use it for checks, pairing and the
+public page, then keep that exact chat for requested work-site checks.
+XA Live 1.2 ships exactly three daily workspaces:
 XA Post Call Notes, Escalations and Zendesk. The projects map in release.json
 assigns multiple skills to each. Adding a skill never creates a new project.
 The xa-experience-live library is a build input, not an installable project.
@@ -187,7 +217,8 @@ Supersedes the December 18 temporary split. The shared OpsHub context package
 maps official reads, explicit qualified-flip selection, recent history coverage
 and direct CONTACT appends for an explicit posting request, without a second
 prompt. Generated edits still require approval of the exact preview. Consumers keep draft/identity gates and
-separate CONTACT, task and flip targets. No work-order permission change.
+separate CONTACT, task and flip targets. For subsequent work-order reads,
+see the December 23 update above.
 Existing Zendesk, Admin, verification, scheduling and browser pilot paths
 remain independent. Historical operation labels are not connector selections.
 Only the inventory-selected packages and adapters are distributed; no private

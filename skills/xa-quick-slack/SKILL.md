@@ -159,11 +159,19 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
   join capability is available or joining fails, report that specific blocker.
   A membership fix does not override an externally-shared-channel restriction.
 - `#support-hsa-escalations` is an internal escalation channel: always attempt
-  the authorized send through the Slack MCP. If the connector rejects it as
-  externally shared, describe that as a connector restriction, not a change
-  to the channel's routing or a lack of user authorization. Do not bypass the
-  rejection through browser/native UI or resend through another destination.
-  Preserve an existing draft; create a fallback draft only if none exists.
+  the authorized send through the Slack MCP. Inspect the full send response
+  before projecting fields: keep `isError` and `content[].text` alongside
+  `structuredContent`. The latter can say only `INVALID_ARGUMENT` while the
+  error text says `execution_failed: mcp_not_allowed_in_external` or
+  `mcp_externally_shared_channel_restricted`. Either explicit send rejection
+  is a connector restriction, not uncertain delivery of that attempt or a
+  change in routing. Never bypass it, reroute or resend. A generic error,
+  timeout or search miss alone does not establish rejection.
+  With no separate unresolved attempt or prior delivery, preserve any existing
+  draft or immediately make one authorized fallback draft of the same verified
+  message in the same channel and thread under Draft safety. Require `draft_id`
+  to confirm creation. Do not search for or request a permalink for a rejected
+  send. Leave the note pending until the XA sends manually and uses `Post it`.
 
 ## Participant/record mismatch — hard stop before automatic actions
 
@@ -179,6 +187,19 @@ verified for a property-bound automatic escalation, fetch only the relevant
 participant on the applicable verified engagement through the existing path,
 including a named resale/listing target. Missing evidence is unresolved, not a
 match. Do not audit unrelated participants or reread unchanged context.
+
+Distinguish the calling agent from the assigned listing agent. For an internal
+property issue, reuse the XA's stated caller role, verified caller contacts,
+same-property evidence and any prior representation answer. If the request
+only needs an agent reporting the issue, use “Agent”. Do not require proof of
+buyer representation, or ask again because an optional buyer-side lookup was
+denied. A different listing agent is not contrary evidence. Never infer a
+contractual role from an Agent badge, trust level or contact history. If that
+relationship is actually required for routing, access or disclosure, retain
+the required evidence gate. For a genuinely unresolved factual confirmation,
+ask one direct question with separate Yes, No and Not sure bullets. Keep
+confirmed details, the specific blocker and pending actions on separate short
+lines outside the copy boxes.
 
 A conflicting name, role, caller/property relationship or address blocks BOTH
 Slack send and the follow-up CONTACT post. Never silently substitute the assigned
@@ -930,7 +951,7 @@ outside the note, then use that skill's **Extra contacts and repeated customer
 links — detect before classifying** check. Different customer UUIDs are not just
 extra contacts; repeated rows with the same UUID are not separate accounts.
 Do not choose cleanup-only until the relevant observed-contact/property-linked
-candidates are resolved. Merge qualifying same-person accounts; use single-profile
+candidates are resolved. Use the shared owner's classification; use single-profile
 OpsHub cleanup only when no unresolved separate-account candidate remains. Reuse
 confirmed contacts, original posting intent and action receipts; ask only for
 missing facts. This adds no lookups or cleanup to ordinary tool-free drafts.
@@ -948,21 +969,24 @@ only if existing email/phone/record evidence cannot resolve identity; if both
 are needed, ask together in the same message. Otherwise proceed using the
 verified context. Reuse the answer without a second merge confirmation.
 Selecting a name/email identifies the caller’s account, not ownership of all
-shared-phone matches. Resolve concrete identity conflicts separately; merge
-only qualifying same-person duplicates in **Admin** (`admin.opendoor.com`).
-Follow `xa-admin-account-merge` for surviving-contact verification and for
-removing only a confirmed misassigned caller number from unrelated profiles in
-OpsHub; preserve their other contacts and legitimate shared numbers. Never
-merge unrelated people or substitute an OpsHub edit for a required Admin merge.
-If no same-person duplicates remain after that detection check, skip Admin and
-complete the applicable single-profile contact cleanup or unrelated-profile
-phone cleanup and verification. Applicable cleanup/merge gates precede the
+shared-phone matches. Apply **Verified-caller sole-phone recovery** in
+`xa-admin-account-merge` before ordinary same-person or unrelated-profile
+handling. A different-person answer does not veto qualified recovery: keep
+the verified caller in Admin and verify the original caller profile is
+preserved. For a confirmed misassignment with another distinct saved phone,
+use only the owner's unrelated-profile phone cleanup. Preserve legitimate
+sharing and ask only unresolved questions. Never substitute a contact edit
+for a required Admin merge. Applicable cleanup/merge gates precede the
 CONTACT note. If required input, an actual Admin merge, cleanup or verification
 is blocked, stop before CONTACT mutation and report the exact blocker; do not
-post merely because an email was selected. On **Continue unfinished work**
-with a pending pre-submit Admin navigation blocker, load the current
-`~/.codex/skills/xa-admin-account-merge/SKILL.md` and follow its continuation
-path in this turn. A previous request for manual navigation is not a new
+post merely because an email was selected. On a profile answer or **Continue
+unfinished work**, apply the current `xa-admin-account-merge` owner, including
+**Confirmed agent duplicates**, to the retained evidence. Reevaluate a prior
+pre-submit stop under that rule, not the earlier assistant's conclusion.
+Once resolved, finish the remaining authorized escalation in this turn;
+do not stop at acknowledging the keeper or offer note-only as an answer.
+For a pending Admin navigation blocker use that owner's continuation path.
+A previous request for manual navigation is not a new
 operator restriction or a read-only recheck. Retain the exact case, answers,
 action limits and receipts; resolve any uncertain writes first. Keep the
 detailed steps and completion wording in `xa-admin-account-merge`.

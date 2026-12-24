@@ -47,7 +47,10 @@
   function observe(probe, options, states, timeoutMs) {
     const observation = {};
     let awaitingAgent = false;
+    const backgroundLost = () => !options.submitted && (window !== window.top || document.hasFocus() !== false);
+    const focusBlock = {state:'blocked',reason:'admin-page-not-in-background'};
     const read = () => {
+      if (backgroundLost()) return focusBlock;
       let p;
       try { p = probe(options, observation); }
       catch (error) {
@@ -89,10 +92,31 @@
       observer.observe(document.documentElement,
         {subtree: true, childList: true, attributes: true, characterData: true});
       timer = setTimeout(() => {
-        try { finish(probe(options, observation)); } catch (error) { finish(null, error); }
+        try { finish(backgroundLost() ? focusBlock : probe(options, observation)); } catch (error) { finish(null, error); }
       }, timeoutMs);
       check();
     });
+  }
+
+  // The first button only reveals the warning. Never accept the irreversible
+  // button here: that is a separate, journaled browser_click after review.
+  function revealWarning(selector, id) {
+    if (window !== window.top || document.hasFocus() !== false
+        || location.origin !== 'https://admin.opendoor.com'
+        || location.pathname.replace(/\/$/,'') !== '/admin/customers/' + id + '/merge') return false;
+    const buttons = document.querySelectorAll(selector);
+    const el = buttons[0];
+    if (buttons.length !== 1 || !el.matches('button[ng-click="customer_merge.warned = true"]')
+        || el.form || el.closest('[inert],[disabled],[aria-disabled=true]')
+        || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})
+        || el.innerText.trim() !== 'Merge'
+        || [...document.querySelectorAll('button[ng-click="customer_merge.merge()"]')].some(b => b.getClientRects().length))
+      return false;
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left + rect.width/2,rect.top + rect.height/2);
+    if (!hit || !el.contains(hit) || hit.closest('button,a,input,select') !== el) return false;
+    el.click();
+    return true;
   }
 
   function agent360({tools, guard, probeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
@@ -102,6 +126,10 @@
       async read({waitFor = ['selection-ready', 'confirmation-ready'], ...options}) {
         const code = '(' + observe.toString() + ')((' + probeSource + '),'
           + JSON.stringify({...options, knownAgentUuids}) + ',' + JSON.stringify(waitFor) + ',' + timeoutMs + ')';
+        return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
+      },
+      async reveal(selector, id) {
+        const code = '(' + revealWarning.toString() + ')(' + JSON.stringify(selector) + ',' + JSON.stringify(id) + ')';
         return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
       },
       async click(selector) {
@@ -118,6 +146,7 @@
   async function review(options = {}) {
     const {operationId, pair, selected, io} = options;
     if (!authorized(options)) return blocked('retained-identity-and-authority-required');
+    if (selected?.reason === 'admin-page-not-in-background') return blocked(selected.reason);
     if (selected?.snapshot?.agentDetailsPending) return agentBlocked(selected.snapshot);
     if (!pairMatches(pair, selected) || !selected?.snapshot?.ready
         || !identityMatches(selected, selected)
@@ -126,6 +155,7 @@
     }
     try {
       let p = await io.read({...pair, includeIdentity: true});
+      if (p?.reason === 'admin-page-not-in-background') return blocked(p.reason);
       if (p?.errors?.length) return blocked('admin-reported-error');
       if (p?.snapshot?.agentDetailsPending) return agentBlocked(p.snapshot);
       if (!pairMatches(pair, p) || !settledPair(selected, p) || !p.snapshot.ready) {
@@ -133,8 +163,12 @@
       }
       const inspected = p;
       if (p.state === 'selection-ready' && p.controls?.warning) {
-        try { await io.click(p.controls.warning); } catch { /* Observe; never click again. */ }
+        try {
+          if (await io.reveal(p.controls.warning,pair.keepingAdminId) !== true)
+            return blocked('warning-control-not-verified');
+        } catch { /* Observe; never click again. */ }
         p = await io.read({...pair, includeIdentity: true, waitFor: ['confirmation-ready']});
+        if (p?.reason === 'admin-page-not-in-background') return blocked(p.reason);
         if (p?.errors?.length) return blocked('admin-reported-error');
       }
       if (p?.snapshot?.agentDetailsPending) return agentBlocked(p.snapshot);
@@ -142,8 +176,13 @@
           || !settledPair(inspected, p) || !p.controls?.submit || !p.warningText) {
         return blocked('final-warning-not-established');
       }
-      // Return for the agent's warning review; no final submission occurs in this phase.
-      return {state: 'confirmation-ready', operationId, pair: copy(pair), before: p, writeAttempted: false};
+      // Expose the reviewed UI category at the decision boundary, not just
+      // the alert text. This is not consent or an instruction to click here.
+      const nextStep = p.standardQualificationNotice === true
+        ? 'review-standard-notice-then-submit-once'
+        : 'review-warning';
+      return {state: 'confirmation-ready', operationId, pair: copy(pair), before: p,
+        nextStep, writeAttempted: false};
     } catch { return blocked('merge-warning-read-failed'); }
   }
 
@@ -178,7 +217,10 @@
       let current;
       try { current = await io.read({...pair, includeIdentity: true, waitFor: ['confirmation-ready']}); }
       catch { return blocked('pre-submit-read-failed'); }
+      if (current?.reason === 'admin-page-not-in-background') return blocked(current.reason);
       if (current?.state !== 'confirmation-ready' || !pairMatches(pair, current)
+          || current.errors?.length || reviewed.before.errors?.length
+          || current.standardQualificationNotice !== reviewed.before.standardQualificationNotice
           || !current.snapshot.ready || !identityMatches(reviewed.before, current)
           || current.warningText !== reviewed.before.warningText || !current.controls?.submit) {
         return blocked('reviewed-target-or-warning-changed');
@@ -204,5 +246,23 @@
     catch { return {...outcome, state: 'unconfirmed', reason: 'receipt-checkpoint-failed'}; }
     return copy(outcome);
   }
-  return Object.freeze({agent360, review, submit});
+  // Only for a retained, explicit Merge and post note choice. Review the
+  // exact standard consequence in this call, then use the same journaled
+  // submit path. No other warning is accepted by this method.
+  async function reviewAndContinue(options = {}) {
+    const {operationId, pair, choice, journal, checkpoint} = options;
+    if (!authorized(options) || choice?.action !== 'merge-and-post'
+        || choice.operationId !== operationId || !same(choice.pair, pair)
+        || choice.callerUuid !== pair.keepingUuid || options.priorOutcomeReconciled !== true)
+      return blocked('retained-merge-choice-required');
+    if (!Array.isArray(journal) || typeof checkpoint !== 'function')
+      return blocked('retained-journal-required');
+    if (journal.some(entry => entry.operationId === operationId || same(entry.pair, pair)))
+      return blocked('prior-submission-reconcile-only');
+    const reviewed = await review(options);
+    if (reviewed.state !== 'confirmation-ready'
+        || reviewed.nextStep !== 'review-standard-notice-then-submit-once') return reviewed;
+    return submit({...options, reviewed, warningReviewed: true, loginLossApproval: undefined});
+  }
+  return Object.freeze({agent360, review, reviewAndContinue, submit});
 })()

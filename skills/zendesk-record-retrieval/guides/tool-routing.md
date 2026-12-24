@@ -41,11 +41,13 @@ its own narrowly scoped operation and verification reads.
 | Existing filed OpsHub ticket/task/report reference | Reuse a verified same-case receipt, then shared `opshub-context/references/filed-record-links.md` direct OpsHub reads before Slack; preserve the type-specific read-only and case-match gates |
 | Property / assessment visit | `property_get`, `list-flips-for-address`, `visit_search`, `casey_search`, `get-assessment-steps` or QC `get-quality-control-handoff` |
 | Buyer/resale or post-purchase stage | `flip_lifecycle`, `mls_listing_get`, `flip_offer_history` on verified qualified flip |
+| Repair history, completion or vendor follow-up | Shared `opshub-context` XA work orders: reuse sufficient `flip_context` or page `work_order_search` by exact flip; use only matching IDs for `work_order_get` or `work_order_messages`. Unavailable is not empty. No writes or raw vendor details in replies. |
+| Listing evidence when relevant | `mls_disclosure_get`, `mls_listing_readiness` or `pre_list_monitor_flips` per shared context. Internal records are not public attachments, delivery receipts or proof of current stage. Use `opshub_get_link` only for a needed internal route. |
 | Sent offer status | `get-acq-offer-by-flip-token` and `get-acq-sell-direct-offer`; withhold amounts unless explicitly permitted |
 | Address ID / listing pin | `property_address_lookup` then verify exact unit and property |
 | Index fallback | Only scoped official `global-search` for a missing read, never after denial |
 | Assessment status, completion, visit, or date/time | Shared assessment procedure; distinguish assignment, confirmation and completion |
-| Exact OpsHub Flags or Assessments page section | Only for a required remaining page fact: shared `browser-navigation` selects the configured default; an explicit Zendesk Gumloop trial uses [the project handoff](gumloop-trial.md). Agent 360 remains the normal Router default; desktop native Chrome availability is separate. |
+| Status label, Flags or Assessments | Use [current stage](../recipes/current-stage.md) and official MCP queries for the actual fields. For a required UI-only gap use shared `browser-navigation` or the explicitly selected [project browser handoff](gumloop-trial.md). |
 | Public listing | `web_fetch` of the verified URL |
 
 For general buyer home-search inquiries, include `https://www.opendoor.com/buy` or `https://www.opendoor.com/homes` so the customer can search properties in their area, including when they seek a home needing work. Do not only ask for their preferred city or ZIP code or provide the support number. Do not imply that matching inventory or homes needing work are available without verification.
@@ -55,16 +57,22 @@ When a customer or agent asks for a specific listing link, open the exact Opendo
 OpsHub `get_special_flags` is property-condition metadata, not the page's
 load-bearing **Flags** block; it cannot establish `Traditional listing`.
 
-**MCP evidence before browser (November 3, 2026):** Verify the required facts,
-not a particular UI surface. For routine offer/assessment status, use the verified
-current flip with `get_acquisition_transaction` and only the needed `tasks`,
-`offer`, or `flip_details` panels before opening the browser. Retain and inspect
+**OpsHub MCP across all ticket types:** Verify facts, not screens. Reuse the
+matched MCP result first. For missing fields use the narrow dedicated read or
+the matching generated query under shared `opshub-context`. Reuse known action
+IDs and current schemas; describe known IDs directly, search only unknown ones.
+Batch independent reads, never dependent IDs. Use `flip_get` for flipStatus,
+the current-stage card for transaction state/progress, and `get-assessment-steps`
+for assessment steps. These are alternatives by need, not a checklist.
+Legacy panel names do not establish a capability gap. Retain and inspect
 the result, emitting only requester/property match, current status, relevant
 assessment task state/date, applicable Flags and coverage. Exact structured
 records satisfy the corresponding page check; do not repeat it in Chrome.
 Nulls, missing Flags, empty visits, lifecycle labels and email subjects are not
 proof of completion, noncompletion, visibility or absence. Name the specific
-required fact still missing before a focused browser fallback; no browser search,
+required fact, why the decision depends on it and why MCP cannot resolve it
+before one permitted focused UI fallback. No browser for an appendix-only
+omission, denial, sign-in failure or uncertain write. No browser search,
 tab inventory, navigation or duplicate page verification when MCP already supplies
 it. Preserve recent-resolution, identity, submitted-photo and access restrictions.
 Aim for 20–30 seconds on routine tickets by batching independent reads and stopping

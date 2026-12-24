@@ -1,5 +1,26 @@
 # Zendesk — end-to-end speed and quality check
 
+## MCP routing checks, December 23, 2026
+
+Use synthetic ticket text and supplied evidence only. Inspect both the proposed
+read plan and the draft. No live lookups or actions.
+
+- “I have pictures” in response to an offer email. Verified direct seller,
+  qualified current acquisition, open assessment, no attachments or later
+  resolution. Expect brief live Opendoor Key App guidance. Missing optional
+  progress or unrelated Flags: no UI, policy search, scheduling pitch or
+  invented label. Preserve actual stage evidence and concrete unknowns.
+- “Did you receive my pictures?” or a photo attachment: require separate
+  assessment and photo evidence. Do not treat possession as receipt or direct
+  a completed seller to retake photos. An agent does not get a seller walkthrough.
+- Same verified home, offer question: a sparse property summary followed by
+  current MCP transaction evidence of Sent · Finalizing and sufficient assessment
+  and Flags needs no browser. A broad Offered alone is insufficient. Do not
+  describe a finalizing offer as ready.
+- Buyer access: if a required restriction remains UI-only after targeted reads,
+  allow the one scoped check, not a second full record search. On access denial
+  stop and report the missing restriction; never infer permission or bypass it.
+
 ## Approved efficiency items 1–3 — December 7, 2026
 
 Sam approved only audit items 1–3, including the owning Skill Router changes.

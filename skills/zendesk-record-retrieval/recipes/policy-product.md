@@ -28,11 +28,14 @@ read the matching full-playbook section before drafting; this card is the first 
   the Opendoor Key App guided scan or dashboard Showami option, not legacy
   manual uploads. Agent Leads expansion remains planned. Evidence submission
   is not approval, a booked visit or funds release; retain existing action gates.
-- **Texas Buy with Opendoor / MLS tours or cashback:** use the shared
-  `buy-with-opendoor-texas-2026-12.md` evidence and current announcement. Capture
-  the listing, blocked step/error and actual confirmation; verify credit details
-  before quoting. Keep the reported TurboHome flow separate from the in-house
-  version still being built. No universal prequalification or access waiver.
+- **Texas expanded search / tours, agent contact, offer requests or cashback:**
+  use the shared `buy-with-opendoor-texas-2026-12.md` evidence and current
+  announcement for request routing, actual web/app scope and rebate versus
+  list-price treatment. Capture listing, surface, blocked step/error and actual
+  confirmation. Keep quiet-launch/internal details out of external drafts;
+  no unsolicited pitch, guaranteed credit or assumed app deployment. A request
+  is not a booked tour, submitted offer or completed handoff. Preserve the
+  separate in-house deferral, other markets and all access/identity safeguards.
 - **OSN privacy-policy/request question:** use the OSN-specific passage in
   the full Privacy section and shared privacy reference, not the generic
   Opendoor customer-profile deletion portal.

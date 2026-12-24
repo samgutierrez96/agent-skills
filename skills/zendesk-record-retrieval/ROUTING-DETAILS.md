@@ -301,7 +301,8 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 
 - Photos, video, app, walkthrough, upload or completion questions require the
   matching full-playbook recipe before drafting, including exact product names;
-  the self-contained agent assessment photos card satisfies this for its narrow branch.
+  the seller route in `recipes/preliminary-next-steps.md` and the agent assessment
+  photos card each satisfy this for their respective existing-photo branch.
 
 ## Stage-sensitive assessment evidence
 

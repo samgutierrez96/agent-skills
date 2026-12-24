@@ -19,7 +19,10 @@ treating old skill text, a prior ticket, or model memory as current policy.
 
 - For missing HVAC age/disclosure details, read
   `~/.codex/skills/company-knowledge-update/references/hvac-age-evidence-2026-12.md`.
-  It records the work-order/Seller Inputs sequence, scoped LP follow-up and
+  For a case-specific lookup, apply the official XA work-order reads in
+  `opshub-context/SKILL.md` to the matched qualified flip. Incomplete or
+  denied evidence cannot establish no replacement. Keep vendor details private.
+  The HVAC guide records the work-order/Seller Inputs sequence, scoped LP follow-up and
   required prior-owner/nonverification wording, confirmed by Sam December 22
   to supersede the older conflicting Zendesk wording. Do not turn a reported
   age into verified fact or replace all offer-submission routes with LP outreach.
@@ -185,7 +188,8 @@ the following topic evidence. This is a routing map, not policy text:
 - Privacy/deletion and separate OSN privacy referrals: `privacy-deletion-2026-10.md`.
 - Digital Checkout move-out capture for enrolled D2C sellers and planned Agent
   Leads expansion: `digital-checkout-key-scan-2026-12.md`.
-- Buy with Opendoor Texas MLS tours/cashback intake and pending in-house flow:
+- Texas expanded home search, listing-action requests, cashback and surface scope,
+  plus the separately deferred in-house flow:
   `buy-with-opendoor-texas-2026-12.md`.
 - Acquisition offer communications (Maddie estimate and corrected stage labels and closing dashboard):
   `acquisition-offer-communications-2026-12.md`.

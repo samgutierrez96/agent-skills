@@ -52,13 +52,16 @@ draft, explicit draft-only limit or original caller-facing solution is preserved
 
 ## Routine contact check — OpsHub MCP, no browser audit
 
-For a required full contact read use hosted `get-customer` with the verified
-UUID. Confirm complete typed primary and secondary lists. Where the verified
-delta plan applies, use the official `update-customer` action only if its
-described input supports the exact reviewed delta and the shared preview
-and approval gates are met. The existing local runner is not a hosted tool.
-Never reissue a save, use a replacement list, bypass a denied action or
-substitute contact cleanup for the separate Admin merge.
+Use hosted `get-customer` on the verified UUID for contact discovery,
+cleanup and read-back. It requests primaryEmail and otherEmails (address.value),
+primaryPhoneNumber and otherPhoneNumbers (number.value and type), firstName,
+lastName and isAgent. Reuse a complete current result. A real cleanup requires
+both primary fields (explicit null is distinct from omission), both secondary
+arrays, even when empty, and every actual phone type. Check the returned UUID,
+not just the input. Missing, truncated or failed evidence never proves absence.
+Do not open Customer Info, initialize a browser or load browser helpers when
+the official connector supplies the required facts and exact edit. Only the
+actual account merge requires Admin; return to MCP on the surviving UUID.
 
 For an authorized XA note or escalation, inspect the caller/contact facts and
 customer UUIDs already returned by required OpsHub MCP reads. Normalize contacts
@@ -76,10 +79,9 @@ use one exact-caller MCP read: `opshub_execute_action` with
 `id: "get-customer"`, `variables: {"uuid": "<retained caller UUID>"}`.
 Verify `customerService.get.customer.uuid` and the needed name, `isAgent`,
 `primaryEmail.address.value`, `primaryPhoneNumber.number.value` and
-`otherPhoneNumbers[].number.value`. This query omits secondary emails and phone
-types; that limitation alone does not trigger browser work or block a routine
-post. Do not repeat a sufficient read. An activity-only `list-events-for-customers`
-is not saved-contact evidence; do not scan event history or guess a query.
+`otherPhoneNumbers[].number.value`. Inspect returned secondary emails and types
+too. An otherwise sufficient routine lookup need not expose optional fields.
+Do not repeat a sufficient read. Activity history is not saved-contact evidence.
 
 An XA-reported duplicate/contact problem, observed distinct extra contact values,
 relevant distinct UUIDs or identity conflict enters the applicable detection/cleanup
@@ -99,9 +101,9 @@ that actual issue needs evidence or an edit the MCP cannot safely supply. Never
 edit/save merely to inspect, use the operator's editor, or invent MCP fields.
 Allow one state-based recovery; unresolved identity, actual conflict, access or
 write outcome keeps dependent actions pending with the concrete blocker.
-Reuse the complete snapshot during detection/cleanup, including the runner's
-`before` callback; use its reader only for the fresh `after` read. Keep independent
-identity/keeping-contact choices and all existing merge, cleanup and no-replay gates.
+Reuse the complete snapshot for detection and planning. After preview approval,
+use the required fresh recheck as the runner's `before` snapshot, then one fresh
+`after` read. Never reuse pre-merge or pre-write data as post-action evidence.
 
 Ordinary tool-free drafts, warm-up, instruction maintenance, and read-only note
 status checks do not run this check. A continuation reuses its current evidence
@@ -258,7 +260,8 @@ question outside note copy boxes, followed by a blank line and a plain bullet
 list of short, complete answers. Skill Router renders those answers as buttons;
 do not depend on its recognizing a particular sentence or ask the XA to type an
 answer that is already offered. These choices resolve genuinely missing facts;
-do not add merge/cleanup approval choices after those facts are established.
+do not add workflow-level confirmations. Always honor the separate mandatory
+MCP preview approval and distinct Admin login-loss decision below.
 For an unresolved identity conflict, for example:
 
 Does this account belong to the verified caller?
@@ -385,9 +388,9 @@ Resolve any newly exposed ownership/account conflict under the existing focused
 duplicate-detection gates; syntax alone never re-verifies identity or selects a
 different customer. If the corrected address is already a saved contact on this
 same verified profile, use the qualified runner to keep/promote that exact row.
-If it is new to this profile, use the supported scoped Customer Info editor to
-replace the malformed primary and perform the confirmed name/contact cleanup in
-one save; do not pass an unsaved address as an existing-contact planner target
+If it is new to this profile, use the reviewed MCP primary replacement
+under the contact procedure below, combining only separately confirmed changes.
+Do not pass an unsaved address as an existing-contact planner target
 or invent a connector payload. Verify the corrected full saved contacts, exact
 name pair and unrelated fields before continuing the pending note/escalation
 once. Reconcile any uncertain prior save first. A completed Admin merge is never
@@ -426,25 +429,11 @@ is missing, or safe targeting is ambiguous, resolve only that fact/target; do no
 guess. An indistinguishable API tuple can use the scoped editor when the exact
 non-primary row is safely identifiable, never an unsafe delta.
 
-Prefer the supported connector-only `UpdateCustomer` contact delta described in
-the execution reference, even when names are valid. Its pure planner's
-`planRepeatedPhone` path preserves all unrelated contacts and requires the
-verified caller, full contacts, explicit repeated-entry cleanup request and no
-account conflict. Pass `repeatedPhoneCleanupRequested: true` only for that
-retained explicit request, never derive it from `cleanupAuthorized` or posting
-intent. Read only that reference section/helper if execution needs it, not
-browser setup. Use a background OpsHub editor only if complete saved contact
-evidence is unavailable through the connector, or it cannot safely target the edit.
-Use the tested `scripts/contact_cleanup.js` runner from the execution reference:
-one orchestration call performs the qualified read → exact delta → fresh
-verification. Its Agent 360 reader opens the scoped editor and decodes complete
-contacts/preferences without another model decision. Load trusted helpers without
-printing their implementation or raw profile data into the conversation. Do not
-regenerate this plumbing, reconstruct contacts from memory, or return to the model
-between ready deterministic steps. Return only the verified result or concrete
-blocker, then finish the original authorized note/escalation once; continue posting
-in that same tool call when its retained body and target are ready. Reconcile an
-uncertain save before another write. Draft-only and maintenance authorize no edit.
+Use the MCP contact procedure below in `repeated-phone` mode with
+`repeatedPhoneCleanupRequested: true` only for the retained explicit request.
+The planner's `planRepeatedPhone` removes only redundant non-primary copies.
+Never derive that flag from general cleanup or posting authority. Preserve the
+preview boundary, verify the saved result, then resume only remaining actions.
 
 Announce `OpsHub contact cleanup started — no account merge needed` only after
 the explicit request and a current safe nonempty removal plan are established,
@@ -528,11 +517,12 @@ containing workflow.
 
 Once a real extra-contact issue, identity and necessary keeping-contact facts
 are established, the original authorized post/escalation includes that cleanup
-without another removal, merge or posting approval question. Same-number-only
+without another workflow approval. The MCP change preview still requires an
+explicit answer. Same-number-only
 repetition does not qualify. Establish a safe nonempty edit before sending
 `OpsHub profile cleanup started — no merge needed`,
 skip steps 1–5 and enter steps 6–7 on the same retained customer UUID without
-the Admin-verified status. Use the same supported contact-only update/scoped editor,
+the Admin-verified status. Use the MCP contact procedure below,
 preserve unrelated fields, save once and verify the full persisted lists before
 step 8 continues the original authorized task. If already correct, reuse the
 fresh complete read, skip the write and second read, and report no changes needed,
@@ -563,8 +553,8 @@ unrelated profiles or legitimately shared numbers on other accounts.
 
 ## Verified-caller sole-phone recovery
 
-During an originally authorized post/escalation or account-cleanup task, merge
-the other retained profile into the selected caller in Admin when:
+During an originally authorized post/escalation or account-cleanup task, the
+other retained profile qualifies for recovery into the selected caller when:
 
 - The original caller's full normalized phone and exact keeping customer UUID
   are verified, and the XA has selected the caller's identity and keeping
@@ -576,15 +566,58 @@ the other retained profile into the selected caller in Admin when:
   attached there, not legitimately shared. A retained different-person answer
   paired with wrong attachment satisfies this assignment fact.
 
-This is Sam's standing sole-phone correction path, including a named profile
+**Call Notes action choice (before any change).** On an authorized XA Call
+Notes post for this exact different-person, incorrectly attached sole-phone
+pair, the XA chooses the scope. This takes precedence over automatic merge
+and cleanup requirements for this case only. Caller and wrong-attachment
+answers establish facts, not the action. If no action has been chosen, show
+the profile comparison and identify the keeper. Explain before the choice
+that merging is irreversible, combines histories and can permanently delete
+the other profile's qualification data. Posting only leaves both profiles
+and the phone issue unchanged. Keep the note pending and ask once:
+
+How should I finish this call?
+
+- Merge and post note
+- Post note only
+
+Reuse the explicit choice for this same pending request, including from a
+saved pre-submit refusal. Recheck the original caller, exact pair, phone
+evidence, action scope and prior outcomes first. A changed target or phone
+list invalidates the choice. Reconcile uncertain actions read-only. Never
+assume eligibility from the button, a prior refusal or a bare "yes".
+
+- **Merge and post note**: follow the Admin warning and survivor preservation
+  procedure below. Verify before posting. Never fall back to posting alone on
+  failure, a restriction, or a pending warning or cleanup approval.
+- **Post note only**: skip Admin and all profile/contact changes. Return the
+  verified original caller UUID to Notes for only the original missing CONTACT
+  post, once, with the usual identity, duplicate and receipt checks. Report
+  separately that the phone issue remains unresolved. Never treat the choice
+  as confirmation of sharing or queue a later merge. This is not available
+  after a submitted merge, for another unresolved conflict, or for any other
+  workflow. Never repeat a verified note or change a draft-only request.
+
+For merge execution this is Sam's standing correction path, including a named profile
 with a different email. Do not require common account ownership, another merge
 approval, a replacement number or a failed removal attempt. Do not block on a
 missing sole-phone removal control. The complete phone list determines merge
 versus phone cleanup; a missing control does not. This is explicit correction
 authority, not an assertion that both accounts belong to the same person.
-Unknown phone assignment still needs its own focused incorrectly-attached versus
-legitimately-shared answer. Caller verification alone does not settle shared use.
-An unresolved selected caller/contact or incomplete phone list still blocks.
+Caller verification alone does not settle shared use. If different people are
+already established and only assignment is unknown, show the comparison and ask:
+
+Why is the caller's number on the other profile?
+
+- Incorrectly attached
+- Legitimately shared
+- I'm not sure
+
+Reuse a confirmed answer. Do not request details when the missing step is
+system work. Name the blocked check and the specific next action instead.
+A blank display or omitted list requires the complete saved read. A truly
+empty list alone supplies no wrong-number link: use the split-profile rules
+for a verified same-person phone-less account. Never assume a hidden number.
 
 Before the irreversible submit, inspect the exact retained pair under the
 existing Admin target/warning checks and reconcile changed evidence. If another
@@ -593,16 +626,20 @@ path below and remove only the caller number. Preserve legitimate shared use.
 A failed, uncertain or completed merge retains the existing no-replay guards;
 never substitute another open record or repeat a final confirmation click.
 
-Freeze the selected caller's supported first/last fields, keeping email and
-original phone before merging. Keep that caller UUID as the survivor. After the
-verified merge, remove other contact entries from the survivor and restore the
-selected caller's name if the merge changed it. That selected caller name is
-already the name decision; do not offer the discarded name as another choice
-or retain it because it became primary after merging. When restoration is
-needed, pass the selected exact fields as nameCorrection with
-nameCorrectionConfirmed: true through the supported cleanup path. Verify the
-persisted selected name and complete desired
-contact lists before continuing only remaining originally authorized posting.
+Freeze the verified caller UUID, existing name, complete contacts (including
+secondary entries, primary flags and phone types), roles and preferences before
+merging. Keep that UUID and profile intact. This overrides routine sole-contact
+consolidation in steps 6–7. Do not edit the caller in preparation for a merge.
+Compare the fresh survivor to that snapshot. An unchanged caller needs no write.
+Only undo changes introduced by this merge, such as a transferred email or
+changed name. Never remove pre-existing caller contacts. Use the supported
+nameCorrection with nameCorrectionConfirmed: true for exact name restoration,
+not a new name choice. Use consolidation only if its entire verified plan
+restores the snapshot; otherwise use the contact procedure's narrow edits.
+Require preview approval for any edit. If preservation cannot be verified,
+stop with the specific difference, retain the merge receipt and keep posting
+pending. Never repeat the merge. Verify the complete original caller profile
+before continuing only remaining originally authorized posting.
 Apply existing missing/malformed-name and email-format handling only to genuinely
 unresolved caller facts. This scoped identity/contact cleanup does not authorize
 purging histories, property links or other non-contact data. Source maintenance
@@ -628,8 +665,8 @@ outside the independent explicit answers:
 
 Do not assume distinct people in the question. Retain a prior wrong-attachment
 answer and caller selection; do not ask them again. If that answer and a complete
-sole-phone match qualify for recovery, merge under that exception without a
-same-person question. If the exact profiles are explicitly confirmed as caller
+sole-phone match qualify for recovery, follow that section including its Call
+Notes action choice without a same-person question. If the exact profiles are explicitly confirmed as caller
 duplicates instead, keep the selected name/email and take the usual Admin merge,
 survivor cleanup, verification and remaining originally authorized posting.
 Neither path requires another merge or posting approval. Source maintenance
@@ -643,13 +680,13 @@ contact, role and communication preference. Do not apply survivor sole-contact
 consolidation, overwrite its name or remove its email/legitimate numbers.
 Preserve legitimate household, business or agent shared use. If assignment is
 uncertain, ask only that fact before editing. Required facts and original action
-authority suffice; do not ask another cleanup/removal/posting approval.
+authority suffice for scope; the exact MCP preview still requires approval.
 
 Retain each exact target UUID and match its full displayed identity, not name
 fragments; one multi-part name does not establish several profiles. Inspect its
-full contact lists immediately before editing. Expand additional-number
-disclosures and read every saved phone
-row, using sufficient documented MCP evidence or the scoped Customer Info editor.
+full contact lists immediately before editing. Read every saved phone row
+through MCP first. Only for a genuine UI-only gap, expand additional-number
+disclosures in the scoped editor.
 A compact lookup, collapsed list or single input does not prove a sole phone.
 If a fresh complete list contradicts a prior sole-phone claim, use the fresh
 list to choose cleanup rather than merge. Missing complete evidence is its own
@@ -670,7 +707,7 @@ the original number. An uncertain save is reconciled before another write.
 A missing removal control alone never authorizes merging. A complete sole-phone
 match with caller selection and confirmed misassignment instead takes recovery
 before testing removal. For remaining cleanup-only targets, inspect the supported
-editor/schema before reporting removal unavailable. A real access/edit restriction
+MCP schema first, then only a permitted editor fallback. A real access/edit restriction
 retains the exact blocker; do not merge a multi-phone profile as a workaround.
 
 For mixed targets, complete steps 1–7 for same-person duplicates and qualified
@@ -693,8 +730,8 @@ account or infer the survivor from the email, name or list order.
 If the XA has explicitly selected that recipient for the new address, the
 same-person, original caller, email-format, ownership and write-authority
 checks all passed, and the selected profile has no email, handle that approved
-prerequisite in this same run. Use the scoped Customer Info editor procedure
-in the execution reference. Add only the confirmed email to that exact UUID,
+prerequisite in this same run. Use the MCP contact procedure below for a
+new primary on a blank profile. Add only the confirmed email to that exact UUID,
 save once and verify persistence and unchanged other contacts. Do not ask
 the XA to add it manually just because the existing-contact delta planner
 cannot add it. Never overwrite a different address, edit credentials or change
@@ -718,7 +755,21 @@ authorized deliverable. A ready-state transition, warning review by the agent,
 or a completed pair is a progress update, not a handoff to the XA. Retain the
 survivor UUID, individual answers, corrected call details and per-pair receipts.
 Never ask for “continue” or “try again” to cross those boundaries. Do not
-restart the task, close its window between stages, or retry a customer write.
+restart the task, discard a usable window between stages, or retry a customer write.
+
+**Next duplicate after a verified merge:** On Agent 360, including a saved
+Continue or Try Again, use the current `admin_access.js` adapter's
+[`io.openRemaining`](references/browser-execution.md#next-pair-background-recovery)
+for the next distinct pair, not a cached selection wrapper. If the old Admin
+page reports focus, stop input there. The helper can replace a verified,
+pristine task window once in this run, then recheck the same keeper and
+fresh candidate pane. Never ask the XA to switch windows or press Continue
+again for that check. Review the remaining pair and warning independently;
+neither a prior login-loss approval nor a completed receipt transfers.
+If every pair is verified, skip all browser recovery and proceed straight
+to the OpsHub MCP cleanup preview or verified no-op, then the remaining
+original steps. A real access, identity, focus or uncertain-action blocker
+stays pending; report verified pairs and the specific pending step separately.
 
 **Agent details:** wait for the selected cards' Agent fields to settle using
 the current navigation and merge helpers before comparing snapshots. A helper
@@ -734,11 +785,51 @@ describe this as an Admin rejection or failed note post. Different
 settled Agent Verification Status values on two confirmed same-person profiles
 are not by themselves a changed target, a license conflict, or a request for
 agent verification. Review each card against itself and inspect the actual
-Admin warning in this run. Do not change the survivor, edit a license, promise
-verification transfers, or start a separate verification case. A conflicting
-credential identity, explicit credential loss or access restriction, changed
-target or unresolved write still blocks. Follow step 8 for an original
+Admin warning in this run.
+
+**Confirmed agent duplicates:** For the exact XA-confirmed same-person accounts,
+when the confirmed primary email and verified original phone identify one
+Unrestricted, Fully Verified agent keeper, use its existing agent details,
+including its MLS ID. “Use the unrestricted profile” also answers a pending
+identifier choice for that unique matching keeper. Apply this on the first
+pass and on continuation, including a prior stop based solely on different
+identifier strings. A different MLS entry on a duplicate alone does not prove
+a different person. Do not ask which number is correct, guess its type from
+its format, edit credentials or require a new verification. Continue the
+normal bound Admin warning review, required cleanup and original escalation
+or note in the same run. Never choose by trust level alone.
+
+Competing verified credential owners, contradictory identity evidence,
+an ambiguous keeper, explicit credential loss or replacement, access
+restrictions, a changed target or an uncertain write still block. Name the
+specific conflict, not just “verification required”. If a real choice remains,
+show the comparison and list each supported profile and identifier as a
+separate answer. A choice cannot clear an actual restriction. Never change the
+survivor or promise verification transfers. Follow step 8 for an original
 verification request.
+
+**Final Admin warning review, including saved continuations:** after an explicit
+**Merge and post note** choice, use the execution reference's pair-bound
+`runner.reviewAndContinue` after inspecting the identities and reconciling
+prior outcomes. It performs the exact standard warning review and journaled
+submission together. On verified success go straight to survivor verification
+and the pending note. Do not call submit again. For other authorized merges
+use the staged `runner.review` and inspect the returned warning yourself.
+“This qualification data will be deleted” on the removing card or “kept” on
+the keeper describes the ordinary irreversible merge. It is not an Admin
+rejection or another XA decision. For an already authorized, verified merge,
+including **Merge and post note** in sole-phone recovery, proceed in the same
+run to the journaled `runner.submit` phase once after review. Do not close
+Admin, ask for review, or stop solely on this notice. It is not proof of a
+merge. A deletion on the keeper, unbound notice, mixed error, unexpected loss,
+restriction or changed evidence is not this case. Never infer approval from
+the label. Apply the separate login gate below.
+
+For **Resume merge and post** after a saved stop before submission, preserve the exact original action choice
+and caller, verify the journal and prior outcomes first, then recheck that
+pair and its current warning. Never submit from old prose or an old snapshot.
+Do not present the initial two choices again. Never switch on failure or
+bypass another restriction. Reconcile uncertain actions read-only.
 
 **Separate login warning:** If Admin says the other account's login will
 be disabled, first verify both IDs, the retained login and the exact login
@@ -755,22 +846,58 @@ Use the execution reference's bound login-loss approval. This exception
 does not add a confirmation to routine merges, authorize another account,
 or resolve a credential conflict, access denial or uncertain submission.
 
-**After a verified merge:** Keep the pair receipt and surviving UUID across
-replies. Never repeat the merge to finish cleanup or a note. If hosted
-`update-customer` requires confirmation, preview only the planned contact
-delta. Show the exact removal, retained contacts and pending note status.
-Ask separately, with these choices:
+**MCP contact procedure for every authorized cleanup.** Keep any Admin
+pair receipt and survivor across replies. Never repeat a merge to finish
+cleanup or a note. This also applies without Admin, including a single
+profile, an explicitly requested repeated entry, a confirmed misassignment
+and a newly supplied keeping email.
 
-Apply this contact cleanup to the surviving profile?
+When a verified merge is followed by a cleanup blocker, keep the merge
+receipt, survivor, original caller and remaining posting intent separate.
+**Preview contact cleanup** continues only this survivor's MCP preparation.
+Never reopen Admin, repeat a merge or submit a contact update on that
+command. Reconcile any uncertain write read-only first. Reload the current
+contact helpers after a source refresh, not a cached earlier function.
+Use `cleanup.prepareHosted` in the contact-only procedure for consolidation;
+it batches preservation checks and prepares the exact preview without UI.
+If the verified survivor or original authority is unavailable, stop for
+that fact. Do not infer a completed merge from the button or prose alone.
+
+1. Reuse the complete current target snapshot, or read it once. After a
+   merge, start from a fresh survivor read. Use the
+   [contact-only procedure](references/browser-execution.md#connector-first-contact-only-update)
+   without loading browser setup. Plan only the exact authorized changes.
+   No change means no preview, write or redundant verification.
+2. Describe `update-customer` once. Reuse the helper's validated preview
+   when prepared; otherwise preview its exact variables via
+   `opshub_execute_mutation` without `confirmed`. Show the target, retained
+   contacts, precise additions/removals/primary and name changes, and pending
+   work. The workflow's identity and keeping-contact choices are not approval
+   of the preview. Ask separately for the actual target:
+
+Apply this exact contact cleanup to the selected profile?
 
 - Yes, apply this exact cleanup
 - No, leave the contacts unchanged
 
-Only explicit approval of this preview permits confirmation. Recheck the
-same survivor and saved contacts before applying it once. If the plan
-changed, do not apply a stale preview. Verify the final saved contacts
-before resuming the original note. Keep a denied or unverified CONTACT
-operation pending with the specific blocker; never use a test write.
+3. Wait for explicit approval of that preview. On decline leave contacts
+   unchanged and report dependent work still pending. Recheck the original
+   request, operator, target, complete saved state and exact plan. A change
+   invalidates approval; resolve it and preview any revised edit anew.
+   Submit the identical variables once with `confirmed: true`. Require the
+   production `customerService.update.updatedCustomer.uuid` to match and
+   verify the saved result per step 7 before continuing.
+4. Only a verified pre-submit capability gap (missing UI-only data or an
+   edit MCP cannot uniquely target) permits the scoped background editor
+   under browser guidance. Never switch surfaces for denial, authentication,
+   missing approval, errors, changed identity or uncertain writes. Reconcile
+   uncertain outcomes read-only through MCP; no retry or dependent action
+   on an unverified result. When permitted, open only the verified
+   `https://opshub.apps.opendoor.com/customers/<retained-UUID>` in a separate
+   unfocused task window. Check a wrong route immediately. Follow the
+   [scoped editor procedure](references/browser-execution.md#contact-editor-targeting-and-same-run-recovery)
+   including disabled Save diagnostics, one form-associated save and one
+   fresh verification. Never edit an operator-owned form.
 
 **Home Access Status is not identity or merge permission.** For an otherwise
 authorized, qualified pair, different profile labels (e.g. Deny on an unnamed
@@ -785,11 +912,11 @@ respect that constraint and retain the original answers and receipts.
 
 1. Send `Account merge started`. Reuse the original lookup's surviving customer UUID, supplied phone, duplicate IDs, and confirmed primary email; retain them through completion. Avoid another lookup unless evidence is missing or contradictory.
 2. Open Admin in a separate **unfocused** task window using the selected browser's documented controls under `browser-navigation`. In Skill Router, use the re-enabled Agent 360 MCP connection; desktop chats may use native ChatGPT Chrome when supported. A tab group in the operator's window is insufficient. If the selected surface cannot provide the required background window, report that precise capability blocker and retain the pending workflow. Reuse an existing window belonging to this workflow if available. Never reuse the user's active tab or steal focus.
-3. Follow the XA's demonstrated search sequence: **open `https://admin.opendoor.com` → wait for Admin readiness → click Customers → finish typing the full confirmed primary email → press Enter**. An Okta “Connecting to…” interstitial, including its generic “Sign in with your account” heading, is not a settled sign-in blocker. Apply **Admin access readiness** in the execution reference before asking for login: wait on that bound task tab, allow its one session recovery only before any uncertain customer write, and continue this run when Admin is ready. A real password/MFA/account-selection prompt, access denial or exhausted readiness recovery keeps the original workflow pending with its precise blocker, not another verification/merge decision or an ephemeral browser approval dialog. Use the visible Customers link; `a[ui-sref="customers"]:not(.nav-list-item)` worked in the October 22 checks, while the generic text selector selected a covered duplicate navigation link. Wait for `input[placeholder="Search"]` to exist before filling; a successful click does not mean the destination has finished loading. Keep that field focused with the cursor at the end. Use the selected surface's documented Enter control, then wait for and verify the actual matching result. If it does not appear, complete **Search submission and same-run recovery** in the execution reference before declaring a blocker; repeating Enter is not that recovery. Admin result links use numeric Admin IDs, not OpsHub UUIDs: wait for a result row containing the confirmed full email, read its actual href, and retain that Admin ID. Never wait for an OpsHub UUID substring in an Admin href; this wasted 15 seconds on October 26. Do not bypass the Customers click with direct navigation or scripted form submission. Do not search by name. Use a verified phone or other confirmed identifier only when the primary email is unavailable, except for the single verified-phone recovery after a newly saved email described in the execution reference.
+3. Open `https://admin.opendoor.com`, wait for readiness, click the visible Customers link and search the full confirmed primary email. Use **Admin access readiness** in the execution reference: allow the bounded Okta transition/recovery, not a new approval for a transient Connecting screen. A genuine password, MFA, account choice or access restriction still stops. For Agent 360 reload the current `scripts/admin_access.js` after a source refresh. Use its `io.openCustomers` → `io.search` → `io.openKeeper` sequence in the same call, including for a fresh authorized continuation. It checks the exact bound tab, not the count of active tabs across windows. After the verified Customers click and visible form it navigates that same task tab to Admin's read-only search results using the encoded query. This replaces typing and Enter **only for Agent 360 Admin**: never use browser_fill, browser_press_key, pointer clicks on Search, scripted form submission, hidden APIs or focus changes. When the exact duplicate is not suggested, use the execution reference's pair-bound io.search on the verified keeper's merge page with the retained duplicate UUID and that second profile's own saved email and phone, not a raw query. Search by the duplicate's distinct email first, otherwise its own verified phone. The caller phone is a desired final contact, not a search key unless it is actually saved on the duplicate. A loading or unverified search is not an empty result. Recheck the pair before warning review. Preserve the original target, decisions, authorization, journal and receipts. Stop on real focus or binding loss. On supported native Chrome only, fill the verified visible input and press Enter once. Never skip the Customers click, guess a record URL, use an OpsHub UUID as an Admin ID or search by name. Verify an exact primary email in the visible result row and its actual numeric Admin href, reusing a matching auto-opened record. Follow bounded search recovery in the execution reference if needed. Only use a verified alternate identifier when the primary email is unavailable or the documented newly saved email exception applies.
 4. Open the primary-email record (the **keeping** customer), then reach **Links → Merge** using the tested customer-to-Merge navigation helper in the execution reference for an already-retained exact pair on Agent 360. Reuse its current sources and grouped visible-control checks instead of improvising selectors or separate click/wait turns. If already on this customer’s Links page, skip the Links click; if already on its merge page, skip navigation entirely. Select the qualifying duplicate immediately using its reviewed current descriptor; opening its details is inspection and does not submit a merge. A failed navigation click stops dependent waits/actions, never a ten-second wait for a page that was not opened. Check the displayed keeping customer and primary email, review the irreversible warning, then click **I'm sure. Merge them.** under the existing workflow authorization. The agent handles ordinary Admin confirmation. Apply the separate login warning gate above before any submission.
 5. Immediately after the final click, send `Merge submitted — checking Admin result`. Inspect the automatically updated merge screen once, tied to the retained keeping/duplicate pair. **Admin completion does not require a lasting banner or empty Potential Duplicates list.** Either a new `Merged customers` success toast for this submission, an explicit completed-merge receipt, or the settled post-submit transition from the inspected duplicate details + final warning to the same verified keeping account with the removing/merging details and warning cleared establishes completion. The last state is Admin's normal completion even if the old duplicate remains in the sidebar or the toast was missed. Require a ready, non-loading merge screen and the exact pre-submit pair; a blank initial page, generic green keeping checkmark, matching contact details, click acknowledgement, spinner or timeout is not completion. Use the read-only pair-bound result probe in the execution reference to capture this transition, not repeated screenshots or demands for another success indicator. Retain the verified pair's receipt and exclude it from subsequent merge actions even if it is still suggested. Inspect only genuinely remaining distinct qualifying accounts and perform their reviewed sequence once each; never reselect a completed pair to see whether it merged. For a genuinely uncertain submission, use one bounded result wait and, only if still ambiguous, one exact-account read-only recovery from the reference; never repeat the final click. If recovery cannot establish completion, report `Merge submitted; result unverified` with the actual missing evidence/access blocker and keep dependent work pending. Verify results yourself, never ask the XA to watch Admin or certify success. Once all required pairs are verified, leave Admin and continue steps 6–8 immediately; no refresh loop, event-history audit or second completion check.
-6. After verifying the Admin merge, send `Admin merge verified — checking contact cleanup`. Read the surviving contact through the official MCP first; use a page only for a missing UI-only fact. For that fallback open the surviving OpsHub customer at `https://opshub.apps.opendoor.com/customers/<retained-UUID>` (plural `customers`, never `/customer/`) and inspect the **full email and phone lists**. Prefer an already-verified exact customer URL when retained. A 404 is a wrong route, not evidence that the customer disappeared: inspect the current URL immediately rather than waiting for Customer Info or returning through Admin. Keep only the confirmed primary email. If the XA lookup supplied a phone, keep that exact number as the sole primary phone and remove all others; otherwise preserve the existing phone list. Use the official delta path above first. Only for a pre-submit capability gap use the source-verified `UpdateCustomer` delta runner in the execution reference for qualified consolidation, including an explicitly selected first/last pair. Resolve any email-format review above before another write; then the runner preserves unchanged unknown-name fields without silently dropping a confirmed name correction. An unresolved name choice still blocks. Preserve unknown names unless the rare fallback is actually required. It requires complete saved contact evidence, exact number/type targeting, and fresh verification; deltas are not replacement lists. Otherwise use the scoped customer editor, remove extra contacts in one pass, and save once with its exact form-associated Save. A generic `edit_customer.fields` object does not establish list support; never guess keys or try speculative writes. If Save is disabled, use the read-only full-form probe and the supported contact-only path before reporting the precise blocker, not another request to do the same edit manually. Preserve unrelated fields and communication preferences. If already correct, skip the write.
-7. Perform **one fresh read** of the surviving OpsHub profile after cleanup; verify the complete lists show only the primary email and, when supplied, only the original phone with the same number. If a corrected name was selected, or the rare authorized temporary-name fallback was required, save its exact first/last fields with the contact cleanup in step 6 and verify those fields in this same read, preserving roles and all unrelated fields. If the fresh complete step-6 read already proves every desired field is correct and no write is needed, it satisfies this check. A fresh authoritative read tool suffices only if it exposes the full saved lists; otherwise reopen the scoped editor once after the save, not once per field. This is persisted-save verification, not another edit. Use `get_customer_profile(customer_uuid=...)` only if its documented response supplies the missing fields; `get_customer` takes a lead/address token, not a customer UUID. Extract only the relevant fields from a large response, never dump event history. Compact `list_customers` results, a primary-email-only response, and Admin's merge confirmation are insufficient. Retain the successful read and immediately continue the original task. Say `Contact cleanup verified — continuing the original task` only after a nonempty edit was verified; when the fresh complete read already showed the desired contacts, say `Contacts already correct — no contact changes needed` instead. Do not recheck contacts during posting. An unchanged verification editor may stay open while a connector posts the note; do not cancel it and probe Customer Info again just to post. If UI posting requires it closed, use the observed Cancel once only when there are no unsaved changes. Note read-back never requires reopening contact editing. If the editor/read fails, allow one state-based recovery with a readiness wait up to 10 seconds; if still unavailable, report the exact unverified fields and stop rather than cycle through selectors, reloads and alternate tools.
+6. After an Admin merge, report `Admin merge verified, checking contact cleanup`. Use the MCP contact procedure above on the survivor. For verified-caller sole-phone recovery, preserve the complete original caller snapshot as specified above. For ordinary consolidation, keep only the confirmed primary email and, when supplied, only the original caller phone as primary; otherwise preserve the existing phone list. Include an explicitly selected name pair in that same update. Respect the narrower repeated-phone, prerequisite and unrelated-profile scopes instead of consolidating those contacts. Resolve email-format or name choices first. Preserve unknown names unless the authorized rare temporary-name fallback is required. Never send replacement lists or unrelated fields.
+7. Verify once with fresh `get-customer` on the exact target. Compare both complete contact lists, primary states, typed numbers, intended names, roles and preserved preferences with the reviewed plan. Reuse the runner's verified read, or the initial fresh read for a no-op. A primary-only result, mutation receipt or Admin confirmation alone is insufficient. For an already-established UI-only gap use the scoped editor verification in the execution reference only after a known successful save. Keep an unverified result pending with the exact missing evidence. Report `Contact cleanup verified, continuing the original task` only for a nonempty verified edit; for a verified no-op say `Contacts already correct, no contact changes needed`. Do not recheck during posting.
 8. After verification, including required unrelated-profile phone cleanup above, immediately resume the original authorized XA workflow, not a new draft-only task. For a retained Agent Verification request, return the confirmed same-person pair, surviving UUID, original phone, chosen email and fresh saved evidence to the agent-verification skill's post-merge check before any Alfred, credential or note step. Contact cleanup alone never proves agent verification. Follow that owner's outcome and documentation rules; do not require a post for a verification that was unnecessary. A current escalation request such as `escalate to [person/team]` authorizes sending Slack and posting the CONTACT note: complete the escalation's routing/thread/coverage gates, send once, capture its verified permalink, then post the five-field note once to the surviving caller UUID. Do not ask whether to create a draft or send/post, and do not require another `send and post it` or `Post it`. Preserve an explicit draft-only/paste-only or do-not-send/post choice instead. For an authorized note-only task, post only that note. Reuse an already-successful Slack receipt and finish only the pending note; inspect uncertain outcomes before retrying. If this is a resumed run and the note is already confirmed posted, do not post it again. Send `Account merge completed — primary email and phone verified` outside the note only after the required cleanup and note posting succeed. Close the task window/tabs when done.
 
 ## Execution detail and reuse
@@ -801,11 +928,12 @@ contact-editor recovery and browser batching procedures used by steps 2–7.
 It is not a prerequisite for asking the initial missing caller/identity/email
 question. Reuse its current contents and verified context; do not restart
 discovery or read browser procedures while the XA answer is still missing.
-A refreshed entry source invalidates older execution-reference reads: reload
+An explicit “Continue merge and note” in a saved call continues only its outstanding authorized steps after checking its existing receipts and uncertain outcomes, never a new caller or a repeat of a completed action. A refreshed entry source invalidates older execution-reference reads: reload
 the current reference and trusted helpers once when browser work next becomes
 necessary. For **Continue unfinished work** after a pre-submit Admin navigation
 blocker, resume step 4 on the same verified keeping record when still bound.
-Use the reference's direct `nav.bindAgent360(tools, ...)` and `nav.open` with
+Use the reference's direct `nav.bindAgent360(tools, ...)` and `nav.open`
+(through `io.openRemaining` for a subsequent pair) with
 the retained pair, answers, authorization and reconciled journal. A closed
 Switch tabs menu is normal: navigate through the visible controls, not just a
 visibility check or a request for the XA to open Merge. A previous assistant

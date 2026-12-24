@@ -181,6 +181,23 @@ completed handoff or treat assignment as resolution of the underlying work.
 
 ## Tool map (this Codex setup)
 
+**OpsHub MCP first across all Zendesk routes (December 23, 2026).** Treat
+page, tab, badge and "open" instructions as facts to verify, not browser steps.
+Use official OpsHub MCP for status labels, Flags, offers, assessments, visits,
+contacts, history and other supported reads. Keep the full checks the case
+requires. Reuse current matched results, batch independent reads, and use the
+specific generated query when a dedicated read lacks detail. A sparse property
+summary is not the limit of MCP. See the current-stage card for exact labels.
+This takes precedence over older page-first examples throughout the package.
+
+Before browser navigation, identify the remaining required fact, why it can
+change the answer, safety check or authorized action, and why the applicable
+MCP reads cannot supply it. Only then use one permitted focused UI fallback.
+Never browse for duplicate confirmation, an appendix-only label, unrelated
+Flags, a trial assignment, or to bypass denial, authentication or uncertain writes.
+Keep verified context; mark unsupported details unverified with the specific
+gap. Do not guess or make a dependent claim. Keep existing no-lookup paths.
+
 Use the exact recipe-required read, not a whole connector catalog. Ticket/comments:
 Zendesk `get_ticket` / `get_ticket_comments` or sufficient current server-held evidence.
 Use official OpsHub phone or email search, verify with `get-customer` (uuid).
@@ -217,6 +234,12 @@ Read it once for a required stage check, not repeated broad playbook packets.
 The known-case no-reply requirement below is unchanged.
 
 **Record-grounded replies and visible OpsHub context (Sam, November 30, 2026):**
+For a seller simply asking to use existing assessment photos, apply the
+[short photo route](skills/zendesk-record-retrieval/recipes/preliminary-next-steps.md)
+before generic offer, policy or follow-up research. It supplies the complete
+matching photo rule. Check stage via MCP; a missing display detail alone
+does not turn photo instructions into an offer-status investigation.
+
 For property-specific messages, including a customer merely sharing an appraisal
 or inspection report, verify the requester's role and transaction side and let
 the matching current qualified transaction's stage govern the reply. Do not

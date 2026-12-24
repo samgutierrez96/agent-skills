@@ -20,27 +20,28 @@ try {
   let clicks, rejected, uncertain, wrongSelection, changedRoute, io;
   const tools = {
     async mcp__browser_mcp__browser_execute_script({code}) {
+      if (code.startsWith('(function activateNavigation(')) {
+        const {selector} = JSON.parse(code.slice(code.lastIndexOf(')(')+2,-1));
+        const control = page.locator(selector);
+        assert.equal(await control.count(),1);
+        const label = (await control.innerText()).trim();
+        clicks.push(label);
+        assert.ok(!/I'm sure|^Merge$/.test(label));
+        if (rejected) return mcp({result:{ok:false,reason:'synthetic-click-rejected'}});
+        const result = await page.evaluate(code);
+        if (wrongSelection && label.startsWith('Alex')) {
+          await page.locator('#removing p').evaluate(e=>{e.textContent='UUID: 33333333-3333-4333-8333-333333333333';});
+        }
+        if (changedRoute) await page.evaluate(()=>history.replaceState({},'', '/admin/customers/9999/links'));
+        return mcp({result:uncertain ? {ok:false,maybe_landed:true} : result});
+      }
       const before = await page.content();
       const result = await page.evaluate(code);
       // Static observations never inject markers or use DOM actions; fixture timers alone may change content.
       if (!await page.evaluate('window.delayed')) assert.equal(await page.content(), before);
       return mcp({result});
     },
-    async mcp__browser_mcp__browser_click({selector}) {
-      const control = page.locator(selector);
-      assert.equal(await control.count(), 1, 'exactly one current observed plain-CSS target');
-      assert.equal(await control.isVisible(), true, 'never click hidden duplicate markup');
-      const label = (await control.innerText()).trim();
-      clicks.push(label);
-      assert.ok(!/I'm sure|^Merge$/.test(label), 'navigation never opens a warning or submits a merge');
-      if (rejected) return mcp({ok: false, found: false, error: 'synthetic-click-rejected'});
-      await control.click({timeout: 1000});
-      if (wrongSelection && label.startsWith('Alex')) {
-        await page.locator('#removing p').evaluate(e => {e.textContent = 'UUID: 33333333-3333-4333-8333-333333333333';});
-      }
-      if (changedRoute) await page.evaluate(() => history.replaceState({}, '', '/admin/customers/9999/links'));
-      return mcp(uncertain ? {ok: false, landed: false, maybe_landed: true} : {ok: true, landed: true});
-    },
+    async mcp__browser_mcp__browser_click() {throw Error('pointer not permitted for navigation');},
   };
   const options = () => ({operationId: 'synthetic-request:navigation', pair, keepingEmail: 'alex@example.invalid',
     identityVerified: true, mergeAuthorized: true, pristineTaskTab: true, priorWriteUncertain: false, journal: [], io});
@@ -55,6 +56,7 @@ try {
       + '<div id="content"></div><a style="display:none" href="' + target + 'merge">Hidden Merge</a>');
     await page.evaluate(({section, direct, delay, incomplete, ambiguous, selected, wrongEmail,
       candidateHeading, nestedHeading, pair}) => {
+      document.hasFocus = () => false;
       window.delayed = Boolean(delay || incomplete);
       const nav = document.querySelector('nav');
       const content = document.querySelector('#content');
@@ -64,9 +66,9 @@ try {
       const render = () => {
         content.innerHTML = '<aside><h4>' + (nestedHeading ? '<span>' + candidateHeading + '</span>' : candidateHeading)
           + '</h4><input ng-model="customer_merge.query">'
-          + '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>'
-          + (ambiguous ? '<a class="media" href="#candidate-2001">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>' : '')
-          + '<a class="media" href="#candidate-2002">Different Person other@example.invalid (202) 555-0199</a></aside>'
+          + '<a class="media" href="#" ng-click="customer_merge.setMergeCandidate(customer)">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>'
+          + (ambiguous ? '<a class="media" href="#" ng-click="customer_merge.setMergeCandidate(customer)">Alex Morgan alex.secondary@example.invalid (202) 555-0101</a>' : '')
+          + '<a class="media" href="#" ng-click="customer_merge.setMergeCandidate(customer)">Different Person other@example.invalid (202) 555-0199</a></aside>'
           + keeping;
         const select = () => {
           if (document.querySelector('#removing')) return;
@@ -275,6 +277,16 @@ try {
     checks++;
   }
 
+  await fixture();
+  await page.evaluate(()=>{document.hasFocus=()=>true;});
+  assert.equal((await open()).reason,'admin-page-not-in-background');
+  assert.equal(clicks.length,0);
+  checks++;
+  await fixture({section:'merge'}); prepared=await open();
+  await page.locator('a.media').first().evaluate(e=>e.setAttribute('ng-click','customer_merge.merge()'));
+  assert.equal((await select(prepared)).reason,'candidate-changed-or-ambiguous');
+  assert.equal(await page.locator('#removing').count(),0);
+  checks++;
   await fixture(); rejected = true;
   result = await open();
   assert.equal(result.state, 'blocked');

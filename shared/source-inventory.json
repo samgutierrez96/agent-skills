@@ -17,7 +17,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-zendesk/SKILL.md",
       "destination": "adapters/experience-live/xa-live-zendesk/SKILL.md",
-      "sha256": "5bcc272972c4eef638ecd4e8173b1f3ff7aa4d5d4af985dad824c7b18f037a0a",
+      "sha256": "dd78653cca09348aadf2b9609deb5afcd153f85373d9a0504db41c315af642bc",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -47,13 +47,13 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-context/SKILL.md",
       "destination": "adapters/experience-live/xa-live-context/SKILL.md",
-      "sha256": "dd44256d880f8cb90cc5fbfbb03109b8fbe49e6df0420225f5bec089b3a75545",
+      "sha256": "f8c075c0af71ea7bcdeeedd939911ec5db2a5ff402136d9aaba150c8d8a7b707",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-routing/SKILL.md",
       "destination": "adapters/experience-live/xa-live-routing/SKILL.md",
-      "sha256": "0f4d664ee67f7b7616c58b9382346445252cdd03f7f24fb364f39a72a59111fa",
+      "sha256": "d39a4f7db3c56d04cc825c15d5cc835b30208c6745a991db2666f071c719b248",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -65,19 +65,19 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Production/live/shared-library.md",
       "destination": "adapters/experience-live/xa-experience-live/SKILL.md",
-      "sha256": "ed73860caca7c8fcb9cf731b17bd3d718088fa5dc57f280f15ae5fa3c3ccc347",
+      "sha256": "c51b3a24a91ed94488026a41b43eebdf4a0b2fe4dcdfd6a5204de85a8b72f510",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA AI Toolkit/START HERE.txt",
       "destination": "adapters/experience-live/Start.txt",
-      "sha256": "f5e0f2e4235a6bf5f0f3c4df1dc8a547e9f0881e0bc47f3cd6a2e56dd8c56fdc",
+      "sha256": "89d6462bd88c10b5c5f7748baf243be0aae73b3933bdb7391abd655bbed03b17",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Upgrade.txt",
       "destination": "adapters/experience-live/Upgrade.txt",
-      "sha256": "69287fc1053c69cb29af17d1fad23586253e0c273553530b34d6c2df5ad0e6df",
+      "sha256": "5ab256e83640c32d057fa5478577887736d9e473763c61d632121775bc51adfd",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -89,7 +89,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/START HERE.txt",
       "destination": "adapters/experience-live/Chat setup.txt",
-      "sha256": "b28d20c615826b3cb6d6279a1bde7bf8f8c333dd798de0ee0b0b3cc1b8acf922",
+      "sha256": "98916abdd6dfd34bc7d79405e09538787ecfc7634c9e1be8aab94b5d0b85827d",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -101,7 +101,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Production/live/Agent 360 setup.txt",
       "destination": "adapters/experience-live/Agent 360 setup.txt",
-      "sha256": "a1df86e20acde12ed290c3a1e64c5079ee0baba5c35b4f84c79a8adc04a6f833",
+      "sha256": "9ab360a9494a53a7a4fa3c49f50afb7b7b891c929c084f7476259ce731189915",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -113,7 +113,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Production/live/Connector check.txt",
       "destination": "adapters/experience-live/Connector check.txt",
-      "sha256": "98105846be8c8a912a23312cc6492c52827d780b5f51bc4ae8cc1f196dbff66f",
+      "sha256": "af8f1ff8f6ac8f56b2d95637b409e1e890d21b6f3a50cdee3dcbc11553cf2ce1",
       "provenance": "XA Live distribution source. Internal setup appendix and server remain outside Git."
     },
     {
@@ -305,31 +305,31 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/admin_access.js",
       "destination": "skills/xa-admin-account-merge/scripts/admin_access.js",
-      "sha256": "fc6198ced6d478d8f00f839b7e4a5b99edf287596e35df8f02867907db008a89",
+      "sha256": "11fc1a6b41fb0328c89b179591987f99702b5746117ab394452fac947eb9a517",
       "provenance": "November 30, 2026: bounded Admin/Okta readiness and one session recovery before customer writes; preserves original workflow decisions, real authentication/access blockers and no-replay guards. Synthetic DOM/transport validation only; no customer data or live actions."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_admin_access.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_admin_access.mjs",
-      "sha256": "443e1d7e1dae1c64fee74087dd6a8366ceaa697f5bb82cbaf358d40ea08fbc68",
+      "sha256": "73959d2aa87fd80a20b6e43eec177d2c75a588e27bde5225d23aa40b6bf52ad7",
       "provenance": "November 30, 2026: bounded Admin/Okta readiness and one session recovery before customer writes; preserves original workflow decisions, real authentication/access blockers and no-replay guards. Synthetic DOM/transport validation only; no customer data or live actions."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
       "destination": "skills/xa-admin-account-merge/references/routine-contact-check-cases.json",
-      "sha256": "6809a3ca9829f56dc7985f2083a92c70de91dd81fc760126b7144611089e1fb0",
+      "sha256": "37fbeda2b03d3586e52106d781398f82515c3c00d455e2ed73dde584dbe4b762",
       "provenance": "November 24 MCP-only routine contact cases, extended November 25 with scoped incomplete-seller cases, seven contextual single-email merge cases and source-owned comparison samples; November 30 adds seven confirmed-name-variation cases; December 7, 2026 adds phone-assignment/account-ownership cases and neutral relationship choices; December 8 revises these for verified-caller sole-phone recovery, selected-name restoration and multi-phone cleanup boundaries. Synthetic maintenance expectations and presentation fixtures only; not live actions, recorded model evaluations or timing evidence. December 10, 2026 adds ten bounded full-name discovery cases across caller roles, including no-search/reuse budgets, ownership ambiguity and no-replay boundaries."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_actions.js",
       "destination": "skills/xa-admin-account-merge/scripts/merge_actions.js",
-      "sha256": "d271dedc1bcb487cbe65fcf5e76089547a9b8f7de08aeed6423144da3064e91c",
+      "sha256": "911e88a37554bf9069d3734ccf4e0d15ecce516640ff8fb893e6244116a3792b",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_merge_actions.mjs",
-      "sha256": "173a95a6c2387da991b64b89c4ab99951e62a8c1bc5ee975728ecb5bb51d656f",
+      "sha256": "45e3c732d5a29199e3f4b2e394ceca7239a8727e873e876503d796609f7e973d",
       "provenance": "November 23, 2026: staged pair-bound Admin execution and synthetic regression. Preserves separate identity/warning review, original authority, bounded DOM readiness and no-replay receipts; no live customer actions."
     },
     {
@@ -353,13 +353,13 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/contact_cleanup.js",
       "destination": "skills/xa-admin-account-merge/scripts/contact_cleanup.js",
-      "sha256": "646b8eb33011f8b3a0d70b2dd5db96c9660fc23b8ff224d81f3d602495e5b84c",
+      "sha256": "fbf8ff8b275d1c1efae0d4767a5cb66957896305d72de38b3aabd8df5c3b0b37",
       "provenance": "November 20, 2026: qualified single-pass contact cleanup and synthetic verification; no live customer actions"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_contact_cleanup.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_contact_cleanup.mjs",
-      "sha256": "521e04946bbbe82b52d9fbe7bf89f7bf29d8b7343e6d4b17d8b38ca1953b8ae9",
+      "sha256": "6c4812ae48c516ebf16c298a1b44925ebb143e602f15b48db6f5eaa2f5e2a2c8",
       "provenance": "November 20, 2026: qualified single-pass contact cleanup and synthetic verification; no live customer actions"
     },
     {
@@ -371,13 +371,13 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/merge_result_probe.js",
       "destination": "skills/xa-admin-account-merge/scripts/merge_result_probe.js",
-      "sha256": "49ba05efb4e6af387125cfc908971e79468607079543c3000da2ee7dfbb37303",
+      "sha256": "f4cdb78caace894cccc1163f4a0500a4e9f0027cacbbec0c11f5f1c1997bfe10",
       "provenance": "November 30, 2026: heading-bounded panel reads support sibling form layouts without including an earlier profile; multiple UUID-labelled identities fail closed. Retains warning, pair-bound completion and no-replay guards; synthetic isolation tests only. Canonical repository and installed runtime match."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_merge_result_probe.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_merge_result_probe.mjs",
-      "sha256": "43f61ac8bbbe308de4f566a5aa16bdcce1c4f5d0356d5e80e2096a110ff73d4f",
+      "sha256": "0fa7278e3221b912355466895c24a73e7c8d8190b3d25c51f2d4476558e7206b",
       "provenance": "November 30, 2026: adds sibling-heading/forms, exact distinct identity scope, read-only DOM and ambiguous multi-identity fixtures to existing warning/completion/error guards. Synthetic isolated browser only; canonical repository and installed runtime match."
     },
     {
@@ -407,7 +407,7 @@
     {
       "source": ".codex/skills/kb-answer-for-callers/SKILL.md",
       "destination": "skills/kb-answer-for-callers/SKILL.md",
-      "sha256": "c27f628b9457ba061ed11b6f24b34b99496ccf56538d9675468c144419b544bd",
+      "sha256": "8aa7c0f5db6942dd2b40a7c3dbc7e073d1f38f3e0216af855a0e0ac01eb8903b",
       "provenance": "Claude skill adapted November 4, 2026 for shared business-wide retrieval, available connectors, workflow output compatibility, and company-knowledge-update evidence handoff"
     },
     {
@@ -450,7 +450,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/AGENTS.md",
       "destination": "adapters/codex/zendesk-record-retrieval/AGENTS.md",
-      "sha256": "872c1aad29d960e8c8f547de7e2a16bed296301935bb63430a2b2496973f9ec8"
+      "sha256": "746101af5912e8c4ac48a2a8590fd06c0f1a5aea9b0ecfcb8ed2fcc66bde9a01"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/decisions-and-conventions.md",
@@ -475,7 +475,7 @@
     {
       "source": ".codex/skills/agent-verification/SKILL.md",
       "destination": "skills/agent-verification/SKILL.md",
-      "sha256": "d1743f14408746be3600453f77cc47881cc0a0f9f44491dabbd9a5a8a1835382"
+      "sha256": "5700eb819855f7e5347ec1e72dc91e7fd9320543228ea96f06b97ec08c62ab2f"
     },
     {
       "source": ".codex/skills/agent-verification/agents/openai.yaml",
@@ -485,7 +485,7 @@
     {
       "source": ".codex/skills/opshub-context/SKILL.md",
       "destination": "skills/opshub-context/SKILL.md",
-      "sha256": "74157ee96747a4862bec6dcd8400b3db00e32b5babb3002bd574f0a4f401ff1f"
+      "sha256": "c1c5020058b5ddcf66b7de17e7e0e3023b4f888ce67dd661235ea6c7630999cd"
     },
     {
       "source": ".codex/skills/opshub-context/references/transaction-status.json",
@@ -522,12 +522,12 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "55bb49eed0666950b7683f91b06f6302c740d70c4ed7f38bdaaec090f3cbec12"
+      "sha256": "e7139d38fa740964d90f5c01405488a4e001d177df446feae7d1fab3e6433438"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
       "destination": "skills/xa-admin-account-merge/references/browser-execution.md",
-      "sha256": "bce992646ba312a0f5bcb3d7da3186ca908fb41ac0828e062b9d709e066b2f5d",
+      "sha256": "3f20793f1cb8a080cc29db1c9cb99e0414fb5208817c853477b6d7dbd36926bd",
       "provenance": "Existing browser execution and recovery procedures moved intact from the entry skill on November 17, 2026. December 9 anchors candidate readiness on the unique scoped merge-search control, not heading wording; partial rendering settles in the same bounded observation. Identity, warning and no-replay gates remain. Isolated tests only, no live continuation. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
@@ -600,7 +600,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "d0962d0280959036c9d503ff0d62e3f0d3ade0c86c58284d828a15d34eab37fd"
+      "sha256": "a6018fbbe8336ec01bb4f7b83c81a007c64501341fdcffd59a6d344dc9693b55"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/assessment-schedule.md",
@@ -638,7 +638,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "47f25a95cfe9e17d3a2c12e11c4a38a5d23987e9a57a10f62ceced2559f95e56"
+      "sha256": "95b0185518608dd12e10a286eae22b5ffc6e8c88341928c22b557e77b7f8e758"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -660,22 +660,22 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/FAST-INDEX.md",
       "destination": "skills/zendesk-record-retrieval/FAST-INDEX.md",
-      "sha256": "8aef68688018ac98545310a3fc42e0a88f148cf45b32d85f62bf6305c7c67bf5"
+      "sha256": "52b011b4cd1bfaedc0637a88d7823b7a44959dafc3ee808206212125e363ab1d"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/ROUTING-GATES.md",
       "destination": "skills/zendesk-record-retrieval/ROUTING-GATES.md",
-      "sha256": "a5be41502ff2b0e3f8f13d137bcda8dfe04d753cd92ae2a70a5dfb906ab19089"
+      "sha256": "d7134233ffb5eb1a9e95c9532976c883f68cad4ef0c8902ea43fc61521b4dfab"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "a38c5331e49890073ef5d801023bbc56e740542ee6277bbe789f4d8401b4fdf4"
+      "sha256": "557981366a4ca456329943074d31049143409b363968c6d5997c85dc300162b9"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
       "destination": "skills/zendesk-record-retrieval/VERIFICATION.md",
-      "sha256": "154c1cd1f0cd61e8529f6b6e704844cb1c7ecabc623c2a18018a0529b3f405ae"
+      "sha256": "06f80a020b8951254067a51720a1e7f469a63e911dcefc174580a85167e86c75"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/access-resolution.md",
@@ -715,7 +715,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/buyer-condition.md",
       "destination": "skills/zendesk-record-retrieval/recipes/buyer-condition.md",
-      "sha256": "fd8fcf485af9d23b189335d08c32118a6721be866b2a592a356e9aee631e3cd7"
+      "sha256": "c1cd9e60cd1f2382f849f6276cd0cbd81b90026dfcf74adc9e24c51cffc23036"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/incident-report.md",
@@ -725,7 +725,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/buyer-listing.md",
       "destination": "skills/zendesk-record-retrieval/recipes/buyer-listing.md",
-      "sha256": "72354d66b7d0ec062f2c7cb0177132018b4a6bf129560127f5955057165bec8b"
+      "sha256": "625e98e49adcd36e3a909d5b719f619eb11bdeec70e9c200a19bc6a10ea0178c"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/offer-status.md",
@@ -750,12 +750,12 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/policy-product.md",
       "destination": "skills/zendesk-record-retrieval/recipes/policy-product.md",
-      "sha256": "20892b5317bb8c7bc6654fc71eb9328d0a5440ff4e3b63ef00c8a768771f37af"
+      "sha256": "6e302f8727570b2c32333531a9416dae4002211738c1719e7e21efb456bfacec"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/preliminary-next-steps.md",
       "destination": "skills/zendesk-record-retrieval/recipes/preliminary-next-steps.md",
-      "sha256": "5f0c9d43e5ad05f3af794b02d1997887bce5de04380f4847a804881c10e3ef49"
+      "sha256": "1e5344583eb889435a346f1db4b80f0954727b7b216cfc9f7a7657765171ee1a"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/rental.md",
@@ -770,7 +770,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
       "destination": "skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
-      "sha256": "b6fbbb4adfa7a82b4967d74d8aa5aa827264f2f7c02c522dc7a63c2785d73ab8"
+      "sha256": "ddc37e3b069ffcbc6af314ac6fa77846a1167c10bdf3515897c75cced18fc45f"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/ticket-merge.md",
@@ -800,7 +800,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/touring-access.md",
       "destination": "skills/zendesk-record-retrieval/recipes/touring-access.md",
-      "sha256": "65bdc863e6a013723f201d70d9a16363df1dfab67462ec3c280102766e01593d"
+      "sha256": "23dcc969a29fc7a8ab8a025763dfb1f4f1bad8ebe0d3016ade7b87680c84efff"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/unrelated-request.md",
@@ -859,7 +859,7 @@
     {
       "source": ".codex/skills/browser-navigation/references/agent360-execution.md",
       "destination": "skills/browser-navigation/references/agent360-execution.md",
-      "sha256": "d6a5d642ac9ad573fbb965a42bb535dbc8b6cd771f47c8a6f89f58c4c4139a84",
+      "sha256": "bc9b165111b4334963350532c6c43675c7135a0b54effd5350e2935b54275cfb",
       "provenance": "Guarded Agent 360 orchestration and synthetic regression coverage added November 13, 2026; canonical and installed copies agree"
     },
     {
@@ -882,7 +882,7 @@
     {
       "source": ".codex/skills/agent-verification/references/post-verification-notes.md",
       "destination": "skills/agent-verification/references/post-verification-notes.md",
-      "sha256": "a10c09cf96c69ceacea86a649987309a18b7835456b7cae05f7adcc5abb4c00a",
+      "sha256": "c58292e640f797b63a63f9e2fce599fd7aee73e07f306aa45a9a160980ce6004",
       "provenance": "November 19, 2026: authorized future verification documentation chain; separate IDV and XA customer notes, evidence-specific methods and independent receipts; no recorded customer data or replay"
     },
     {
@@ -950,7 +950,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/ROUTING-DETAILS.md",
       "destination": "skills/zendesk-record-retrieval/ROUTING-DETAILS.md",
-      "sha256": "e9a911eb78c7d6769ebd847d3f0ef33bfba4a68d81dc81ef3587f4d1cfa254dd"
+      "sha256": "c283361827baa9826c3b9507e7dafdfabc3ef74456e88e8d8f5770699d81235d"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/guides/case-wording.md",
@@ -1009,19 +1009,19 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
       "destination": "skills/xa-admin-account-merge/scripts/admin_merge_navigation.js",
-      "sha256": "e1fd3efac641f20d5c2ae8ac5c81e8c543fdfac19f7f662be0687db717aa4fe2",
+      "sha256": "48701deb7fa90285686496b575edf1cd6e4ea69766b204f5eeaf7847d0b49069",
       "provenance": "December 9, 2026: canonical and installed helper anchor candidate readiness on the unique scoped search and bounded candidate pane rather than heading text, with same-attempt partial-render recovery. Keeper/selected identity, warning-review and no-replay gates remain. Synthetic tests only; no live actions or timing claim. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
       "destination": "skills/xa-admin-account-merge/scripts/test_admin_merge_navigation.mjs",
-      "sha256": "c4d36d9b44892f62e24a6d80a0799c1cbb205eefd9794e3c052115ddf090ad50",
+      "sha256": "2421fcd8951d3a842cb816e977180dec0c6861654bb90e4ab19ecbc4a7cc95b6",
       "provenance": "December 9, 2026: 32 isolated synthetic navigation scenarios cover heading changes/removal, partial-render recovery, ambiguous searches, missing/unbounded panes, exact identities and no-replay guards. Canonical and installed copies match; no live acceptance claim. December 14: direct browser binding and guarded pre-submit continuation, isolated tests only."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/guides/tool-routing.md",
       "destination": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "781f4d5112f54beb0251a027e3233d206976d3b589f0c0e8afa12fb37043dcd0",
+      "sha256": "f165fcb4274682dc09ae336906914ed7cdd101be9525114c9e965fde686de9f6",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
@@ -1045,13 +1045,13 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/current-stage.md",
       "destination": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "5947aa206c20b9c0bb2a17039e5202f5c3743933ec02bb4d79b5ceef2333d857",
+      "sha256": "6d1c734be579ed774bd9081ffc226a8bd687bf98bbd6ab3aa8e3539604ca8588",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks. December 9 publication check normalized only the terminal blank line in active and distribution copies."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
       "destination": "skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
-      "sha256": "301b1d08b99fc9033d0180e2b76e2f15330acdaf400b11a7bf93194198c0990f",
+      "sha256": "acc35e70bff91a6d922fea0fb049b7bdcc73daa6e607be161eba4a8ce36bbaba",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
@@ -1160,7 +1160,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md",
       "owner": "company-knowledge-update",
-      "sha256": "5d5bdd781e60ea10dd914e77f75357d6f758b2e58f93a2dc4ad5ee657d1e12f5"
+      "sha256": "5fe912b1c286db2b3d5bdb3e30f77c33783506781ec378bf361ecd41523e6b31"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/acquisition-offer-communications-2026-12.md",
@@ -1195,7 +1195,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/SKILL.md",
       "owner": "company-knowledge-update",
-      "sha256": "3c9ccb0d997efbbf045be8dacab60881f7340539cde2aa9211ffeeb8d433f187"
+      "sha256": "0b3d9225a3042a4dada89c7d67703e7ce6f3413994a0d9b3f65df10aeda2f694"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/agent-representation-tracking-2026-10.md",

@@ -30,6 +30,22 @@ try {
   assert.deepEqual(detailed.identities.keeping.values, ['alex@example.invalid']);
   assert.match(detailed.warningText, /Both of these customers have logins/);
   assert.match(detailed.warningText, /This qualification data will be deleted/);
+  assert.ok(!detailed.standardQualificationNotice, 'login warning cannot be classified as qualification alone');
+  const ordinary = fixture.replace('Both of these customers have logins (humans).','This qualification data will be kept');
+  await page.setContent(ordinary);
+  assert.equal((await inspect({includeIdentity:true})).standardQualificationNotice,true);
+  for (const unsafe of [
+    ordinary.replace('will be kept','will be deleted'),
+    ordinary.replace('will be deleted','will be deleted. Merge denied.'),
+    ordinary+'<div class="toast-error">This qualification data will be deleted</div>',
+    ordinary+'<div role="alert">This qualification data will be deleted</div>'
+  ]) {
+    await page.setContent(unsafe);
+    const held=await inspect({includeIdentity:true});
+    assert.equal(held.state,'unverified');
+    assert.ok(!held.standardQualificationNotice);
+  }
+  await page.setContent(fixture);
   assert.equal(await page.locator(detailed.controls.submit).count(), 1);
   assert.equal(await page.content(), dom, 'observation must not change the page');
   // A panel heading can be a sibling of its form rather than its ancestor.

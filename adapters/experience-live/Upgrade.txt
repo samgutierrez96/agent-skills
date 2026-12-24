@@ -1,7 +1,7 @@
 XA LIVE 1.2 | Update the three working projects
 
 Quick help: In any of the three working projects, ask “What can I do in this project?” or type “menu”. You’ll see that project’s skills, example requests and expected results. This does not open records or test sign-ins. Replace bracketed placeholders before using an example.
-Already have three projects? Keep them. In a separate setup chat with this kit open, send:
+Already have three projects? Keep them. In Onboarding → Implementation with this kit linked, send:
 “Apply XA Live 1.2 to my three existing XA projects. Back up the affected files, preserve my other instructions, profile and connections, and update each project’s AGENTS.md, Agent 360 guide and project-local XA skills. Confirm the saved background-window rule in each project. Do not open a site or resume customer work.”
 
 Match each actual folder before updating. Save the rule in files, not just chat memory. Verify each saved copy against the kit, report inaccessible folders separately and never claim persistence from a chat reply. In a fresh chat in each project ask “What is your Agent 360 window rule? Do not open Chrome.” Expect a new separate unfocused window created by the tool, verified before use, or a stop. This is not proof of Chrome behavior. Test isolation separately on the public page only when requested. No reinstall or re-pairing for a rule update.
@@ -9,7 +9,7 @@ Match each actual folder before updating. Save the rule in files, not just chat 
 MOVING FROM AN EARLIER LAYOUT
 Finish any ongoing work first. Keep your current sign-ins. You do not need to reinstall Zendesk or redo your writing profile.
 
-Open the extracted XA AI Toolkit in a separate local setup chat. Send:
+Open Onboarding → Implementation with the extracted XA AI Toolkit linked. Send:
 “Read Upgrade.txt. Compare this kit with the XA folders I select. Keep my current sign-ins and writing preferences. Show me which three projects you will update and back up the affected files before I approve any changes. Leave my other folders and conversations untouched.”
 
 FOR THE ASSISTANT
@@ -22,8 +22,8 @@ Use the existing three main project folders in place if the teammate requests it
 
 Preview the exact changes, preserve unrelated project rules, and keep a private backup outside active skill paths before authorized replacement. Reuse the chosen style block only. If profiles differ, ask which preferences to keep. No training rules, case details or role grants in the profile. Replace only verified old toolkit instructions and corresponding local skills with the matching new Projects/<project>/AGENTS.md and .agents/skills contents, including Agent 360 setup.txt. Never mix conflicting old and new toolkit rules. If ambiguous, stop and offer the isolated new project. For saved app projects use the matching Project instructions text from the inner kit. Do not claim to have changed inaccessible settings.
 
-Validate each selected project against the new kit, including its skills and profile. Report updated, unchanged or not verified. Test in new chats with “Mode?”. Expect three projects, not nine. In Zendesk, “Test Zendesk” verifies the read connection. If browser setup is pending, offer “Set up Agent 360” in the setup chat and guide the manual Chrome extension check. Never repeat a full audit for a missing extension.
+Validate each selected project against the new kit, including its skills and profile. Report updated, unchanged or not verified. Ask “Mode?” in a new chat in each daily project. Expect three projects, not nine. Use Onboarding → Test for the read-only Zendesk connection check. If browser setup is pending, offer “Set up Agent 360” in Onboarding → Implementation and guide the manual Chrome extension check. Never repeat a full audit for a missing extension.
 
 AFTER PAIRING | Check work sites
-Seeing “Example Domain” as the tab title or heading verifies the browser only. No need to pair again. Say “Check work sites” in the same local setup chat. If the chat does not have this kit, open XA AI Toolkit locally and say “Read Agent 360 setup.txt. Pairing passed. Continue with steps 6 and 7 only.”
+Seeing “Example Domain” as the tab title or heading verifies the browser only. No need to pair again. Stay in the Onboarding → Test conversation that opened Example Domain. Say “Read Agent 360 setup.txt. Pairing passed. Check work sites using steps 6 and 7 only.”
 Expect separate results for Admin Customers (duplicate accounts), Alfred User Reviews (agent verification) and the empty credential lookup form. A visible page does not prove permission to merge or close cases. Do not test on a customer.

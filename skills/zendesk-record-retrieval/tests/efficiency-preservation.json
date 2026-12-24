@@ -5,7 +5,10 @@
     {
       "id": "tool-map",
       "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "4fe0e5b4b6736df7b778fbba0920c1c9019b769c30d8204ed14506c19d0914d4"
+      "sha256": "5fa412a91e70b1f5a39f324986785fd61d74a676989136e468b4119b2de8700b",
+      "previous_sha256": "4fe0e5b4b6736df7b778fbba0920c1c9019b769c30d8204ed14506c19d0914d4",
+      "reviewed_on": "2026-12-23",
+      "review": "Use dedicated and generated OpsHub reads for supported fields across all routes. Preserve identity, permission, coverage, focused UI-only and no-write gates."
     },
     {
       "id": "ticket-consolidation",
@@ -48,11 +51,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "9df63494972ba20815244e146cc5554b9a4345feb9b2727d174195a6100a27cf",
+      "sha256": "5039f0256bbc320a0355b4266684ec72316a8d7a6da81bdb8960c975d93ec8b7",
       "whole_file": true,
-      "previous_sha256": "56052969896300f29ddef30007bcf027716f5f7d0933e99802690fe119844fb3",
-      "reviewed_on": "2026-12-17",
-      "review": "Current qualified header governs property display independently of participation. Retain the property-only warning. Keep requester matching for private disclosure and refresh, and preserve side, history, qualification, finalization and action gates."
+      "previous_sha256": "9df63494972ba20815244e146cc5554b9a4345feb9b2727d174195a6100a27cf",
+      "reviewed_on": "2026-12-23",
+      "review": "Read labels via MCP, distinguish flip from qualified transaction state and progress, and reserve UI for material gaps. Keep property-only warning, association, qualification, finalization, disclosure and action gates."
     },
     {
       "id": "no-reply-freshness",
