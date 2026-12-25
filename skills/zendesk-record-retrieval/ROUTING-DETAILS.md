@@ -203,11 +203,36 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 
 ## Structured property evidence and listings
 
-5. For routine offer/assessment status, use the verified current flip's OpsHub
-   official task, offer and flip reads before browser fallback. Exact structured assessment,
-   status and Flags evidence satisfies its corresponding page check; do not
-   navigate or search the browser to verify the same facts again. Missing fields
-   remain unknown: name the specific required gap before one focused browser path.
+5. Use official OpsHub MCP on the requester's verified current qualified flip.
+   **Offer refresh and prior assessment reuse:** verify applicable restrictions,
+   assessment photos and report dates through MCP only. Never delegate these
+   checks to a browser, even on a trial or when a preview is truncated. Keep the
+   refresh-only shortcut when no separate assessment question needs answering.
+
+   - Identify the specific restriction that can change the answer. Check the
+     matched lead, acquisition state and current offer, then a targeted query
+     for that restriction if needed. A sparse property summary or special
+     condition flags cannot establish that restrictions are absent.
+   - Use `get-assessment-steps` (flipToken) for the matched task and completedAt.
+     For photo evidence, inspect the matched task report or attachments. Use
+     `get-assessment-assets` only with returned assetIds, or
+     `search-assessment-task-assets-by-attachments` with verified attachedTo
+     bindings when supported for that task. Require assessment origin
+     and a requester/property match, not completion, listing photos or an
+     ingestion status. Describing a query is not reading its result.
+   - Only seek report finalization if it changes the decision. Inspect the
+     retained result, not just printed excerpts. If the server truncated
+     `get-assessment-report-for-task` (taskId), use the narrower applicable
+     query, e.g. `get-key-app-assessment-report-completion-for-task` for a
+     matched Key App task. Require an explicit finalization field for that
+     claim. Never substitute task completion or retry the same large read.
+   - Keep confirmed completion, photo presence, report finalization, refresh
+     and reuse eligibility separate. If material evidence is still missing,
+     withhold only the dependent claim. State the outstanding decision or
+     next check in plain language, not a list of unavailable fields or tools.
+
+   For other required UI-only facts, identify the specific gap before one
+   permitted focused browser check. Never repeat sufficient structured reads.
    Target 20–30 seconds for routine cases without dropping required evidence.
    Stop when every outward claim and required gate is supported. Skip OpsHub for
    replies supported by the inbound alone. No appendix-only retrieval; writes
@@ -228,18 +253,15 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
    exact address match, use the returned listing URL or at most one focused
    public Opendoor search. No repeated searches, unrelated similar-listing
    pages, extra property reads solely for a URL, or browser/shell workarounds.
-   Seller's disclosure request → check the exact property's disclosure/documents
-   in OpsHub before an unavailable-information reply or listing-agent referral.
-   Use the focused structured read, then that property's document section only
-   if needed. When ready, tell Sam to attach it to the email and return both
-   attachment-ready reply and internal-note boxes; do not claim attachment/send
-   is complete. See "Public listings" for the readiness and handoff safeguards.
-   When requested disclosures, records, repair history or transaction details
-   remain unanswered, verify and include the assigned listing agent/contact from
-   OpsHub `acq-get-flip-participants` for
-   the verified flip, selecting `RESALE_AGENT`. Internal participants take priority
-   over public co-listing attribution; do not substitute a brokerage number. This
-   focused lookup is permitted; do not promise records or a response.
+   For resale seller's disclosure requests (including SD by SMS or upload to
+   MLS), apply [Seller's disclosure requests](SKILL.md#sellers-disclosure-requests)
+   before a listing-only stop. Check creation tasks as well as files. Show
+   only a manual step due now, including on revisions. Waiting is status only.
+   For a listing-agent request or handoff, follow [Listing agent contact](SKILL.md#listing-agent-contact)
+   even if the disclosure has been requested. Resolve the assigned agent via
+   OpsHub and include verified direct contact in the reply, not an MLS referral.
+   Do not assign outreach just for providing contact information.
+   For a separate condition question only:
    If the exact page or requested fact remains unavailable, stop: say the detail
    cannot be confirmed, give the independent-inspection option if they place an
    offer, and record the retrieval gap in the appendix. See the full-playbook
@@ -307,8 +329,8 @@ Reuse already loaded sections; all evidence and disclosure gates remain required
 ## Stage-sensitive assessment evidence
 
 - Stage-sensitive offer/assessment questions require property header Flags/status
-  and Assessments & Inspections, with focused browser fallback if structured reads
-  omit them. Do not infer presentation from SENT, or photos from Complete alone.
+  and Assessments & Inspections. Apply [structured evidence](#structured-property-evidence-and-listings)
+  before any fallback. Do not infer presentation from SENT, or photos from Complete alone.
 
 ## Denied viewing requester
 

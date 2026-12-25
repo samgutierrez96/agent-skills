@@ -21,6 +21,30 @@ in this playbook as evidence labels and use the live official schema instead.
 Prioritize relevant recent evidence and flag material truncation immediately.
 Never run a mutation or preview for ordinary drafting.
 
+**Read by need, not by screen.** Describe just the required generated queries
+together once per chat and current schema. Reuse them; search only an unknown
+or changed operation. A description isn't record evidence. Match the requester
+and property independently. After qualification, group independent calls and
+inspect the retained results once for IDs, actual values, times, gaps and
+conflicts. Fetch only missing decision fields. Keep mandatory checks.
+
+- If multiple required sections overlap, reuse sufficient `flip_context`
+  sections on the matched transaction. For a single fact prefer its direct
+  read. Unavailable or unauthorized sections are not empty.
+- For assigned tags use `flip-tags-query` (input.flipTokens), not the catalog.
+  Check actual scope, label and coverage. `get-special-flags-for-flip` covers
+  condition metadata, not proof of the required Flags block. Don't infer a
+  restriction is absent or use a tag as offer progress.
+- For an assessment status gap, `get-assessment-status` (addressToken) is
+  address-level. Match the current task and transaction via `get-assessment-steps`
+  (flipToken). Use [structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings)
+  for reports and assets. A visit, photo receipt and completion are distinct.
+- For disclosures, batch independent current creation-task and document reads
+  once their keys are verified. Check all owners and pages before concluding
+  neither exists. Match the current resale; distinguish historical requests,
+  active requests, shareable files and delivery. Use the disclosure rule below
+  for pending status, gaps and action. No repeat filing or outreach for waiting.
+
 <!-- preserved-rule: tool-map -->
 ## Tool map (this Codex setup)
 
@@ -42,7 +66,9 @@ its own narrowly scoped operation and verification reads.
 | Property / assessment visit | `property_get`, `list-flips-for-address`, `visit_search`, `casey_search`, `get-assessment-steps` or QC `get-quality-control-handoff` |
 | Buyer/resale or post-purchase stage | `flip_lifecycle`, `mls_listing_get`, `flip_offer_history` on verified qualified flip |
 | Repair history, completion or vendor follow-up | Shared `opshub-context` XA work orders: reuse sufficient `flip_context` or page `work_order_search` by exact flip; use only matching IDs for `work_order_get` or `work_order_messages`. Unavailable is not empty. No writes or raw vendor details in replies. |
-| Listing evidence when relevant | `mls_disclosure_get`, `mls_listing_readiness` or `pre_list_monitor_flips` per shared context. Internal records are not public attachments, delivery receipts or proof of current stage. Use `opshub_get_link` only for a needed internal route. |
+| Assigned listing agent | [Listing agent contact](../SKILL.md#listing-agent-contact): `acq-get-flip-participants` then `get-operators-by-tokens` (or token-matched `operator_search`) and `get-agent-phone-numbers` for that participant. No MLS detour. |
+| Seller's disclosure | [Seller's disclosure requests](../SKILL.md#sellers-disclosure-requests): check the current creation task via `casey_search` (all owners) or `casey_get`; separately check `flip_documents`, `mls_disclosure_get`, `resale-listing-documents-query` as needed. Missing coverage is unknown. No task creation. |
+| Listing evidence when relevant | `mls_listing_readiness` or `pre_list_monitor_flips` per shared context. Internal records are not public attachments, delivery receipts or proof of current stage. Use `opshub_get_link` only for a needed internal route. |
 | Sent offer status | `get-acq-offer-by-flip-token` and `get-acq-sell-direct-offer`; withhold amounts unless explicitly permitted |
 | Address ID / listing pin | `property_address_lookup` then verify exact unit and property |
 | Index fallback | Only scoped official `global-search` for a missing read, never after denial |
@@ -94,9 +120,10 @@ search the house number and street without the unit suffix, then match the
 returned unit number, city, state and ZIP exactly; `#`, `Unit` and `Apt` may not
 match the search index interchangeably. Never select a sibling unit. Use the
 verified address token with `property_get` and the matching current flip for the
-property page. Required Flags and Home Access facts omitted by MCP still require
-opening that page in the browser; a successful customer-page read is not a
-property-page read. See `ROUTING-GATES.md` → `Address lookup budget` for the bounded
+property record. For refresh and assessment reuse, [structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings)
+keeps restrictions, photos and report dates MCP-only. For buyer access, a
+required UI-only Flag or Home Access fact still needs the matched property
+page, not a customer page. See `ROUTING-GATES.md` → `Address lookup budget` for the bounded
 browser fallback. Do not declare OpsHub inaccessible from an empty search or
 ask for address details already supplied.
 <!-- /preserved-rule -->

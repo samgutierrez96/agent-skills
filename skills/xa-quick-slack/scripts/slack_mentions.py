@@ -39,6 +39,15 @@ def validate_message(message, recipients):
             if not isinstance(handle, str) or not re.fullmatch(r'@?[A-Za-z0-9_.-]{1,80}', handle):
                 raise ValueError('A verified group handle is required.')
             handle = handle.lstrip('@').lower()
+            # The workflow verifies the advisor's team. Enforce one matching
+            # ID/handle pair across Core offices and Agent Acquisition here.
+            if handle == 'phoenix-asap':
+                raise ValueError('Verify the current advisor coverage team before drafting.')
+            teams = {'S0BL6JZH1S5': 'mia-asap', 'S0BL1DC2XBP': 'phx-asap',
+                     'STQT96KV4': 'agent-acq-eps'}
+            if identity in teams or handle in teams.values():
+                if teams.get(identity) != handle or teams.keys() & expected.keys():
+                    raise ValueError('One verified advisor coverage team is required.')
         expected[identity] = (kind, handle)
     # A token inside code is display text, not a notification.
     visible = CODE.sub('', message)
@@ -55,6 +64,8 @@ def validate_message(message, recipients):
             raise ValueError('A Slack group label does not match the verified handle.')
         found.add(identity)
     remainder = TOKEN.sub('', visible)
+    if re.search(r'(?<!\w)@(?:agent-acq-eps|phoenix-asap|mia-asap|phx-asap)\b', remainder, re.I):
+        raise ValueError('Unsupported advisor coverage tag.')
     if '<@' in remainder or '<!subteam' in remainder:
         raise ValueError('A Slack mention is incomplete or malformed.')
     if found != set(expected):

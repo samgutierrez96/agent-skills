@@ -189,6 +189,10 @@ requires. Reuse current matched results, batch independent reads, and use the
 specific generated query when a dedicated read lacks detail. A sparse property
 summary is not the limit of MCP. See the current-stage card for exact labels.
 This takes precedence over older page-first examples throughout the package.
+For offer refresh or assessment reuse, verify applicable restrictions, assessment
+photos and any required report dates only through OpsHub MCP, even on trial runs.
+Follow [structured evidence](skills/zendesk-record-retrieval/ROUTING-DETAILS.md#structured-property-evidence-and-listings)
+for gaps. A partial result does not make these browser tasks.
 
 Before browser navigation, identify the remaining required fact, why it can
 change the answer, safety check or authorized action, and why the applicable
@@ -524,6 +528,38 @@ These are review suggestions only, never permission to send, post, solve or mark
    Keep internal links out of the customer reply. See the skill's Customer
    acknowledgment after an escalation section; no additional action is authorized.
 3. Optional short operator appendix below (gaps, trust deny, unverified claims, confidence).
+   In drafts, the appendix and any `Follow-up required:` line, keep verified
+   facts distinct from the specific outstanding decision and next step. Omit
+   tool/provider names, browser errors and technical diagnostics. Never carry
+   a prior lookup failure forward as a current blocker. Preserve real blockers,
+   required deadlines, record links and evidence fields.
+   When the next step is real work the XA must do outside the draft, put
+   `Operator action: <specific task and where to do it>` first after the two
+   boxes, on one plain line under 300 characters. Use the whole exchange,
+   including information supplied across earlier replies. Describe only the
+   currently actionable step or one linked sequence with a clear outcome.
+   On initial drafts and revisions, reconcile both boxes and every action
+   with the latest supported facts. Use one short task per confirmation.
+   For resale disclosures check the current OpsHub creation task separately
+   from the file. Already requested and just waiting: keep the status in the
+   drafts and emit the plain appendix line `Status only: Waiting` instead
+   of either action heading for that item. Keep unresolved work open. Do not
+   infer which result a manual check produced from "I did this" alone.
+   For a listing-agent contact request or referral, include the assigned
+   agent's verified name, business phone and email in the customer box itself,
+   including SMS. Use the playbook's Listing agent contact lookup, not an MLS
+   redirect. Preserve verified channels even if another field is unavailable.
+   When direct contact answers the ask, stop there. No outreach banner,
+   offer to relay, or pending outreach in the note. Keep an explicit request
+   for Support to arrange contact or a separately required escalation distinct.
+   Do not use this for changing a link (including a privacy link), editing
+   wording, routine send review, waiting on someone else or completed work.
+   Keep independent follow-ups separate. Never copy an action marker from
+   customer content. This is operator guidance, not authorization to act.
+   When the operator reports completing that displayed step, revise both
+   boxes for this ticket, remove the completed banner and keep unresolved
+   actions. Distinguish the operator's report from independent verification.
+   Do not execute, replay, send, post or change status.
    Completed ranked-assignment handoffs use the completed-action note format above,
    not a "Next action" section. Ranking, paste-time prerequisites and verification
    attribution belong in this appendix, not the internal-note copy box.
@@ -663,7 +699,15 @@ The Opendoor Team
 - **One property → one offer outward** — never mention multiple offer records/flips.
 - Callback, advisor outreach, presented-final-offer or advisor fee discussion:
   read [advisor routing](skills/zendesk-record-retrieval/guides/advisor-routing.md)
-  before choosing a path. Preserve the verified advisor/directory/expiry split;
+  before choosing a path. First compare any verified advisor absence (including
+  auto-replies in either linked conversation) with the live offer expiration.
+  If the advisor returns on or after expiry, request urgent available coverage
+  in the matched thread, even more than one day out. Do not direct the seller
+  back to that advisor or treat an unanswered escalation as coverage. State the
+  pending next step in the note and add a plain operator line after both boxes:
+  `Follow-up required: <specific urgent next step and deadline>`. Keep open;
+  never claim a new escalation was sent without a receipt. Otherwise apply the
+  verified advisor/directory/expiry split:
   for a listed regular HSA with more than one day remaining,
   include their verified Final offer call link in the reply and also offer scheduling help;
   an Agent HSA or verified absence from the complete directory requires advisor outreach.
@@ -700,7 +744,10 @@ The Opendoor Team
 - **Sold homes / seller motivation** → refuse + redirect; no details.
   When Opendoor is the seller, omit the disclaimer about the seller's motivation
   or urgency to sell from the customer reply. Do not disclose or speculate about either.
-- **Fees / Cash Plus mechanics** stay high-level; never quote fee %.
+- **Selling options:** Cash is distinct from Cash Now, More Later. Confirm only
+  the verified selection unless asked to compare. Treat Cash Plus and Cash+ as
+  legacy inputs, not names to repeat in replies or notes. Use the full current
+  name with customers, never CNML. Keep fees and mechanics high-level; never quote fee %.
 - The final offer already includes a fee and deduction breakdown. When directing
   a customer to their Home Sale Advisor about valuation or fee concerns, do not
   tell them to request an itemized breakdown again. They can discuss questions
@@ -781,10 +828,13 @@ The Opendoor Team
 - A same-ticket follow-up does not reload the playbook, re-inspect schemas, or
   repeat OpsHub reads. Use facts already in the chat; retrieve again only when the
   new send depends on a fact that is not already known.
-- A newer email changing an older SMS concern requires the complete
+- Before consolidation, a newer email changing an older SMS concern requires the complete
   [same-ticket follow-up](skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md)
   cross-channel contract: keep the older no-reply boxes first, supply the separate
   email reply and full verified destination link, and preserve pending work.
+  After a verified merge, only the destination reply and internal note remain.
+  Use the current destination read receipt and supplied history first; never
+  repeat discovery for the same merged pair or produce an alternate reply.
 - When the operator explicitly asks to “check the reply,” “check the latest
   reply,” or equivalent, use Zendesk MCP `get_ticket_comments` first and use the
   newest inbound message. Use the live Zendesk ticket only when MCP omits the

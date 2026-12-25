@@ -1,5 +1,64 @@
 # Skill manifest
 
+## Zendesk offer refresh and assessment reuse, December 24, 2026
+
+The active Zendesk project and packaged rules keep applicable restrictions,
+assessment photo evidence and necessary report dates in OpsHub MCP on both
+manual and automatic checks. Preserve verified facts and concrete operator
+follow-up without provider diagnostics. Separate UI-only access checks remain.
+
+## Zendesk disclosure and listing-agent handoffs, December 24, 2026
+
+The active Zendesk project and adapter flag only work due now. Verify the
+current resale creation task across owners separately from file availability.
+Waiting alone uses `Status only: Waiting`, not an action prompt. Keep genuine
+verification, filing and attachment steps. Provide verified direct agent
+contact without assigning outreach unless separately requested or required.
+No filing, outreach, upload or send is authorized by these instructions.
+
+## Zendesk escalation follow-ups, December 24, 2026
+
+The Escalations runtime and detailed owner keep offer-thread replies brief
+with the verified continuing ticket link. The Zendesk follow-up recipe
+distinguishes verified delivery from a draft, preserves open questions and
+updates both draft fields without repeating an escalation or posting a note.
+
+## HSA coverage tags, December 24, 2026
+
+The later same-day advisor clarification replaces the blanket group exclusion.
+Escalations, its typed mention check, Notes, final-offer scheduling and Zendesk
+use the verified advisor team for coverage: Agent Acquisition or one Core
+office. The OpsHub Acq EP label covers both teams; Slack group membership
+can corroborate an advisor's profile. The KB maps to local-only evidence.
+Router tests exercise the skill's
+validator without a separate application routing table.
+
+## Advisor availability and merged-ticket drafts, December 24, 2026
+
+Zendesk checks for an absence through expiry before routine scheduling,
+keeps outstanding coverage visible outside both draft boxes, and distinguishes
+the earlier cross-channel reference from the single verified destination pair.
+Escalations, Notes and final-offer scheduling share the availability exception
+without adding action permissions or Notes lookups. The KB index routes to
+local-only evidence. Preserve verified thread and coverage checks.
+
+## Zendesk selling-option wording, December 24, 2026
+
+The Zendesk rules, product recipe, playbook and conventions distinguish Cash
+from Cash Now, More Later. Legacy labels are inputs only. A prior contact
+request is not evidence that later questions were escalated. The independent
+Zendesk install retains its own layout; product evidence and history stay local.
+
+## CNML resale-dashboard source routing, December 24, 2026
+
+Shared KB, Zendesk's full playbook/product card, Notes runtime/human reference,
+and compact/detailed Escalations preserve the new dashboard/high-level-status
+scope and continuing payment-inbox route. Canonical distribution pairs and
+independent installed variants are reconciled without broad replacement.
+Notes stays no-tools. Detailed evidence/history remains in the existing local
+CNML reference and policy database, not this public package. No customer action,
+Router overlay, live-model acceptance or daytime publication is implied.
+
 ## Texas expanded-search source routing, December 23, 2026
 
 Shared KB discovery, Zendesk's full playbook and policy/tour/buyer-listing

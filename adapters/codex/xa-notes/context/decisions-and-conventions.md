@@ -19,6 +19,12 @@ _Last condensed: 2026-09-10 for Codex transfer._
 - **Home must be vacant by close of escrow** (tenant questions → vacancy line, not auto-escalation).
 - Rental-scam live calls use the December 16 SOP: no move-in/damage/access issue gets the Maddy callback-number referral, not a default transfer. Move-in/damage/access uses OpsHub incident intake; lock/home damage also needs Home Feedback. Narrow pushback Jira handling is separate. Notes preserve only stated actions and ordinary no-tools behavior. Trust & Safety handles patrol. See shared `rental-scam-live-calls-2026-12.md` evidence.
 - **Identity / access deny:** "confirm with our trust and safety team" (XA team) — never "identity team," never an escalation by itself.
+- **CNML resale dashboard, December 23:** where available, guide sellers to the
+  same Seller Dashboard used for closing and share verified high-level resale
+  status. Original estimates are not confirmed payments. Amount/calculation/timing
+  questions stay with cashnowmorelater@opendoor.com, preferably the existing thread.
+  Keep private resale details/closing dates internal; notes record actual guidance.
+  See the shared CNML reference; no ordinary-note lookup or invented dashboard visit.
 - **Cash Now, More Later second half:** **advise** seller to email `cashnowmorelater@opendoor.com` — never "Escalated to."
 - **Closed CNML home, previous owner wants in:** they are no longer the owner; Opendoor is. Treat as a **buyer**, go through access guidelines, **never give the lockbox code**. Thank them for feedback; we own the home now and are selling it. Not the CNML inbox, not closed-homes.
 - **Buyer's agent commission (resale):** negotiated in the offer. Standing line: "Let the agent know the buyer's agent commission on the resale side is negotiated in the offer."
@@ -55,7 +61,7 @@ _Last condensed: 2026-09-10 for Codex transfer._
 - Named person → `Escalated to [Name] to [action]` (drop redundant "corresponding home sale advisor").
 - FO/queue/walk status → OpsHub, not a status-only Pricing inquiry. Pricing is for eligible valuation/unexpire review, not technical unstick/assessment moves; other routing needs manager guidance (October 29 scope update). FO already issued discussion → HSA; closing-side → sales support. Notes still record actions actually stated, without new lookup/escalation.
 - No default HSA fallback.
-- Group tags (phx-asap / mia-asap / agent-acq-eps / sales-support / acq-hsa-managers) encode OOO or manager follow-up — see skill Part 7.
+- Core HSA coverage follows the advisor's Slack office (phx-asap or mia-asap); Agent HSA coverage uses agent-acq-eps regardless of office. Record only actual tags and reasons. See Part 7 for separate sales-support and manager routing.
 - Listing agreement in place + seller calls (including for offer or file info) → standing line about speaking with their agent to respect the listing agreement. Do not stop at "have their agent call us."
 
 ## Contacts (stable)

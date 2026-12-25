@@ -54,6 +54,10 @@ Never probe a second provider or use UI after a denial or uncertain write.
   `flip_offer_history`, `flip_documents`, `mls_listing_photos`, `casey_search`,
   `ticket_search`, `visit_search` or scoped `flip_context`. Filter address-wide
   results by flip. Document/photo indexes are not contents.
+- In OpsHub, `Acq EP` applies to all HSAs. It cannot distinguish Core from
+  Agent Acquisition or select a Slack tag. For coverage, pass the verified
+  advisor to the escalation workflow for profile and, if needed, Slack
+  group membership checks. A context lookup alone does not require Slack.
 - XA work orders (read only): for a relevant repair, completion or vendor question,
   reuse sufficient `flip_context` workOrders with status ok. Otherwise use
   `work_order_search` (flipToken). It searches the whole address: match each

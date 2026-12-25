@@ -9,6 +9,10 @@ Read only the matching route/card and required sections below, not every referen
 
 ## Ticket-first entry
 
+For a saved draft edit, start with [same-ticket follow-up](recipes/same-ticket-follow-up.md)
+before re-routing the original message. A wording change alone is not a new
+latest-reply check. Keep mandatory revision checks and all outstanding asks.
+
 Exact ticket ID without a sufficient current server-held read → Zendesk get_ticket;
 read this index alongside it if not loaded.
 Reuse sufficient server-supplied ticket evidence after checking identity, freshness,
@@ -24,14 +28,13 @@ Read [Ticket and newest intent](ROUTING-DETAILS.md#ticket-and-newest-intent) onl
 when entry, denial, coverage or connector fallback is unresolved. Skip ticket-only.md
 when its ticket read is already satisfied. Missing evidence remains unknown.
 Route every separate ask from the sender, subject, body and relevant conversation.
-Batch independent card/required-tool discovery; dependent IDs wait for verification.
-Extract required full-playbook passages by exact heading using
-[Targeted playbook reads](ROUTING-GATES.md#targeted-playbook-reads), without a
-heading-discovery search. Reuse material already in context on follow-ups.
-Use the bundled `scripts/read_playbook.py --section "Exact heading"` through
-`python3`; its combined packet budget and revision-bound continuation prevent
-large multi-section reads from truncating and being read again. Do not emit
-unrelated tool catalogs or raw connector payloads beside the source packet.
+Batch the applicable card and exact schema reads; wait for verified identifiers.
+Budget separate outputs for large sources, especially the shared owner. Check
+each for complete coverage; resume only missing ranges on the same revision.
+Read required playbook headings together via `python3` and the bundled
+`scripts/read_playbook.py --section "Exact heading"`; follow revision-bound
+continuations per [Targeted playbook reads](ROUTING-GATES.md#targeted-playbook-reads).
+No heading search, catalogs or raw payloads alongside the packet.
 
 ## Automated notice only
 
@@ -90,6 +93,17 @@ header is unavailable, state the exact gap, not a guessed stage. No browser
 for stage alone, extra activity, unrelated ticket searches or topic research.
 This narrow exception does not apply if a current fact affects the answer or
 next step. Do not send, post, close or change records.
+
+## Known-case no-reply context
+
+Once the applicable route establishes no reply, don't reopen the original
+topic. Preserve resolution, merge, safety and pending-work checks. Match the
+requester and exact known property in parallel where independent. Reuse valid
+links; check current qualification, side and header via the [stage card](recipes/current-stage.md)
+once, including required tags and progress. Return both boxes and required
+context as soon as supported. Keep gaps explicit; no closure on uncertain
+resolution. A withdrawn tour inquiry doesn't prove a booking was canceled.
+Keep ticket-only exceptions and distinct STOP, spam and post-merge outcomes.
 
 ## Standalone negative SMS
 
@@ -151,6 +165,8 @@ report it without recommending closure on this basis.
 - Two complete plain copy boxes: customer reply first, internal note second;
   optional appendix last. No current ticket number/process critique in the note;
   include full URLs for different referenced tickets. Exact macros stay verbatim.
+  Follow-up banners and gaps name the remaining decision or next step, never
+  the browser provider, tool errors or a stale verification warning.
 - A new/rescheduled appointment of any type includes its confirmed calendar date,
   time/window and known time zone in both drafts; see SKILL.md's scheduling-detail
   rule. Reuse same-ticket evidence or ask for missing date/time before finalizing;
@@ -245,13 +261,18 @@ asks. Read a linked detailed section only for the condition named on that line.
   linked playbook sections; read only the exception it identifies. Start required
   policy checks alongside independent record reads, not after browser completion.
   Offer-refresh-only trouble also reads [refresh boundary](ROUTING-DETAILS.md#offer-refresh-trouble).
+  Refresh plus prior assessment or photo reuse is not refresh-only. Use
+  [structured evidence](ROUTING-DETAILS.md#structured-property-evidence-and-listings)
+  for the OpsHub-only checks, including on follow-ups and browser trials.
   Expired offer with ongoing pricing or reconsideration questions →
   [expired-offer refresh wording](guides/case-wording.md#expired-offer-refresh-wording).
 - Presented-final-offer discussion / fee questions for the advisor, or
   property-detail correction / revised-offer request when a final offer is already
   available → SKILL.md → Per-type recipes → `Seller wants to speak with someone
   about their offer`. Advise discussion with the Home Sale Advisor; do not
-  default to a Pricing submission. Verify assigned advisor and expiry: listed
+  default to a Pricing submission. Compare verified absence with expiry first:
+  return on or after expiry means [urgent coverage](guides/advisor-routing.md)
+  even when several days remain. Otherwise verify assigned advisor and expiry: listed
   regular HSA with expiration more than one day away → include their verified
   Final offer call link in the reply and also offer help scheduling. Agent HSA /
   verified absence from the complete current directory uses outreach escalation
@@ -287,7 +308,15 @@ asks. Read a linked detailed section only for the condition named on that line.
   and SKILL.md → Public listings. Not a condition inspection or a homebuilder closing question.
 - Buyer condition/systems/layout → [buyer condition](recipes/buyer-condition.md).
 - Resale FHA eligibility/active offers → [resale facts](recipes/resale-listing-facts.md).
-- Disclosures/records/repair history/listing-agent handoff → SKILL.md → Public listings
+- Resale document request (including "send SD", SDN, SPDS or upload to MLS),
+  even on a revision → SKILL.md → `--section "Seller's disclosure requests" --limit 6000`.
+  In OpsHub match the creation task separately from the file. Waiting only is status,
+  not an operator action or follow-up banner.
+- Asked for or referring to the listing agent, including SMS and revisions →
+  SKILL.md → Listing agent contact. Resolve the assigned participant's token
+  to phone and email in OpsHub, not MLS. Include the contact in the reply.
+  Direct contact suffices unless there is a distinct outreach need.
+- Other records/repair history → SKILL.md → Public listings
   and [structured listing details](ROUTING-DETAILS.md#structured-property-evidence-and-listings).
 - Touring/access → [touring](recipes/touring-access.md); denied agent requester →
   [agent verification](recipes/agent-verification.md) and

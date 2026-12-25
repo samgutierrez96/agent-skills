@@ -195,11 +195,15 @@ the following topic evidence. This is a routing map, not policy text:
   `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
 - Vendor payments and HOA Accounts Payable contact: `vendor-ap-follow-up-2026-11.md`.
-- Cash Now, More Later pricing, initial-price cap and uncertain second payout:
+- Standard Cash availability and dashboard offer options, Cash Now, More Later
+  resale dashboard/high-level status, current naming (legacy Cash Plus),
+  payment-inbox route, pricing, initial-price cap and uncertain second payout:
   `cnml-pricing-second-payout-2026-12.md`.
 - December 5 closing reset and legacy cohorts: `year-end-closing-dates-2026-11.md`.
 - Pricing valuation: `pricing-valuation-scope-2026-10.md`.
-- Final-offer discussion / regular versus Agent HSA routing:
+- OpsHub `Acq EP` and Slack group membership checks:
+  Core HSA office tags versus Agent Acquisition coverage, final-offer discussion,
+  advisor absence through expiry and regular versus Agent HSA routing:
   `final-offer-advisor-routing-2026-11.md`.
 - Patrol dispatch: `patrol-dispatch-2026-11.md`.
 - OpsHub task notification preferences and eligible task Follow events:

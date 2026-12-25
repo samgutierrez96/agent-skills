@@ -5,10 +5,10 @@
     {
       "id": "tool-map",
       "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "5fa412a91e70b1f5a39f324986785fd61d74a676989136e468b4119b2de8700b",
-      "previous_sha256": "4fe0e5b4b6736df7b778fbba0920c1c9019b769c30d8204ed14506c19d0914d4",
-      "reviewed_on": "2026-12-23",
-      "review": "Use dedicated and generated OpsHub reads for supported fields across all routes. Preserve identity, permission, coverage, focused UI-only and no-write gates."
+      "sha256": "9f671e183c97aed37336fb83f4249d4f6a57fa8e39444c066f83733eeae7641f",
+      "previous_sha256": "6c1aee6a98e67daddd4c139924ffc05fd57fd89135fc27ffa374559f1993a992",
+      "reviewed_on": "2026-12-24",
+      "review": "Verify the current seller disclosure creation task across owners separately from document availability. Preserve all prior identity, work-order, access and MCP-only refresh and assessment reuse checks."
     },
     {
       "id": "ticket-consolidation",
@@ -51,11 +51,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "5039f0256bbc320a0355b4266684ec72316a8d7a6da81bdb8960c975d93ec8b7",
+      "sha256": "2f3b330203214761a11aa18b227d998360cfc84c0cb9cb7a2522b86a996df471",
       "whole_file": true,
-      "previous_sha256": "9df63494972ba20815244e146cc5554b9a4345feb9b2727d174195a6100a27cf",
-      "reviewed_on": "2026-12-23",
-      "review": "Read labels via MCP, distinguish flip from qualified transaction state and progress, and reserve UI for material gaps. Keep property-only warning, association, qualification, finalization, disclosure and action gates."
+      "previous_sha256": "a7442305720b81f3548569691ebdcb7f99b0ee4a9f7f5bd58bf1f29c3ff30f68",
+      "reviewed_on": "2026-12-24",
+      "review": "Only add batching and a scoped stop for known-case no-reply context. Keep every qualification, header, progress, assessment and fallback requirement."
     },
     {
       "id": "no-reply-freshness",

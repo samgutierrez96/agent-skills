@@ -16,13 +16,20 @@ Follow the compact runtime skill for the complete note format, routing, tool
 path, lookup budget, workflow forms, thread handling, and output contract.
 Warm-up remains exactly `Ready when you are.` Escalated calls only; redirect
 non-escalated notes to `xa-post-call-notes`. Before a new property escalation, apply the skill’s existing-issue thread
-check and reuse a clear matching discussion, even outside the default
-destination channel; the XA need not say “continue the thread.”
+check across channels first, even without “continue the thread.” Prefer the
+verified active discussion. If its channel conflicts with the recipient's
+usual route, pause before drafting, sending or posting. Show the verified
+thread and offer it first alongside the usual channel. Respect the XA's
+case-specific choice under the runtime's action and access limits.
 The XA's current `escalate to`, `escalated to`, or `escalating to` person/team
 shorthand authorizes Slack send followed by the direct OpsHub CONTACT append after verification. No second approval. Preserve that authorization through required email/identity
 answers, Admin merge and verified contact cleanup, then finish the original flow.
 Explicit draft-only/paste-only or do-not-send/post requests override this mapping.
 Keep every routing, identity, coverage, thread and connector gate in the runtime.
+Apply the runtime HSA coverage override before any recipient choice or
+retag, including in retained threads. When a team is needed, verify the
+advisor's Slack profile: Agent Acquisition uses @agent-acq-eps, Core uses
+one office group, @mia-asap or @phx-asap. Never infer from the caller.
 For Zendesk-originated escalations use the same action boundary. External
 channels and manual forms wait for the operator's submission, then "Post it"
 verifies the sent artifact and posts only the missing CONTACT note. Never

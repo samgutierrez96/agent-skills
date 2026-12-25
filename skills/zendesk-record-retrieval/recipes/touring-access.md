@@ -7,6 +7,26 @@ read the matching full-playbook section before drafting; this card is the first 
 
 - First follow [resolution-first access](access-resolution.md). Stop if recent
   notes confirm this request was already resolved. Otherwise continue below.
+- When asking a buyer for their full name and complete property address for a
+  tour, also ask for their email address in the same reply if not already
+  supplied. Include the missing email address among the outstanding details
+  in the internal note.
+- For an eligible private tour of a verified self-tourable home, when the
+  requester's identity verification is confirmed and only their preferred day
+  and time remain outstanding, ask only for the missing day or time. Do not
+  instruct them to complete identity verification again. Record completed
+  verification and the pending scheduling preference in the internal note.
+  When the buyer has supplied the requested identity details, home and
+  preferred time across the exchange, surface the remaining XA work in the
+  first operator appendix line. For example:
+  `Operator action: Verify the buyer's identity in OpsHub, then check availability and schedule the requested tour if eligible.`
+  Show only unfinished steps. A supplied name, verification link or preferred
+  time is not verification or a booking. Keep the draft unconfirmed until
+  supported. Do not default to a phone referral when the XA can proceed.
+  Preserve all Trust, access and listing gates below. If the XA confirms
+  completion, use the confirmed booking details, not an assumed time or
+  duration. Recheck only missing or conflicting facts. If the slot has
+  passed, do not present it as upcoming. Never book or grant access here.
 - **Access-issue Home Feedback ticket input (November 24):** Use the home-issue
   macro with `Severity`, `Issue`, `Area`, `Notes`, and `Able To Access`.
   `Able To Access` must be exactly `Yes` or `No`, based on confirmed facts;

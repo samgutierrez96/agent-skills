@@ -43,8 +43,13 @@ read the matching full-playbook section before drafting; this card is the first 
   directly. Inspect current source content and stop on sufficient evidence;
   historical customer sends alone are not policy authority. Do not classify
   this seller inquiry as a rental scam.
-- **Cash Now, More Later pricing/second payout:** read “Selling options, Cash
-  and Cash Plus” and the current shared CNML reference. Use the recommended
+- **CNML resale dashboard/status or payment:** read “Remaining proceeds after
+  resale” and the shared CNML reference. Where available use the existing Seller
+  Dashboard; share verified high-level status only. Original estimate is not a
+  confirmed payment. Amounts, calculations and timing stay with the CNML inbox,
+  preferably the existing email thread; no private resale details/closing dates.
+- **Cash Now, More Later pricing/second payout:** read “Selling options, Cash and Cash Now, More Later”
+  and the current shared CNML reference. Use the recommended
   resale price as the basis; higher-price proceeds are hypothetical and the
   second payout can be $0 after actual sale/agreement costs. Apply the December 2
   110%-rounded-down-to-$5,000 initial-cap guidance, Listing alternative and

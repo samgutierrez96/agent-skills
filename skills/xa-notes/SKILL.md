@@ -1574,7 +1574,21 @@ that the XA gave this explanation. Record actual call guidance/actions only;
 retain the existing inbox referral and ordinary-note research limits below.
 Source: https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 
-CNML closed-home questions and anything regarding the second half of the Cash Now, More Later offer or process go to cashnowmorelater@opendoor.com, not just payment questions.
+**CNML resale dashboard, December 23, 2026.** Where available, guide the
+seller to the same Seller Dashboard used for closing for resale stage, next
+steps, listing details, signed documents and contact information. XAs may share
+verified high-level resale status. The original estimate is separate from
+confirmed payments and guarantees neither a second-payment amount nor date.
+Payment amounts, calculations and timing still go to
+cashnowmorelater@opendoor.com; encourage replying to the existing email thread
+when possible. Never disclose private current-resale transaction details or its
+scheduled closing date. Record only actual guidance/actions, with no automatic
+lookup for a completed-call note. See the shared CNML topic evidence:
+https://opendoor.slack.com/archives/C02K6JVSNUF/p1798066155433599.
+
+For CNML closed-home or second-half offer/process questions needing team review,
+advise cashnowmorelater@opendoor.com, not just for payment questions. The scoped
+dashboard/high-level status guidance above is also available.
 
 Scope clarified by Sam, November 3, 2026. Preserve the caller's stated concern;
 bare CNML/second-half shorthand must not invent a payment concern.
@@ -1591,8 +1605,8 @@ this sentence as it appears, address included:
 > the second half of their Cash Now, More Later offer or process.
 
 **Write the address, never "the CNML inbox."** That description
-is a defect, not a paraphrase. This sentence is the complete answer for the
-call.
+is a defect, not a paraphrase. This is the complete standing line for bare
+second-half shorthand, not a replacement for explicitly stated dashboard guidance.
 
 **No response by email within 72 hours** → the seller files a consumer
 complaint report, rare but the confirmed next step once the 72-hour window has
@@ -1797,6 +1811,10 @@ https://opendoor.enterprise.slack.com/archives/C02K6JVSNUF/p1795046789458139.
 
 Only write an escalation when the XA says they escalated.
 
+If the assigned advisor returns on or after expiry, urgent available coverage
+takes precedence over routine scheduling even more than one day out. Record
+only what the XA actually did; no inferred escalation or additional lookup.
+
 **Presented Final Offer discussion — Sam, November 25, 2026:** A regular HSA
 listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
 with expiration more than one day away uses their verified Final offer call
@@ -1828,12 +1846,17 @@ them.
 advisor" is only for when they indicated that route. If they escalated but not to
 whom, write that they escalated and leave the target out.
 
-**A group tag means someone is out of office**, and the note says why:
+Record the group actually tagged and only the verified reason. A tag alone
+does not prove absence, contact or resolution. Do not infer a new tag from
+an old note. Coverage follows the advisor's verified team, not the caller,
+property or an old thread. OpsHub's `Acq EP` applies to all HSAs, so do not
+infer Agent Acquisition or a group from it. A named cover takes priority.
+Record only the reported action. No automatic lookup or action.
 
 | Group | Meaning |
 |---|---|
-| phx-asap / mia-asap | The assigned Home Sale Advisor is out of office |
-| agent-acq-eps | The Agent Home Sale Advisor is out of office |
+| phx-asap / mia-asap | Core HSA coverage by Slack profile office, Phoenix or Miami |
+| agent-acq-eps | Agent HSA coverage regardless of office |
 | sales-support | The Sales Support rep is out of office |
 | acq-hsa-managers | Manager follow up was requested |
 

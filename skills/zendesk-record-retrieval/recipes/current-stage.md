@@ -13,6 +13,10 @@ pages. Only a required UI-only qualification gap warrants Switch flip. Missing,
 ambiguous or conflicting evidence means unresolved, not denial/no offer.
 Keep selection internal across recipes and fallbacks.
 
+For known-case no-reply checks, pair primary and qualified-list reads once
+the address is verified. Inspect header, progress, match, source, check time
+and gaps together. Stop at required context unless a separate ask remains.
+
 **Separate property status from requester participation.** Check the current
 property header even if the only qualified request was agent-submitted or old.
 If participation is unverified, retain the verified side, stage, scope, link and
@@ -125,9 +129,11 @@ assessment status before drafting. Prefer exact OpsHub MCP records from the
 verified current flip; reuse the relevant official task, offer and flip
 queries above, not a legacy panel name. These
 checks require facts, not browser visits: structured records satisfying them
-must not trigger duplicate browser verification. If a required Flag, current
-status or assessment fact is missing or contradictory, name the specific gap
-before one focused page fallback. Never infer an absent restriction from an
+must not trigger duplicate browser verification. For offer refresh and
+assessment reuse, restrictions, photos and report dates stay MCP-only per
+[structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings).
+For other material UI-only gaps, name the missing fact before one permitted
+focused page fallback. Never infer an absent restriction from an
 omitted field. A lifecycle record
 reading `SENT` or an email event saying an offer was sent does not establish that
 the offer was presented. If the property page reads **Sent Finalizing
