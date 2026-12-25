@@ -112,7 +112,14 @@ pre-merge snapshot, agent role, merge receipt alone or a chat assertion.
 
 Read [references/post-verification-notes.md](references/post-verification-notes.md) before posting. Authorized end-to-end verification includes both notes by default, with no separate “you can post it” after successful verification when the required call facts are available. Lookup-only, draft-only, leave-unchanged, decision-only and maintenance requests keep their narrower action limits. Accept call details in the original request or later in this retained conversation. Reuse its caller/property, completed verification and independent note receipts; a late appointment summary continues the remaining XA note rather than starting another verification. If call facts are still missing, ask only for that remaining narrative, not known identifiers or a generic checklist. Do not invent scheduling details. Follow the reference’s same-call handoff and uncertainty guards.
 
-Report `Case: closed | Outcome: [actual HAS] | Agent: [actual status] | Confidence: [tier and score]`, followed by a separate actual outcome for **IDV note** and **XA note**: posted, already verified, pending or unconfirmed, with any concrete blocker. Never turn a closure/status receipt into a note-posting receipt or claim completion based only on a click.
+Report the verified case outcome in plain text, without Markdown or bullets:
+`Case: closed | Home access: [actual HAS] | Agent: [actual status] | Confidence: [observed tier and score]`.
+On separate lines report `IDV note:` and `XA note:` with each actual outcome:
+posted, already verified, pending or unconfirmed. Keep call details in the note.
+Include any concrete blocker or outstanding question separately. If official
+MCP evidence was sufficient, a skipped optional browser probe is not a blocker.
+Never turn a closure/status receipt into a note-posting receipt or claim
+completion based only on a click.
 
 ### Browser handoff — leave evidence open
 

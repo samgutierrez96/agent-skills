@@ -53,8 +53,37 @@ Never probe a second provider or use UI after a denial or uncertain write.
   `get-acq-sell-direct-offer`, `acq-get-flip-participants`, `mls_listing_get`,
   `flip_offer_history`, `flip_documents`, `mls_listing_photos`, `casey_search`,
   `ticket_search`, `visit_search` or scoped `flip_context`. Filter address-wide
-  results by flip. Document/photo indexes are not contents. Work orders require
-  separate read permission: report unauthorized as unavailable, not empty.
+  results by flip. Document/photo indexes are not contents.
+- In OpsHub, `Acq EP` applies to all HSAs. It cannot distinguish Core from
+  Agent Acquisition or select a Slack tag. For coverage, pass the verified
+  advisor to the escalation workflow for profile and, if needed, Slack
+  group membership checks. A context lookup alone does not require Slack.
+- XA work orders (read only): for a relevant repair, completion or vendor question,
+  reuse sufficient `flip_context` workOrders with status ok. Otherwise use
+  `work_order_search` (flipToken). It searches the whole address: match each
+  row's flipToken to the verified qualified transaction and match the exact
+  repair/system. Follow nextCursor as after until resolved or exhausted before
+  claiming absence. Only use matched workOrderIds for `work_order_get` (scope,
+  line items and state) or `work_order_messages` (vendor and on-site threads).
+  Distinguish requested, accepted, vendor-completed and validated work. Check
+  the actual scope, state and vendorCompletedAt; service is not replacement.
+  A message or scheduled date alone does not prove completion. Check per-ID
+  results. Each thread retains at most 50 notes; threadsUnavailable, denial,
+  missing, conflicting or partial data means unknown, not empty. Keep vendor
+  messages, contacts and internal costs private. No work-order writes.
+- Listing evidence (read only, as needed): `mls_listing_get` and
+  `mls_disclosure_get` take flipTokens. Internal questions, notes and reports
+  do not prove disclosure delivery or a public download. For readiness use
+  `mls_listing_readiness` with matched listingUuids or listingTaskIds; verify
+  the returned flip and address. Readiness is not live listing status.
+  `pre_list_monitor_flips` (flipTokens) covers the latest complete run only:
+  notFound means outside that snapshot, not missing or ready. Reserve
+  `pre_list_monitor_summary` for explicit aggregate requests. For Seller Listing
+  workflows only, use `seller_listings_for_address` (addressUuid), then a
+  uniquely matched listingUuid for `seller_listing_workflow_get` or
+  `seller_listing_property_data_snapshot_get` if permitted. Never substitute an
+  MLS ID. A null snapshot is not evidence about the home's condition.
+  `opshub_get_link` builds routes from verified IDs; a link grants no access.
 - Seller assessment: `get-assessment-steps` (flipToken); QC only:
   `get-quality-control-handoff` (taskId). Match current task and handoff;
   distinguish the confirmed Showami agent from the internal assignee.

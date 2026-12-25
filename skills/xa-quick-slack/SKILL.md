@@ -159,11 +159,19 @@ message, the XA's direct `Post it` command authorizes only the CONTACT note.
   join capability is available or joining fails, report that specific blocker.
   A membership fix does not override an externally-shared-channel restriction.
 - `#support-hsa-escalations` is an internal escalation channel: always attempt
-  the authorized send through the Slack MCP. If the connector rejects it as
-  externally shared, describe that as a connector restriction, not a change
-  to the channel's routing or a lack of user authorization. Do not bypass the
-  rejection through browser/native UI or resend through another destination.
-  Preserve an existing draft; create a fallback draft only if none exists.
+  the authorized send through the Slack MCP. Inspect the full send response
+  before projecting fields: keep `isError` and `content[].text` alongside
+  `structuredContent`. The latter can say only `INVALID_ARGUMENT` while the
+  error text says `execution_failed: mcp_not_allowed_in_external` or
+  `mcp_externally_shared_channel_restricted`. Either explicit send rejection
+  is a connector restriction, not uncertain delivery of that attempt or a
+  change in routing. Never bypass it, reroute or resend. A generic error,
+  timeout or search miss alone does not establish rejection.
+  With no separate unresolved attempt or prior delivery, preserve any existing
+  draft or immediately make one authorized fallback draft of the same verified
+  message in the same channel and thread under Draft safety. Require `draft_id`
+  to confirm creation. Do not search for or request a permalink for a rejected
+  send. Leave the note pending until the XA sends manually and uses `Post it`.
 
 ## Participant/record mismatch — hard stop before automatic actions
 
@@ -179,6 +187,19 @@ verified for a property-bound automatic escalation, fetch only the relevant
 participant on the applicable verified engagement through the existing path,
 including a named resale/listing target. Missing evidence is unresolved, not a
 match. Do not audit unrelated participants or reread unchanged context.
+
+Distinguish the calling agent from the assigned listing agent. For an internal
+property issue, reuse the XA's stated caller role, verified caller contacts,
+same-property evidence and any prior representation answer. If the request
+only needs an agent reporting the issue, use “Agent”. Do not require proof of
+buyer representation, or ask again because an optional buyer-side lookup was
+denied. A different listing agent is not contrary evidence. Never infer a
+contractual role from an Agent badge, trust level or contact history. If that
+relationship is actually required for routing, access or disclosure, retain
+the required evidence gate. For a genuinely unresolved factual confirmation,
+ask one direct question with separate Yes, No and Not sure bullets. Keep
+confirmed details, the specific blocker and pending actions on separate short
+lines outside the copy boxes.
 
 A conflicting name, role, caller/property relationship or address blocks BOTH
 Slack send and the follow-up CONTACT post. Never silently substitute the assigned
@@ -363,19 +384,28 @@ source maintenance. If unsupported, report the reaction separately.
 This gate applies to paste-ready Slack text, explicit drafts, and authorized
 send-and-post actions. An apparent new escalation is provisional until this
 check is complete. The XA does not need to say “continue the thread.” This gate
-overrides new-post fast paths, fixed two-round budgets, and channel-preference
-ranking below. It does not reroute `post it` after Slack was already sent.
+overrides new-post fast paths and fixed two-round budgets. It does not
+reroute `post it` after Slack was already sent.
+
+**Existing thread first.** Find the active same-issue discussion independently
+of the verified recipient's usual channel. Role routing sets the default for a
+new post, not a filter on matching threads. A channel mismatch is a decision
+for the XA, not permission to ignore the thread or use it silently.
 
 1. Search `slack_search_public_and_private` across accessible channels, not
    only the default destination. Use the distinctive quoted street address
    (for example, `"1981 Central"`), or an already verified property UUID; use
    customer name or ticket reference when no property key is available.
-   Request messages, `include_context: false`, `limit: 10`, timestamp sort,
-   and concise output. Do not AND the address with every situation word:
-   earlier posts may describe the same issue differently. Batch this search
-   with independent caller/property/profile lookups when possible.
-2. Read the parent and replies with `slack_read_thread` for the strongest
-   candidate(s), at most two. Verify the same property/customer and same
+   For all message searches use a string array for `keywords` (one word or one
+   quoted phrase per element, e.g. `["\"123 Example\""]`). Omit `filters` for
+   this cross-channel check; for scoped searches use a single string such
+   as `"in:<#CHANNEL_ID>"`, never an object. Use `content_types: "messages"`,
+   `include_context: false`, `limit: 10`, timestamp sort and concise output
+   for discovery. Do not AND the address with every situation word. Batch
+   this search with independent caller/property/profile lookups when possible.
+2. Read the strongest candidates (at most two) with `slack_read_thread`:
+   `channel_id` and the exact parent timestamp string as `message_ts`.
+   Reserve `thread_ts` for writing a reply. Verify the same property/customer and same
    underlying issue, its current status, channel, exact parent timestamp,
    and permalink. An address or bot hit alone is insufficient. Include bots
    for Showami: a workflow parent can qualify when its details and thread
@@ -384,32 +414,63 @@ ranking below. It does not reroute `post it` after Slack was already sent.
    follow that link within the two-thread read budget and prefer the ongoing
    discussion over the forwarding escalation. If no usable result appears,
    allow one shorter-key/property-UUID fallback search; do not keep searching.
-3. One clear same-issue discussion automatically changes Shape A to Shape B.
-   Use that thread's actual `channel_id` and parent `thread_ts`, even when
-   it is outside the default escalation channel. Preserve applicable named
-   targets and coverage checks. Match issue continuity before channel or
-   recency; an unrelated newer escalation never outranks the active issue.
-   Use the existing Shape B reply and note format, retaining the current call
-   and a brief relevant recap. Do not send a second top-level post as well.
-4. If multiple discussions remain genuinely tied, show their verified links
-   and ask which to continue before drafting/sending. A successful bounded
-   search with no same-issue match permits the original Shape A route.
+3. Rank by active issue continuity, not channel or recency. Reuse one clear
+   match automatically as Shape B when it agrees with the route. If multiple
+   discussions remain tied, show verified links and ask which to continue.
+   If the strongest match conflicts with the usual route, apply the choice
+   below first. Do not create a parallel post.
+4. A successful bounded search with no match permits Shape A in the verified
+   destination without a thread timestamp. An explicit reply-only request
+   never becomes a new post: ask for the missing thread or keep pending.
    A tool/access failure is not a clean search miss: report that the check
    could not be completed and stop before draft/send. If no usable search key
    exists, ask for the property or issue reference.
 
-An explicit instruction to create a separate new post overrides automatic
-thread reuse. An explicitly named channel stays binding unless the XA also
-authorizes switching to the existing discussion; if the clear match is in a
-different channel, show it and ask which destination to use. A default channel
-chosen by the skill is not an explicit channel instruction.
+**Channel conflict.** Before composing the escalation, creating a Slack draft,
+sending or posting the note, pause. Briefly identify the verified role, give
+the matched thread permalink, and end with a question and separate answer
+lines for the shared buttons. Put the existing thread first. Put
+`[Open matching thread](verified permalink)` on its own line above the
+question, separated by a blank line. Example question and choices:
+
+Should I continue the matching thread in #support-hsa-escalations for this listing partner?
+- Continue the existing thread in #support-hsa-escalations
+- Use #support-listing-partner-escalations
+
+Use actual channels and a verified link, not example facts. Mention the
+recipient's participation only if verified. Apply the same check in reverse.
+An explicit choice for this conflict, including a channel correction, settles
+it once. A generic “proceed” does not. Never silently switch an explicitly
+named channel. Honor an explicit separate-post request and reply-only limits.
+
+Continue only this saved case, retaining caller, property, role, message facts,
+coverage, original action limits and receipts. The thread choice permits that
+specific cross-channel reply without changing the recipient or future defaults.
+Use the verified `channel_id` and parent `thread_ts` together. For the usual
+channel, reuse a verified matching parent there or, after a clean bounded
+check, start a new post there. Never transfer a timestamp between channels.
+Do not ask for details again or repeat completed steps. A choice does not
+authorize a send on a draft-only request or override identity, privacy,
+specialist intake, membership or connector restrictions.
 
 If an unsent draft already exists, do not leave a duplicate or create another
 draft while silently switching destinations. Use a supported draft-edit/move
-operation if available; otherwise provide the verified thread and replacement
-reply and ask the XA to clear the old draft before creating its replacement.
-Never repair it through Slack UI automation. A supplied thread link can also
-switch a pending escalation to Shape B after its parent and replies are read.
+operation if available; otherwise retain the corrected destination, caller,
+property, verified links, recipient, note and wording. Show the replacement
+and ask only for the missing confirmation with these separate reply options:
+
+Have you cleared the old unsent Slack draft?
+- Revise this Slack draft. I cleared it. Create the corrected draft only.
+- Keep on hold.
+
+If already confirmed, skip that question. On confirmation, recheck the route
+and prepare one authorized unsent replacement for this case. Require a fresh
+`draft_id`; never send or post on a draft correction. If delivery is uncertain
+or already confirmed, reconcile it first, never create a duplicate.
+For a later `Post it`, verify the latest replacement's delivery in its
+own channel. The superseded draft and context thread are not delivery proof.
+Never repair it through Slack UI automation. A supplied thread link can
+switch to Shape B only after verifying eligibility, parent and replies.
 Report the chosen thread link below the finished output; describe a confirmed
 thread draft as `Draft in #channel — in the existing thread, not sent.`
 
@@ -421,8 +482,8 @@ thread draft as `Draft in #channel — in the existing thread, not sent.`
   change the decision. A new caller/issue needs its own check.
 - Discover only missing tool schemas in one batch. Run independent read-only
   lookups together; keep dependent reads and mutations sequential.
-- Read only the strongest thread first; read a second only for a linked active
-  discussion or a real ambiguity. Stop once the destination and current issue
+- Read only the strongest thread first; read a second only for an eligible
+  alternative, a linked active discussion or a real ambiguity. Stop once the destination and current issue
   are verified. Do not fetch broad channel history, attachments, or unrelated
   profiles as extra confirmation. Request compact thread output while keeping
   the exact parent timestamp and current replies needed for verification.
@@ -491,8 +552,8 @@ complete:
   this file or the current chat.
 - Canonical channel mapping: `#support-listing-partner-escalations` is
   `C026P10RHLY`. Use this channel for listing-partner / buyer-agent offer,
-  listing, property, and contract escalations unless the XA explicitly names a
-  different channel. Do not substitute `#buyer-offer-escalations` or another
+  listing, property, and contract escalations under the verified owner gate.
+  Apply the existing-thread choice for a mismatch. Do not substitute `#buyer-offer-escalations` or another
   similarly named channel.
 - Request compact payloads: narrow indexes, small limits, `concise` responses,
   participant panels only, and `full: false` where supported.
@@ -528,6 +589,25 @@ Agent <https://opshub.apps.opendoor.com/customers/{customer_uuid}|Agent Name> ca
   verified conversation style.
 
 ## Typed Slack mention preflight — November 25, 2026
+
+**HSA coverage override, December 24, 2026.** For new posts, continued threads,
+Zendesk handoffs and recipient choices, verify the assigned advisor's current
+team in Slack. When coverage is needed (OOO or unreachable), retain the
+assigned person and use a confirmed named cover or personal coverage first.
+Otherwise use exactly one group:
+- Agent Acquisition (Agent HSA): `@agent-acq-eps`, regardless of office.
+- Core HSA: use the advisor's Slack profile office, Miami `@mia-asap` or
+  Phoenix `@phx-asap`. Never use both or mix Core and Agent groups.
+
+OpsHub's `Acq EP` applies to all HSAs, both Core and Agent Acquisition.
+It does not select a group. Check the assigned advisor's current Slack profile
+for team, office, status and coverage. If needed, cross-check the advisor's
+identity against the Slack tag's current member list. A group name or count
+alone is not membership. Do not infer team or office from caller type,
+property location, time zone, scheduling directory absence or old tags.
+If unclear, ask which team covers; ask Miami or Phoenix only for confirmed
+Core. Clarify a conflicting explicit target before acting. A group is not a
+default CC. Preserve existing thread, urgency and authorization checks.
 
 Apply before every Slack send or draft, new post or thread reply, for the target
 and every required coverage tag. A readable OpsHub note, display label, channel
@@ -613,8 +693,8 @@ verified resale agent, resale transaction coordinator, or Listing Partner.
 Do not route to listing partner merely because the caller is an agent or
 because the target was named.
 
-For a supported individual-target escalation, the verified Slack role controls
-the role-based channel: a Home Sale Advisor or Agent Home Sale Advisor routes to
+For a supported individual-target escalation, the verified Slack role sets
+the new-post default. A Home Sale Advisor or Agent Home Sale Advisor routes to
 `#support-hsa-escalations`, even for buyer-side or listing-related topics.
 `#support-listing-partner-escalations` is only for a verified Listing Partner,
 Resale Agent, or resale transaction coordinator, or for the resolved resale
@@ -648,8 +728,8 @@ verify the represented seller relationship first; never substitute the caller's
 UUID or an arbitrary property lead. Multiple applicable qualified matches require
 current-engagement evidence; do not select by recency alone.
 
-`get_property` returns physical characteristics, and `get_acquisition_transaction`
-can return participants/status without qualification. A missing field is unknown,
+`property_get` returns property facts; a participant response alone does not
+establish qualification. A missing field is unknown,
 not false. A search hit's `propertyEngagementGroupId`, `OFFERED`/`ACTIVE`, or assigned
 advisor alone cannot satisfy this gate. Complete the direct read before asking
 the XA to confirm Qualified flips; this required evidence read overrides the
@@ -711,7 +791,7 @@ real duplicate merely because the phone match is unique.
 the CONTACT's saved contact lists; `full: true` does not fix that. Do not use it
 as an identity/contact-list fallback or scan activity history for contacts.
 With an already verified applicable flip token, `opshub_execute_action` with
-`id: "acq-get-flip-participants"` and its described variables
+`id: "acq-get-flip-participants"` and `variables: {"flipToken":"<verified token>"}`
 returns the minimal `webFlip.listFlips[].flip.participants` roles/identities.
 Use that instead of the full resale page when only participants are needed.
 It does not establish qualification, current engagement or caller identity;
@@ -732,8 +812,8 @@ lookup blocker; ask only for a missing address detail that resolves a concrete
 ambiguity (such as city or unit). Never invent a link or bypass verification.
 If the XA supplies an OpsHub `/property/{UUID}` URL, including a full
 `/flip/{token}` URL, bypass the failed address-search index: extract the exact
-property UUID and read `get_property(property_id=...)` (or the exposed
-`address_token` equivalent) once. Verify the returned full address/unit against
+property UUID and read `property_get` with `address_id` set to that UUID
+once if verification is still needed. Verify the returned full address/unit against
 the retained request before using that property. A search miss is not evidence
 against this direct record. Keep the supplied URL as case evidence; a flip token
 in it does not prove qualification, assignment, ownership or caller identity.
@@ -744,41 +824,34 @@ email candidates, and wait. Retain property lookup responsibility and the origin
 send/post action across the answer; do not add a property-link request to the
 email question or classify the waiting choice as an uncertain completed action.
 
-Automatically use the OpsHub MCP for supplied property addresses; do not wait
-for the XA to ask. If Casa `resolveAddress` is unavailable or fails, call
-`property_address_lookup` with the supplied house number and complete street
-name/type, preserving any unit, and `limit: 3` (synthetic example:
-`{"query":"123 Spanish Flower Dr","limit":3}`). Do not start with a common
-street word alone: a small result limit can hide the exact home among unrelated
-addresses. Avoid house-number-only or arbitrarily shortened mixed queries.
+For a supplied sold-home address without a verified property ID, start with OpsHub
+`property_address_lookup` with just the supplied house number and complete
+street name/type, preserving any unit, e.g. `{"query":"123 Example Dr"}`.
+The only optional input is zero-based `page`; omit it on the first call.
+Do not pass `limit`. Never start with a common street word or house number alone.
 If the exact-street query returns a full page of unrelated homes, use the single
 fallback to narrow with the supplied city. For a clean empty result, use the
 distinctive street name instead. If an earlier search already used only a broad
 street name, use that fallback for the exact street address. Capped unrelated
-results do not prove absence. Do not run every variant. Read the `PROPERTY` results and
-verify street, unit when supplied, city, state, and postal code against the
-XA's address. Use the exact matching result's `addressToken` as the property
-ID for `https://opshub.apps.opendoor.com/property/{addressToken}`. Use the
-matching live `propertyEngagementGroupId` as a candidate `flip_token`; verify it
-belongs to the current applicable **Qualified flips** record before the required
-participants fetch. An unqualified search hit cannot select the advisor/route.
-This result satisfies the property-link gate without a
-second address lookup or browser visit.
+results do not prove absence. Do not run every variant. Match the full street,
+unit, city, state and postal code to the supplied facts. Use only a unique
+verified address token for `https://opshub.apps.opendoor.com/property/{addressToken}`.
+Use `property_get(address_id=...)` only for missing identity details on a specific
+candidate. Do not repeat an exact match in Casa or a browser. An address token
+is not a flip token and never proves qualification, assignment or caller identity.
 
-Do not use `find_deals_matching` to resolve a street address: its criteria
-parser can omit the address and return unrelated properties. Unrelated rows
-are not a verified match. Complete the supported `global_search` fallback
-before reporting a property lookup blocker. A failed search is not evidence that
-the property is absent from OpsHub; describe it only as a lookup failure.
-If the street-name search has no unique
-exact match, stop and name the missing verified property URL; do not guess.
+If the dedicated address tool is unavailable, an exposed Casa `resolveAddress`
+(street, city, state, postalCode) may substitute once within the same recovery
+budget, with the same unit and exact-match checks. Never bypass a denial or
+use a deals search. A failure is not a miss. If unresolved, stop at the
+property-link gate with the specific blocker; do not invent a URL.
 
 ## Non-negotiable draft gates
 
 - When the XA supplies a property address, resolve it before drafting. The
   draft is blocked until a verified Casa/property ID and the canonical
   `https://opshub.apps.opendoor.com/property/{casa_id}` URL are available.
-- If Casa is unavailable or fails, use the property resolution fallback above.
+- Use **Property resolution fallback** above for missing property evidence.
   Never use Chrome, native Slack, CUA, or a browser page to discover or repair
   a property link on the named-target path. If the fallback also fails, stop,
   name the missing property URL, and do not create a draft.
@@ -930,7 +1003,7 @@ outside the note, then use that skill's **Extra contacts and repeated customer
 links — detect before classifying** check. Different customer UUIDs are not just
 extra contacts; repeated rows with the same UUID are not separate accounts.
 Do not choose cleanup-only until the relevant observed-contact/property-linked
-candidates are resolved. Merge qualifying same-person accounts; use single-profile
+candidates are resolved. Use the shared owner's classification; use single-profile
 OpsHub cleanup only when no unresolved separate-account candidate remains. Reuse
 confirmed contacts, original posting intent and action receipts; ask only for
 missing facts. This adds no lookups or cleanup to ordinary tool-free drafts.
@@ -948,21 +1021,24 @@ only if existing email/phone/record evidence cannot resolve identity; if both
 are needed, ask together in the same message. Otherwise proceed using the
 verified context. Reuse the answer without a second merge confirmation.
 Selecting a name/email identifies the caller’s account, not ownership of all
-shared-phone matches. Resolve concrete identity conflicts separately; merge
-only qualifying same-person duplicates in **Admin** (`admin.opendoor.com`).
-Follow `xa-admin-account-merge` for surviving-contact verification and for
-removing only a confirmed misassigned caller number from unrelated profiles in
-OpsHub; preserve their other contacts and legitimate shared numbers. Never
-merge unrelated people or substitute an OpsHub edit for a required Admin merge.
-If no same-person duplicates remain after that detection check, skip Admin and
-complete the applicable single-profile contact cleanup or unrelated-profile
-phone cleanup and verification. Applicable cleanup/merge gates precede the
+shared-phone matches. Apply **Verified-caller sole-phone recovery** in
+`xa-admin-account-merge` before ordinary same-person or unrelated-profile
+handling. A different-person answer does not veto qualified recovery: keep
+the verified caller in Admin and verify the original caller profile is
+preserved. For a confirmed misassignment with another distinct saved phone,
+use only the owner's unrelated-profile phone cleanup. Preserve legitimate
+sharing and ask only unresolved questions. Never substitute a contact edit
+for a required Admin merge. Applicable cleanup/merge gates precede the
 CONTACT note. If required input, an actual Admin merge, cleanup or verification
 is blocked, stop before CONTACT mutation and report the exact blocker; do not
-post merely because an email was selected. On **Continue unfinished work**
-with a pending pre-submit Admin navigation blocker, load the current
-`~/.codex/skills/xa-admin-account-merge/SKILL.md` and follow its continuation
-path in this turn. A previous request for manual navigation is not a new
+post merely because an email was selected. On a profile answer or **Continue
+unfinished work**, apply the current `xa-admin-account-merge` owner, including
+**Confirmed agent duplicates**, to the retained evidence. Reevaluate a prior
+pre-submit stop under that rule, not the earlier assistant's conclusion.
+Once resolved, finish the remaining authorized escalation in this turn;
+do not stop at acknowledging the keeper or offer note-only as an answer.
+For a pending Admin navigation blocker use that owner's continuation path.
+A previous request for manual navigation is not a new
 operator restriction or a read-only recheck. Retain the exact case, answers,
 action limits and receipts; resolve any uncertain writes first. Keep the
 detailed steps and completion wording in `xa-admin-account-merge`.
@@ -983,34 +1059,33 @@ rounded to whole seconds; if the exact `message_ts` is missing, stop before
 posting an unverified link.
 Never conclude that the message was not sent merely because search missed it.
 
-1. If tool schemas are not already available, discover the four homes above in
-   one block, plus any exposed OpsHub CONTACT/customer-note mutation. Never
-   discover one schema, work, then discover another. If the schemas are already
-   available, skip discovery. Treat `create_acq_note` as the wrong operation
-   for this path even if it is exposed.
-2. One parent lookup block: official caller search by phone + `resolveAddress`
-   (street, city, state, postalCode on the sold-home address only; never a
-   single `address` string). If Casa is unavailable, use `global_search` in
-   that block instead; if Casa fails, use the property resolution fallback above.
-   For a seller-side acquisition with an address,
-   also select the matching live flip and fetch its `participants` panel from
-   `get_acquisition_transaction`; that participant record is authoritative for
-   the assigned HSA / Agent Home Sale Advisor. Validate the XA-stated name
-   against that participant before tagging anyone. Slack name searches may map
-   that verified participant to a missing member ID under **Slack identity
-   recovery**; they must not choose the property's assigned person by title. If the
-   participant and stated name conflict, apply **Participant/record mismatch**
-   and stop automatic send/post pending resolution, not silent substitution.
-   Skip profile when the named target is a directory
-   usergroup. Do not start a caller subagent on this common path. If OpsHub
-   returns no unique customer UUID, fall back once to parent
-   `search_indextrious`; use a subagent only when that fallback result is
-   unusually large. Same-name rows on that phone still get a customer link;
-   do not draft the caller unlinked.
-   **Mandatory property gate:** When an address is supplied, do not proceed to
-   the draft until `resolveAddress` or the verified `global_search` PROPERTY
-   match supplies the property ID and canonical property URL. A plain address
-   is not a substitute for the link.
+1. Reuse current contracts; discover only missing schemas together. Never use
+   `create_acq_note` for a CONTACT note.
+2. **OpsHub-first lookup sequence** for named and unnamed targets:
+   - In parallel, run only outstanding independent reads: **Caller lookup contract**,
+     **Property resolution fallback** for the sold home, cross-channel
+     **Existing-issue thread check**, and coverage for a known individual.
+     Use available search keys now; wait for verified IDs where required.
+   - Resolve the caller independently of the owner. For assignment, verify
+     the exact property, caller relationship and applicable qualified transaction
+     under **Qualification lookup**. If current engagement evidence is missing,
+     use `list-flips-for-address` via `opshub_execute_action` with
+     `input.addressId` in variables, following `flipsInput.after` while needed
+     for a complete match. Require `hasQualifiedAcquisitionLead === true` on
+     the matched node when using that list. Never resolve ties by rank.
+   - Use **Bounded CONTACT and participant reads** for missing assignment
+     evidence, including property-bound automatic sends and seller-side
+     acquisition drafts with an address. For seller-side acquisitions verify
+     the assigned HSA / Agent Home Sale Advisor. Validate the XA-stated name
+     against that participant before tagging anyone. Slack name searches may map
+     that verified participant to a missing member ID under **Slack identity
+     recovery**; they must not choose the property's assigned person by title. If the
+     participant and stated name conflict, apply **Participant/record mismatch**
+     and stop automatic send/post pending resolution, not silent substitution.
+   Skip profile for a directory usergroup. Reuse verified same-case results;
+   never launch a second address/participant chain or parallel writes.
+   **Mandatory property gate:** A supplied address requires its verified
+   property ID and canonical property URL before drafting.
    **Mandatory OOO/coverage gate:** Before drafting to any named individual,
    read that person's Slack profile and resolve the named cover or deterministic
    coverage group. This check is mandatory even when the XA says nothing about
@@ -1062,8 +1137,8 @@ Classify the ticket before any lookup or draft:
 - If classification is uncertain, do not draft; ask whether this is a new post
   or an existing-thread reply.
 
-Before drafting, check: `provisional shape → existing-issue thread check →
-new/thread → channel → target → customer →
+Before drafting, check: `provisional shape → cross-channel thread check and verified role →
+resolve any conflict → new/thread → customer →
 property URL → situation → draft_id`. Report a draft only when `draft_id` is
 returned; use **Draft safety** for missing-confirmation recovery.
 
@@ -1075,10 +1150,8 @@ Before any Slack draft, classify the destination:
 - **Unnamed target:** a role, team, function, or channel description, such as `sales support specialist`, `home sale advisor`, `pricing team`, or `sales support`.
 
 An unnamed role or team must never use the named-target shortcut. Use the
-no-named-target path. For phone-only tickets, use the direct parent path:
-compact Indextrious CUSTOMER lookup, then `get_acquisition_transaction`
-participants, then draft. Tag the assigned person plus the deterministic role
-coverage group. Do not call official caller search or `slack_read_user_profile`.
+no-named-target path. Use **Phone only, no address** if needed; retain the
+advisor profile and coverage check.
 Do not draft until the caller, property URL, and assigned person are resolved.
 There is no missing-property-link exception for a supplied address.
 
@@ -1154,7 +1227,7 @@ Rules:
   company. Otherwise use Caller; never default to Seller or Agent.
 - Name every stated destination in Solution Offered and drop role fluff:
   `Escalated to Dean Thompson.` If they were out and a coverage group or cover
-  was also tagged, name both: `Escalated to Jonathan Pryde and @agent-acq-eps.`
+  was also tagged, name both: `Escalated to Dean Thompson and @mia-asap.`
   Stated channel plus stated tags: name both, e.g.
   `Escalated to external listings management and ELA coordinators.`
   Shape B continued thread is `Continued the related Slack thread.` One
@@ -1236,6 +1309,12 @@ boundary and continuation choices.
   OOO/coverage gate. If coverage applies, tag the assigned person and verified
   cover/group, preserve any stated scheduling constraint in the note, and name
   both in Solution Offered.
+  If the assigned advisor returns on or after expiry, prioritize urgent
+  available coverage now even more than one day out. Continue the matched
+  unresolved thread with the verified cover or group under the OOO rules;
+  do not wait for the absent advisor alone. If coverage is unclear, flag
+  the gap. Keep prior outreach distinct from verified coverage and never
+  infer a send. Otherwise use the usual advisor and urgency split.
   For a presented-offer discussion, apply Sam's November 25 advisor/expiry split:
   a regular HSA listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
   with expiration more than one day away uses their verified `Final offer call`
@@ -1291,13 +1370,14 @@ boundary and continuation choices.
   unless the verified named target is a Listing Partner / resale agent or
   resale transaction coordinator. Participant role is authoritative: when the
   named target resolves to `RESALE_AGENT`, `RESALE_TC`, or Listing Partner,
-  never use HSA; the verified target wins and the draft belongs in
-  `#support-listing-partner-escalations` (`C026P10RHLY`).
-- Seller cancellation: HSA save attempt, signed or unsigned.
+  the default is `#support-listing-partner-escalations` (`C026P10RHLY`).
+  For a matching HSA thread, apply the existing-issue channel choice first.
+- Acquisition seller cancellation: HSA save attempt, signed or unsigned.
+  For resale contract cancellation use the verified resale owner above.
 - Buyer or buyer's agent listing/property/offer/contract question: use the
   Resale Agent in `#support-listing-partner-escalations` only when the verified
   owner is a Resale Agent / Listing Partner / resale transaction coordinator.
-  A verified Home Sale Advisor or Agent Home Sale Advisor remains in
+  A verified Home Sale Advisor or Agent Home Sale Advisor defaults to
   `#support-hsa-escalations` even for these topics. Agent getting info to place
   an offer: Reason for Call and Slack always open with
   `Agent is calling to get more info on the property to place an offer.`
@@ -1341,7 +1421,16 @@ boundary and continuation choices.
   potentially to the recommendation or below. No payout/sale promise, assumed
   contract amendment or invented past-call explanation. Source:
   https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
-- Cash Now More Later closed-home questions and anything about the second-half offer/process, not just payment: advise
+- CNML resale dashboard, December 23: where available guide sellers to their
+  existing Seller Dashboard and share only verified high-level resale status.
+  Original estimates are separate from confirmed payments, not guaranteed
+  second-payment amounts/dates. Amounts, calculations and timing remain with
+  cashnowmorelater@opendoor.com; encourage an existing-thread reply when possible.
+  Preserve private resale details/closing dates and record actual actions only.
+  Evidence: shared cnml-pricing-second-payout-2026-12.md and
+  https://opendoor.slack.com/archives/C02K6JVSNUF/p1798066155433599.
+- Cash Now More Later closed-home or second-half offer/process questions needing
+  team review, not just payment: advise
   `cashnowmorelater@opendoor.com`; no Slack channel and never closed homes.
   Only genuinely urgent cases may be drafted to Katie Wright
   `U8AU13UQ5` for the XA to place; this skill has no verified channel.
@@ -1648,7 +1737,9 @@ thread check to choose a new post or reply:
 - Bare names and “let them know” alone do not trigger Slack.
 - Both shapes means Shape B.
 
-Stated channel and stated tags are independent and both win. The XA often
+Stated channel and stated tags are independent. Honor both after checking
+the verified role and any existing-thread choice. Clarify an unresolved conflict;
+never silently override either instruction. The XA often
 names a channel and separately who to tag. Draft/post into the channel they
 named (resolve from Channel IDs; search channels once if uncovered). Tag the
 people or groups they named. Routing fills only what they left unsaid. Do not
@@ -1657,7 +1748,7 @@ because the caller type usually goes there. Paste-only still labels Channel
 as a suggestion. Draft/post uses the stated channel as `channel_id`.
 - When the XA does not provide a target name, read the destination channel's
   description before drafting and use the applicable team tag listed there.
-  The channel description is the source of truth for unnamed-target tags. If
+  Apply the HSA coverage override before any older channel-description tag. If
   the XA provides a target name, use that named target and do not replace it
   with a channel-description tag unless the XA explicitly asks for both.
 - **Routine property lookups before HPM outreach (December 9, 2026):** For
@@ -1737,8 +1828,8 @@ Role <customer-url|Customer Name> situation in one line.
   the word “agent” alone. Missing agent link does not block the draft.
 - Do not write covering/OOO/until-date in Slack. Keep the situation line as the
   call. Usergroups are additive: tag the stated person and the cover or
-  coverage group (`<@U01HXU1T6PM|Jonathan Pryde>` plus
-  `<!subteam^STQT96KV4|@agent-acq-eps>`). Do not drop the named person. If the
+  coverage group (`<@U0AAV97D09L|Dean Thompson>` plus
+  `<!subteam^S0BL6JZH1S5|@mia-asap>`). Do not drop the named person. If the
   group was added because they are out, say that only under `---`.
 - Property URL: `https://opshub.apps.opendoor.com/property/{casa_id}`.
 - Property addresses are hyperlinks, never @ mentions. For the draft tool use
@@ -1757,6 +1848,17 @@ Role <customer-url|Customer Name> situation in one line.
   named-target draft when the customer lookup was requested. Never invent IDs.
 
 Shape B:
+- For a Zendesk-originated seller follow-up in an existing offer thread,
+  keep the Slack reply to the new contact, the ask and a link to the verified
+  continuing ticket. Example: “The seller emailed again and wants to discuss
+  their offer. [Zendesk ticket #<id>](<verified ticket URL>)” Match the actual
+  contact channel and supported offer stage. Keep required recipient/coverage
+  tags; include a short deadline when it changes urgency. Leave the figures,
+  fee math, comparisons and review checklist in Zendesk unless explicitly
+  requested or essential to act. Keep the OpsHub note separate. A pasted
+  passage followed by an edit request revises this draft, not a new escalation.
+  Use the same verified thread, preserve send limits and require fresh proof
+  of a replacement before claiming it was saved.
 - Apply the existing-issue check and read the selected thread before composing.
   Search `slack_search_public_and_private`: quoted address, property UUID,
   customer name, then ticket/flip reference; add channel when given.
@@ -1764,11 +1866,9 @@ Shape B:
   before drafting; report them below the finished output. If tied, ask. If none,
   show closest candidates and ask
   whether to create a new post; never silently switch to Shape A.
-- Search contract: put the quoted key in `keywords`, set
-  `content_types: "messages"`, `response_format: "concise"`,
-  `include_context: false`, `limit: 10`, and `sort: "timestamp"`. Add a short
-  `natural_language_query` describing the property/thread. Put a known channel
-  in `filters` as `in:<#CHANNEL_ID>`.
+- Use the **Existing-issue thread check** search inputs and a short
+  `natural_language_query` describing the property/thread. Scope only explicit
+  channel searches, not automatic discovery or a recipient's default route.
 - Found thread: Follow Up Link gets the permalink (each URL on its own line
   with a blank line between them if more than one). Slack block (when shown) starts with `Replying in thread:
   <permalink>` for one thread, or `Replying in threads:` plus each permalink
@@ -1858,7 +1958,7 @@ Directory spelling: Chandi Young (`U08B11WHQS3`). Do not rewrite this name as
 
 Jude Koury is an HSA, not sales support.
 
-Market fallback:
+Core office snapshot (verify current Slack profile before choosing a team):
 - Phoenix: Alex Haas, Allison Mercer, Andrea Bilducea, Bill Kellogg, Candy
   Kissner, Chandi Young, Eric Mangin, Gabby Perez, Jude Koury, Kendra Gallagher,
   Landon Young, Mackenzie Jones, Matt Miller.
@@ -1900,8 +2000,9 @@ OOO groups:
 Known cover chains: Bill Kellogg → Candy Kissner; Michelle Huemmer → Steven
 Gomez; Lisa McGill → Whitney Hunt-Sailors; Kendra Gallagher → phx-asap.
 Display-name hours are not OOO coverage. A profile's named cover or personal
-coverage group beats a market group. Tag a fallback group only when the person
-is actually out and no named cover is available. Tag the named person too.
+coverage group beats a market group subject to the HSA coverage override.
+Use the advisor fallback only when out or unreachable and uncovered.
+Tag the named person too.
 
 ## Fast tool paths
 
@@ -1950,15 +2051,15 @@ use browser, file, or schema lookup. Missing customer URL is acceptable.
 list an assigned home sale advisor (`acq_ae` / `acq_cx`) and often an assigned
 sales support specialist (`acq_sales_support`). If the XA’s names are not a
 unique directory last-name match, do not `slack_search_users` and pick by job
-title. Use the participants path on the ranked flip that matches the caller’s
-seller engagement — not `isHighestRanked` when that flip is a different seller
+title. Use the participants path on the qualified flip matching the caller’s
+seller engagement, not `isHighestRanked` when that flip is a different seller
 or a dead file. Bind the XA’s names to those assigned roles. Keep the stated
 names only when compatible with those roles; a conflicting identity invokes
 **Participant/record mismatch**, never automatic substitution.
 
 ### Known named target, explicit Shape A draft or `draft it/post it`
 
-Use **Silent draft sequence** above. Do not restate the four tool homes here.
+Use **Silent draft sequence** above.
 For a seller-side acquisition with an address, use the matching flip's
 participants panel to resolve and validate the assigned target; do not use
 `slack_search_users` to guess the assignment by name or title. Map only that
@@ -2002,17 +2103,17 @@ Caller lookup contract:
   reported in another chat is not automatically available context or proof of
   index delay. Use a supplied caller name/email as a focused candidate key when
   available, then verify against the original phone; a name alone is not identity.
-- Call official caller search in the parent block with `search-customers-by-phone` (phoneNumber).
-  Verify the exact UUID with `get-customer` before use. Inspect all returned candidate names, emails and customer UUIDs
-  in that first response. The XA need not supply a name/email already resolved
+- With a supplied phone and unresolved caller, use `opshub_execute_action`,
+  `id: "search-customers-by-phone"`, `variables: {"phoneNumber":"<phone>"}`.
+  Inspect all candidates. Confirm the exact UUID with `get-customer` once,
+  reusing sufficient current verification. The XA need not supply a name/email already resolved
   by a unique phone match compatible with the stated caller role/company.
-  If compact identity is incomplete, use one `get-customer` (uuid) read for
-  that exact candidate; use the bounded fallback below only for a genuine gap.
+  Use the bounded recovery below only for a genuine gap.
   Complete the permitted lookup before asking the XA, in the same run. Never
   make “look again” a prerequisite or require email merely to format a note.
   A company label alone does not prove personal identity; conflicting people
   or multiple plausible matches require only the unresolved identity choice.
-  official caller search does not establish engagements or `is_agent`.
+  Phone search alone does not establish engagements or agent status.
 - For an explicitly US caller, use ten digits without punctuation for this
   customer-search tool. If a successful search is empty, retry once in the
   alternate representation: ten digits if the first used `+1`, or `+1` plus
@@ -2024,19 +2125,22 @@ Caller lookup contract:
   original caller phone or the Indextrious filter format below. If the retry
   resolves the caller, stop searching; ask for email only after permitted
   recovery fails and it is genuinely needed. Never retry a send/post/merge here.
-- If OpsHub is unavailable, not unique, or engagement type/state is required
-  to route correctly, fall back once in the parent to `search_indextrious` on
-  index `CUSTOMER`, query `customer`, filtered by
-  `primary_phone_number equals +1XXXXXXXXXX`.
-- From the fallback keep only caller name, `is_agent`, email, customer UUID,
-  matching active engagement address/Casa ID, engagement type/state, and
-  ambiguity. If its payload is unusually large, move that fallback to one
-  silent subagent rather than loading it into the parent context.
-- Prefer full over stub, matching property, then ACTIVE. The XA’s typed
-  caller or agent name plus that phone is enough for the `/customers/`
-  link. Same-name duplicate rows on that number still get a UUID; list
-  unused same-name URLs under `---`. Different people on the same number
-  is the only remaining ambiguity: list up to three and do not guess.
+- After two successful empty phone searches, follow shared empty-phone
+  recovery once: use a supplied ID or narrower name/email first, otherwise
+  `search-customers` with `queryString` set to the normalized phone. Review
+  at most five candidates; verify current full numbers with `get-customer`
+  by UUID. Truncation, conflicting people or duplicate profiles do not
+  establish uniqueness. Keep existing identity and duplicate checks.
+- For missing engagement evidence not supplied by direct reads, use one
+  `search_indextrious` CUSTOMER lookup (query `customer`, US filter
+  `primary_phone_number equals +1XXXXXXXXXX`). Never retry identity searches here or bypass an access denial.
+  Retain only matched caller, UUID, role, address/ID, engagement type/state,
+  token candidates and ambiguity. No full history or automatic delegation.
+- Preserve same-name customer links: prefer full records with exact phone,
+  typed name and matching engagement over stub or stale rows.
+  Use the verified caller UUID; list unused same-name links below `---`.
+  For unresolved distinct people, show up to three choices and never guess.
+  An apparent match never waives the existing duplicate or merge checks.
 - If the XA asked to contact/reach the seller’s agent and OpsHub did not return
   that relationship, use the existing CUSTOMER-by-Casa-ID fallback. Still no
   GraphQL, browser, or extra indexes.
@@ -2049,15 +2153,14 @@ path includes these work rounds (thread reads are required before drafting):
 1. Search the thread. In that same parallel block, add only enrichment the reply
    actually needs:
    - named-recipient profile when coverage may change the tags;
-   - parent OpsHub customer lookup when customer identity/link is required;
-     use a subagent only for an unusually large Indextrious fallback.
+   - direct OpsHub caller/property reads needed for identity and required links.
 2. Read the selected parent and replies to verify the same issue and current
    status. Follow a linked active discussion within the existing-issue budget.
-3. For one clear thread, call `slack_send_message_draft` with `channel_id`,
+3. For one clear thread after any required channel choice, call `slack_send_message_draft` with `channel_id`,
    `message`, and the parent `thread_ts`.
 
-Do not call `resolveAddress`, fetch participants, or look up the caller merely
-because the XA supplied an address. The typed address is the first search key.
+Use the typed address as the first search key. Verify any required property
+link in parallel; do not fetch unrelated caller or assignment details.
 If an explicit thread request is tied or empty, do not draft; show candidates
 below the note and ask. An automatic existing-issue check with no match
 returns to Shape A under that gate. If Codex requires schema discovery, batch every needed schema in one
@@ -2065,15 +2168,11 @@ cold-start block before these work rounds.
 
 ### No named target with an address
 
-Run the compact caller lookup and participants subagent in parallel. The
-participants subagent receives the plain address, resolves Casa ID, fetches
-ranked flip then participants, and returns only property URL/state, participant
-names/roles, needed Slack identity, profile OOO status, and coverage. Do not
-render the full OpsHub property page. The detailed GraphQL/browser fallback
-recipe remains in the canonical source and maintainer appendix; read it only on
-this uncommon address-supplied path. Do not claim `get_property` replaces
-participant lookup until a live result proves it returns assigned roles. Do not
-add `get_property`, Slack plugin-doc search, or WebSearch.
+Use the same **OpsHub-first lookup sequence** in the current chat. Resolve
+the required role from the verified transaction, then map only that person
+to Slack and check applicable coverage. Do not delegate the address chain,
+open a full property page, or run the old GraphQL recipe. If assignment
+cannot be verified, report the specific gap and hold dependent actions.
 `#support-hsa-escalations` is not Slack Connect. Explicit `send and post it`
 uses the send-and-post flow above.
 
@@ -2081,29 +2180,23 @@ uses the send-and-post flow above.
 
 No nested agent. Keep all work in the current chat:
 
-1. Call `plugin-opendoor-search-opendoor-search.search_indextrious` on index
-   `CUSTOMER`, query `customer`, filtered by `primary_phone_number equals
-   +1XXXXXXXXXX`. Use that result as the single source for caller name and UUID,
-   engagement, property address/Casa ID, and flip token. Do not also call
-   official caller search.
-2. Select the matching live seller-side acquisition engagement. Take its
-   address/Casa ID, full address, and flip token. If multiple live properties
-   remain tied, ask for the address. Do not guess.
-3. Call `acq-get-flip-participants` with that flip token and
-   property ID, `panels: ["participants"]`, `full: false`. Read the assigned
-   role needed by the ticket (`acq_sales_support`, `acq_ae`, or `acq_cx`).
-4. Map that participant to the runtime directory and draft immediately. Do not
-   call `slack_read_user_profile`. Tag the assigned person plus the
-   deterministic role coverage group when one is defined: `@sales-support` for
-   `acq_sales_support`, and the engagement market's HSA group for `acq_ae` /
-   `acq_cx`. A named person remains tagged; the group is additive.
+1. Use the **Caller lookup contract**. If an engagement is needed and missing,
+   for direct seller offers use `get-customer-direct-offer-engagements`
+   with `customerId` via `opshub_execute_action` only for a verified seller caller. Use
+   only explicit matching evidence; the bounded CUSTOMER fallback covers
+   remaining engagement gaps, including buyer-side cases.
+2. Use a uniquely linked property's verified address and ID. Ask for the
+   address if multiple properties remain tied. Do not search the address again.
+3. Apply **Qualification lookup** and the same required participant read
+   with the verified applicable token. Read the role needed by the ticket
+   (`acq_sales_support`, `acq_ae`, `acq_cx` or the applicable resale role).
+4. Map that participant to Slack. For `acq_ae` / `acq_cx` check the assigned
+   advisor's current `slack_read_user_profile` and apply the HSA coverage
+   override before drafting. For `acq_sales_support`, keep the no-profile
+   path and add `@sales-support`. Retain the named person.
 
-When cold, discover exactly `search_indextrious`,
-`get_acquisition_transaction`, and `slack_send_message_draft` together in one
-block. Do not discover or call official caller search, `slack_read_user_profile`,
-`resolveAddress`, `get_property`, browser, GraphQL, or a participant subagent
-on this path. Use one silent subagent only if the Indextrious result is
-unusually large. Never narrate these steps.
+Reuse schemas and verified results. No browser, separate participant agent
+or repeated caller search. Never narrate these steps.
 
 Seller and seller-agent engagements normally identify the property.
 A buyer or buyer's agent can also identify it by phone when the CUSTOMER record

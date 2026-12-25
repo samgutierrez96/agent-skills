@@ -204,23 +204,31 @@ name/email matches as explicit answers for buttons instead of asking the XA to
 retype a known email. Ask for a customer
 name only when existing email/phone/record evidence cannot resolve identity;
 if both are needed, ask together in the same message. Otherwise proceed using
-the verified context. Reuse the answer without a second merge confirmation. When the XA has already identified distinct people and chosen the caller's keeping email and name, a confirmation that the caller's number is incorrectly attached to the other named profile means remove that number from the other profile only through connector cleanup, preserve the selected caller profile, and continue the retained posting workflow without asking whether both people legitimately share the number.
+the verified context. Reuse the answer without a second merge confirmation.
 If the XA directly supplies an email after the duplicate signal, that email is
 the explicit primary-selection answer; do not ask the same question again.
 Once the XA supplies that email, trigger
 the `xa-admin-account-merge` workflow: use the matching profile as the keeping
-customer, merge only qualifying same-person duplicates in Admin, then verify
-the surviving OpsHub profile. Selecting an email does not confirm that all
-shared-phone matches belong to the caller. Resolve concrete identity conflicts
-separately. For confirmed unrelated profiles with a misassigned caller number,
-follow the merge skill’s unrelated-profile phone-cleanup path; preserve other
-contacts and legitimate shared numbers, and never merge unrelated people. If
-no same-person duplicates remain after that detection check, skip Admin and
-complete the applicable single-profile contact cleanup or unrelated-profile
-phone cleanup and verification before resuming the original authorized post. Use the approved OpsHub edit flow only when the
-profile still shows a leftover duplicate email or phone entry. If the profile
-already shows exactly the confirmed primary email and phone, treat cleanup as
-verified and do not open a second browser workflow. Keep consolidation and
+customer. An email choice alone does not settle ownership or phone assignment.
+On first review and follow-up, apply that skill's **Verified-caller sole-phone
+recovery** before ordinary same-person or unrelated-profile handling. Reuse a
+confirmed wrong attachment even when the XA says these are different people.
+With the caller verified and selected, and the caller number the other profile's
+only distinct saved phone and confirmed incorrectly attached to a different
+person, apply the merge skill's **Call Notes action choice** before any write.
+Offer **Merge and post note** and **Post note only** as its explicit answer
+list. Reuse the selected action for that exact pair on follow-up. The first
+requires a verified Admin merge preserving the selected caller. The second
+posts only the original note on the verified caller without changing either
+profile, and leaves the incorrect assignment unresolved. This narrow scope
+choice overrides the usual pre-post merge requirement, not the caller,
+duplicate-post, warning or uncertain-action guards. Never switch branches
+on failure. Another distinct saved number takes that skill's
+phone-only cleanup path instead. Preserve legitimate sharing. If assignment
+alone is unknown, ask just that question with the owner's listed answers.
+Reassess prior pre-submit refusals under the current rules, retaining original
+action limits, warning checks and receipts. Verify required work before posting.
+Keep consolidation and
 contact-cleanup details out of the five-field note unless the XA explicitly
 asks to document them, and only include them after successful verification.
 Internal cleanup must not replace the solution communicated to the caller.
@@ -243,12 +251,12 @@ UUID. After a post following a merge, verify the returned note ID and body in
 that UUID's CONTACT notes or its Notes panel before reporting success. A create
 receipt, Activities entry, or customer-events read alone does not verify this
 destination. An uncertain verification never authorizes another create.
-If Admin is unavailable or the merge cannot be completed, keep the
+If a required Admin merge is unavailable or cannot be completed, keep the
 note pending and report the blocker. A confirmed primary email identifies the
 keeping customer; it does not waive the merge and cleanup verification. Follow
 the account-merge skill's bounded search recovery without requiring the XA to
 repeat the request. Never guess the keeping customer, silently choose between
-emails, or post before the merge and contact cleanup are verified.
+emails, or post before any required merge and contact cleanup are verified.
 
 For a direct `Post it`, reuse callable tools and loaded schemas; do not
 rediscover them or reread this file when the current paste is already-written prose. Format the
@@ -957,12 +965,14 @@ buyer for access purposes. Never give them a lockbox code.
 
 ## Traditional listing vs Opendoor listing
 
-For a Texas Buy with Opendoor MLS-tour/cashback call, retain the actual
-listing, blocked step/error, advice and confirmed outcome supplied by the XA.
-A request or prequalification is not a confirmed booking. Do not add credit
-eligibility/amount, lender matching, completed handoffs or the planned in-house
-tour launch. The shared `buy-with-opendoor-texas-2026-12.md` reference owns the
-process evidence; ordinary shorthand drafting gains no live-research step.
+For a Texas expanded-search, MLS-tour, agent-contact, offer-request or cashback
+call, retain the actual listing, surface, blocked step/error, advice and confirmed
+outcome supplied by the XA. A request or prequalification is not a confirmed
+booking, submitted offer or completed handoff. Do not invent credit eligibility,
+amount, lender matching, app availability or an in-house tour launch. The shared
+`buy-with-opendoor-texas-2026-12.md` reference owns current scope, rebate versus
+list-price distinctions and internal-only launch details. Ordinary shorthand
+drafting gains no live-research step; never add an unsolicited launch pitch.
 
 **Return with a licensed agent is traditional listings only.** Never default a
 buyer access call (including "how to get access," "I let them know how," or
@@ -1564,7 +1574,21 @@ that the XA gave this explanation. Record actual call guidance/actions only;
 retain the existing inbox referral and ordinary-note research limits below.
 Source: https://opendoor.slack.com/archives/C0A3J59CS67/p1796218200363029.
 
-CNML closed-home questions and anything regarding the second half of the Cash Now, More Later offer or process go to cashnowmorelater@opendoor.com, not just payment questions.
+**CNML resale dashboard, December 23, 2026.** Where available, guide the
+seller to the same Seller Dashboard used for closing for resale stage, next
+steps, listing details, signed documents and contact information. XAs may share
+verified high-level resale status. The original estimate is separate from
+confirmed payments and guarantees neither a second-payment amount nor date.
+Payment amounts, calculations and timing still go to
+cashnowmorelater@opendoor.com; encourage replying to the existing email thread
+when possible. Never disclose private current-resale transaction details or its
+scheduled closing date. Record only actual guidance/actions, with no automatic
+lookup for a completed-call note. See the shared CNML topic evidence:
+https://opendoor.slack.com/archives/C02K6JVSNUF/p1798066155433599.
+
+For CNML closed-home or second-half offer/process questions needing team review,
+advise cashnowmorelater@opendoor.com, not just for payment questions. The scoped
+dashboard/high-level status guidance above is also available.
 
 Scope clarified by Sam, November 3, 2026. Preserve the caller's stated concern;
 bare CNML/second-half shorthand must not invent a payment concern.
@@ -1581,8 +1605,8 @@ this sentence as it appears, address included:
 > the second half of their Cash Now, More Later offer or process.
 
 **Write the address, never "the CNML inbox."** That description
-is a defect, not a paraphrase. This sentence is the complete answer for the
-call.
+is a defect, not a paraphrase. This is the complete standing line for bare
+second-half shorthand, not a replacement for explicitly stated dashboard guidance.
 
 **No response by email within 72 hours** → the seller files a consumer
 complaint report, rare but the confirmed next step once the 72-hour window has
@@ -1787,6 +1811,10 @@ https://opendoor.enterprise.slack.com/archives/C02K6JVSNUF/p1795046789458139.
 
 Only write an escalation when the XA says they escalated.
 
+If the assigned advisor returns on or after expiry, urgent available coverage
+takes precedence over routine scheduling even more than one day out. Record
+only what the XA actually did; no inferred escalation or additional lookup.
+
 **Presented Final Offer discussion — Sam, November 25, 2026:** A regular HSA
 listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
 with expiration more than one day away uses their verified Final offer call
@@ -1818,12 +1846,17 @@ them.
 advisor" is only for when they indicated that route. If they escalated but not to
 whom, write that they escalated and leave the target out.
 
-**A group tag means someone is out of office**, and the note says why:
+Record the group actually tagged and only the verified reason. A tag alone
+does not prove absence, contact or resolution. Do not infer a new tag from
+an old note. Coverage follows the advisor's verified team, not the caller,
+property or an old thread. OpsHub's `Acq EP` applies to all HSAs, so do not
+infer Agent Acquisition or a group from it. A named cover takes priority.
+Record only the reported action. No automatic lookup or action.
 
 | Group | Meaning |
 |---|---|
-| phx-asap / mia-asap | The assigned Home Sale Advisor is out of office |
-| agent-acq-eps | The Agent Home Sale Advisor is out of office |
+| phx-asap / mia-asap | Core HSA coverage by Slack profile office, Phoenix or Miami |
+| agent-acq-eps | Agent HSA coverage regardless of office |
 | sales-support | The Sales Support rep is out of office |
 | acq-hsa-managers | Manager follow up was requested |
 
@@ -3055,8 +3088,8 @@ Use official `flip_note_add` with the shared CONTACT arguments and request-speci
    name question only if existing email/phone/record evidence cannot resolve
    identity. Collect both in one message when both are needed; stop only for
    required answers. Reuse known values and prior identity confirmations.
-   Once the XA answers, use the confirmed email's UUID as the keeping customer. Follow `xa-admin-account-merge` and post only after the
-   applicable same-person Admin merge and contact cleanup, single-profile contact
+   Once the XA answers, use the confirmed email's UUID as the keeping customer. Follow `xa-admin-account-merge` including its Call Notes action choice. For a verified sole-phone **Post note only** selection, neither profile changes. Otherwise post only after the
+   applicable Admin merge (including verified-caller sole-phone recovery) and contact cleanup, single-profile contact
    cleanup, or unrelated-profile phone cleanup are verified under that skill. If blocked,
    keep the note pending and report the blocker; do not post merely because
    the primary UUID is known. Never pick the property owner for an agent,

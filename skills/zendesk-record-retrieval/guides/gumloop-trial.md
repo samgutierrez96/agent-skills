@@ -26,6 +26,10 @@ independently required public listing fetch. Do not speculate across a gate:
 wait for recent resolution, applicable qualification and exact IDs before
 dependent work. No duplicate reads, speculative paid jobs or cross-ticket reuse.
 
+Exclude offer-refresh and assessment-reuse restrictions, photos and report
+dates from every browser job, including bundled transaction reads. Apply
+[structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings)
+instead. A trial selection never changes what needs verifying.
 When sufficient APIs/MCPs answer the recipe, draft and stop. Do not call pilot
 status, inspect browser tabs, warm a worker or repeat a successful read to force
 a browser benchmark. When a required UI fact is actually missing, use the exact
@@ -147,8 +151,9 @@ Separate verified property facts from a missing requester match. Keep a
 verified property-only stage in the operator appendix under the current-stage
 recipe; never attribute it to the requester without evidence. State which
 fact is missing in plain language, not internal tool names, status codes,
-or browser diagnostics in either draft. Give the supported answer and next
-step for each remaining question; preserve no-reply and specialist exceptions.
+or browser diagnostics in either draft, the appendix or follow-up banner.
+Give the supported answer and next step for each remaining question;
+preserve no-reply and specialist exceptions.
 When blocked, use the same missing-evidence rules as Agent 360. Keep verified
 answers and links, withhold only unsupported claims and flag the blocker to the
 operator outside the drafts. Do not switch providers or request a callback.

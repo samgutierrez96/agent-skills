@@ -2,7 +2,20 @@
 
 Apply the packaged entry contract and project rules before this recipe.
 The full playbook remains authoritative: [Per-type recipes](../SKILL.md#per-type-recipes).
-For assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
+
+**Saved draft, wording only:** Match the ticket, requester, channel and home
+to the retained exchange and edits. If only phrasing changes, revise just that
+text and return both complete boxes and required appendix. Preserve verified
+facts, role, disposition, dates, unresolved actions and original check times.
+No new latest check, policy search or feedback/save workflow for phrasing alone.
+Still apply missing-link rules below and any mandatory revision checks (including
+disclosures and agent contact). A new inbound, changed case, disputed fact,
+freshness requirement or new claim goes to its matching route. Recheck only
+the affected evidence and dependencies. Draft text is not a receipt.
+
+For a simple existing-photo question use the matching seller or agent photo
+card in FAST-INDEX.md, reusing the verified exchange. For other
+assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,
 read the matching full-playbook section before drafting; this card is the first lookup path.
 For a required current process/qualification/header check, read the complete
 [current-stage card](current-stage.md) once instead of three Lifecycle packets.
@@ -39,7 +52,28 @@ never refreshes property/stage evidence or waives the known-case no-reply check.
   resolution or action. This review never authorizes sending, posting or changes
   to customer records or reusable instructions.
 
+## After an escalation
+
+For a saved same-ticket escalation outcome, revise both Zendesk boxes on the
+continuing ticket, including after a merge. Use confirmed delivery evidence
+to say what was shared with the team and what remains open. A Slack draft,
+earlier contact or a note by itself does not establish that new concerns were
+sent. Use the actual scope of the verified message. Do not claim the team
+has reviewed figures or will respond by a given time. Preserve the approved
+facts and corrections, the duplicate-acknowledgment guard and the sent
+permalink in the internal note. For outstanding action add the operator line
+`Follow-up required: <next step>` outside both boxes. Do not send, repeat
+the escalation, post the note again or change ticket status.
+
 ## Verified post-merge draft handoff
+
+For a verified handoff, use only the two destination boxes. The separate
+cross-channel email below applies only before consolidation. Start with the
+complete current destination receipt and the supplied source exchange. Check
+both for outstanding asks, auto-replies, deadlines and intervening answers.
+Do not rediscover the merged pair. Read only missing or stale material facts,
+including required current property, policy and escalation evidence; group
+independent reads. A retained draft or merge receipt cannot verify those facts.
 
 Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
 
@@ -62,6 +96,11 @@ the concern resolved. Router's buttons and final submission review own execution
 <!-- /preserved-rule -->
 
 ## Newer email with unresolved work after an older SMS
+
+Only while the tickets remain separate, label the extra draft outside its
+fence `Email reply for [#<id>](<full verified destination URL>)`. This is
+reference copy for that other ticket, never a report or a second outgoing
+message on the selected ticket.
 
 Paths written from the project root in preserved guidance remain project-root paths. Read only for this guide's named trigger; reuse the current loaded revision.
 

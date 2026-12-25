@@ -1,4 +1,4 @@
-// Read-only observations + documented UI navigation. Never reviews or submits a merge.
+// Agent 360 navigation only. Never reviews or submits a merge.
 (() => {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const blocked = (reason, agentIssues) => ({state: 'blocked', reason, writeAttempted: false,
@@ -7,6 +7,7 @@
 
   function probe({pair, keepingEmail, knownAgentUuids}, mergeProbe, observation) {
     const stop = reason => ({state: 'blocked', reason});
+    if (window !== window.top || document.hasFocus() !== false) return stop('admin-page-not-in-background');
     const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|viewing-appointments|links|merge))?\/?$/);
     if (location.origin !== 'https://admin.opendoor.com' || route?.[1] !== String(pair.keepingAdminId)) {
       return stop('keeping-customer-route-changed');
@@ -120,6 +121,41 @@
     });
   }
 
+  // Avoid background mouse fallback only on these non-submitting controls.
+  // Recheck the observed route and exact visible target within the same task.
+  function activateNavigation({selector,accept,section,id,candidate}) {
+    const stop = reason => ({ok:false,reason});
+    const root = '/admin/customers/' + id;
+    const path = location.pathname.replace(/\/$/, '');
+    if (location.origin !== 'https://admin.opendoor.com' || window !== window.top
+        || (path !== root + '/' + section && !(section === 'data' && path === root)))
+      return stop('keeping-customer-route-changed');
+    if (document.hasFocus() !== false) return stop('admin-page-not-in-background');
+    const matches = document.querySelectorAll(selector);
+    const el = matches[0];
+    if (matches.length !== 1 || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})
+        || el.closest('[inert],[disabled],[aria-disabled=true],[download]') || el.form
+        || (el.target && el.target !== '_self') || document.querySelector('base[target]'))
+      return stop('navigation-control-unavailable');
+    if (accept.target) {
+      if (!el.matches('button[uib-tooltip="Switch tabs"]') || el.hasAttribute('ng-click'))
+        return stop('navigation-menu-changed');
+    } else if (accept.section) {
+      if (!['links','merge'].includes(accept.section) || !el.matches('a[href]') || el.origin !== location.origin
+          || el.pathname !== root + '/' + accept.section || el.hasAttribute('ng-click'))
+        return stop('navigation-link-changed');
+    } else if (section !== 'merge' || !candidate || !el.matches('a.media')
+        || el.getAttribute('ng-click') !== 'customer_merge.setMergeCandidate(customer)'
+        || el.getAttribute('href') !== candidate.href || !['#','',null].includes(candidate.href)
+        || el.innerText.trim().replace(/\s+/g,' ') !== candidate.label) return stop('candidate-changed-or-ambiguous');
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+    if (!hit || !el.contains(hit) || hit.closest('a,button,select,input,[role=button]') !== el)
+      return stop('navigation-control-covered');
+    el.click();
+    return {ok:true};
+  }
+
   function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
     if (!tools || !guard || !mergeProbeSource || !Number.isFinite(timeoutMs)
         || timeoutMs < 0 || timeoutMs > 10000) throw Error('invalid-merge-navigation-adapter');
@@ -134,25 +170,26 @@
     };
     return {
       timeoutMs, counts, read,
-      async advance({selector, accept, ...options}) {
-        let current;
+      async advance({selector, accept, section, candidate, ...options}) {
+        const args = {selector,accept,section,id:options.pair.keepingAdminId,candidate};
+        const code = '(' + activateNavigation.toString() + ')(' + JSON.stringify(args) + ')';
         try {
-          await guard.step(async () => {
-            counts.clicks++;
-            return tools.mcp__browser_mcp__browser_click({selector});
-          }, async () => {
-            current = await read({...options, accept});
-            return current?.state !== 'blocked' && (accept.section
-              ? current?.section === accept.section && current.state !== 'pending'
-              : accept.target ? current?.state === 'navigate' && current.target === accept.target
-                : current?.state === accept.state);
-          });
-        } catch {
-          // Preserve a concrete read-only target/access blocker without exposing raw page/tool text.
-          return blocked(current?.reason || (current ? 'navigation-postcondition-unverified' : 'navigation-click-unverified'),
-            current?.agentIssues);
-        }
-        return current;
+          counts.clicks++;
+          let reply;
+          try { reply = await tools.mcp__browser_mcp__browser_execute_script({code}); }
+          catch { /* Unknown delivery: observe the destination once below. */ }
+          const result = reply === undefined ? {maybe_landed:true} : guard.read(reply).result;
+          if (result?.ok !== true && result?.maybe_landed !== true)
+            return blocked(result?.reason || 'navigation-click-unverified');
+        } catch { return blocked('navigation-click-unverified'); }
+        try {
+          const current = await read({...options,accept});
+          const reached = current?.state !== 'blocked' && (accept.section
+            ? current?.section === accept.section && current.state !== 'pending'
+            : accept.target ? current?.state === 'navigate' && current.target === accept.target
+              : current?.state === accept.state);
+          return reached ? current : blocked(current?.reason || 'navigation-postcondition-unverified',current?.agentIssues);
+        } catch { return blocked('navigation-postcondition-unverified'); }
       },
     };
   }
@@ -212,7 +249,7 @@
         const action = current.state + ':' + current.target;
         if (clicked.has(action)) return blocked('navigation-did-not-advance');
         clicked.add(action);
-        current = await io.advance({...args(), selector: current.selector,
+        current = await io.advance({...args(), selector: current.selector, section:current.section,
           accept: current.state === 'open-menu' ? {target: current.target} : {section: current.target}});
       }
       return blocked('navigation-transition-limit');
@@ -236,7 +273,8 @@
       if (current?.state !== 'merge-ready') return blocked(current?.reason || 'merge-page-not-ready',current?.agentIssues);
       const matches = current.candidates.filter(value => value.label === candidate.label && value.href === candidate.href);
       if (matches.length !== 1) return blocked('candidate-changed-or-ambiguous');
-      const selected = await io.advance({...args(), selector: matches[0].selector, accept: {state: 'candidate-selected'}});
+      const selected = await io.advance({...args(), selector: matches[0].selector, candidate:matches[0],
+        section:current.section, accept: {state: 'candidate-selected'}});
       return {...selected, writeAttempted: false};
     } catch { return blocked('candidate-selection-unverified'); }
   }

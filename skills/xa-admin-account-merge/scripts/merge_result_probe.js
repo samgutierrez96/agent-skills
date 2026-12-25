@@ -45,8 +45,10 @@
   const busy = [...document.querySelectorAll('[aria-busy="true"],.fa-spinner,.glyphicon-refresh.glyphicon-spin,.loading-spinner')]
     .some(visible) || finalButtons.some(e => e.disabled || /merging/i.test(e.innerText)
       || !e.innerText.trim());
-  const normalNotice = text => /^This qualification data will be (?:deleted|kept)[.!]?$/.test(text)
-    || /^Are you really sure\? This cannot be undone\.(?:\s*I'm sure\. Merge them\.)?$/.test(text)
+  const qualification = /^This qualification data will be (deleted|kept)[.!]?$/;
+  const irreversible = /^Are you really sure\? This cannot be undone\.(?:\s*I'm sure\. Merge them\.)?$/;
+  const normalNotice = text => qualification.test(text)
+    || irreversible.test(text)
     || /^Both of these customers have logins \(humans\)\./.test(text);
   const alerts = [...document.querySelectorAll('[role="alert"],.alert-danger,.toast-error')].filter(visible);
   // Embedded agent-form validation is not a merge submission response. Retain
@@ -70,6 +72,18 @@
     .filter(e => e.matches('.toast-error') || !normalNotice(e.innerText.trim()))
     .filter(e => !profileWarning(e))
     .map(e => e.innerText.trim()).filter(Boolean);
+  // Do not classify a deletion on the keeping customer as routine just
+  // because the text matches the expected removing-card notice.
+  const notices = alerts.filter(e => qualification.test(e.innerText.trim()));
+  const scopedNotice = element => {
+    const effect = qualification.exec(element.innerText.trim())[1];
+    const onKeeper = Boolean(keeping?.contains(element));
+    const onOther = Boolean(removing?.contains(element));
+    return onKeeper !== onOther && (effect === 'deleted' ? onOther : onKeeper)
+      && !element.closest('.toast,.toast-error,.toast-message,.md-toast-content');
+  };
+  if (!submitted && notices.some(e => qualification.exec(e.innerText.trim())[1] === 'deleted' && !scopedNotice(e)))
+    errors.push('unbound-qualification-deletion');
   const success = [...document.querySelectorAll('[role="status"],.toast,.toast-message,.md-toast-content')]
     .some(e => visible(e) && /^Merged customers[.!]?$/i.test(e.innerText.trim()));
   const snapshot = {keepingAdminId: route, keepingUuid: keeping ? uuid(keeping.innerText) : null,
@@ -234,6 +248,11 @@
     }
   }
   const result = (state, evidence = null) => ({state, evidence, snapshot, errors, profileWarnings, controls,
+    ...(state === 'confirmation-ready' && !submitted && includeIdentity && controls.submit
+      && notices.length && notices.every(scopedNotice) && !errors.length
+      && irreversible.test(finalButtons[0].closest('.alert-danger,.alert,[role="alert"]')?.innerText.trim() || '')
+      && alerts.every(e => notices.includes(e) || irreversible.test(e.innerText.trim()))
+      ? {standardQualificationNotice:true} : {}),
     ...(includeIdentity ? {identities,
       warningText: finalButtons.length ? [...new Set([
         finalButtons[0].closest('.alert-danger,.alert,[role="alert"]')?.innerText.trim() || '',

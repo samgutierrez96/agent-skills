@@ -45,6 +45,17 @@ on the caller/property-matched current qualified acquisition and
 Read the live directory through a sufficient connector before browser fallback;
 do not hard-code its roster or infer absence from a partial/failed read.
 
+- Check verified absence against the current offer deadline before routine
+  scheduling. If the assigned advisor returns on or after expiry, seek urgent
+  available coverage now, even more than one day out. Use the matching open
+  thread and verified cover or group under existing permissions. Do not book
+  the absent advisor, substitute a calendar or assume outreach was completed.
+  Flag missing coverage. This overrides both routine paths below.
+  For group coverage, verify the advisor's Slack team first. Agent HSA uses
+  `@agent-acq-eps`; Core uses one Slack profile office group, Miami `@mia-asap`
+  or Phoenix `@phx-asap`. Prefer named coverage. OpsHub's `Acq EP` applies
+  to all HSAs. Neither that label nor calendar absence identifies a team.
+  Check the Slack tag's member list if needed. Keep tags internal.
 - Listed regular HSA, expiration more than one day away: include that advisor's
   actual Calendly `Final offer call` link in the customer reply and also offer
   help scheduling. Do not replace the link with only an invitation to connect.

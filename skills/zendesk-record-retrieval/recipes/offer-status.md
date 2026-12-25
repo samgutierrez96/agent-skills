@@ -74,8 +74,11 @@ boxes. Do not add history, assessor-name or display-only reads.
   visibility requests retain the normal assessment and property Flags/status
   checks below. A verified **Finalizing / Sent Finalizing Offer** status wins:
   say the offer is being finalized; do not redirect to an estimated offer
-  or request an access-error screenshot. Assessment/Flags browser research for
-  a genuine refresh-only request is conditional on a separate claim that needs it.
+  or request an access-error screenshot. Assessment/Flags research for
+  a genuine refresh-only request is unnecessary. For a separate reuse question,
+  apply [structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings):
+  OpsHub MCP only for restrictions, photos and report dates. A request to
+  refresh is not a completed refresh; age alone does not establish reuse.
 
 - **Offer-status questions on any channel:** Zendesk MCP → identify the property →
   one narrow OpsHub read of the assessment and current offer/finalization status,

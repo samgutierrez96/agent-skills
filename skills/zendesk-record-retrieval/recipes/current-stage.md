@@ -8,9 +8,14 @@ or assigned-role evidence. Exclude **Unqualified flips** even if newer or primar
 An unqualified denial never overrides a qualified expired offer or triggers denial.
 Recency, `ACTIVE`, `is_latest_offer`, primary or `domain_state` alone cannot prove
 qualification. Match `get-primary-flip-for-address` to the verified property and require
-`hasQualifiedAcquisitionLead: true` in `list-flips-for-address`. If omitted, check Qualified flips in Switch flip. Missing,
+`hasQualifiedAcquisitionLead: true` in `list-flips-for-address`. Check all relevant
+pages. Only a required UI-only qualification gap warrants Switch flip. Missing,
 ambiguous or conflicting evidence means unresolved, not denial/no offer.
 Keep selection internal across recipes and fallbacks.
+
+For known-case no-reply checks, pair primary and qualified-list reads once
+the address is verified. Inspect header, progress, match, source, check time
+and gaps together. Stop at required context unless a separate ask remains.
 
 **Separate property status from requester participation.** Check the current
 property header even if the only qualified request was agent-submitted or old.
@@ -23,9 +28,10 @@ A mismatch or missing ID alone is not a website error or reason for a screenshot
 Requester-specific decisions require a verified requester/transaction match;
 use verified expiry guidance without promising eligibility or a new offer.
 
-**Current process side and exact stage:** Establish both before choosing a reply.
-Caller role is separate. Reuse sufficient current evidence or check
-`property_get` (address_id) and `flip_lifecycle`. Match the qualified transaction and chronology.
+**Current process side and exact stage:** Read status labels directly through
+OpsHub MCP. Reuse current matched evidence. For broad flip status use
+`flip_get` (flipStatus) or `flip_lifecycle`; match the qualified transaction
+and chronology. Caller role and property characteristics are separate.
 Historical listings, Sold At, terminated deals, customer claims, email subjects,
 URL tabs and broad labels don't establish current stage. Retain actual hold,
 renovation, completion and closing facts. History can answer historical questions.
@@ -37,8 +43,11 @@ means post-purchase help, not touring. Never reuse an old Acquisition or
 interpret Resale as seller final-offer availability.
 
 **Acquisition only:** Use the current qualified Acquisition header or structured
-equivalent. For gaps use only relevant official task and offer reads for the verified flip. When reading `GetAcqOfferByFlipToken`, use the matched qualified
-lead's `latestOffer.id` or legacy `latestOfferId`, never the token. Reject
+equivalent via MCP. For missing state, check the applicable generated query
+`get-acquisition-state-for-flip` with the verified sellerLeadUuid, not the
+flip token. Inspect actual coverage, not the operation name. For offer detail,
+`get-acq-offer-by-flip-token` takes flipToken; use the matched qualified
+lead's `latestOffer.id` or legacy `latestOfferId` as offerId, never the token. Reject
 conflicting IDs. Verify `GetAcqSellDirectOffer` matches that ID, address UUID,
 lead token and `isLatestOffer: true`. Keep both state and progress, including
 `Expired · Final` when verified. Expiry doesn't negate qualification.
@@ -50,8 +59,10 @@ seller acceptance or signature. Verify delivery and execution independently.
 Record the precise header and source namespace per AGENTS.md. Never relabel a
 flip header as a DIRECT_OFFER domain state or infer progress from a saved label.
 
-If structured evidence still omits or contradicts required facts, name the gap
-and use the configured focused browser fallback, never for colors alone. Verify
+Never browse to reconfirm an MCP label, fill display-only gaps or get colors.
+Keep supported facts and mark unsupported stage detail unverified. Only if
+the missing or conflicting fact matters to the answer or a required safeguard
+and MCP cannot resolve it, name the gap and use the permitted UI fallback. Verify
 address/unit, qualification and requester association separately. Overview
 redirects aren't a stage check. Wait for the badge beside the matched process
 name, not a product selection (`Selected: CNML`), seller listing substatus or
@@ -115,12 +126,14 @@ OpsHub shows a more specific stage.
 
 For every offer-status ticket, verify the required property tags/Flags and
 assessment status before drafting. Prefer exact OpsHub MCP records from the
-verified current flip; use `get_acquisition_transaction` with only the needed
-`tasks`, `offer`, or `flip_details` panels, reusing retained evidence. These
+verified current flip; reuse the relevant official task, offer and flip
+queries above, not a legacy panel name. These
 checks require facts, not browser visits: structured records satisfying them
-must not trigger duplicate browser verification. If a required Flag, current
-status or assessment fact is missing or contradictory, name the specific gap
-before one focused page fallback. Never infer an absent restriction from an
+must not trigger duplicate browser verification. For offer refresh and
+assessment reuse, restrictions, photos and report dates stay MCP-only per
+[structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings).
+For other material UI-only gaps, name the missing fact before one permitted
+focused page fallback. Never infer an absent restriction from an
 omitted field. A lifecycle record
 reading `SENT` or an email event saying an offer was sent does not establish that
 the offer was presented. If the property page reads **Sent Finalizing

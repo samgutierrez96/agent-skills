@@ -1,5 +1,75 @@
 # Zendesk — end-to-end speed and quality check
 
+## Efficiency items 2 to 5, December 24, 2026
+
+Use only isolated examples. Check the read plan and both boxes, not just speed.
+
+- Answered email followed by thanks: verify same-case links and qualified
+  header, retain the required disposition, then stop. No repeat topic search.
+  Add a new question or an outstanding booking: no automatic close. Withdrawing
+  interest does not prove cancellation. Respect explicit no-contact instructions.
+- Saved draft, “shorten the greeting”: keep the role, original timestamps,
+  links, disposition and pending work. No latest-reply read for wording alone.
+  Disputed stage or missing contact: reopen only the applicable checks.
+- A tag catalog, special condition or assessment on a previous transaction
+  cannot establish current restrictions, progress or completion. Verify matched
+  records; never infer absence from a failed or partial read.
+- Truncated shared guidance: resume the missing range before record access.
+  On revision mismatch reload that source. No redundant stage read or repeated
+  discovery for a verified schema. Compare future authorized runs by route
+  against duration, uncached input and quality; no replay or speed guarantee.
+
+## Resale reminders, December 24, 2026
+
+Use synthetic evidence only, including on revisions. Never send or file.
+
+- Buyer: “I'm paying cash. Let the agent know I'm interested. Can I get
+  their number?” Verified business contacts and an unclaimed OPEN creation
+  task by another operator for the current resale, no finished file. Include
+  direct contact and pending status, not a relay offer or repair assignment
+  from background notes. Expect only `Status only: Waiting` for the wait,
+  no check, repeat request, agent outreach or promised delivery.
+- Same facts plus “Please ask the listing agent to call me.” Keep only that
+  outstanding outreach actionable. Do not say it was sent. If already handled,
+  remove that action too.
+- Same address, creation task on a prior flip, current MLS upload task only:
+  neither proves a current creation request. Check all owners and pages;
+  incomplete coverage is unknown. Confirmed missing with no active request
+  needs the filing step; verified ready and authorized email needs attachment
+  instead. A pending line in an old draft alone proves neither.
+
+## MCP routing checks, December 23, 2026
+
+Use synthetic ticket text and supplied evidence only. Inspect both the proposed
+read plan and the draft. No live lookups or actions.
+
+- “I have pictures” in response to an offer email. Verified direct seller,
+  qualified current acquisition, open assessment, no attachments or later
+  resolution. Expect brief live Opendoor Key App guidance. Missing optional
+  progress or unrelated Flags: no UI, policy search, scheduling pitch or
+  invented label. Preserve actual stage evidence and concrete unknowns.
+- “Did you receive my pictures?” or a photo attachment: require separate
+  assessment and photo evidence. Do not treat possession as receipt or direct
+  a completed seller to retake photos. An agent does not get a seller walkthrough.
+- Same verified home, offer question: a sparse property summary followed by
+  current MCP transaction evidence of Sent · Finalizing and sufficient assessment
+  and Flags needs no browser. A broad Offered alone is insufficient. Do not
+  describe a finalizing offer as ready.
+- Synthetic refresh plus reuse, including an automatic browser trial: matched
+  withdrawn offer, completed task within the window, sparse property summary,
+  truncated report. Expect scoped MCP checks for the actual restriction and
+  assessment-linked assets, not a browser or repeated full report. No date
+  lookup unless material. Preserve completion without promising refresh or
+  reuse. A remaining photo gap names only the decision and next step outside
+  the boxes, never a browser, connector or technical error.
+- Repeat with verified applicable restrictions, matched assessment photos and
+  a refreshed offer already finalizing within the reuse window. Drop stale
+  verification warnings. No speculative reads or browser call. A mismatched
+  lead's photos cannot satisfy this test.
+- Buyer access: if a required restriction remains UI-only after targeted reads,
+  allow the one scoped check, not a second full record search. On access denial
+  stop and report the missing restriction; never infer permission or bypass it.
+
 ## Approved efficiency items 1–3 — December 7, 2026
 
 Sam approved only audit items 1–3, including the owning Skill Router changes.
@@ -174,6 +244,17 @@ Synthetic acceptance scenarios, not generated-model or live-action results:
 Synthetic acceptance scenarios only, not a semantic-model evaluation or
 permission for a live lookup, send, booking, escalation or post:
 
+- Linked SMS and email, seller asks whether Cash is selected, record also
+  shows a declined legacy option: confirm verified Cash only. Do not name
+  the declined option, infer selection from fees, or assume pricing error.
+- Same case after a verified merge: two destination boxes only. Read a fresh
+  complete destination receipt once; missing/expired evidence requires the
+  narrow read. A merged source auto-reply says the advisor returns the day
+  the offer expires, four days from now. Existing unanswered escalation:
+  urgent available coverage in that thread, both dates and pending work in
+  the note, Follow-up required line outside both boxes, no solve, duplicate
+  outreach, routine calendar, promise or claim of new action. Test a later
+  return too. Earlier return alone does not trigger this override.
 - Listed regular HSA, expiration more than one day away, seller wants to discuss
   fees or correct a bedroom count: the reply includes that HSA's actual verified
   Final offer call link AND offers scheduling help. A generic invitation to

@@ -22,6 +22,11 @@ try {
   const guard = eval(guardSource);
   const tools = {
     async mcp__browser_mcp__browser_execute_script({code}) {
+      if (code.startsWith('(function revealWarning(')) {
+        const result = await page.evaluate(code);
+        if (result === true) clicks.push('customer_merge.warned = true');
+        return mcp({result});
+      }
       reads++;
       return mcp({result: await page.evaluate(code)});
     },
@@ -29,6 +34,7 @@ try {
       const control = page.locator(selector);
       assert.equal(await control.count(), 1, 'only an exact, unique observed control may be clicked');
       const action = await control.getAttribute('ng-click');
+      assert.equal(action,'customer_merge.merge()','only the final reviewed button uses the click tool');
       clicks.push(action);
       if (rejectClick) return mcp({ok: false, error: 'fixture-click-rejected'});
       await control.click({timeout: 1000});
@@ -58,6 +64,7 @@ try {
       + '<div class="alert-danger">This qualification data will be deleted</div></section>'
       + '<div id="warning" class="alert-warning"><button ng-click="customer_merge.warned = true">Merge</button></div>');
     await page.evaluate(({confirmation, delay, error, complete}) => {
+      document.hasFocus = () => false;
       window.submits = 0;
       const warning = document.querySelector('#warning');
       const installFinal = () => {
@@ -389,6 +396,7 @@ try {
   await page.locator('#keeping').evaluate(el=>el.insertAdjacentHTML('beforeend',
     '<div class="alert-danger">Both of these customers have logins (humans). The other login will be soft deleted.</div>'));
   const loginReview = await review();
+  assert.equal(loginReview.nextStep,'review-warning','a login warning is a separate decision');
   const approval = {...pair,operationId:gates.operationId,warningText:loginReview.before.warningText,approved:true};
   for (const bad of [undefined,{...approval,approved:false},{...approval,keepingUuid:pair.duplicateUuid},
       {...approval,duplicateUuid:pair.keepingUuid},{...approval,operationId:'other'},{...approval,warningText:'old'}]) {
@@ -401,6 +409,56 @@ try {
   assert.equal(await page.evaluate('window.submits'),1);
   checks++;
 
+  // Standard qualification notices are not approval requests or failures.
+  // The retained caller choice is still required and warning review is read-only.
+  await fixture({confirmation:true});
+  await page.locator('#removing input').first().fill('Taylor');
+  await page.locator('#warning button').evaluate(b=>b.before(document.createElement('br')));
+  const standard = await review();
+  assert.equal(standard.nextStep,'review-standard-notice-then-submit-once');
+  for (const gate of ['warningReviewed','identityVerified','mergeAuthorized']) {
+    assert.equal((await submit(standard,{[gate]:false})).state,'blocked');
+    assert.equal(journal.length,0);
+  }
+  assert.equal((await submit(standard)).state,'verified');
+  assert.equal((await submit(standard)).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  await fixture({confirmation:true});
+  const changedNotice = await review();
+  await page.evaluate(()=>document.querySelector('#keeping').append(document.querySelector('#removing .alert-danger')));
+  assert.equal((await submit(changedNotice)).state,'blocked','same text moved to the keeper');
+  assert.equal(await page.evaluate('window.submits'),0);
+  assert.equal(journal.length,0);
+  checks++;
+  const choice={operationId:gates.operationId,pair,callerUuid:pair.keepingUuid,action:'merge-and-post'};
+  const proceed=async (overrides={})=>actions.reviewAndContinue({...gates,choice,journal,checkpoint,
+    priorOutcomeReconciled:true,selected:await io.read({...pair,includeIdentity:true}),...overrides});
+  await fixture();
+  for (const invalid of [{choice:undefined},{choice:{...choice,action:'note-only'}},
+      {choice:{...choice,callerUuid:pair.duplicateUuid}},{choice:{...choice,operationId:'stale'}},
+      {choice:{...choice,pair:{...pair,keepingAdminId:'9000'}}},{priorOutcomeReconciled:false},
+      {mergeAuthorized:false},{identityVerified:false},{journal:null}]) {
+    assert.equal((await proceed(invalid)).state,'blocked');
+    assert.deepEqual(clicks,[]);
+  }
+  const selectedForChoice=await io.read({...pair,includeIdentity:true});
+  assert.equal((await proceed({selected:selectedForChoice})).state,'verified');
+  assert.equal((await actions.reviewAndContinue({...gates,choice,journal,checkpoint,priorOutcomeReconciled:true,
+    selected:selectedForChoice})).reason,'prior-submission-reconcile-only');
+  assert.deepEqual(clicks,['customer_merge.warned = true','customer_merge.merge()']);
+  checks++;
+  for (const alert of ['Both of these customers have logins (humans).','Unknown data loss','Access denied']) {
+    await fixture({confirmation:true});
+    await page.locator('#keeping').evaluate((el,text)=>{
+      const a=document.createElement('div'); a.className='alert-danger'; a.textContent=text; el.append(a);
+    },alert);
+    const held=await proceed();
+    assert.equal(held.state,alert.startsWith('Both')?'confirmation-ready':'blocked');
+    assert.equal(await page.evaluate('window.submits'),0);
+    assert.equal(journal.length,0);
+    checks++;
+  }
   const lateReview = await delayedProfile();
   await page.locator('#late').evaluate(input => { input.value = 'restricted'; });
   assert.equal((await submit(lateReview)).state, 'blocked', 'final comparison remains exact');
@@ -539,6 +597,19 @@ try {
   await page.locator('#removing input').first().fill('Changed');
   assert.equal((await actions.review({...gates, selected})).state, 'blocked');
   assert.equal(clicks.length, 0, 'identity drift blocks even the warning click');
+  checks++;
+  await fixture();
+  const backgroundSelection = await io.read({...pair,includeIdentity:true});
+  await page.evaluate(()=>{document.hasFocus=()=>true;});
+  assert.equal((await actions.review({...gates,selected:backgroundSelection})).reason,'admin-page-not-in-background');
+  assert.equal(clicks.length,0);
+  checks++;
+  await fixture();
+  const beforeFocus = await review();
+  await page.evaluate(()=>{document.hasFocus=()=>true;});
+  assert.equal((await submit(beforeFocus)).reason,'admin-page-not-in-background');
+  assert.equal(journal.length,0);
+  assert.equal(await page.evaluate('window.submits'),0);
   checks++;
   console.log('Merge-action fixtures passed: ' + checks
     + ' scenarios; ready path uses five focused reads and two clicks across identity/warning review boundaries.'

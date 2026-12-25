@@ -28,6 +28,12 @@ authoritative [Public listings](../SKILL.md#public-listings) section/recipe inst
   inspect identity and the needed facts. No guessed tool names, dependency installs,
   repeated downloads for button HTML, or ad-hoc parsers. A failure/truncation keeps
   missing facts unknown; use a focused remaining check only if it can change the reply.
+- For Texas expanded-search listing actions or an incentive question, also read
+  the shared `buy-with-opendoor-texas-2026-12.md` reference/current announcement.
+  Apply its scoped request path, surface and rebate versus list-price treatment;
+  do not promise mobile availability or reuse a dated incentive by assumption.
+  Keep internal launch details out of the reply. Other-market buyer-offer rules,
+  no-unsolicited-incentive wording and access checks remain separate.
 - For an offer-process/eligibility claim, read the shared KB's mapped buyer-offer
   reference and make its required targeted governing-source/announcement check.
   Name the unresolved condition before another search; do not repeat broad policy

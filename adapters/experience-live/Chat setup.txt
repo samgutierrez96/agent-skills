@@ -1,20 +1,27 @@
 XA LIVE 1.2 | Three projects, nine skills
 
+WHICH CHAT? | One Onboarding project, two Work chats
+Implementation = your first conversation. Use it to check folder access, save your style, set up apps, install missing connections and fix issues.
+Test = your second conversation. Start it inside Onboarding after saving OpsHub. Use it to check connections without changing settings or customer data. If possible, name these chats Implementation and Test. They are labels, not buttons or new projects.
+
+Save and sign in first. Then return to Test. If a newly added tool is missing, start a fresh Test chat inside Onboarding. If it still fails, return to Implementation with only the tool name and a short, non-sensitive error. After the fix, repeat just that check in Test. For Admin, Alfred and the credential form, stay in the exact Test conversation where Agent 360 opened Example Domain.
+Use a fresh chat in the matching daily project to check its saved writing style or start real work. Never put customer information in Onboarding.
+
 Quick help: In any of the three working projects, ask “What can I do in this project?” or type “menu”. You’ll see that project’s skills, example requests and expected results. This does not open records or test sign-ins. Replace bracketed placeholders before using an example.
 Use this kit only in your approved work account. Say “Set up XA Live”, “Upgrade my XA projects”, “Connect all” or “Set up Agent 360”.
 
-For guided setup, send:
-“Read 00 Personalize me.txt and XA-Connect-All.txt. Personalize my three projects together, then guide me through my missing connections without waiting for another prompt. Show me how to add OpsHub manually using Streamable HTTP, with the exact server name and URL. One step at a time. No customer records.”
+For guided setup, send in Implementation:
+“Read 00 Personalize me.txt and XA-Connect-All.txt. This is my Implementation chat. Personalize my three projects together, then guide me through my missing connections without waiting for another prompt. Show me how to add OpsHub manually using Streamable HTTP, with the exact server name and URL. Give one step at a time. Say which chat to use before each prompt. Keep read-only tests in Test. No customer records.”
 
 Already personalized? Resume only if needed:
-“Read XA-Connect-All.txt. Walk me through my missing connections one step at a time. Show me how to add OpsHub manually in Settings using Streamable HTTP. Give me the exact name and URL to copy, then the sign-in check for my Test chat. Skip working connections. No customer records.”
+“Read XA-Connect-All.txt. This is my Implementation chat. Walk me through my missing connections one step at a time. Show me how to add OpsHub manually in Settings using Streamable HTTP. Give me the name and URL for Settings. Tell me when to switch to Test and what to paste there. Skip working connections. No customer records.”
 
-Assistant: follow 00 Personalize me.txt for one shared writing profile. Continue directly into XA-Connect-All.txt in the same private Onboarding chat after the profile handoff. Never assume OpsHub is preinstalled. Show Name and URL separately from the internal reference for manual Streamable HTTP setup. Follow Upgrade.txt for migration. Use a separate Test chat for read-only checks. For Agent 360 use Agent 360 setup.txt and start with the manual Chrome check. Don't run sample tasks, open records or install software during onboarding.
+Assistant: follow 00 Personalize me.txt for one shared writing profile. Continue directly into XA-Connect-All.txt in the same Onboarding → Implementation chat after the profile handoff. Never assume OpsHub is preinstalled. Show Name and URL separately from the internal reference for manual Streamable HTTP setup. Follow Upgrade.txt for migration. Use a separate Test chat for read-only checks. For Agent 360 use Agent 360 setup.txt and start with the manual Chrome check. Don't run sample tasks, open records or install software without a separate setup request.
 
-Use only XA Post Call Notes, Escalations and Zendesk as projects. In a local client open the corresponding folders under Projects. For a host with saved project instructions use Project instructions/<project>.txt plus the same private profile in each. For an approved Gem or similar workspace, use the matching text. Do not truncate instructions or mix different projects. If limits prevent loading them, use the complete local folder instead. Individual skill ZIPs are optional alternatives for native import into the matching project only. Do not install a duplicate or create projects per skill. An attachment is not a permanent install. Save each project's complete instructions, including the background-window rule. Never use your current Chrome window as a substitute.
+Use only XA Post Call Notes, Escalations and Zendesk as daily projects. In a local client open the corresponding folders under Projects. For a host with saved project instructions use Project instructions/<project>.txt plus the same private profile in each. For an approved Gem or similar workspace, use the matching text. Do not truncate instructions or mix different projects. If limits prevent loading them, use the complete local folder instead. Individual skill ZIPs are optional alternatives for native import into the matching project only. Do not install a duplicate or create projects per skill. An attachment is not a permanent install. Save each project's complete instructions, including the background-window rule. Never use your current Chrome window as a substitute.
 
 A new chat in Zendesk accepts an authorized ticket number for two drafts and handles ticket merge review in place. Ask “Mode?” to check each project's instructions. Live tools require the teammate's own permissions in the actual client.
 
 AFTER PAIRING | Check work sites
-Seeing “Example Domain” as the tab title or heading verifies the browser only. No need to pair again. Say “Check work sites” in the same local setup chat. If the chat does not have this kit, open XA AI Toolkit locally and say “Read Agent 360 setup.txt. Pairing passed. Continue with steps 6 and 7 only.”
+Seeing “Example Domain” as the tab title or heading verifies the browser only. No need to pair again. Stay in the Test chat that passed the browser check. Send: “Read Agent 360 setup.txt. Pairing passed. Check work sites using steps 6 and 7 only. If the file is unavailable, stop and ask for the instructions from Implementation.”
 Expect separate results for Admin Customers (duplicate accounts), Alfred User Reviews (agent verification) and the empty credential lookup form. A visible page does not prove permission to merge or close cases. Do not test on a customer.

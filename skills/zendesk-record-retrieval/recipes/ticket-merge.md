@@ -175,6 +175,10 @@ continuing ticket. Selecting a saved verified merge whose drafts never started
 can finish that step once. Do not ask which draft to prepare. Reuse ready drafts;
 never regenerate from a history listing, pending attempt or uncertain outcome.
 
+After verification produce exactly one destination reply box and one internal
+note box. The separate pre-merge email draft no longer applies. Use the
+[verified handoff](same-ticket-follow-up.md#verified-post-merge-draft-handoff)
+for current-read reuse, outstanding asks and deadlines.
 Assess both conversations using fresh evidence. Retained drafts are context,
 not proof of actions. Always update the internal note. If no customer reply is
 needed, use `[No reply recommended. Keep current status.]` in the first box and
