@@ -29,6 +29,13 @@ this fixture and the validator tests under the existing inventory contract.
 
 ### Scheduling details — November 30, 2026
 
+December 28: the Showami replacement cases use synthetic, reduced read results
+and official operation names. Check late timing on a new task, missing timing
+with retained post intent, draft only, conflicting times, cancellation alone
+and denied access. Neither a cancellation nor an explicit rebooking replaces
+the required replacement time. Use the scoped panel after insufficient reads;
+hold the note for any remaining missing timing. No appointment writes.
+
 December 10 adds six synthetic property-zone contracts: a clear Jacksonville
 location without a time-zone field, a retained advisor-call answer with original
 date/post authority, an explicit different zone, a summer date recovered in
@@ -73,8 +80,8 @@ samples, not fresh-model behavior or successful live appointment retrieval.
 `scheduling_cases.json` adds 13 synthetic scheduling samples for IWT and generic
 appointment shorthand, rescheduling, agent/appraiser verification, existing versus
 new appointments, missing/ambiguous slots, retained case identity and original
-call-date anchoring. New/rescheduled appointments need a confirmed date and
-time/window before a finished note/post; missing-detail questions retain pending
+call-date anchoring. New/rescheduled
+appointments need a confirmed date and time/window; missing-detail questions retain pending
 authority but perform no write. Existing-appointment mentions do not force new
 intake. Run `python3 scripts/validate_xa_notes.py --cases tests/scheduling_cases.json`.
 The validator's mutation tests reject dropped dates/windows/zones and extra booking

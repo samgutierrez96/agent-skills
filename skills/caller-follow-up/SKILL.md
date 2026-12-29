@@ -5,6 +5,24 @@ description: Turn a Slack thread or case conversation into a caller-ready status
 
 # Caller Follow-Up
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 On live calls identify role, side and purpose. Listen and verify the blocker before advising. Give an accurate solution, complete authorized steps available on the call and explain who owns remaining follow-up. Notes record only what happened.
 
 If a seller or agent did not request an assessment, gather details and route to #unsolicited-assessments, not a routine reschedule. For a resale buyer or agent unable to advance an offer because the listing agent is unresponsive, verify prior outreach. If already escalated without response, use the XA manager and retain the original thread through handoff or resolution. No invented wait or callback. The escalation cheat sheet is supplemental; when unsure on a call use #xa-team-floor-support's Tier2 Support Workflow. Keep specialist rules, verified targets and action permissions.

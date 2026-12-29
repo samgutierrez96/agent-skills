@@ -5,6 +5,24 @@ description: Draft concise OpsHub Bot Task notes from an XA's completed task or 
 
 # Bot Task Notes
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 Record only reported actions and explanations. Distinguish a removal request from verified cancellation after the progress-loss warning and agreement, and an unsolicited assessment from a reschedule. For a winterized home, the 48–72 hours is after de-winterization, not a guaranteed turnaround. Follow alerts do not prove a repair. Prep funds need credit approval; a campaign note is not a bonus award. OSN-only title tasks are not expected for external title. Never add these facts to unrelated notes or start a lookup for shorthand.
 
 Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.

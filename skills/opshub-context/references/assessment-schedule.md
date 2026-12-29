@@ -14,17 +14,24 @@ required caller/property reads; never substitute the currently open record,
 an unqualified/newer unrelated lead, a service agent or an address-wide search
 hit for this caller's qualified engagement.
 
-For a verified offer, use official `search-acq-tasks` scoped to its OFFER
-source with the required sorting rule, then `get-task-handoff-and-timing` on
-the exact matching task. Keep official `get-quality-control-handoff` for QC
-only. For seller details use official `get-assessment-steps` with `{flipToken: <qualified token>}`.
-Match the active expert step by task and handoff IDs. Check `showamiHandoff`
-status, time, agentContactState and `agent.name` when needed; a generic
-Showami assignee is not the individual agent. Do not infer acceptance from
-a token or use canceled, completed or replaced assignments. If not returned,
-leave the agent unverified. Use `visit_search` only for related visit records; an empty result cannot rule out a booking.
+For Showami, start with `get-assessment-steps` using the verified `flipToken`,
+independent of offer/task search. Inspect all relevant expert steps and nested
+`showamiHandoff` status and time. A cancellation and rebooking can leave the
+old step visible and create different task or handoff IDs. Match the active
+replacement, not just the original task. Exclude canceled handoffs even on
+open tasks. A previously saved time from before the change is not sufficient.
 
-When needed, confirm provider status and taskTiming.scheduledStart on the matched handoff.
+- If timing is missing, use `get-task-handoff-and-timing` with the active
+  `taskId`. For missing handoff detail use `get-assessment-handoffs` with
+  `taskHandoffId` from that assessment, never a task ID. Match returned IDs
+  and state before using a scheduled time. Reserve `get-quality-control-handoff`
+  for QC. Check agentContactState and `agent.name` only if needed; a generic
+  assignee or token proves neither provider acceptance nor an individual agent.
+- If the step lacks a usable task, use `search-acq-tasks` scoped to this
+  verified OFFER source with sorting and pagination, checking matching
+  assessment tasks and their timing. An empty task list is not a negative
+  assessment-step check. Use `visit_search` only for related visit records;
+  an empty result cannot rule out a booking.
 
 - A task ID/label, pending status or a menu of available handoff slots alone
   does not establish provider confirmation. A current handoff's actual
@@ -44,14 +51,53 @@ needed source. Do not search unrelated history or request full transaction
 panels. If the current offer UUID is genuinely missing, one
 `get-acq-offer-by-flip-token` query with
 `variables: {flipToken: <same verified qualified flip token>}` can resolve
-`sellDirect.getLead.lead.latestOffer.id`. Never pass a flip/address token as
+`sellDirect.getLead.lead.latestOfferId` (or a returned `latestOffer.id`).
+Check the lead token, caller and qualification; stop on conflicting IDs.
+Never pass a flip/address token as
 `offerId`. Reuse a sufficient offer read from this call.
 
 The operation names above are read queries, not booking actions. Do not call
 schedule/reschedule/cancel/ensure/create operations, operator lookup for draft-only
-retrieval, availability menus or browser tools to discover a booked time.
+retrieval or availability menus to discover a booked time.
 An access/schema/connection failure remains its concrete blocker; do not
 represent it as an empty result or probe guessed operations.
+
+## Replacement not yet visible
+
+On a reported Showami or provider-unknown reschedule, if successful reads still show only the old booking
+or no usable replacement, finish these checks in the original turn:
+
+1. Check recent matched caller activity (`list-events-for-customers` with
+   `contactIds: [uuid]`) unless already covered. Use only explicit replacement
+   details tied to this property and change. For a matched SavedEmail, read
+   `get-saved-email-for-activity` by id if needed. A subject, unfilled template,
+   event creation time or cancellation alone supplies no replacement slot.
+   Retain explicit evidence linking the original cancellation to this change;
+   an unrelated historical cancellation does not establish that link.
+2. Refresh `get-assessment-steps` once on the same qualified flip. Follow
+   newly surfaced or changed replacement IDs for missing timing as above.
+   If a matching active task previously lacked timing, refresh that timing
+   once if still needed. Stop on sufficient evidence, conflict or failed access.
+   No polling, waiting for an operator retry, or restarting this budget on
+   an unchanged follow-up. Never retry a booking or post.
+
+3. If still missing, check `get-sms-thread` (customerId = verified UUID)
+   and `visit_search` (scope addresses, addressIds = [verified address ID])
+   unless already covered. Match the exact property, caller, assessment and
+   change, not just the phone or call date. Other properties' times, requests,
+   reminder offsets and cancellation links are not replacement evidence.
+4. For an unresolved UI-only timing gap after successful connector reads,
+   use `browser-navigation` in a separate unfocused task window to read only
+   the verified property's Assessment & Inspection panel for the same qualified
+   transaction. Check current Showami rows and, if necessary, the linked
+   read-only detail. Verify the replacement date, time/window and zone, not
+   a previous visit or the time the action was made. No scheduling controls,
+   customer dashboard, browser note operations or operator tabs. Never bypass
+   a denial, sign-in, no-lookup instruction or uncertain operation. If no safe
+   window or no matching time, return the concrete gap.
+
+Return the reported actions separately from the slot. Unknown timing is not
+“no appointment”. XA Notes must hold the post or edit for the missing timing.
 
 ## Decide and retain the evidence
 
@@ -88,8 +134,8 @@ zone/offset, or convert using an already-verified property IANA time zone and
 the appointment date's daylight-saving offset. Never infer a zone from the
 phone area code, operator location, or an unqualified property search hit.
 
-Only after the needed current sources remain empty, incomplete, conflicting
-or unavailable ask for the unresolved fact, naming that actual gap. Keep known
+Only if the owning workflow still requires an unresolved fact after these
+checks, ask for that fact, naming the actual gap. Keep known
 dates/times out of the question. Retain the original caller/property/qualified
 engagement, draft, post intent, call-date anchor and completed receipts; an
 answer is not new booking/post authority. An uncertain earlier write requires

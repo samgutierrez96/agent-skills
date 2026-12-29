@@ -51,11 +51,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "2f3b330203214761a11aa18b227d998360cfc84c0cb9cb7a2522b86a996df471",
+      "sha256": "4745539dfcc7d989940946304399bf99a5f8af8190d2dd12cdf33775b27a42b5",
       "whole_file": true,
-      "previous_sha256": "a7442305720b81f3548569691ebdcb7f99b0ee4a9f7f5bd58bf1f29c3ff30f68",
-      "reviewed_on": "2026-12-24",
-      "review": "Only add batching and a scoped stop for known-case no-reply context. Keep every qualification, header, progress, assessment and fallback requirement."
+      "previous_sha256": "2f3b330203214761a11aa18b227d998360cfc84c0cb9cb7a2522b86a996df471",
+      "reviewed_on": "2026-12-28",
+      "review": "Read both acquisition badges from the current qualified offer, distinguishing split units and explicit null underwriting from missing data. Preserve identity, qualification, independent delivery and material fallback checks."
     },
     {
       "id": "no-reply-freshness",

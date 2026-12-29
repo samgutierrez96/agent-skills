@@ -42,36 +42,39 @@ evidence. For gaps use `mls_listing_get` or `flip_offer_history` with the verifi
 means post-purchase help, not touring. Never reuse an old Acquisition or
 interpret Resale as seller final-offer availability.
 
-**Acquisition only:** Use the current qualified Acquisition header or structured
-equivalent via MCP. For missing state, check the applicable generated query
-`get-acquisition-state-for-flip` with the verified sellerLeadUuid, not the
-flip token. Inspect actual coverage, not the operation name. For offer detail,
-`get-acq-offer-by-flip-token` takes flipToken; use the matched qualified
-lead's `latestOffer.id` or legacy `latestOfferId` as offerId, never the token. Reject
-conflicting IDs. Verify `GetAcqSellDirectOffer` matches that ID, address UUID,
-lead token and `isLatestOffer: true`. Keep both state and progress, including
-`Expired · Final` when verified. Expiry doesn't negate qualification.
-`Sent · Estimated` is preliminary, `Sent · Finalizing` is still finalizing,
-`Sent · Final` has final numbers ready. Neither `Offered`, bare `Sent`, a
-completed assessment nor stale engagement determines progress. Keep literal
-`Accepted` (final offer available/received), not a made-up `Sent · Final` pair,
-seller acceptance or signature. Verify delivery and execution independently.
-Record the precise header and source namespace per AGENTS.md. Never relabel a
-flip header as a DIRECT_OFFER domain state or infer progress from a saved label.
+**Acquisition only:** Read the qualified header or its MCP equivalent before
+drafting. Compare street and any unit, including a separate `unitNumber`.
+A unit on only one side or conflicting units block. For missing state use
+`get-acquisition-state-for-flip` with verified sellerLeadUuid, not flipToken.
+Check actual coverage.
+Use `get-acq-offer-by-flip-token` (flipToken), then `get-acq-sell-direct-offer`
+(offerId = qualified lead's `latestOffer.id` or legacy `latestOfferId`, never
+a token). Reject conflicting IDs. Require matching offer ID, lead token,
+address UUID and `isLatestOffer: true`.
 
-Never browse to reconfirm an MCP label, fill display-only gaps or get colors.
-Keep supported facts and mark unsupported stage detail unverified. Only if
-the missing or conflicting fact matters to the answer or a required safeguard
-and MCP cannot resolve it, name the gap and use the permitted UI fallback. Verify
-address/unit, qualification and requester association separately. Overview
-redirects aren't a stage check. Wait for the badge beside the matched process
-name, not a product selection (`Selected: CNML`), seller listing substatus or
-customer engagement. Example: `Transaction side: Acquisition`,
-`Current stage: In Contract`, `Stage tag scope: acquisition-header`. Report remaining identity,
-access or evidence gaps. Never guess or ask for a stage OpsHub can supply.
-Keep actual check time/source; reopening and wording edits aren't fresh checks.
-Respect no-new-lookups and no-research paths. No code disclosure, access,
-send/post or record change is authorized by a check.
+Read state and progress together. For SENT, EXPIRED or FINAL_OFFER_UNRELEASED,
+explicit `underwriting: null` means Estimated. For an object require both
+`state` and `finalizedHeadlinePriceCents`: null state means Estimated;
+APPROVED, COMPLETED or WALKED with a positive finalized price means Final;
+other populated states mean Finalizing. Omitted fields, errors or truncation
+are gaps, not null. Keep both badges: `Sent · Estimated` is preliminary,
+`Sent · Finalizing` still pending, `Sent · Final` numbers ready. Keep
+`Expired · Final` when verified; expiry doesn't negate qualification.
+Offered, Sent alone, completed assessment or saved history cannot prove
+progress. Keep literal Accepted (final offer available/received), not Sent
+or seller acceptance. Verify delivery and signing separately.
+
+Keep exact header, namespace and actual check time per AGENTS.md; a flip
+isn't a DIRECT_OFFER domain state. Never ask for or browse to reconfirm
+MCP progress, colors or display-only gaps. Keep verified facts; mark only
+unsupported detail unverified. Don't assign an operator a check MCP can do.
+Only for a material answer or safety gap MCP cannot resolve, name it and use
+the permitted UI fallback. Verify address/unit, qualification and participation
+separately.
+Read badges beside the process, not Overview redirects, Selected: CNML,
+seller listing or engagement. Report unresolved identity, access or evidence.
+Reopening or wording edits aren't fresh checks. Respect no-new-lookups and
+no-research. No code disclosure, access, send/post or change authorized.
 
 For **seller/acquisition** work, `property_engagements.domain_state` describes
 a CUSTOMER engagement, not necessarily the current transaction. For needed

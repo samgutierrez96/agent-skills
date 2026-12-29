@@ -5,6 +5,24 @@ description: Fast OpsHub notes and Slack escalation drafts for Opendoor XAs.
 
 # XA Quick Slack — runtime
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 For in-contract acquisition closings, the redesigned dashboard covers direct sellers, agents and partner referrals. Only OSN customers see the extra OSN title and escrow tasks. Check the actual dashboard; missing OSN tasks with external title do not establish a blocker. For a verified redesign blocker include Alejandro Martinez Jr in the authorized escalation, not for ordinary closing questions.
 
 Winter inspections/appraisals: check Renovations > Visits and notes, listing instructions and the existing thread first. LP normally handles this. A (full): escalate; B (water off): only a willing qualified professional per applicable instructions, with required notice and the approved letter only for eligible licensed inspectors. C (water on) or D (none): no winter escalation. If a needed de-winterization visit is missing, use #winter-lp-homes-support with date, local time and market; keep updates there. Plan at least 48 hours' notice, weekend by Thursday 4 p.m. local, Monday by Friday 4 p.m. local. Flag short notice; do not promise 24 hours suffices. Aim for inspection about 48–72 hours AFTER de-winterization. No utility action, readiness guarantee or automatic booking.

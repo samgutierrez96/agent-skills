@@ -6,6 +6,9 @@ Already have three projects? Keep them. In Onboarding → Implementation with th
 
 Match each actual folder before updating. Save the rule in files, not just chat memory. Verify each saved copy against the kit, report inaccessible folders separately and never claim persistence from a chat reply. In a fresh chat in each project ask “What is your Agent 360 window rule? Do not open Chrome.” Expect a new separate unfocused window created by the tool, verified before use, or a stop. This is not proof of Chrome behavior. Test isolation separately on the public page only when requested. No reinstall or re-pairing for a rule update.
 
+SIGN-IN RECOVERY | Archive 1.2.2
+Update the instructions and assigned skills together. When a connection needs sign-in, expect a notice naming the paused step and an official prompt where supported, or one next click. Finish privately, then return to the original request and choose whether to continue. Do not repeat a send or post to check its status. No reinstall or daily sign-in check is required by this update.
+
 MOVING FROM AN EARLIER LAYOUT
 Finish any ongoing work first. Keep your current sign-ins. You do not need to reinstall Zendesk or redo your writing profile.
 

@@ -1,5 +1,30 @@
 # Skill manifest
 
+## Showami replacement checks, December 28, 2026
+
+OpsHub Context checks qualified assessment steps independently of task search
+and refreshes once for a missing replacement. XA Notes Part 2 requires the
+replacement date, time/window and zone even when both actions are known.
+The assessment reference supplies Router's conditional attachment and field
+checks. Missing timing holds posting and in-place edit previews.
+Scheduling fixtures cover late and missing times, conflicts, access failure,
+draft scope and cancellation alone. No change to booking or posting authority.
+
+## Interactive connector sign-in, December 28, 2026
+
+The 14 operational skill entry points and Zendesk's project-first adapter
+surface explicit authentication failures outside customer content. Use the
+current host's approved prompt once, or one concrete renewal step. An operator
+session check is not a retry. Keep no-tool, background, audit and training
+paths passive. Never infer a login requirement from a timeout or role denial.
+
+The XA Live 1.2.2 candidate carries the same boundary in the shared library,
+all nine self-contained workflows, three project formats and connection
+guidance. Personal permissions and local commands do not transfer to the team.
+The private refresh_signin.py starts from pinned preview 1.2.1 and permits
+only the reviewed work-scope and onboarding changes. The previous preview
+remains immutable. Keep the approved 1.2 kit unchanged until separate approval.
+
 ## Zendesk offer refresh and assessment reuse, December 24, 2026
 
 The active Zendesk project and packaged rules keep applicable restrictions,
@@ -108,6 +133,13 @@ The profile helper is setup only. A ticket number in Zendesk starts a
 read-only lookup and two drafts, not a send or merge. A connector test
 checks views, not tickets. Use fictional cases only when explicitly requested.
 
+Portable Zendesk preview: Connector check.txt owns the handoff prompt.
+Only the private Mac package carries the runtime and server. The local
+Production/live/portable_zendesk.py and refresh_portable.py build that
+candidate separately. No personal environment, credentials, binaries,
+installer or private appendix in this repository or the portable chat ZIP.
+Use the new kit only after release review. Keep working servers in place.
+
 Agent 360 setup.txt owns extension installation, local registration, the public
 browser test and the separate, requested work-site checks. The public test
 verifies the browser only. Check Admin Customers, Alfred User Reviews and the
@@ -139,6 +171,12 @@ separate from the same-named end-user folder XA AI Toolkit. The December 23
 onboarding refresh uses Production/live/refresh_setup.py with the pinned
 previous ZIP for unchanged files and the private appendix only. Both starts
 and the Academy use the same onboarding and connection-resume prompts.
+The December 28 writing refresh uses Production/live/refresh_profile.py
+from the verified sign-in preview. Keep the profile helper, library setup
+section and private project exports aligned. Both start guides own the same
+daily check and profile-only recovery prompts. A combined check can start
+the interview when missing; plain Mode? is still status only. Never ship
+a filled profile or treat a template as a saved preference.
 First-time setup guides manual OpsHub registration inline after the profile.
 Do not rebuild from personalized project folders. The full build_live.py
 workspace is separate and must be located before a full rebuild. Review the underlying

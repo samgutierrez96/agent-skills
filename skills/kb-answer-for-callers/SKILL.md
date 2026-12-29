@@ -5,6 +5,24 @@ description: Find current, source-backed Opendoor business knowledge across Glea
 
 # KB Answer for Callers — shared business knowledge
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -195,8 +213,8 @@ the following topic evidence. This is a routing map, not policy text:
   `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
 - Vendor payments and HOA Accounts Payable contact: `vendor-ap-follow-up-2026-11.md`.
-- Standard Cash availability and dashboard offer options, Cash Now, More Later
-  resale dashboard/high-level status, current naming (legacy Cash Plus),
+- Standard Cash availability and dashboard offer options,
+  Cash Now, More Later resale dashboard/high-level status, current naming (legacy Cash Plus),
   payment-inbox route, pricing, initial-price cap and uncertain second payout:
   `cnml-pricing-second-payout-2026-12.md`.
 - December 5 closing reset and legacy cohorts: `year-end-closing-dates-2026-11.md`.

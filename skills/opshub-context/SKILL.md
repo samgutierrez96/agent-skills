@@ -5,6 +5,24 @@ description: Resolve the customer and property currently in scope for an OpsHub 
 
 # OpsHub Context
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 After triage submission, Follow (upper right) is optional. Check the OpsHub bell (upper left) for eligible updates and closures. Task following alone does not subscribe to creation or overdue alerts. Preferences and suppression rules apply; no guaranteed DM, repair, mandatory monitoring or callback.
 
 When this workflow actually requires a browser, follow the shared
@@ -335,7 +353,10 @@ for the retained caller/property before asking the XA, including scoped drafts
 and escalations. Identity/participant reads alone are not a schedule check.
 
 - IWT/assessment or Showami: follow [assessment schedule](references/assessment-schedule.md).
-  An empty visit-history aggregate does not cover current Showami handoff tasks.
+  For a replacement, check the qualified flip's assessment steps directly,
+  even if visits and offer tasks are empty. Apply the same-turn refresh there
+  and scoped assessment panel fallback before returning a missing slot.
+  XA Notes requires replacement timing even when both actions are known.
 - Showing or buyer/agent/appraiser/inspector access visit: follow
   [viewing schedule](references/viewing-schedule.md): insufficient caller events
   require the focused Home Visits fallback and its one final caller-event refresh

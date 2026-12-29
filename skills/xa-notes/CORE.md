@@ -54,7 +54,11 @@ skill is present, do not read this summary; the first caller reuses that source.
   availability is not a booked slot. A reported completed scheduling action and
   its unique matched handoff timestamp resolve the slot despite open/pending
   provider status; never ask for that known date/time/zone again or invent
-  provider confirmation. Explicit no-new-lookups still wins. Ask
+  provider confirmation. For a reported Showami cancellation and rebooking,
+  follow Part 2's same-turn replacement check, including its focused panel
+  fallback. Both actions and the replacement date, time/window and zone belong
+  in Solution Offered before posting or previewing an edit. Hold for missing
+  timing, not a retry command. Explicit no-new-lookups still wins. Ask
   only about unresolved details and name the concrete gap. Retain this caller
   and existing authority without booking/reposting. Preserve existing-appointment
   wording and known details without claiming a new booking.

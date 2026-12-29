@@ -61,9 +61,14 @@ earlier contact or a note by itself does not establish that new concerns were
 sent. Use the actual scope of the verified message. Do not claim the team
 has reviewed figures or will respond by a given time. Preserve the approved
 facts and corrections, the duplicate-acknowledgment guard and the sent
-permalink in the internal note. For outstanding action add the operator line
-`Follow-up required: <next step>` outside both boxes. Do not send, repeat
-the escalation, post the note again or change ticket status.
+permalink in the internal note. Use `Follow-up required: <next step>` outside
+both boxes only for work the operator can do now. When the draft requests
+something from the customer, keep any conditional handoff in the internal
+note. Neither drafting nor sending the request proves receipt. Do not prompt
+the operator to attach, forward or share the requested material until the
+exchange confirms it arrived and the handoff is still needed. Keep independent
+tasks and deadlines visible. Do not send, repeat the escalation, post the
+note again or change ticket status.
 
 ## Verified post-merge draft handoff
 

@@ -5,79 +5,79 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-notes/SKILL.md",
       "destination": "adapters/experience-live/xa-live-notes/SKILL.md",
-      "sha256": "7a757cae20d203e7104c8504fe2ce3e3716b9efa5aafd55b511bc24107476d3a",
+      "sha256": "999ff96c8f5b1f382f1400a3bf5a110bcbd271f685ace15ab43d6b0e713229cd",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-escalations/SKILL.md",
       "destination": "adapters/experience-live/xa-live-escalations/SKILL.md",
-      "sha256": "0c5da78ef65984f0dcfefbf7cdcbb4c41495646f3760c0e65f9f73c3c68e6ada",
+      "sha256": "0188c57741ce5359330e80a056748d0c7a80a911e8ba844f1835de123e96b2f4",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-zendesk/SKILL.md",
       "destination": "adapters/experience-live/xa-live-zendesk/SKILL.md",
-      "sha256": "dd78653cca09348aadf2b9609deb5afcd153f85373d9a0504db41c315af642bc",
+      "sha256": "d13490f49895d1120fe0d176a4a93631443b05518c3d7899b986343126d8e36c",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-answers/SKILL.md",
       "destination": "adapters/experience-live/xa-live-answers/SKILL.md",
-      "sha256": "179326cf6d26824a9aa22f92b6a94cf0a767f4ffe51ef8fd6ddb6092172ce9c0",
+      "sha256": "d4d2fc23c84755c485e4ae9da31dc8e1a08bdc13394ca8edd7a9a61d1530028e",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-verification/SKILL.md",
       "destination": "adapters/experience-live/xa-live-verification/SKILL.md",
-      "sha256": "901b57378f3c8a7362d389f656ce9f7aa00073cb7d4e650541ebc9e9031cca1e",
+      "sha256": "4c63fdf5d577022e85b6f93aad8530987f01eeec7bf2972cc903900637bb3856",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-accounts/SKILL.md",
       "destination": "adapters/experience-live/xa-live-accounts/SKILL.md",
-      "sha256": "199a2410844cde9ff75dbeeae6b5197ea562fe0fc98faa31cc3a71ad19bc0b8b",
+      "sha256": "7bdf15ec17a3d04487d37b2a20ee0d9b24b4902e803ec212e612ba6779e47239",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-ticket-merge/SKILL.md",
       "destination": "adapters/experience-live/xa-live-ticket-merge/SKILL.md",
-      "sha256": "e7751465850c616c7469ecf30131f542ac30884d95ccd1b4d8bc13bae66c7283",
+      "sha256": "3b1e056b8465998446708ad9aefda6f831d7747d968374527b641534038823fc",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-context/SKILL.md",
       "destination": "adapters/experience-live/xa-live-context/SKILL.md",
-      "sha256": "f8c075c0af71ea7bcdeeedd939911ec5db2a5ff402136d9aaba150c8d8a7b707",
+      "sha256": "e201b5e79218b69fff12a67c100cae2fe8dbeaf5f0d4413fd76d84f19b993371",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-routing/SKILL.md",
       "destination": "adapters/experience-live/xa-live-routing/SKILL.md",
-      "sha256": "d39a4f7db3c56d04cc825c15d5cc835b30208c6745a991db2666f071c719b248",
+      "sha256": "657377f8d23b7cf2812464db3a77bde6cd0db3b96a4ceb7e8d9ae6b58753f8d2",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Skill folders/xa-live-profile/SKILL.md",
       "destination": "adapters/experience-live/xa-live-profile/SKILL.md",
-      "sha256": "8c54e12cb46a955eb596ae2a93ef0e1f42a3b225d3d5e7ba7ede9fa936c29114",
+      "sha256": "e857a5f9afa894988c64c3db66245351c582e3615160573c4ab8ea4b08693b2a",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Production/live/shared-library.md",
       "destination": "adapters/experience-live/xa-experience-live/SKILL.md",
-      "sha256": "c51b3a24a91ed94488026a41b43eebdf4a0b2fe4dcdfd6a5204de85a8b72f510",
+      "sha256": "4dcac2da6ffd1dddb54c71005ee2b997b59f7859efd6a1eeb04b81634edba218",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA AI Toolkit/START HERE.txt",
       "destination": "adapters/experience-live/Start.txt",
-      "sha256": "89d6462bd88c10b5c5f7748baf243be0aae73b3933bdb7391abd655bbed03b17",
+      "sha256": "ca83896a022bf67f6b5f2b8ccabc325f7a393c6ef0902107395acb4a6dee98f4",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/Upgrade.txt",
       "destination": "adapters/experience-live/Upgrade.txt",
-      "sha256": "5ab256e83640c32d057fa5478577887736d9e473763c61d632121775bc51adfd",
+      "sha256": "0c23c52141310c89e2cd2da7866e6399c38f548fc55768381aa25e8dd4c10293",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -89,7 +89,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Live install/XA Live/START HERE.txt",
       "destination": "adapters/experience-live/Chat setup.txt",
-      "sha256": "98916abdd6dfd34bc7d79405e09538787ecfc7634c9e1be8aab94b5d0b85827d",
+      "sha256": "312a5a6942c925387d4ac627bad4373488b1776465f0310edb320a3b653c6129",
       "provenance": "XA Live 1.0, December 22, 2026. Canonical team adapter. Never mix with training. No employee-specific authorizations."
     },
     {
@@ -113,7 +113,7 @@
     {
       "source": "Documents/XA AI Toolkit Releases/Production/live/Connector check.txt",
       "destination": "adapters/experience-live/Connector check.txt",
-      "sha256": "af8f1ff8f6ac8f56b2d95637b409e1e890d21b6f3a50cdee3dcbc11553cf2ce1",
+      "sha256": "c766cd8f281a599881399b3abc54895d8e353013f55a6afd535d0cd798b1d02f",
       "provenance": "XA Live distribution source. Internal setup appendix and server remain outside Git."
     },
     {
@@ -239,7 +239,7 @@
     {
       "source": ".codex/skills/customer-outreach/SKILL.md",
       "destination": "skills/customer-outreach/SKILL.md",
-      "sha256": "356a177e5bc73a41378ad9d4fc71190f485ab73083d5ad3519ed312703104c2b",
+      "sha256": "9098d213a433deee0de2041a4fc719539cca0e512d316c4958b4e739ba8a03ef",
       "provenance": "December 17, 2026: canonical authoring source is skills/customer-outreach; identical installed desktop runtime. Read-only Slack-originated proactive outreach and review, no external actions."
     },
     {
@@ -299,7 +299,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/tests/scheduling_cases.json",
       "destination": "adapters/codex/xa-notes/tests/scheduling_cases.json",
-      "sha256": "cddc76d849b9d7b24679584af09f687d4689676e0488ea8ae2b3b1a0365a5062",
+      "sha256": "a6d896fa46b75afdadaf2cb44cc402aa80644da527673b4f748076b5184fc868",
       "provenance": "November 30, 2026: synthetic scheduling-detail acceptance samples; canonical maintenance source is this repository adapter with identical workspace mirror. Expected outputs and mutation traces only, not a model or live action evaluation."
     },
     {
@@ -335,7 +335,7 @@
     {
       "source": ".codex/skills/schedule-ticket-appointment/SKILL.md",
       "destination": "skills/schedule-ticket-appointment/SKILL.md",
-      "sha256": "25b9da8b761f4f23d02dd59dce0840c786bbddfe97acfa51fb6cb491aa2088bb",
+      "sha256": "e94b552250741ca6cc98925c30307af7d3a6ced884a44b2785d3940fb85b84c3",
       "provenance": "Added November 23, 2026 from Sam's accepted pre-send recording; canonical authoring source is this repository package, with an identical discoverable desktop install. Showami booking and draft-only handoff; no live replay, send-error recovery or Router application change."
     },
     {
@@ -383,7 +383,7 @@
     {
       "source": ".codex/skills/zendesk-ticket-merge/SKILL.md",
       "destination": "skills/zendesk-ticket-merge/SKILL.md",
-      "sha256": "1c65920b645734142747fa479c3bf0f28a03448117b83df5866ed79f64a6c7ae",
+      "sha256": "03a187f86f8abcb18f60ba6728ccb65b6df79a33b0b553de399aeb9163b8a856",
       "provenance": "Added November 19, 2026; canonical authoring source is this repository's skills/zendesk-ticket-merge package with an identical installed desktop runtime. Documents guarded MCP merge/status tools and Router's separately implemented exact-ID review control. One authorized connector merge was verified; Router UI tests remain synthetic and no general latency guarantee is claimed."
     },
     {
@@ -395,7 +395,7 @@
     {
       "source": ".codex/skills/caller-follow-up/SKILL.md",
       "destination": "skills/caller-follow-up/SKILL.md",
-      "sha256": "a21f13197edf16984bf247dd36ca459de7f1cf7348f6142f605c1dd6bc04f7c4",
+      "sha256": "f49bc0fe4eda9659954647522d6e7c3d4bcae401d742920acf80941740f9a898",
       "provenance": "Added November 13, 2026 at Sam's request; canonical authoring source is this repository's skills/caller-follow-up package; installed source path records the identical desktop runtime, not a separate owner"
     },
     {
@@ -407,7 +407,7 @@
     {
       "source": ".codex/skills/kb-answer-for-callers/SKILL.md",
       "destination": "skills/kb-answer-for-callers/SKILL.md",
-      "sha256": "8392b5bde9900318fc878057c850afcf0d4cbffadc97d7c5839ba18f54df2fec",
+      "sha256": "898b9e77d895f19d856d66fd8ab36609983adfd5f065644684f1c6dc6d9a8991",
       "provenance": "Claude skill adapted November 4, 2026 for shared business-wide retrieval, available connectors, workflow output compatibility, and company-knowledge-update evidence handoff"
     },
     {
@@ -420,7 +420,7 @@
     {
       "source": ".codex/skills/bot-task-notes/SKILL.md",
       "destination": "skills/bot-task-notes/SKILL.md",
-      "sha256": "c541b5f4b56ad3c3f2c36f6fc865434caab38c838af54c73bae42479eda4e026"
+      "sha256": "326b52ca8f8f2f7326c03dee3031d10a6825ba95aa4b0a36a8d483e0615fa923"
     },
     {
       "source": ".codex/skills/bot-task-notes/references/local-mcp.md",
@@ -435,7 +435,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/AGENTS.md",
       "destination": "adapters/codex/xa-notes/AGENTS.md",
-      "sha256": "f0be1e9b9053c1de8f8f9c97f90a89e0538281276ee0236fb6dc8bac6134a876"
+      "sha256": "0e1c030b79acef78a51e979583be5ca258113b8f2024395e0fd2e35ebe9a2bdf"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/context/decisions-and-conventions.md",
@@ -450,7 +450,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/AGENTS.md",
       "destination": "adapters/codex/zendesk-record-retrieval/AGENTS.md",
-      "sha256": "742515d68e994a6a28a762f74cbb7410796ea01e1ca37cb09147c93bad19155f"
+      "sha256": "ab1f9c905371273a710d7d69c32cb2ca2f00ad5fbc4d77547f3fe43535c3218d"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/context/decisions-and-conventions.md",
@@ -475,7 +475,7 @@
     {
       "source": ".codex/skills/agent-verification/SKILL.md",
       "destination": "skills/agent-verification/SKILL.md",
-      "sha256": "5700eb819855f7e5347ec1e72dc91e7fd9320543228ea96f06b97ec08c62ab2f"
+      "sha256": "32be6e2e6d72ab1b125d356f4ca8ceb9a65b8264cb05b5a1b1724be59a4a8e9e"
     },
     {
       "source": ".codex/skills/agent-verification/agents/openai.yaml",
@@ -485,7 +485,7 @@
     {
       "source": ".codex/skills/opshub-context/SKILL.md",
       "destination": "skills/opshub-context/SKILL.md",
-      "sha256": "03e91d87576841ef306b26a9f031b2d7d27382ae29c30083fb586d13d72a656b"
+      "sha256": "6c19d93c8accd38c8dc5e102d8e8c563787d342d5ec17c8518ff53159609fb7d"
     },
     {
       "source": ".codex/skills/opshub-context/references/transaction-status.json",
@@ -495,7 +495,7 @@
     {
       "source": ".codex/skills/opshub-context/references/assessment-schedule.md",
       "destination": "skills/opshub-context/references/assessment-schedule.md",
-      "sha256": "a7d74772dd80d5035862b9b369a48af4b5d872b975b43261efaca824e04b821f",
+      "sha256": "3037764162ead5375d48e48c72ccdd1a8cd680b23dd00b713491323f8cec79c2",
       "provenance": "December 2, 2026: existing bounded appointment-evidence reads promoted from Notes to shared OpsHub context for cross-workflow reuse. Synthetic maintenance only; no live appointment, send or post authorization."
     },
     {
@@ -512,7 +512,7 @@
     {
       "source": ".codex/skills/schedule-final-offer-appointment/SKILL.md",
       "destination": "skills/schedule-final-offer-appointment/SKILL.md",
-      "sha256": "cf6990dee10cbb5ef96951fd0bfb6c2c8aa3e4635f2ed102077442754d54b095"
+      "sha256": "78eb8e5fb249edd2f19a5e716c1ae93310f7c5a14422fa577316146ab41ba244"
     },
     {
       "source": ".codex/skills/schedule-final-offer-appointment/agents/openai.yaml",
@@ -522,7 +522,7 @@
     {
       "source": ".codex/skills/xa-admin-account-merge/SKILL.md",
       "destination": "skills/xa-admin-account-merge/SKILL.md",
-      "sha256": "e7139d38fa740964d90f5c01405488a4e001d177df446feae7d1fab3e6433438"
+      "sha256": "0f088b49d6c0410cec6e9749100e4f300446249f4f948537955ac9c89b0daf97"
     },
     {
       "source": ".codex/skills/xa-admin-account-merge/references/browser-execution.md",
@@ -563,7 +563,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/scripts/test_validate_xa_notes.py",
       "destination": "adapters/codex/xa-notes/scripts/test_validate_xa_notes.py",
-      "sha256": "a00cfc3f66b1e5a7fc88ead18d92f1bab45031c9da3c4321227c7bfc727f56bc",
+      "sha256": "d35d007088cac7e3c8ed2616b642b134c3ee2531dd41b9c7a2886985c0f2c756",
       "provenance": "Approved efficiency audit item 3, November 17, 2026. Canonical maintenance source is this repository adapter; workspace is an identical test-only mirror. Not runtime context or evidence of live model/Router acceptance."
     },
     {
@@ -575,7 +575,7 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/tests/README.md",
       "destination": "adapters/codex/xa-notes/tests/README.md",
-      "sha256": "35cf3694bbeaaa1a44ef9766718f83f194a30612ba764b24aa9d04c9d95d2a28",
+      "sha256": "2d90effa38ba8cd008efb0cf5dab6709478b94723e41de8e6ec1f59399fb8055",
       "provenance": "Approved efficiency audit item 3, November 17, 2026. Canonical maintenance source is this repository adapter; workspace is an identical test-only mirror. Not runtime context or evidence of live model/Router acceptance."
     },
     {
@@ -595,17 +595,17 @@
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/CORE.md",
       "destination": "skills/xa-notes/CORE.md",
-      "sha256": "381179db4618970c15737994927b451f9b13b913f930fe12cabd86bc64aa8483"
+      "sha256": "73b1b4d62aa1f01103954e937e38d6fca1914357cd4b563952eef6ec0b1d068e"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/SKILL.md",
       "destination": "skills/xa-notes/SKILL.md",
-      "sha256": "fa15f513c7cf40102ec48c37931f555545c7e4c976e887a7e43d035a56ad8b3d"
+      "sha256": "e5df44e08720cb2df1715caf3207ddc6d695fd0cbedf49ad5b8d26ff7f40a2b0"
     },
     {
       "source": "Documents/ChatGPT Work/XA Post Call Notes/skills/xa-notes/reference/assessment-schedule.md",
       "destination": "skills/xa-notes/reference/assessment-schedule.md",
-      "sha256": "63d69e70374edf09a326aa7556e26340168db387208c845b66496ae8f66f2b65",
+      "sha256": "3190e86c18118f917d0f6528ab7bec54f6e8e48e0322ea9e801954f689442e3d",
       "provenance": "December 2, 2026: Notes compatibility pointer to the shared opshub-context assessment/Showami current-booking procedure, promoted from the November 30 read-only owner. Active/canonical pointers match; no customer cases or live retrieval evidence."
     },
     {
@@ -638,7 +638,7 @@
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/SKILL.md",
       "destination": "skills/xa-quick-slack/SKILL.md",
-      "sha256": "75752e375fb889828eca153d834f22dfab53430d85be6e37bc5254fc2c17ca2b"
+      "sha256": "2c5825b1d3cb0a4b80393753aa5adabf0b985e7f57ab0d52f01ff323b5415fcc"
     },
     {
       "source": "Documents/ChatGPT Work/Escalations/.agents/skills/xa-quick-slack/scripts/post_completion.py",
@@ -670,7 +670,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/SKILL.md",
       "destination": "skills/zendesk-record-retrieval/SKILL.md",
-      "sha256": "af5641928aeec66becdfe6c42538b7afdf643b0548cbb2d868b307d7927d360f"
+      "sha256": "6a307ca67441bfa9102741c0eb1e360faa78750bd94db83e443f29975b9377b9"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/VERIFICATION.md",
@@ -730,7 +730,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/offer-status.md",
       "destination": "skills/zendesk-record-retrieval/recipes/offer-status.md",
-      "sha256": "228a27ba053bd51bc149cda6ace7a1a189a2e8cffbe07f15c5c759c2c56ae93f"
+      "sha256": "324e9f141b105a07c10161ddc77c6da44b6ea07dfd0a88859b8941e0e5b02a01"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/open-house.md",
@@ -770,7 +770,7 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
       "destination": "skills/zendesk-record-retrieval/recipes/same-ticket-follow-up.md",
-      "sha256": "dbd8b1d2294d5093802a889a2cf1a0c2aa984fc94ae560dbd09249dec1423432"
+      "sha256": "87378a7fdf1696127b0e02e1c52ade5be077554ede10b24884f4241179134f1d"
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/ticket-merge.md",
@@ -835,7 +835,7 @@
     {
       "source": ".codex/skills/browser-navigation/SKILL.md",
       "destination": "skills/browser-navigation/SKILL.md",
-      "sha256": "e2f7fb329d0f9ad57648be9b7f3b61a1e773245ff335c63640c2560c678e3f62",
+      "sha256": "2e6bdf74456ab5b1700715a4d53b15a1e64f84595b6a0ada50cc38131cf7db72",
       "provenance": "Shared browser selection and private metadata-only timing owner added November 12, 2026; canonical repository package and complete installed folder agree"
     },
     {
@@ -1045,13 +1045,13 @@
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/recipes/current-stage.md",
       "destination": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "000a30d658c3899c7d2913ab94c374de8bf0fab4bff400a1d85d2f9afec68d7b",
+      "sha256": "f675c08c30787cecb2433905e69f2de8fc31634084e942815fd8fd0d6d4f5599",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks. December 9 publication check normalized only the terminal blank line in active and distribution copies."
     },
     {
       "source": "Documents/ChatGPT Work/Zendesk/skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
       "destination": "skills/zendesk-record-retrieval/tests/efficiency-preservation.json",
-      "sha256": "0d6a6cf9607e2f61fbe40c18de05952154f5b179934d13574cd04f4a865514f2",
+      "sha256": "053ee73124f67cdd4629a3e23739cf6acc429269879be4ac2cf4c30d42a6e9dd",
       "provenance": "December 8, 2026: approved efficiency audit items 1–3; preserved rules and isolated maintenance checks."
     },
     {
@@ -1160,7 +1160,7 @@
     {
       "source": ".codex/skills/company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md",
       "owner": "company-knowledge-update",
-      "sha256": "5fe912b1c286db2b3d5bdb3e30f77c33783506781ec378bf361ecd41523e6b31"
+      "sha256": "67ffb7ef90b1e99220a4e73f56a08d54ff69495032237c28fd1ba623d28946c6"
     },
     {
       "source": ".codex/skills/company-knowledge-update/references/acquisition-offer-communications-2026-12.md",
@@ -1240,7 +1240,7 @@
     {
       "source": ".codex/AGENTS.md",
       "owner": "browser-navigation",
-      "sha256": "afb0a1922ac35bf9a7080f3d258fb452822f9fe61a098ba9ab6dae3bb55595c6",
+      "sha256": "e1b7feca8b87bb5eab215d87139536b5188fd26df162f4b7abfa8f45ce4035cb",
       "provenance": "Global browser preference routes all projects to the shared owner; unrelated publication guidance preserved. December 8, 2026: reconciled the reviewed local-only global instructions after Sam's approved personal writing-style addition. Preference remains local, with source ownership and hash checks unchanged."
     },
     {

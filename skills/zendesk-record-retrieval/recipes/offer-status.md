@@ -7,14 +7,13 @@ The full playbook remains authoritative: [Stage gates the playbook, not the cust
 
 ## Routine path: use this card, not four preliminary section reads
 
-For routine seller or seller-agent status/timing, use this card and project
-rules. Read linked exceptions only as needed: `Offers` for refresh, expiry,
-denial or offer history;
-`Timing answers` and the matching recipe for an overdue window, an old assessment
-followed by a refresh, or special-program timing; `Lifecycle stage` for unresolved
-process/qualification/stage conflicts; and `Stage gates the playbook, not the
-customer's wording` for a stage-incompatible requested next step. A missing
-record fact still needs its scoped read, not more general instructions.
+Use this card and project rules for routine seller/agent status and timing.
+Read exceptions only as needed: `Offers` for refresh, expiry, denial or history;
+`Timing answers` and the matching recipe for overdue, refreshed after an old
+assessment or special-program timing; `Stage gates the playbook` for a
+stage-incompatible request. For missing progress or a qualification/process
+conflict, use the [stage card](current-stage.md) now. Read the latest qualified
+offer's underwriting via OpsHub MCP before drafting, not a manual badge task.
 
 Use the ticket's requester/contact and exact supplied address to batch independent
 customer and property searches. A property-linked contact is not automatically
@@ -48,14 +47,12 @@ unknown required Flags or unverified association require the applicable
 exception or explicit gap. Photo/access, history, disputes and separate
 substantive asks retain their own recipes.
 
-For the routine newly completed assessment with a verified Finalizing header,
-answer that the offer is being finalized, with the supported relative
-assessment-completion window below. Do not redirect to an estimated offer, ask
-for another assessment, calculate calendar endpoints, or imply delivery/contract
-execution. A refreshed offer uses its verified refresh clock; a possibly elapsed
-window or unclear clock takes the timing exception rather than this shortcut.
-Stop when these facts, current policy and the required gates support both draft
-boxes. Do not add history, assessor-name or display-only reads.
+For a new assessment completion with verified Finalizing, give the relative
+window below. No estimated-offer redirect, repeat assessment, calendar dates
+or implied delivery/signature. Use verified refresh timing for refreshed offers;
+unclear or elapsed windows take the timing exception. Stop when current policy
+and required facts support both boxes. Skip extra history, assessor names and
+display-only reads.
 
 - **Qualified flip selection first:** Use only the requester/property-matched
   current flip in **Qualified flips**, never **Unqualified flips**. Verify

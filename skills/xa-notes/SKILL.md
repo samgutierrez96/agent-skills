@@ -5,6 +5,24 @@ description: "Use whenever an XA drops call shorthand or asks for a post-call / 
 
 # XA Post-Call Note
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 Record only reported actions and explanations. Distinguish a removal request from verified cancellation after the progress-loss warning and agreement, and an unsolicited assessment from a reschedule. For a winterized home, the 48–72 hours is after de-winterization, not a guaranteed turnaround. Follow alerts do not prove a repair. Prep funds need credit approval; a campaign note is not a bonus award. OSN-only title tasks are not expected for external title. Never add these facts to unrelated notes or start a lookup for shorthand.
 
 Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
@@ -101,8 +119,8 @@ Never auto-post because an address or a report was mentioned in the shorthand.
 
 The fourth: missing confirmed scheduling details take Part 2's evidence-first
 check before a finished note or post. For an IWT/assessment or a showing/access
-appointment, check its matching OpsHub evidence before asking the XA. Only an unresolved detail after that
-check permits a focused blocker/question, retaining this call's draft and posting
+appointment, check its matching OpsHub evidence before asking the XA. Ask only
+for details Part 2 still requires, retaining this call's draft and posting
 intent. This is not an extra call, a booking action, or permission to change a past note.
 
 **If the shorthand does not cover something, the note covers only what they
@@ -728,18 +746,21 @@ posting retry. An IWT record is not showing/access evidence.
 
 **IWT/assessment: OpsHub before operator intake.** If a newly scheduled or
 rescheduled IWT/assessment lacks its date, time/window or a necessary zone,
-first reuse sufficient same-call booking or OpsHub evidence. Otherwise, resolve
+first reuse sufficient same-call booking or OpsHub evidence for the new slot,
+never the pre-change slot. Otherwise, resolve
 only the caller and property already in scope with the Part 11 read-only
 identity tools, reusing returned identifiers. Follow the on-demand
 [assessment schedule read](reference/assessment-schedule.md): a unique current
-booking or Showami handoff can resolve the slot even when `get_assessment_visits`
-returns no visits. An empty aggregate is not the end of the lookup. This is
+booking or Showami handoff can resolve the slot even when visit history and
+offer tasks are empty. Check `get-assessment-steps` directly by qualified flip
+and complete the reference's bounded replacement checks in this turn. This is
 a required evidence check before asking the XA, not an optional step after clarification
 or only after a posting command. It applies to draft-only notes too when the
 operator supplied a property/caller identifier or verified same-call context.
 Draft-only is not no-lookups; an explicit no-new-lookups instruction still wins.
-Do not call `get-current-human` for a draft, browse, inspect unrelated history, book/rebook,
-or post merely to retrieve a slot. Missing/ambiguous case identity needs only
+Do not call `get-current-human` for a draft, inspect unrelated history, book/rebook,
+or post merely to retrieve a slot. The shared reference's focused, read-only
+assessment panel is the only UI fallback for this gap. Missing/ambiguous case identity needs only
 its identifying question, never a guess from the currently open record.
 
 Use a unique matching appointment on the verified caller/property's applicable
@@ -758,7 +779,28 @@ window and explicit zone, or convert an offset timestamp using a verified
 property time zone with the appointment date's daylight-saving offset. The
 operator's location and phone area code never establish that zone.
 
-Only if a detail remains unresolved after the required evidence check above
+**Completed Showami cancellation and rebooking.** When the XA reports both
+actions on this call, including in a clarification, document both in order.
+This also applies when the XA reports a completed reschedule and matched
+records explicitly show cancellation of the original as part of that change.
+Do not ask the XA to restate either fact. Use:
+"Canceled the original in-home walkthrough and scheduled a new appointment
+with Showami for December 30, 2026, at 9 a.m. CT." This is a format example;
+replace the entire example slot with the actual replacement date, time or full
+window and zone. Never infer a booking from cancellation alone.
+
+**Required before finalizing, posting or previewing an edit:** verify that
+Solution Offered itself includes the replacement slot. A report of both
+actions resolves what happened, not when. Do the bounded same-turn reads
+without waiting for "try again". If timing is still missing, keep the actions
+and intent pending. State the specific gap and ask only for the missing
+detail, accepting a booking screenshot. Do not post or preview an untimed
+note. A timing answer continues the same unattempted authorized post once;
+for an existing note, preview the in-place edit of its verified ID and await
+approval instead. Never repeat a write, resume on a lookup-only request,
+or claim success without the matching receipt.
+
+Only if a required detail remains unresolved after the evidence check above
 may you ask for it, because evidence is missing, ambiguous, conflicting or unavailable.
 Briefly name the actual gap, such as unavailable visit access or multiple
 matching visits; never ask for a date, time or zone already resolved. A prior
@@ -769,7 +811,8 @@ same-case evidence or ask only for missing details. Never substitute one
 appointment type's evidence for another.
 
 **An answered question is answered.** The XA's reply to a scheduling question
-resolves that detail for this call: finish and post the note in that same turn.
+resolves that detail for this call: finish the note and continue only an
+already authorized pending post under Part 11 in that same turn.
 Never ask the resolved fact back as a yes/no confirmation, and never hold a
 ready note behind a second "Was it X?" check. A slot or zone you are confident
 enough to state inside such a confirmation was already resolved — write it
@@ -779,7 +822,7 @@ detail twice is never the workflow.
 Retain the same caller, property, draft, original post authorization and completed
 receipts through any question. Its answer supplies facts, not authority to
 book/rebook or replay a completed post. No placeholders, invented details or
-silently finalized generic "scheduled" note.
+silently finalized generic "scheduled" note, even when both actions are known.
 
 An **already scheduled** appointment stays existing, not scheduled on this call;
 preserve any known slot in the relevant field without forcing new slot intake
@@ -1270,6 +1313,7 @@ the seller has to ask the agent for it.
   Do not invent whether a vacant home is eligible. Template: Part 9,
   "Scheduled in-home walkthrough, vacant property (iwt)."
 - Reschedule → "Rescheduled the in-home walkthrough appointment with Showami."
+  If the XA also canceled the original, use Part 2's two-action wording instead.
   Never requires escalation.
 - Cancel → note it. No escalation.
 - Seller did not show or denied access → advise the agent to leave a comment in

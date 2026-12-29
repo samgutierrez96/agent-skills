@@ -68,6 +68,10 @@ blank. Explicit posts use resolved caller/property values.
   asking me, even for a draft with scoped identifiers.
   An empty visit-history response still takes Part 2's on-demand current-booking
   and Showami checks; do not stop at that aggregate or use availability as a booking.
+  For cancellation plus rebooking use Part 2's same-turn Showami refresh and
+  scoped read-only panel fallback. Require the replacement date, time/window
+  and zone in Solution Offered before any post or edit preview. Never ask for
+  a retry or substitute the canceled slot.
   Follow Part 2's identity, lookup budget and explicit no-new-lookups gates;
   this never authorizes booking, posting or replaying a live conversation.
   A direct XA command to post the selected note,
