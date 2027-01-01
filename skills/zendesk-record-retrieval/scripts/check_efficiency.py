@@ -70,10 +70,29 @@ def validate_draft(text, case):
     for value in expected.get("forbid_outward", []):
         if value.lower() in reply.lower():
             raise ValueError("Unsupported outward claim: " + value)
+    if expected.get("no_retrieval_diagnostics") and re.search(
+            r"\b(?:Gumloop|Agent\s*360|browser[- ]MCP|section_not_ready|opshub_execute_action)\b", text, re.I):
+        raise ValueError("Keep retrieval diagnostics out of drafts and operator guidance.")
     return reply, note, appendix
 
 
 class EfficiencyChecks(unittest.TestCase):
+    def test_reuse_followup_keeps_the_decision_without_provider_diagnostics(self):
+        case = {"expected": {"reply_required": True, "note_contains": ["assessment completed"],
+                             "no_retrieval_diagnostics": True, "appendix_contains": ["Confirm photo reuse"],
+                             "forbid_outward": ["can reuse", "already refreshed"]}}
+        draft = (f"{FENCE}\nWe received your assessment.\n{FENCE}\n\n"
+                 f"{FENCE}\nAssessment completed. Refresh pending.\n{FENCE}\n\n"
+                 "Follow-up required: Confirm photo reuse before refreshing the offer.")
+        validate_draft(draft, case)
+        for bad in ("Gumloop could not verify photos.", "Agent 360 failed.", "section_not_ready"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                validate_draft(draft + " " + bad, case)
+        with self.assertRaises(ValueError):
+            validate_draft(draft.split("Follow-up required:")[0], case)
+        with self.assertRaises(ValueError):
+            validate_draft(draft.replace("received your assessment", "can reuse the photos"), case)
+
     def test_agent_submission_draft_including_blocked_lookup(self):
         case = {"expected":{"reply_required":True, "note_contains":["offer"],
                 "forbid_outward":["time to call", "call you", "call back", "callback"],

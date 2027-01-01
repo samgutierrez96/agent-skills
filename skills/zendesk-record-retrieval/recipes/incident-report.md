@@ -25,6 +25,25 @@ profiles or submit a different kind of report.
   continue only this retained request. A changed target or ambiguous identity
   stops the action; do not substitute another case or contact.
 
+## Holiday Home Safety and immediate danger
+
+Holiday Home Safety, December 31, 2026: on-call covers active break-ins,
+immediate safety threats and serious damage in progress, including flooding.
+For immediate danger, an active break-in, fire, suspected gas leak, serious
+injury or death, tell the caller/reporter to contact local emergency services
+immediately. Do not wait for Slack. An incident report is still required;
+record actual steps, who was contacted and when. Slack or a UXA message is not
+a report or emergency-services substitute. Home Safety retains dispatch;
+never promise continuous monitoring, a response time or resolution. See the
+shared `patrol-dispatch-2026-11.md` evidence. Preserve report-type, identity,
+authorization and duplicate-report checks. Notes record only advice/actions
+actually reported, with no automatic text, research, filing, send or dispatch.
+
+A required report is operator work, not new assistant authority. For ordinary
+reply drafting, keep any uncompleted filing step in the operator appendix,
+never claim a report or emergency contact happened. The narrow explicitly
+requested report exception below retains its original case and receipts.
+
 ## Report type and submission
 
 Reuse matching same-case evidence and actual submitted reports first. An

@@ -5,6 +5,24 @@ description: Schedule a Showami assessment from verified Zendesk customer, prope
 
 # Schedule a ticket appointment
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 Assessment removal: verify authorization and the exact qualified engagement in Switch Flip, including possible expired associations. Explain all progress will be erased and obtain agreement first. Start with Admin > Visits > Cancel Task for agents/buyers; dashboard Write > Home assessment > Cancel assessment mainly for buyers using Showami, not handoffs or participating agents. Verify eligibility, available controls and persisted removal; an empty panel is not proof. No automatic cancellation, refresh or permission to act.
 
 Turn verified ticket context into an authorized appointment, then a matching

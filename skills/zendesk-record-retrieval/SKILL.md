@@ -1,9 +1,27 @@
 ---
 name: "zendesk-record-retrieval"
-description: "Retrieval playbook for Opendoor Zendesk ticket drafting — Zendesk MCP ticket/comments, address resolve, OpsHub customer page, Assessments & Inspections, lifecycle stage and offers, then a paste-ready reply. Auto-apply on any ticket paste, Zendesk id, SMS/email thread, customer message, or when the operator sends an address, phone, or email and needs a draft. Do not wait to be named."
+description: "Opendoor Zendesk drafting: verify the ticket and use OpsHub MCP for customer, property, assessment, transaction status and offer facts, then draft a paste-ready reply. Auto-apply on any ticket paste, Zendesk id, SMS/email thread, customer message, or when the operator sends an address, phone, or email and needs a draft. Do not wait to be named."
 ---
 
 # Zendesk record retrieval, Opendoor XA
+
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
 
 For in-contract acquisition closings, the redesigned dashboard covers direct sellers, agents and partner referrals. Only OSN customers see the extra OSN title and escrow tasks. Check the actual dashboard; missing OSN tasks with external title do not establish a blocker. For a verified redesign blocker include Alejandro Martinez Jr in the authorized escalation, not for ordinary closing questions.
 
@@ -52,9 +70,12 @@ much faster, not adding another lookup requirement. Use the shortest sufficient
 retrieval path, batch independent required reads, reuse loaded rules and schemas,
 and extract only relevant facts from retained responses. Avoid overlapping recipe
 reads, speculative tool discovery, full-history dumps, and appendix-only research.
-Stop and draft as soon as the required evidence gates are satisfied. Prefer
-OpsHub MCP for record facts; browser remains a focused fallback for required
-missing facts. Preserve verification, but do not expand a straightforward ticket
+Stop and draft as soon as the required evidence gates are satisfied. Throughout
+this playbook, references to opening OpsHub pages, tabs, Flags and badges mean
+verify their data through official MCP, including exact status labels. Use a
+matching enabled query before concluding a field is UI-only. Apply AGENTS.md's
+material-gap test before browser navigation, never for display alone.
+Preserve verification, but do not expand a straightforward ticket
 into a broad investigation. The under-25-second routine target is an aim, not
 permission to skip checks or a reason to claim unmeasured performance.
 
@@ -134,6 +155,11 @@ posts, reassigns, closes or repeats the escalation. Preserve no-contact,
 spam/phishing and verified already-resolved handling, and do not duplicate an
 acknowledgment already present in the verified public thread. See AGENTS.md's
 Output order and Hard gates for the governing reply and disposition rules.
+
+Match the sent request to the timing and scope of the customer's questions.
+A request for advisor contact does not prove contact occurred or that later
+pricing or fee concerns were escalated. Identify uncovered questions as pending
+in the note and use the existing thread for follow-up when appropriate.
 
 **Carry the escalation reference into the internal note (Sam, December 3, 2026):**
 When generating or revising drafts after this same case was escalated, put the
@@ -544,7 +570,7 @@ generic status: they may determine different next steps and wording.
   `get_customer_profile` only when the stage, address, or flip cannot otherwise
   be established. No Chrome.
 - **Seller email “when is the all-cash / final offer?” quoting an expiry / Book walkthrough campaign:** Glean already has street + campaign. `property_address_lookup` on that street, then `get_sent_offer`. If `PRELIM_OFFER_SENT` and no inspection, point at the campaign walkthrough. No Chrome, no dual profile dumps, not a final-offer wait.
-- **Seller wants to speak about a presented final offer:** Verify the assigned Home Sale Advisor and expiry on the matching qualified acquisition. When a final offer is already available, advise the customer to discuss valuation, fee, property-detail, or revised-offer concerns with their Home Sale Advisor rather than submitting the issue to Pricing. For expiration more than one day away, include the listed regular HSA’s verified Final offer call link in the reply and also offer help scheduling; do not substitute a generic invitation to connect; an Agent HSA, including a verified assigned HSA absent from the fully checked directory, uses an outreach escalation to that advisor. An offer expiring today or tomorrow (one day out), takes urgent advisor escalation rather than routine future scheduling. See the per-type recipe; do not redirect to (888) 352-7075.
+- **Seller wants to speak about a presented final offer:** Verify the assigned Home Sale Advisor and expiry on the matching qualified acquisition. Route valuation, fee, property-detail or revised-offer concerns to the advisor team, not directly to Pricing. Apply [availability and coverage](guides/advisor-routing.md) before the per-type directory and expiry split. Do not redirect to (888) 352-7075.
 - **Touring/access:** Glean → CUSTOMER, then read the property Flags before
   offering any path. Add only the browser pages the detailed recipe requires.
   **Exception:** a same-day keypad / lockbox SMS is the already-handled
@@ -934,8 +960,9 @@ OpsHub MCP is the default after the Zendesk ticket read. Chrome is not a faster 
 customer or offer. Do not list tabs, inspect browser schemas, or confirm Chrome
 at startup unless the chosen recipe still requires an exact Zendesk or OpsHub
 **page** fact after structured reads. Use the shared official OpsHub map and [tool routing](guides/tool-routing.md) for the exact evidence. Verify qualification, stage and current offer separately from property characteristics. If the reply still depends on an exact
-page-only `Traditional listing` or Assessments & Inspections fact that structured
-OpsHub does not return, use one targeted browser page read. Required recent
+UI-only fact such as a buyer's `Traditional listing` restriction that structured
+OpsHub does not return, use one permitted targeted page read. This excludes
+the MCP-only refresh and assessment reuse checks. Required recent
 customer notes or Home Visits that structured reads cannot expose also permit
 the focused customer-page fallback in `recipes/access-resolution.md`. Search by
 verified phone/email and verify the displayed identity; never substitute a seller's
@@ -1019,12 +1046,11 @@ assessment was already confirmed.
    answer is that Opendoor walked away from the offer, without explaining why.
    Use `get_sent_offer` only when sent/expiry status matters; the returned amount
    stays internal unless an explicit rule permits it.
-5. **Exact page fallback.** If `get_property` does not expose the required OpsHub
-   **Flags** or **Assessments & Inspections** fact, read that one section in Chrome.
-   OpsHub `get_special_flags` is not a substitute for the Flags block.
-6. **Only if OpsHub left a gap:** `property_address_lookup`,
-   `pds_search_by_address`, `resolveAddress`, `get_property_agent_info`, or exact
-   Indextrious CUSTOMER / TASK / `SELL_DIRECT_OFFER` filters.
+5. **Missing field:** A property summary alone does not exhaust OpsHub MCP.
+   Use the specific [official read](guides/tool-routing.md) for the missing
+   fact. Special condition flags cannot establish listing restrictions.
+6. **UI-only gap:** Only if a material fact is still unavailable through MCP
+   and fallback is permitted, verify that section on the matched page.
 
 OpsHub pages render in stages. Navigate, wait for a load-bearing label in the
 section the recipe needs, then read the rendered page once. Re-read only when the
@@ -1072,7 +1098,7 @@ the shape, the record wins, see "Stage gates the playbook".
   If a separate ask requires the actual itemized costs, a calculated estimate,
   offer status, or an advisor handoff, use that record-specific recipe and its
   required checks. An actual net-proceeds quote still requires the visible Latest
-  pricing card under “Selling options, Cash and Cash Plus.”
+  pricing card under “Selling options, Cash and Cash Now, More Later.”
   If unnecessary record lookups have already failed, return to this policy path;
   do not cascade through profile, property, and browser fallbacks to support a
   generic answer. Identify any unresolved record-specific request in the appendix
@@ -1583,18 +1609,18 @@ the shape, the record wins, see "Stage gates the playbook".
   date and time. Do not offer a self-tour, a code, or any access path, even with
   trust Allow, until the home is identified. Verified on Mescal AZ ticket
   4899168 that scored sent as-is.
-- **Direct seller SMS or email: "I have pictures / can I send you the pictures / how do I
-  upload / I'm not at the property," assessment still outstanding.** Never draft
+- **Direct seller SMS or email: existing pictures, assessment outstanding.**
+  For simple possession or upload questions use the complete
+  [seller photo route](recipes/preliminary-next-steps.md) and stop.
+  If away from the property or asking for alternatives, never draft
   "yes, send them" on SMS or email. Explain why existing or online photos are
   insufficient: assessment photos must be taken live through the **Opendoor Key
   App** so the required current angles and condition can be captured; they are
   not a gallery drop. A legacy digital-checkout upload exception does not
   apply to an enrolled D2C move-out scan; see Digital checkout capture below.
   An outstanding assessment is live Opendoor Key App photos or an in-home
-  walkthrough. Glean the ticket, CUSTOMER on the **requester** phone (Glean SMS
-  often lists the Opendoor support line first), one OpsHub customer read, then the
-  property record for assessment status and the page Flags fallback before offering
-  any path. If a banner says a newer flip exists, verify its membership in
+  walkthrough. Reuse current Zendesk evidence. Verify the requester, assessment
+  status and relevant restrictions via OpsHub MCP. If a newer flip exists, verify its membership in
   **Qualified flips** before using Flags/pipeline; never follow an unqualified
   primary. See "stale flip vs primary" under Sellers with an outstanding assessment.
   Draft: existing photos cannot be uploaded because the assessment requires live
@@ -1660,7 +1686,12 @@ the shape, the record wins, see "Stage gates the playbook".
   incomplete photo sections prevent the customer from submitting the assessment
   in the **Opendoor Key App**, do not promise a manual completion, force the
   assessment into a finished status, or send the case to technical review merely
-  to see whether saved photos can count. Tell the customer that Support cannot
+  to see whether saved photos can count. If the requester or property is
+  unidentified, first reassure them that Support can help and ask for the missing
+  details in the initial reply: full name and complete property address,
+  including city, state and ZIP code. Provide the general troubleshooting steps
+  in that same reply and record the outstanding identification details in the
+  internal note. Tell the customer that Support cannot
   force it into a completed assessment status from our side. Explain that they
   need to go to the property, pick the room in the app, and delete the photo for
   that room or delete the room, and that they can add a room and take photos for
@@ -1810,6 +1841,10 @@ the shape, the record wins, see "Stage gates the playbook".
   CANCEL”, stop the offer request). Confirm stage first. If there is **no
   final offer**, the assessment was **not completed**, and the home was
   **never under contract**, XA handles it: confirm we will not move forward.
+  When the seller withdraws because the verified estimated offer is too low,
+  clarify that it is not a final offer and that the home assessment must be
+  completed before a final offer can be provided. Respect their decision,
+  thank them for considering Opendoor and wish them all the best.
   If the customer has not accepted an offer, they may instead let the offer
   expire when it arrives; use that guidance for a request to remove the home
   from the website when no contract exists.
@@ -1821,11 +1856,19 @@ the shape, the record wins, see "Stage gates the playbook".
   Slack).
 - **Seller wants to speak with someone about their offer** (`FINAL_OFFER_SENT`,
   including “I missed a call” / “I would like to speak to someone about our home”).
+  Also covers a prepared first offer awaiting advisor review before release.
+  For sellers and authorized representatives, including “how do I contact
+  them?” follow-ups, check [offer review calls](guides/advisor-routing.md)
+  via shared OpsHub MCP alongside advisor and expiry reads. A verified pending
+  review is not a booking or proof of dashboard access. Use the route below.
   **Advisor type and expiry choose the path (Sam, updated December 3, 2026).** Reuse
   verified ticket/customer context and the narrow assigned-advisor read for the
   caller-matched current qualified acquisition. When the seller questions the offer amount, compares offers, or asks for review of a possible pricing error, acknowledge the concern without validating that an error occurred. Do not promise the Home Sale Advisor can review the difference between offers, address a possible error, or change the offer; use neutral contact wording and the verified paths below. Look up that exact assigned name
   in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371).
-  When expiration is more than one day away, include **that listed regular
+  **Check availability first.** If the assigned advisor returns on or after expiry,
+  use [urgent coverage](guides/advisor-routing.md), even for an Agent HSA or
+  when several days remain. No waiting for the advisor or routine booking.
+  Otherwise, when expiration is more than one day away, include **that listed regular
   HSA’s verified Calendly link** for a `Final offer call` directly in the
   customer reply and also offer help scheduling the call. A generic “reply
   here and we can help connect you” is not a substitute for the verified link.
@@ -1899,9 +1942,11 @@ finalized, and do not omit the expired-offer state.
 
 A disputed detail is submitted to pricing, not corrected in the reply. **County
 tax records apply only when the dispute is square footage, an additional room,
-or a bathroom.** In that case say it has been noted and sent to pricing, that
-pricing will cross-reference county tax records, and that any change will be
-reflected when the offer is finalized. Never restate the internal field back to
+or a bathroom.** In that case, explain that pricing will cross-reference county property tax
+records and that any change will be reflected when the offer is finalized.
+When the estimated offer is current and the assessment is incomplete, tell the
+seller that our team will review the disputed detail when they complete the
+assessment. Say it has been noted and sent to pricing only when verified. Never restate the internal field back to
 the customer as if it settles the question.
 
 **Home-detail dispute template (SMS):**
@@ -2221,22 +2266,23 @@ HOA/management contacts for documents or unresolved details. State uncertainty
 plainly. Keep internal links, IDs and clause verification notes in operator context.
 Requests for Opendoor to pay dues still go to `HOAAP@opendoor.com`.
 
-**Verify the authoritative assessment record, MCP first.** Start with retained
-`get_property` / `get_assessment_visits` evidence; when the exact assessment
-record is missing, use the verified current flip's `get_acquisition_transaction`
-`tasks` panel before Chrome. Inspect the matched assessment task's state,
+**Verify the authoritative assessment record, MCP first.** Reuse sufficient
+matched evidence or read `get-assessment-steps` for the verified current flip.
+Use visit or task detail only as needed. Inspect the matched assessment task's state,
 completion event/date and coverage, including contradictory/newer records.
 Exact structured records satisfy the corresponding **Assessments & Inspections**
-check; do not open the page merely to repeat them. If MCP still omits a required
-fact, name that gap and read the focused page section. Lifecycle labels, empty
+check; do not open the page merely to repeat them. For offer refresh and
+assessment reuse, apply [structured evidence](ROUTING-DETAILS.md#structured-property-evidence-and-listings):
+restrictions, photos and report dates are MCP-only. A missing field stays
+unverified, not a reason to browse. Lifecycle labels, empty
 visits and null inspection dates are not substitutes for the authoritative record:
 
 **Mandatory exception for submitted-photo tickets:** when a seller says they
 submitted photos, asks whether the photos or assessment were received, or the
 ticket includes a large photo submission, do not infer an outstanding
 assessment from `PRELIM_OFFER_SENT`, a null `initialInspectionAt`, an empty
-Visits table, or a profile summary. Open the property's **Assessments &
-Inspections** section and then **Photos**. A completed assessment and the
+Visits table, or a profile summary. Check **Assessments & Inspections** and
+**Photos** via OpsHub MCP. A completed assessment and the
 customer's submitted photo set are load-bearing facts and override those
 summary fields. If both are present, reassure the seller that the assessment
 and photos are received and do not send them back to the Opendoor Key App or
@@ -2255,8 +2301,9 @@ not the normal outstanding-assessment flow.
   read an empty Visits table as an absent assessment.
 
 `get_special_flags` does not expose the page's load-bearing Flags block. When
-`get_property` lacks `Traditional listing`, pipeline, or market Flags needed for
-the reply, navigate once, wait for “Flags,” and read the rendered page. When a
+a property summary lacks necessary listing, pipeline or market facts, use the
+specific MCP query. Only a separately permitted UI-only gap outside the
+MCP-only checks above warrants one focused page read. When a
 required section still never appears after a real page read, treat the
 assessment as **outstanding** only if **all** of these hold: a Seller Full
 Assessment (or equivalent) task In Progress, AI Assessment scopes = 0, and Photos
@@ -2265,13 +2312,14 @@ never completion proof.
 
 The **Flags** block near the bottom is cheap and load bearing. It carries the
 pipeline (`Agent Acq — Listed`, `Seller Experience: SELL_DIRECT_AGENT`,
-`OD direct lead`), Cash Plus eligibility, the agent commission tier, market
+`OD direct lead`), Cash Now, More Later eligibility, the agent commission tier, market
 flags such as `Remote Market - App Only`, and **`Traditional listing`**. **A
 home is traditional only when that Flags tag is present.** Do not infer
 traditional from the public listing tour button. When `Traditional listing` is
 on the flip, buyer touring is licensed-agent-only; do not ask for a showing
-time. **Read Flags before offering any path** so pipeline and market context
-shape the reply. Reading Flags is not the same as banning a path: `Remote
+time. **Verify relevant Flags via MCP before offering a path they can affect.**
+Do not chase unrelated Flags for basic photo capture instructions.
+Reading Flags is not the same as banning a path: `Remote
 Market - App Only` does not by itself block a direct seller from dashboard IWT
 self-schedule or asking us to help schedule (see Sellers with an outstanding
 assessment).
@@ -2290,7 +2338,9 @@ assessment).
   to place calls. Record attempts only when actually completed; retain identity,
   appointment, Trust and Safety and access gates. Source:
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795462285205729.
-- **Presented final-offer discussion.** Use the per-type advisor/expiry split:
+- **Presented final-offer discussion** or verified prepared first offer awaiting
+  [advisor review](guides/advisor-routing.md). Check for an absence through expiry
+  first (urgent coverage); otherwise use the per-type advisor/expiry split:
   listed regular HSA with expiration more than one day away → include the
   verified Final offer call link and also offer scheduling help; booking needs
   separate authority. Agent HSA / verified directory absence → assigned-advisor
@@ -2452,6 +2502,9 @@ this reference for legacy section reads; do not load both copies of the same rul
 
 ## Offers
 
+For refresh plus prior assessment reuse, follow [structured evidence](ROUTING-DETAILS.md#structured-property-evidence-and-listings).
+Do not promise reuse from age alone or apply the refresh-only shortcut.
+
 **Refresh already complete — current primary offer first:** For a seller having
 trouble refreshing an offer, use OpsHub MCP to resolve the exact address and
 inspect its current applicable qualified flip's offer before following a lead from SMS or
@@ -2514,8 +2567,10 @@ For any customer asking about an offer, establish the property's current positio
 before drafting. Use the narrowest OpsHub property/customer read that can answer
 the question, including the assessment state and any finalization or offer-status
 label. Then tailor the reply to that state: an assessment may be incomplete,
-completed and entering pricing/finalization, or have a final offer already
-presented. Do not use a generic “checking on the offer” response when the property
+completed and entering pricing/finalization, prepared but awaiting advisor
+review, or already presented. Before claiming dashboard access, check the
+current [First Final Offer Call](guides/advisor-routing.md) and release evidence.
+Do not use a generic “checking on the offer” response when the property
 record provides a more precise status, and do not mention every status detail when
 the customer's question does not require it.
 
@@ -2575,11 +2630,10 @@ Three surfaces, three audiences, never interchange them:
   property was received or reviewed, tell them in the customer reply that
   `opendoor.com/makeoffer` is the best place to submit an offer and check status
   (enter the property address and follow that home's instructions). In the same
-  reply, list the verified listing agent's name and direct contact from OpsHub
-  `get_acquisition_transaction(panels:["participants"], full:true)` with role
-  `RESALE_AGENT`; use that contact for offer-receipt confirmation. Do not stop
-  at asking only for the recipient email and send time when the property is
-  already identified.
+  reply, include the assigned agent's name, business phone and email for
+  offer-receipt confirmation per [Listing agent contact](#listing-agent-contact).
+  Do not stop at asking only for the recipient email and send time when the
+  property is already identified.
 
 When a current preliminary offer already exists for the client's property, do
 not tell the agent to request another offer. Direct them to review the existing
@@ -2810,7 +2864,9 @@ assignment or contact gap explicit internally. Never substitute speculative
 permit research or an independent inspection for this lookup. Do not claim
 completed outreach or promise an answer. A verified later resolution still wins.
 
-For internal MLS listing, agent-on-file and general home-fact lookups, use
+For an assigned Opendoor listing agent's contact, use OpsHub per
+[Listing agent contact](#listing-agent-contact), not an MLS lookup.
+For separate MLS listing, MLS agent-of-record and general home-fact lookups, use
 `https://investments.apps.opendoor.com/properties`, not deprecated Wally
 (official XA announcement, December 10, 2026). The corrected host is plural
 `investments`, with `/properties`. This does not authorize property edits,
@@ -2824,47 +2880,128 @@ the property-specific concern was resolved. If the home has sold, reply that it
 has sold and is no longer available for offers. A no-reply disposition requires
 a later answer resolving this actual property's concern, not merely a newer SMS.
 
-For a seller's disclosure request, check the exact property's disclosure/document
-availability in OpsHub before concluding it is unavailable or referring the
-requester to the listing agent. Use a focused structured read when it exposes
-the document; if availability is still missing, inspect that property's document
-section in OpsHub. A public listing without a download or an earlier promised
-upload date does not establish current OpsHub availability. Preserve requester/
-property and disclosure-authorization checks.
+### Seller's disclosure requests
 
-When the matching completed disclosure is available, tell Sam explicitly to attach
-it to the email and provide a concise attachment-ready customer reply plus the
-separate internal note. Sam's explicit confirmation of readiness supports a revised
-draft without replaying completed lookups; distinguish that confirmation from a
-new tool verification in the operator appendix. Keep attachment/send as pending
-in the internal note until verified. Customer wording such as "I've attached..."
-is for use after Sam attaches the correct file, with that prerequisite outside
-the copy boxes. Do not attach, send, post or update records without authorization.
-If the focused check fails or the document is not ready, state the exact gap and
-use the verified listing-agent next step below.
+**Temporary disclosure advisory, December 30, 2026.** Requests and
+clarifications may run behind during the disclosure team's next-48-hours window
+(December 30 through January 1). This is not a delivery or recovery deadline.
+Set delay expectations without promising a date. Recheck current owner guidance
+before reusing the warning outside that window or declaring recovery. Keep
+existing request/delivery checks, escalation routing and duplicate-task safeguards.
+Do not disclose internal technical causes. See the shared
+`xa-workflow-updates-2026-12.md` evidence.
 
-When a **buyer** requests the seller's disclosure, include the verified
-Opendoor property listing URL in the customer reply and tell them they can
-download the seller's disclosure from `opendoor.com/buy` by entering the
-property address, or from that listing page when the public fetch shows a
-disclosure download. If they also ask Support to email the file, preserve the
-OpsHub attach handoff below. For other buyer requests for seller disclosures,
-inspection/service records, repair history, or transaction circumstances that
-the public listing does not answer, include a useful listing-agent next step.
-Verify the assigned listing agent and contact details from the exact property's
-OpsHub participants first: use the verified flip token with
-`get_acquisition_transaction(panels:["participants"], full:true)` and select the
-participant whose role is `RESALE_AGENT`. The tool's
-acquisition-page name does not exclude resale participants. Do not substitute
-public syndication attribution or a brokerage number for the verified internal
-assignment and direct contact. A `get_resale_transaction` response with only a
-listing phone does not establish the participant's name; use the participants
-panel. This focused internal contact lookup is permitted even when the
-condition-detail lookup has reached its stop rule. If the participant cannot be
-verified, report that gap rather than promoting public co-listing attribution to
-the assigned-agent role. When the customer-facing answer routes the request to the listing agent, state that agent's verified name, phone, and email in the customer reply, not only in the internal note. This includes lender, appraiser, or other professional inquiries about transaction specifics Support should not answer directly. Invite the
-customer to request the available records or clarification from the listing
-agent using that verified contact; do not promise that documents exist or that the agent will respond.
+For buyer or agent requests on an Opendoor-listed resale (including "send SD",
+SDN, SPDS, email or MLS upload), apply this on initial drafts and revisions.
+Not a condition-only question, acquisition upload or closed-home records request.
+Match requester, known role, exact home and current qualified resale. Check existing
+requests and delivery first. Do not ask whether the requester is a buyer or agent
+merely to provide a public link or collect a delivery email. A represented buyer's
+emailed copy goes through their agent; verify recipient, address and permitted
+channel before sharing the file.
+
+Check request status separately from document availability via official OpsHub
+MCP. Reuse current matched task evidence, or use `casey_get` with known taskIds.
+Otherwise use `casey_search` with scope `all` and one searchFilters object in
+the array (addressIds: [verified address ID], types: ["create_seller_disclosure"]).
+Match the task's flip source to the current qualified resale, not just the
+address. Include unassigned and other operators' work. Page as needed before
+concluding absence. OPEN, PENDING or IN_PROGRESS means already requested,
+even if unclaimed. An MLS upload task alone, an old flip or canceled task is
+not an active creation request. A closed task alone does not prove delivery.
+
+For availability on that flip, check `flip_documents` and relevant
+`mls_disclosure_get` evidence (flipTokens), plus `resale-listing-documents-query`
+(input.flipToken) for missing resale file coverage. Reuse sufficient current
+evidence. Verify the actual completed, shareable resale document, not just a
+filename, acquisition disclosure, worksheet, HOA attachment or offer packet.
+No public download, a promised date or missing fields do not prove absence.
+Follow the permitted focused OpsHub document check for a remaining UI-only gap.
+Never bypass denial. Record the outcome and any coverage gap internally.
+
+Keep the ticket open while unresolved. Reconcile the task, document and
+delivery evidence on each draft or revision. Only for work the XA can do
+now, put one short `Operator action:` first after both boxes, before links or
+other context. A listing-agent referral cannot replace a required action.
+
+- Already requested and awaiting the file, including an explicit same-case
+  operator report: acknowledge pending status as appropriate, record the
+  source and any verified deadline internally, and use `Status only: Waiting`.
+  No `Operator action:` or `Follow-up required:` for waiting. Do not reopen
+  the property, ask the XA to check again, file again or prompt attachment
+  just because the file is not visible. A due date is not a delivery promise.
+  If the shareable file is now verified, handle the remaining delivery step
+  instead. A separate actual blocker still gets its own action.
+
+- Verified missing, no existing request: `Operator action: File a seller's disclosure request in OpsHub for this property before replying.`
+- If a material fact still prevents deciding the next step after permitted
+  reads (e.g. conflicting requests or incomplete coverage), ask only for
+  that fact if manually checkable, e.g. `Operator action: Verify whether an active disclosure request exists in OpsHub.`
+  Name the gap separately. If the check confirms absence with no request,
+  show the filing step. A reported check alone does not establish its result.
+- Ready, email requested and recipient authorized:
+  `Operator action: Attach the verified seller's disclosure from OpsHub to the email for the confirmed recipient before sending.`
+  Draft attachment wording only for use after attachment. Never claim an SMS
+  attachment. If recipient or permission is unresolved, prompt to verify that
+  first. Keep attachment, delivery and MLS upload pending until each is confirmed.
+
+Remove settled steps; retain separate unresolved work. Never infer completion
+from draft text or a customer request. Do not promise timing, file a task,
+attach, upload, post or send during drafting.
+
+For buyers and agents, check the exact public listing for the seller's disclosure.
+Provide the verified direct property listing URL in the customer reply, not the
+general home-search page. When the listing shows the disclosure, explain how to
+access it using the displayed controls. If download availability is unverified,
+still provide the verified property link without claiming a download is available. When email delivery is needed and
+the preferred address is unknown, ask simply: “What's the best email address to
+send it over to?” If the disclosure is confirmed unavailable online, follow the
+request process above: reuse a pending request or arrange authorized delivery of
+a current shareable file; request creation when missing and not already requested.
+For unresolved requests also apply [Listing agent contact](#listing-agent-contact).
+Keep the verified contact after a request was filed when requested or referring.
+
+### Listing agent contact
+
+When asked for the assigned listing agent or directing anyone to that agent
+(including for disclosures, repair records, offer follow-ups or professional
+inquiries), give the name, business phone and email in the customer reply
+itself, including SMS and corrections. Keep verified details across revisions.
+This focused contact lookup remains required after a listing-only stop.
+
+Distinguish a direct introduction by contact details from a request for
+Support to arrange contact. When the requester can reach the agent directly
+with the verified details, give those details and stop. A buyer describing
+cash terms, asking to make their interest known or raising concerns alongside
+“give me their number” does not by itself require a relay or callback.
+Do not offer to pass it along, mark outreach pending in the note or add either
+action heading. Background repair notes are not instructions for the XA.
+Preserve a separate explicit outreach ask (e.g. “please have them call me”),
+a required escalation or an independent actionable issue. Check for prior
+resolution first; prompt only for the remaining specific step, never bundle
+an unrelated investigation or imply that anyone has been contacted.
+
+Use official OpsHub MCP on the exact current qualified flip. Describe enabled
+queries and use `acq-get-flip-participants` (flipToken). Match the unique
+`web.flipParticipants` row whose `roles` contains `resale_agent` ignoring case.
+A name-only `participating_human` is not the end of the lookup. Use that row's
+`participating_human_token`, not the row ID, requester, or a name match:
+
+- `get-operators-by-tokens` (tokens: [token]): match humanToken and fullName,
+  use emailId. If needed, `operator_search` by name requires the same token.
+- `get-agent-phone-numbers` (ownerId: token): check
+  `getOpendoorPhoneNumbersForUser.phoneNumbers` for the agent's Opendoor
+  business line. Do not guess among multiple numbers or assume a market match.
+  Use only verified, shareable business contacts, never personal details.
+
+Batch missing fields. No MLS, Investments, brokerage, public co-listing or
+portal lookup as a substitute, and no browser when MCP suffices. An upload
+request concerns delivery, not who the agent is. If assignment is ambiguous,
+hold the identity. If a field remains unavailable, give the verified fields,
+flag the precise gap internally and prompt for any required manual check.
+Do not promise a response or report outreach without evidence.
+
+### General public listing information
 
 For general buyer interest in a named listing, include the verified Opendoor
 property URL in the first reply so the customer can review photos, floor plans,
@@ -2917,15 +3054,19 @@ incidental prose in the description; do not recite competing figures or expose
 Opendoor source discrepancies to the customer. For 2437 Lynn Rd SE, the verified
 listing details show a 1,840 sq ft home and a 9,409 sq ft lot.
 
-**Texas Buy with Opendoor MLS tours/cashback (December 5):** Use the shared
-`company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md` evidence
-and current announcement for this distinct flow. Capture the listing, blocked
-step/error and actual booking confirmation; verify missing/uncertain credit
-information before quoting. The reported prequalification-to-TurboHome flow
-is not a universal Opendoor self-tour requirement; the Showami/AI/central-LP
-version is still being built. Existing identity, Trust, property/appointment,
-listing-stage and code-sharing gates remain. No guaranteed cashback, lender
-match, booking, wider-market rollout or new escalation destination is inferred.
+**Texas expanded home search and listing-action requests (December 23):** Read
+`company-knowledge-update/references/buy-with-opendoor-texas-2026-12.md` and the
+current governing announcement for tour, agent-contact and offer-request scope.
+Capture the exact listing, actual surface, blocked step/error and confirmation.
+Keep a request separate from a booked tour, completed handoff or submitted offer.
+Verify the applicable rebate versus list-price treatment before answering an
+incentive question; do not carry a dated incentive into this flow by assumption.
+Keep quiet-launch/internal details out of external drafts and unsolicited pitches.
+Do not assume an app surface is live from web availability or an app referral.
+Existing identity, Trust, property/appointment, listing-stage and code-sharing
+gates remain. This scoped flow does not impose prequalification on every
+Opendoor self-tour or change other markets, seller assessments, licensed-agent
+portal rules or the separately deferred in-house version.
 
 List price on an Opendoor-owned listed home is public and shareable. Do **not**
 volunteer the "Buy with Opendoor" incentive price unless asked. Do not volunteer the
@@ -3204,6 +3345,24 @@ sensitive path than a standard rental scam report.
 A rental scam victim or suspect link is a **non-negotiable deny** on home access.
 Never grant or promise access on one of these tickets.
 
+## Holiday Home Safety and emergency incidents
+
+Holiday Home Safety, December 31, 2026: on-call covers active break-ins,
+immediate safety threats and serious damage in progress, including flooding.
+For immediate danger, an active break-in, fire, suspected gas leak, serious
+injury or death, tell the caller/reporter to contact local emergency services
+immediately. Do not wait for Slack. An incident report is still required;
+record actual steps, who was contacted and when. Slack or a UXA message is not
+a report or emergency-services substitute. Home Safety retains dispatch;
+never promise continuous monitoring, a response time or resolution. See the
+shared `patrol-dispatch-2026-11.md` evidence. Preserve report-type, identity,
+authorization and duplicate-report checks. Notes record only advice/actions
+actually reported, with no automatic text, research, filing, send or dispatch.
+
+Ordinary Zendesk replies remain drafts. Keep the actual uncompleted report step
+visible to the operator; do not claim it was filed or expose internal coverage.
+The explicit same-ticket report exception uses `recipes/incident-report.md`.
+
 ## Government agency investigations, including Fire
 
 Fire investigators are handled like other government agency investigative
@@ -3273,8 +3432,15 @@ in-app help. Direct sellers have three assessment paths when photos are owed:
 (1) Opendoor Key App live photos at the home, (2) self-schedule an in-home
 walkthrough from the dashboard, (3) reply here or call (888) 352-7075 and we can
 help get one scheduled. In customer copy, always write **Opendoor Key App**. Never promise a callback. If the inbound already says they are not at
-the property or only have existing photos, offer all three in the **same** first
-reply. "Push the app first" applies when they are trying the app and stuck, not
+the property or asks for alternatives, offer all three in the **same** first
+reply. Explain directly that a licensed agent can visit the home and take the
+required assessment photos. Present the walkthrough as an option the seller
+can schedule through their Opendoor dashboard or have Support schedule for
+them, not an offer to check whether an agent can visit. When the seller is
+away, explain in that same reply that anyone meeting the agent must be 18
+or older. If no one will be present, the home must be vacant and the seller
+must provide instructions for getting inside. Preserve verified restrictions
+and do not promise a specific appointment. "Push the app first" applies when they are trying the app and stuck, not
 when they already said they cannot be there. `Remote Market - App Only` does
 **not** remove (2) or (3). IWTs are scheduled with a third party vendor, never
 named. Say "an in-home walkthrough". No video walkthrough exists, say so plainly
@@ -3298,8 +3464,10 @@ an enrolled D2C move-out scan, which requires fresh in-app capture. See
 Digital checkout capture for the separate closing-stage process.
 Pre-assessment, photos are taken live in the Opendoor Key App (or an in-home walkthrough).
 Write **Opendoor Key App** in the reply, not
-"the Key app". For a direct seller with an outstanding assessment,
-offer the three paths in one reply. Do not treat `Remote Market - App Only` as a
+"the Key app". For a simple existing-photo question use the
+[short seller route](recipes/preliminary-next-steps.md). If away from the
+property or asking for alternatives, offer the three paths in one reply.
+Do not treat `Remote Market - App Only` as a
 reason to omit dashboard self-schedule or help-scheduling. Verified on ticket
 4879098; operator correction on ticket 4940495.
 
@@ -3509,8 +3677,20 @@ closing date. Keep any already-retrieved private facts internal; do not retrieve
 them solely to answer the former owner. Acquisition closing and a generic sold
 status do not establish resale completion or payment.
 
-Direct CNML closed-home questions and anything regarding the second half of the
-Cash Now, More Later offer or process (not just payment) to
+**CNML resale dashboard, December 23, 2026.** Where available, guide the
+seller to the same Seller Dashboard used for closing for resale stage, next
+steps, listing details, signed documents and contact information. XAs may share
+verified high-level resale status. The original estimate is separate from
+confirmed payments and guarantees neither a second-payment amount nor date.
+Payment amounts, calculations and timing still go to
+cashnowmorelater@opendoor.com; encourage replying to the existing email thread
+when possible. Never disclose private current-resale transaction details or its
+scheduled closing date. Record only actual guidance/actions, with no automatic
+lookup for a completed-call note. See the shared CNML topic evidence:
+https://opendoor.slack.com/archives/C02K6JVSNUF/p1798066155433599.
+
+Direct CNML closed-home or second-half offer/process questions needing team
+review (not just payment) to
 cashnowmorelater@opendoor.com, replacing the former Executive Experience inbox
 for this scope. Ask the customer to include the property address and forward
 earlier correspondence when relevant so the contact history is included;
@@ -3533,10 +3713,18 @@ When a customer mentions legal action or asks to contact Legal, direct them to
 Executive Experience at executive.experience@opendoor.com. Executive Experience
 responds within 1 business day.
 
-## Selling options, Cash and Cash Plus
+## Selling options, Cash and Cash Now, More Later
 
-Cash Plus is also called **Cash Now, More Later**. Availability is
-market-dependent, so confirm the market before offering it as an option.
+**Cash Now, More Later** is the current name. Treat Cash Plus and Cash+ as
+legacy inputs only, including old dashboard labels. Use the full current name
+in replies and notes, never the internal shorthand CNML with customers. Cash
+is a separate option. If the seller asks whether Cash is selected, confirm
+only the verified selection unless they request a comparison. Do not infer
+selection from fees or eligibility. Verify availability for the home and market.
+When explaining the standard single-payment Cash option to a seller or their
+agent before the available options are confirmed, state that Cash is not
+guaranteed for every property and that all available options for that home
+will appear on the Opendoor dashboard once the offer is ready.
 
 **CNML pricing and second-payout expectations — December 2, 2026.** Base
 expected proceeds on Opendoor's recommended resale price, not a seller-selected
@@ -3589,7 +3777,7 @@ buyback percentage restrictions remain separate. Source: https://opendoor.slack.
 - **Cancellation: any time before closing, at no cost.** The home cannot be listed
   or marketed anywhere while under contract, and an active listing must come down
   on signing.
-- Cash Plus: upfront cash at the first closing (CP1). The seller moves at that
+- Cash Now, More Later: upfront cash at the first closing (CP1). The seller moves at that
   closing. Opendoor then lists the home (CP2). Any second payment is uncertain,
   can be $0 and depends on the actual sale price and agreement costs, including
   holding and selling costs; it is not guaranteed by the seller's asking price. Upside window is **1 year** as of early 2026, up
@@ -3603,7 +3791,8 @@ buyback percentage restrictions remain separate. Source: https://opendoor.slack.
   funds. The verified customer-facing line is release on the selected closing date.
 - A seller sending many questions at once is a Final Offer Call, not an email.
   Answer the load-bearing ones and keep it short. For an actual presented-final-
-  offer discussion, apply the per-type advisor/expiry split: listed regular HSA
+  offer discussion, check for an absence through expiry first (urgent coverage).
+  Otherwise apply the per-type advisor/expiry split: listed regular HSA
   with expiration more than one day away gets the verified Final offer call link
   plus an offer of scheduling help; Agent HSAs use outreach escalation. Expiration
   today or tomorrow (one day out) takes urgent advisor escalation. Do not send

@@ -5,6 +5,24 @@ description: Find current, source-backed Opendoor business knowledge across Glea
 
 # KB Answer for Callers — shared business knowledge
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 When this workflow actually requires a browser, follow the shared
 `browser-navigation` skill at `~/.codex/skills/browser-navigation/SKILL.md`
 (packaged alongside this skill). Prefer the new ChatGPT Chrome integration;
@@ -19,7 +37,10 @@ treating old skill text, a prior ticket, or model memory as current policy.
 
 - For missing HVAC age/disclosure details, read
   `~/.codex/skills/company-knowledge-update/references/hvac-age-evidence-2026-12.md`.
-  It records the work-order/Seller Inputs sequence, scoped LP follow-up and
+  For a case-specific lookup, apply the official XA work-order reads in
+  `opshub-context/SKILL.md` to the matched qualified flip. Incomplete or
+  denied evidence cannot establish no replacement. Keep vendor details private.
+  The HVAC guide records the work-order/Seller Inputs sequence, scoped LP follow-up and
   required prior-owner/nonverification wording, confirmed by Sam December 22
   to supersede the older conflicting Zendesk wording. Do not turn a reported
   age into verified fact or replace all offer-submission routes with LP outreach.
@@ -169,7 +190,8 @@ The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
 - Assessment removal, winter inspection, listing prep funds, live-call coaching,
-  unsolicited assessments and escalation handoffs: `xa-workflow-updates-2026-12.md`.
+  unsolicited assessments, escalation handoffs, resale seller's disclosure
+  access and the dated December 30 disclosure-delay advisory: `xa-workflow-updates-2026-12.md`.
 - HVAC age/disclosure evidence and Sam-confirmed required prior-owner wording:
   `hvac-age-evidence-2026-12.md`.
 - Rental-scam live-call intake, access/damage and pushback exceptions:
@@ -185,19 +207,26 @@ the following topic evidence. This is a routing map, not policy text:
 - Privacy/deletion and separate OSN privacy referrals: `privacy-deletion-2026-10.md`.
 - Digital Checkout move-out capture for enrolled D2C sellers and planned Agent
   Leads expansion: `digital-checkout-key-scan-2026-12.md`.
-- Buy with Opendoor Texas MLS tours/cashback intake and pending in-house flow:
+- Texas expanded home search, listing-action requests, cashback and surface scope,
+  plus the separately deferred in-house flow:
   `buy-with-opendoor-texas-2026-12.md`.
 - Acquisition offer communications (Maddie estimate and corrected stage labels and closing dashboard):
   `acquisition-offer-communications-2026-12.md`.
 - XA call QA expectations and rubric scope: `xa-call-quality-expectations-2026-12.md`.
 - Vendor payments and HOA Accounts Payable contact: `vendor-ap-follow-up-2026-11.md`.
-- Cash Now, More Later pricing, initial-price cap and uncertain second payout:
+- Standard Cash availability and dashboard offer options,
+  Cash Now, More Later resale dashboard/high-level status, current naming (legacy Cash Plus),
+  payment-inbox route, pricing, initial-price cap and uncertain second payout:
   `cnml-pricing-second-payout-2026-12.md`.
 - December 5 closing reset and legacy cohorts: `year-end-closing-dates-2026-11.md`.
 - Pricing valuation: `pricing-valuation-scope-2026-10.md`.
-- Final-offer discussion / regular versus Agent HSA routing:
+- OpsHub `Acq EP` and Slack group membership checks:
+  First Final Offer Call vs. release status, Core HSA office tags versus
+  Agent Acquisition coverage, final-offer discussion,
+  advisor absence through expiry and regular versus Agent HSA routing:
   `final-offer-advisor-routing-2026-11.md`.
-- Patrol dispatch: `patrol-dispatch-2026-11.md`.
+- Patrol dispatch and holiday Home Safety emergency/report guidance:
+  `patrol-dispatch-2026-11.md`.
 - OpsHub task notification preferences and eligible task Follow events:
   `opshub-task-notifications-2026-12.md`.
 - ShowingTime/static-code access, failed tours and ticket macro: `failed-tour-access-2026-11.md`.

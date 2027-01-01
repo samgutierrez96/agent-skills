@@ -8,9 +8,14 @@ or assigned-role evidence. Exclude **Unqualified flips** even if newer or primar
 An unqualified denial never overrides a qualified expired offer or triggers denial.
 Recency, `ACTIVE`, `is_latest_offer`, primary or `domain_state` alone cannot prove
 qualification. Match `get-primary-flip-for-address` to the verified property and require
-`hasQualifiedAcquisitionLead: true` in `list-flips-for-address`. If omitted, check Qualified flips in Switch flip. Missing,
+`hasQualifiedAcquisitionLead: true` in `list-flips-for-address`. Check all relevant
+pages. Only a required UI-only qualification gap warrants Switch flip. Missing,
 ambiguous or conflicting evidence means unresolved, not denial/no offer.
 Keep selection internal across recipes and fallbacks.
+
+For known-case no-reply checks, pair primary and qualified-list reads once
+the address is verified. Inspect header, progress, match, source, check time
+and gaps together. Stop at required context unless a separate ask remains.
 
 **Separate property status from requester participation.** Check the current
 property header even if the only qualified request was agent-submitted or old.
@@ -23,9 +28,10 @@ A mismatch or missing ID alone is not a website error or reason for a screenshot
 Requester-specific decisions require a verified requester/transaction match;
 use verified expiry guidance without promising eligibility or a new offer.
 
-**Current process side and exact stage:** Establish both before choosing a reply.
-Caller role is separate. Reuse sufficient current evidence or check
-`property_get` (address_id) and `flip_lifecycle`. Match the qualified transaction and chronology.
+**Current process side and exact stage:** Read status labels directly through
+OpsHub MCP. Reuse current matched evidence. For broad flip status use
+`flip_get` (flipStatus) or `flip_lifecycle`; match the qualified transaction
+and chronology. Caller role and property characteristics are separate.
 Historical listings, Sold At, terminated deals, customer claims, email subjects,
 URL tabs and broad labels don't establish current stage. Retain actual hold,
 renovation, completion and closing facts. History can answer historical questions.
@@ -36,31 +42,40 @@ evidence. For gaps use `mls_listing_get` or `flip_offer_history` with the verifi
 means post-purchase help, not touring. Never reuse an old Acquisition or
 interpret Resale as seller final-offer availability.
 
-**Acquisition only:** Use the current qualified Acquisition header or structured
-equivalent. For gaps use only relevant official task and offer reads for the verified flip. When reading `GetAcqOfferByFlipToken`, use the matched qualified
-lead's `latestOffer.id` or legacy `latestOfferId`, never the token. Reject
-conflicting IDs. Verify `GetAcqSellDirectOffer` matches that ID, address UUID,
-lead token and `isLatestOffer: true`. Keep both state and progress, including
-`Expired · Final` when verified. Expiry doesn't negate qualification.
-`Sent · Estimated` is preliminary, `Sent · Finalizing` is still finalizing,
-`Sent · Final` has final numbers ready. Neither `Offered`, bare `Sent`, a
-completed assessment nor stale engagement determines progress. Keep literal
-`Accepted` (final offer available/received), not a made-up `Sent · Final` pair,
-seller acceptance or signature. Verify delivery and execution independently.
-Record the precise header and source namespace per AGENTS.md. Never relabel a
-flip header as a DIRECT_OFFER domain state or infer progress from a saved label.
+**Acquisition only:** Read the qualified header or its MCP equivalent before
+drafting. Compare street and any unit, including a separate `unitNumber`.
+A unit on only one side or conflicting units block. For missing state use
+`get-acquisition-state-for-flip` with verified sellerLeadUuid, not flipToken.
+Check actual coverage.
+Use `get-acq-offer-by-flip-token` (flipToken), then `get-acq-sell-direct-offer`
+(offerId = qualified lead's `latestOffer.id` or legacy `latestOfferId`, never
+a token). Reject conflicting IDs. Require matching offer ID, lead token,
+address UUID and `isLatestOffer: true`.
 
-If structured evidence still omits or contradicts required facts, name the gap
-and use the configured focused browser fallback, never for colors alone. Verify
-address/unit, qualification and requester association separately. Overview
-redirects aren't a stage check. Wait for the badge beside the matched process
-name, not a product selection (`Selected: CNML`), seller listing substatus or
-customer engagement. Example: `Transaction side: Acquisition`,
-`Current stage: In Contract`, `Stage tag scope: acquisition-header`. Report remaining identity,
-access or evidence gaps. Never guess or ask for a stage OpsHub can supply.
-Keep actual check time/source; reopening and wording edits aren't fresh checks.
-Respect no-new-lookups and no-research paths. No code disclosure, access,
-send/post or record change is authorized by a check.
+Read state and progress together. For SENT, EXPIRED or FINAL_OFFER_UNRELEASED,
+explicit `underwriting: null` means Estimated. For an object require both
+`state` and `finalizedHeadlinePriceCents`: null state means Estimated;
+APPROVED, COMPLETED or WALKED with a positive finalized price means Final;
+other populated states mean Finalizing. Omitted fields, errors or truncation
+are gaps, not null. Keep both badges: `Sent · Estimated` is preliminary,
+`Sent · Finalizing` still pending, `Sent · Final` numbers prepared, not proof
+of release. Check shared **Offer review call tasks** before visibility claims. Keep
+`Expired · Final` when verified; expiry doesn't negate qualification.
+Offered, Sent alone, completed assessment or saved history cannot prove
+progress. Keep literal Accepted (final offer available/received), not Sent
+or seller acceptance. Verify delivery and signing separately.
+
+Keep exact header, namespace and actual check time per AGENTS.md; a flip
+isn't a DIRECT_OFFER domain state. Never ask for or browse to reconfirm
+MCP progress, colors or display-only gaps. Keep verified facts; mark only
+unsupported detail unverified. Don't assign an operator a check MCP can do.
+Only for a material answer or safety gap MCP cannot resolve, name it and use
+the permitted UI fallback. Verify address/unit, qualification and participation
+separately.
+Read badges beside the process, not Overview redirects, Selected: CNML,
+seller listing or engagement. Report unresolved identity, access or evidence.
+Reopening or wording edits aren't fresh checks. Respect no-new-lookups and
+no-research. No code disclosure, access, send/post or change authorized.
 
 For **seller/acquisition** work, `property_engagements.domain_state` describes
 a CUSTOMER engagement, not necessarily the current transaction. For needed
@@ -115,12 +130,14 @@ OpsHub shows a more specific stage.
 
 For every offer-status ticket, verify the required property tags/Flags and
 assessment status before drafting. Prefer exact OpsHub MCP records from the
-verified current flip; use `get_acquisition_transaction` with only the needed
-`tasks`, `offer`, or `flip_details` panels, reusing retained evidence. These
+verified current flip; reuse the relevant official task, offer and flip
+queries above, not a legacy panel name. These
 checks require facts, not browser visits: structured records satisfying them
-must not trigger duplicate browser verification. If a required Flag, current
-status or assessment fact is missing or contradictory, name the specific gap
-before one focused page fallback. Never infer an absent restriction from an
+must not trigger duplicate browser verification. For offer refresh and
+assessment reuse, restrictions, photos and report dates stay MCP-only per
+[structured evidence](../ROUTING-DETAILS.md#structured-property-evidence-and-listings).
+For other material UI-only gaps, name the missing fact before one permitted
+focused page fallback. Never infer an absent restriction from an
 omitted field. A lifecycle record
 reading `SENT` or an email event saying an offer was sent does not establish that
 the offer was presented. If the property page reads **Sent Finalizing

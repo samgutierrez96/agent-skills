@@ -5,6 +5,24 @@ description: Check agent verification, including the surviving account after a d
 
 # Agent Verification
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 For required OpsHub work apply **Official OpsHub MCP** in
 `~/.codex/skills/opshub-context/SKILL.md` once. Use official `opendoor-opshub`
 as the only OpsHub connector. Earlier tool labels are evidence descriptions,
@@ -112,7 +130,14 @@ pre-merge snapshot, agent role, merge receipt alone or a chat assertion.
 
 Read [references/post-verification-notes.md](references/post-verification-notes.md) before posting. Authorized end-to-end verification includes both notes by default, with no separate “you can post it” after successful verification when the required call facts are available. Lookup-only, draft-only, leave-unchanged, decision-only and maintenance requests keep their narrower action limits. Accept call details in the original request or later in this retained conversation. Reuse its caller/property, completed verification and independent note receipts; a late appointment summary continues the remaining XA note rather than starting another verification. If call facts are still missing, ask only for that remaining narrative, not known identifiers or a generic checklist. Do not invent scheduling details. Follow the reference’s same-call handoff and uncertainty guards.
 
-Report `Case: closed | Outcome: [actual HAS] | Agent: [actual status] | Confidence: [tier and score]`, followed by a separate actual outcome for **IDV note** and **XA note**: posted, already verified, pending or unconfirmed, with any concrete blocker. Never turn a closure/status receipt into a note-posting receipt or claim completion based only on a click.
+Report the verified case outcome in plain text, without Markdown or bullets:
+`Case: closed | Home access: [actual HAS] | Agent: [actual status] | Confidence: [observed tier and score]`.
+On separate lines report `IDV note:` and `XA note:` with each actual outcome:
+posted, already verified, pending or unconfirmed. Keep call details in the note.
+Include any concrete blocker or outstanding question separately. If official
+MCP evidence was sufficient, a skipped optional browser probe is not a blocker.
+Never turn a closure/status receipt into a note-posting receipt or claim
+completion based only on a click.
 
 ### Browser handoff — leave evidence open
 

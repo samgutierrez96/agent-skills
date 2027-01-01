@@ -22,6 +22,11 @@ try {
   const guard = eval(guardSource);
   const tools = {
     async mcp__browser_mcp__browser_execute_script({code}) {
+      if (code.startsWith('(function revealWarning(')) {
+        const result = await page.evaluate(code);
+        if (result === true) clicks.push('customer_merge.warned = true');
+        return mcp({result});
+      }
       reads++;
       return mcp({result: await page.evaluate(code)});
     },
@@ -29,6 +34,7 @@ try {
       const control = page.locator(selector);
       assert.equal(await control.count(), 1, 'only an exact, unique observed control may be clicked');
       const action = await control.getAttribute('ng-click');
+      assert.equal(action,'customer_merge.merge()','only the final reviewed button uses the click tool');
       clicks.push(action);
       if (rejectClick) return mcp({ok: false, error: 'fixture-click-rejected'});
       await control.click({timeout: 1000});
@@ -58,6 +64,7 @@ try {
       + '<div class="alert-danger">This qualification data will be deleted</div></section>'
       + '<div id="warning" class="alert-warning"><button ng-click="customer_merge.warned = true">Merge</button></div>');
     await page.evaluate(({confirmation, delay, error, complete}) => {
+      document.hasFocus = () => false;
       window.submits = 0;
       const warning = document.querySelector('#warning');
       const installFinal = () => {
@@ -193,6 +200,184 @@ try {
   }
   const knownPair = nav.bindAgent360(tools,{guard,runner:actions,mergeProbeSource:probeSource,timeoutMs:700,
     knownAgentUuids:[pair.keepingUuid,pair.duplicateUuid]});
+  // The removing card is a confirmed non-agent, not an Agent form still loading.
+  const phoneOnly = {uuid:pair.duplicateUuid, isAgent:false, firstName:'', lastName:'',
+    primaryEmail:null, otherEmails:[], primaryPhoneNumber:{number:{value:'+12025550101'}}, otherPhoneNumbers:[]};
+  const singleAgent = (duplicate, agents = [pair.keepingUuid]) => nav.bindAgent360(tools,
+    {guard,runner:actions,mergeProbeSource:probeSource,timeoutMs:700, knownAgentUuids:agents,
+      phoneOnlyDuplicate:duplicate});
+  async function phonePair(markup = blankStatus + credentials) {
+    await fixture();
+    await append('keeping', markup);
+    await page.evaluate(() => {
+      document.querySelector('#keeping').insertAdjacentHTML('beforeend','<input value="+1 (202) 555-0101">');
+      const fields = document.querySelectorAll('#removing input');
+      fields[0].value = fields[1].value = fields[2].value = '';
+      document.querySelector('#removing').insertAdjacentHTML('beforeend','<input value="202-555-0101">');
+    });
+  }
+  const inspectPhone = binding => nav.open({...gates,io:binding.navigation,keepingEmail:'alex@example.invalid',
+    pristineTaskTab:true,priorWriteUncertain:false,journal});
+  const mixed = singleAgent(phoneOnly);
+  // A named non-agent with a separate email has no Agent form either.
+  const named = {...phoneOnly,firstName:'Alex',lastName:'Morgan',
+    primaryEmail:{address:{value:'alex.secondary@example.invalid'}}};
+  const namedBinding = (nonAgentDuplicate,knownAgentUuids = [pair.keepingUuid]) =>
+    nav.bindAgent360(tools,{guard,runner:actions,mergeProbeSource:probeSource,timeoutMs:700,
+      knownAgentUuids,nonAgentDuplicate});
+  async function namedPair() {
+    await fixture();
+    await append('keeping',blankStatus + credentials + '<input value="+1 (202) 555-0101">');
+    await page.locator('#removing').evaluate(el =>
+      el.insertAdjacentHTML('beforeend','<input value="202-555-0101">'));
+  }
+  const namedPeer = namedBinding(named);
+  await namedPair();
+  const namedSelection = await inspectPhone(namedPeer);
+  assert.equal(namedSelection.state,'candidate-selected','blank agent status with a named non-agent duplicate');
+  assert.equal(namedSelection.selected.identities.keeping.agentStatus,'');
+  assert.ok(!('agentStatus' in namedSelection.selected.identities.removing));
+  const namedReview = await actions.review({...gates,io:namedPeer.actions,selected:namedSelection.selected});
+  assert.equal(namedReview.state,'confirmation-ready');
+  assert.equal((await submit(namedReview,{io:namedPeer.actions,warningReviewed:false})).state,'blocked');
+  assert.equal(await page.evaluate('window.submits'),0);
+  assert.equal((await submit(namedReview,{io:namedPeer.actions})).state,'verified');
+  assert.equal((await submit(namedReview,{io:namedPeer.actions})).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  for (const binding of [namedBinding({...named,isAgent:undefined}),namedBinding({...named,isAgent:true}),
+      namedBinding({...named,uuid:pair.keepingUuid}),namedBinding({...named,otherEmails:undefined}),
+      namedBinding({...named,otherPhoneNumbers:[{number:{value:'202-555-0102'}}]}),
+      namedBinding({...named,primaryEmail:{address:{value:'other@example.invalid'}}}),
+      namedBinding(named,[pair.keepingUuid,pair.duplicateUuid]),singleAgent(named)]) {
+    await namedPair();
+    assert.equal((await inspectPhone(binding)).reason,'agent-details-not-ready');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+  await namedPair();
+  await append('removing',material('unexpected','Verified'));
+  assert.equal((await inspectPhone(namedPeer)).agentIssues.removing,'agent-role-conflict');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await namedPair();
+  await page.locator('#removing input').nth(2).fill('');
+  assert.equal((await inspectPhone(namedPeer)).reason,'agent-details-not-ready');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await namedPair();
+  const recheck = await inspectPhone(namedPeer);
+  await page.locator('#removing input').last().fill('202-555-0102');
+  assert.equal((await actions.review({...gates,io:namedPeer.actions,selected:recheck.selected})).state,'blocked');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await namedPair();
+  const beforeChange = await actions.review({...gates,io:namedPeer.actions,selected:(await inspectPhone(namedPeer)).selected});
+  await page.locator('#removing input').nth(2).fill('other@example.invalid');
+  assert.equal((await submit(beforeChange,{io:namedPeer.actions})).state,'blocked');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks++;
+  await phonePair();
+  const repeated = singleAgent({...phoneOnly,otherPhoneNumbers:[{number:{value:'(202) 555-0101'}}]});
+  assert.equal((await inspectPhone(repeated)).state,'candidate-selected');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await phonePair();
+  const mixedSelection = await inspectPhone(mixed);
+  assert.equal(mixedSelection.state,'candidate-selected','stable blank keeper with a phone-only non-agent');
+  assert.equal(mixedSelection.selected.identities.keeping.agentStatus,'');
+  assert.ok(!('agentStatus' in mixedSelection.selected.identities.removing));
+  const reviewMixed = selected => actions.review({...gates,io:mixed.actions,selected});
+  // Long agent forms can push the rendered, enabled button below the viewport.
+  await page.locator('#warning').evaluate(el => { el.style.marginTop = '150vh'; });
+  assert.ok(await page.locator('#warning button').evaluate(el => el.getBoundingClientRect().top > innerHeight));
+  const mixedReview = await reviewMixed(mixedSelection.selected);
+  assert.equal(mixedReview.state,'confirmation-ready');
+  assert.deepEqual(clicks,['customer_merge.warned = true']);
+  assert.equal(await page.evaluate('window.submits'),0);
+  assert.equal((await submit(mixedReview,{io:mixed.actions})).state,'verified');
+  assert.equal((await submit(mixedReview,{io:mixed.actions})).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  for (const [scenario,reason] of [
+    ['nested',null], ['covered','warning-control-covered'], ['still-covered','warning-control-covered'],
+    ['stuck','warning-control-out-of-view'], ['changed','selected-pair-changed'],
+    ['focus','admin-page-not-in-background'], ['disabled','warning-control-changed'],
+    ['replaced','warning-control-changed'], ['form','warning-control-unavailable'],
+    ['read-failed','post-scroll-pair-read-failed']
+  ]) {
+    await fixture();
+    await page.evaluate(mode => {
+      const button = document.querySelector('#warning button');
+      const cover = () => document.body.insertAdjacentHTML('beforeend',
+        '<div style="position:fixed;inset:0;z-index:10"></div>');
+      window.scrolls = 0;
+      if (mode === 'covered') cover();
+      else if (mode === 'nested') {
+        button.parentElement.style.cssText = 'height:50px;overflow:auto';
+        button.style.marginTop = '200px';
+      } else button.parentElement.style.marginTop = '150vh';
+      if (mode === 'form') {
+        document.body.insertAdjacentHTML('beforeend','<form id="unsafe"></form>');
+        button.setAttribute('form','unsafe');
+      }
+      const scroll = button.scrollIntoView.bind(button);
+      button.scrollIntoView = options => {
+        window.scrolls++;
+        if (mode !== 'stuck') scroll(options);
+        if (mode === 'still-covered') cover();
+        if (mode === 'changed') document.querySelector('#removing input').value = 'Changed';
+        if (mode === 'focus') document.hasFocus = () => true;
+        if (mode === 'disabled') button.disabled = true;
+        if (mode === 'replaced') button.before(document.createElement('br'));
+        if (mode === 'read-failed') history.replaceState(null,'','/admin/customers/9999/merge');
+      };
+    },scenario);
+    const selected = await io.read({...pair,includeIdentity:true});
+    const outcome = await actions.review({...gates,selected});
+    assert.equal(outcome.state,reason ? 'blocked' : 'confirmation-ready',scenario);
+    assert.equal(outcome.reason,reason || undefined,scenario);
+    assert.equal(outcome.writeAttempted,false);
+    assert.equal(await page.evaluate('window.scrolls'),['covered','form'].includes(scenario) ? 0 : 1,scenario);
+    assert.deepEqual(clicks,reason ? [] : ['customer_merge.warned = true'],scenario);
+    assert.equal(await page.evaluate('window.submits'),0);
+    assert.deepEqual(journal,[]);
+    if (scenario === 'read-failed') await page.evaluate(() =>
+      history.replaceState(null,'','/admin/customers/1001/merge'));
+    checks++;
+  }
+  for (const binding of [singleAgent(undefined),singleAgent({...phoneOnly,isAgent:undefined}),
+      singleAgent({...phoneOnly,uuid:pair.keepingUuid}),singleAgent({...phoneOnly,firstName:'Other'}),
+      singleAgent({...phoneOnly,otherEmails:[{}]}),singleAgent({...phoneOnly,otherPhoneNumbers:[{}]}),
+      singleAgent({...phoneOnly,otherPhoneNumbers:[{number:{value:'+12025550102'}}]}),
+      singleAgent(phoneOnly,[pair.keepingUuid,pair.duplicateUuid])]) {
+    await phonePair();
+    assert.equal((await inspectPhone(binding)).reason,'agent-details-not-ready');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+  for (const markup of [validating,blankStatus,blankStatus + credentials.replace('value=""','value="KNOWN"')]) {
+    await phonePair(markup);
+    assert.equal((await inspectPhone(mixed)).reason,'agent-details-not-ready');
+    assert.deepEqual(clicks,[]);
+    checks++;
+  }
+  await phonePair();
+  await page.locator('#removing input').last().evaluate(el => { el.value = '202-555-0102'; });
+  assert.equal((await inspectPhone(mixed)).reason,'agent-details-not-ready');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await phonePair();
+  await page.locator('#removing input').first().evaluate(el => { el.value = 'other@example.invalid'; });
+  assert.equal((await inspectPhone(mixed)).reason,'agent-details-not-ready');
+  assert.deepEqual(clicks,[]);
+  checks++;
+  await phonePair();
+  const priorMixed = await reviewMixed((await inspectPhone(mixed)).selected);
+  await append('removing','');
+  assert.equal((await submit(priorMixed,{io:mixed.actions})).state,'blocked');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks++;
   const blankGates = {...gates,io:knownPair.actions};
   const inspectBlank = () => nav.open({...gates,io:knownPair.navigation,keepingEmail:'alex@example.invalid',
     pristineTaskTab:true,priorWriteUncertain:false,journal});
@@ -389,6 +574,7 @@ try {
   await page.locator('#keeping').evaluate(el=>el.insertAdjacentHTML('beforeend',
     '<div class="alert-danger">Both of these customers have logins (humans). The other login will be soft deleted.</div>'));
   const loginReview = await review();
+  assert.equal(loginReview.nextStep,'review-warning','a login warning is a separate decision');
   const approval = {...pair,operationId:gates.operationId,warningText:loginReview.before.warningText,approved:true};
   for (const bad of [undefined,{...approval,approved:false},{...approval,keepingUuid:pair.duplicateUuid},
       {...approval,duplicateUuid:pair.keepingUuid},{...approval,operationId:'other'},{...approval,warningText:'old'}]) {
@@ -401,6 +587,267 @@ try {
   assert.equal(await page.evaluate('window.submits'),1);
   checks++;
 
+  // One informed group decision, five independently verified submissions.
+  // Rebuild the synthetic page for each pair, carrying a serialized journal.
+  const requestId='fixture-call', keepingEmail='alex@example.invalid';
+  const removals = Array.from({length:5}, (_,i) => ({operationId:requestId+':'+i,
+    duplicateUuid:pair.duplicateUuid.replace(/2$/, String(i+3)),email:'other'+i+'@example.invalid'}));
+  const group = {requestId, keepingEmail, keepingUuid:pair.keepingUuid,
+    approved:true, samePersonConfirmed:true, removals};
+  const batch = {requestId, keepingEmail, loginGroupApproval:group};
+  const groupJournal = [];
+  async function prepareRow(row, extra='') {
+    await fixture();
+    const target = {...pair,duplicateUuid:row.duplicateUuid};
+    await page.locator('#removing p').evaluate((el,id)=>el.textContent='UUID: '+id,row.duplicateUuid);
+    await page.locator('#removing input').last().fill(row.email);
+    await page.locator('#keeping').evaluate((el,[email,extra])=>{
+      const alert = document.createElement('div');
+      alert.className='alert-danger';
+      alert.textContent="Both of these customers have logins (humans). The keeping (left) customer's login will be kept. "
+        +email+" will be soft deleted, blocking any future loginsor attempts to register with that email address. "
+        +"If you wish to keep "+email+" for logging in please initiatemerge from the other customer."+extra;
+      el.append(alert);
+    },[row.email,extra]);
+    const selected=await io.read({...target,includeIdentity:true});
+    const opts={...gates,...batch,operationId:row.operationId,pair:target,selected};
+    return {...opts,reviewed:await actions.review(opts),warningReviewed:true,checkpoint,journal:groupJournal};
+  }
+  for (const row of removals) {
+    const opts=await prepareRow(row);
+    assert.equal(opts.reviewed.state,'confirmation-ready');
+    for(const change of [{requestId:'other'}, {keepingEmail:row.email},
+      ...[{approved:false},{samePersonConfirmed:false},{keepingUuid:row.duplicateUuid},
+        {removals:removals.slice(1).filter(r=>r!==row)},
+        {removals:removals.map(r=>r===row?{...r,email:'new@example.invalid'}:r)},
+        {removals:removals.map(r=>r===row?{...r,operationId:'other'}:r)},
+        {removals:[...removals,row]}].map(delta=>({loginGroupApproval:{...group,...delta}}))]) {
+      assert.equal((await actions.submit({...opts,...change})).reason,'separate-login-decision-required');
+    }
+    assert.equal(await page.evaluate('window.submits'),0);
+    const result=await actions.submit(opts);
+    assert.equal(result.state,'verified',JSON.stringify(result));
+    assert.equal(result.pair.keepingUuid,group.keepingUuid);
+    assert.deepEqual(await actions.submit({...opts,journal:saved}),result);
+    assert.equal(await page.evaluate('window.submits'),1);
+    checks++;
+  }
+  assert.equal(groupJournal.length,5);
+  groupJournal.length=0;
+  const unknown=await prepareRow(removals[0],' Another credential will be lost.');
+  assert.equal((await actions.submit(unknown)).reason,'separate-login-decision-required');
+  const changed=await prepareRow({...removals[0],email:'changed@example.invalid'});
+  assert.equal((await actions.submit(changed)).reason,'separate-login-decision-required');
+  const wrongPrimary=await prepareRow(removals[0]);
+  await page.locator('#keeping input').first().evaluate(el=>el.value='different@example.invalid');
+  const freshSelected=await io.read({...wrongPrimary.pair,includeIdentity:true});
+  const different=await actions.review({...wrongPrimary,selected:freshSelected});
+  assert.equal((await actions.submit({...wrongPrimary,reviewed:different})).reason,'separate-login-decision-required');
+  assert.equal(await page.evaluate('window.submits'),0);
+  const protectedRow={...removals[0],email:'fixture@opendoor.com'};
+  const denied=await prepareRow(protectedRow);
+  assert.equal(denied.reviewed.reason,'protected-opendoor-login');
+  assert.equal(denied.reviewed.nextStep,'retain-selected-keeper');
+  assert.equal(denied.reviewed.writeAttempted,false);
+  assert.equal(denied.reviewed.retryMerge,false);
+  assert.equal(denied.reviewed.adminRejected,undefined);
+  assert.equal(await page.evaluate('window.submits'),0);
+  // Reconcile a historic refusal only after the operator narrows this call.
+  const callerPhone='+12025550145';
+  const customer=(uuid,address)=>({uuid,primaryEmail:{address:{value:address}},
+    primaryPhoneNumber:{number:{value:callerPhone}}});
+  const keeper=customer(pair.keepingUuid,keepingEmail);
+  const excluded=customer(protectedRow.duplicateUuid,protectedRow.email);
+  const miss={content:[{type:'text',text:'No results were returned by Employee Search. Try a Glean Search to search more broadly.'}]};
+  const searched=[];
+  const directory={requestId,operationId:protectedRow.operationId,keeper,keepingEmail,
+    candidate:excluded,keeperVerified:true,duplicateVerified:true,mergeAuthorized:true,
+    journal:[],priorWriteUncertain:false,lookup:async email=>{searched.push(email);return miss;}};
+  for(const change of [{candidate:keeper},{candidate:customer('another','other@opendoor.com.example.invalid')},
+      {candidate:customer('third','agent@example.invalid')},{mergeAuthorized:false},
+      {duplicateVerified:false},{priorWriteUncertain:true},{journal:[{state:'submitted'}]}]) {
+    assert.notEqual((await actions.directoryExclusion({...directory,...change})).state,'excluded');
+    checks++;
+  }
+  assert.equal(searched.length,0);
+  for(const result of [null,{...miss,isError:true},{...miss,truncated:true},{...miss,nextCursor:'later'},
+      {...miss,structuredContent:{employees:[1]}},{content:[]},{content:[...miss.content,...miss.content]},
+      {content:[{type:'text',text:'Employee found'}]},{content:[{type:'text',text:'Permission denied'}]}]){
+    assert.equal((await actions.directoryExclusion({...directory,lookup:async()=>result})).state,'blocked');
+    checks++;
+  }
+  const skipped=await actions.directoryExclusion(directory);
+  assert.deepEqual(searched,[protectedRow.email]);
+  assert.equal(skipped.state,'excluded');
+  assert.equal(skipped.writeAttempted,false);
+  const exclusions=[skipped.exclusion];
+  assert.equal((await actions.review({...denied,exclusions})).reason,'outside-remaining-merge-scope');
+  assert.equal((await actions.submit({...denied,exclusions})).reason,'outside-remaining-merge-scope');
+  assert.equal(await page.evaluate('window.submits'),0);
+  const decision={requestId,operationId:protectedRow.operationId,action:'exclude-protected-profile',
+    keepingUuid:keeper.uuid,duplicateUuid:excluded.uuid,keepingEmail,excludedEmail:protectedRow.email};
+  const beforeSkip=await io.read({...denied.pair,includeIdentity:true});
+  const afterSkip={state:'unverified',snapshot:{...beforeSkip.snapshot,ready:false},
+    errors:['Could not merge customers\nCannot delete human with opendoor.com email. Try keeping the other customer.']};
+  const failed={operationId:protectedRow.operationId,pair:denied.pair,state:'unconfirmed',
+    before:beforeSkip,outcome:{operationId:protectedRow.operationId,pair:denied.pair,
+      writeAttempted:true,state:'unconfirmed',reason:'admin-reported-error'}};
+  const priorOk={operationId:'earlier',pair:{...pair},state:'verified'};
+  priorOk.outcome={...priorOk,writeAttempted:true,evidence:'merge-success-toast'};
+  const args={requestId,decision,keeper,excluded,keepingEmail,callerPhone,journal:[priorOk,failed],after:afterSkip};
+  const frozen=JSON.stringify(args);
+  for (const delta of [{requestId:'unrelated'}, {decision:null},{decision:{...decision,action:'continue'}},
+    {decision:{...decision,duplicateUuid:keeper.uuid}}, {keeper:excluded}, {excluded:keeper},
+    {callerPhone:'+12025550146'},{after:undefined},{after:{...afterSkip,errors:['other failure']}},
+    {journal:[failed,failed]},{journal:[priorOk,failed,{state:'submitted'}]},
+    {journal:[{...failed,state:'verified'}]}, {journal:[]}]) {
+    assert.equal(actions.excludeProtected({...args,...delta}).state,'blocked'); checks++;
+  }
+  const scoped=actions.excludeProtected(args);
+  assert.equal(scoped.state,'scoped');
+  const directoryRecovery=await actions.directoryExclusion({...directory,callerPhone,
+    journal:args.journal,after:args.after});
+  assert.equal(directoryRecovery.state,'scoped');
+  assert.deepEqual(directoryRecovery.journal,[priorOk]);
+  assert.equal(directoryRecovery.excludedEntry.state,'unconfirmed');
+  assert.equal((await actions.directoryExclusion({...directory,callerPhone,
+    journal:args.journal})).state,'blocked');
+  assert.equal((await actions.directoryExclusion({...directory,lookup:async()=>{throw Error('timeout');}})).state,'blocked');
+  assert.equal((await actions.directoryExclusion({...directory,lookup:async()=>({...miss,partial:true})})).state,'blocked');
+  checks+=4;
+  assert.deepEqual(scoped.journal,[priorOk]);
+  assert.deepEqual(scoped.excludedEntry,failed);
+  assert.equal(JSON.stringify(args),frozen);
+  const event=(tool,response,turn,id,argumentsValue={})=>({type:'item_completed',
+    thread_id:'fixture-thread',turn_id:turn,item:{id,type:'McpToolCall',server:'browser-mcp',
+      status:'completed',tool,arguments:argumentsValue,result:mcp(response)}});
+  const triplet=(pre,post,turn)=>[
+    event('browser_execute_script',{result:pre},turn,turn+'-before'),
+    event('browser_click',{ok:true},turn,turn+'-click',{selector:pre.controls.submit}),
+    event('browser_execute_script',{result:post},turn,turn+'-after')];
+  const firstBefore=structuredClone(beforeSkip);
+  firstBefore.snapshot.duplicateUuid=firstBefore.identities.removing.uuid=pair.duplicateUuid;
+  firstBefore.warningText=firstBefore.warningText.replaceAll(protectedRow.email,'other@example.invalid');
+  const firstAfter={state:'verified',evidence:'merge-success-toast',errors:[],snapshot:{
+    ...firstBefore.snapshot,successVisible:true,removingPresent:false,duplicateUuid:null}};
+  const events=[...triplet(firstBefore,firstAfter,'first'),...triplet(beforeSkip,afterSkip,'second')];
+  const history={events,threadId:'fixture-thread',keepingUuid:keeper.uuid,
+    submittedUuids:[pair.duplicateUuid,excluded.uuid],excludedUuid:excluded.uuid};
+  const recovered=actions.recoverJournal(history);
+  assert.equal(recovered.state,'recovered');
+  assert.deepEqual(recovered.journal.map(r=>r.state),['verified','rejected']);
+  assert.equal(actions.excludeProtected({...args,journal:recovered.journal,
+    decision:{...decision,operationId:recovered.journal[1].operationId}}).state,'scoped');
+  for (const alter of [h=>h.events.pop(),h=>h.events[1].turn_id='wrong',h=>h.events[1].item.status='failed',
+    h=>h.events[1].item.arguments.selector='wrong',h=>h.events[4].thread_id='different',
+    h=>h.events[2].item.result=mcp({result:{...firstAfter,errors:['conflict']}}),
+    h=>h.events[5].item.result=mcp({result:{...afterSkip,errors:['timeout']}}),
+    h=>h.events.push(...h.events),h=>h.submittedUuids.reverse(),h=>h.excludedUuid=keeper.uuid]){
+    const bad=structuredClone(history);alter(bad);
+    assert.equal(actions.recoverJournal(bad).state,'blocked');checks++;
+  }
+  const limits={exclusion:scoped.exclusion,requestId,keepingEmail,journal:scoped.journal,exclusions};
+  assert.equal((await actions.review({...denied,...limits})).reason,'outside-remaining-merge-scope');
+  assert.equal((await actions.submit({...denied,...limits})).reason,'outside-remaining-merge-scope');
+  const remaining=await prepareRow(removals[1]);
+  assert.equal((await actions.submit({...remaining,...limits,requestId:'changed'})).reason,'outside-remaining-merge-scope');
+  assert.equal(await page.evaluate('window.submits'),0);
+  assert.equal((await actions.submit({...remaining,...limits})).state,'verified');
+  assert.equal((await actions.submit({...remaining,...limits})).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  assert.equal(JSON.stringify(args),frozen);
+  assert.equal(scoped.journal.length,2);
+  checks++;
+  // Recovery of a previously submitted, explicitly rejected pair is sticky.
+  const rejected=await prepareRow(removals[0]);
+  await page.locator('#warning button').evaluate(button=>button.addEventListener('click',event=>{
+    event.stopImmediatePropagation();
+    document.body.insertAdjacentHTML('beforeend','<div class="toast-error">Could not merge customers<br>'
+      +'Cannot delete human with opendoor.com email. Try keeping the other customer.</div>');
+  },true));
+  const outcome=await actions.submit(rejected);
+  assert.equal(outcome.reason,'protected-opendoor-login');
+  assert.equal(outcome.state,'rejected');
+  assert.equal(groupJournal[0].state,'rejected');
+  const refused=await io.read({...rejected.pair,submitted:true,before:groupJournal[0].before,waitFor:['verified']});
+  assert.equal(actions.protectedRejection(refused,rejected.pair,groupJournal[0].before),true);
+  for (const bad of [undefined,{...refused,errors:[]},{...refused,errors:[...refused.errors,'Unexpected result']},
+      {...refused,snapshot:{...refused.snapshot,duplicateUuid:removals[1].duplicateUuid}},
+      {...refused,snapshot:{...refused.snapshot,successVisible:true}}]) {
+    assert.equal(actions.protectedRejection(bad,rejected.pair,groupJournal[0].before),false);
+  }
+  assert.equal(actions.protectedRejection(refused,rejected.pair,undefined),false);
+  assert.equal(actions.protectedRejection(refused,rejected.pair,{...groupJournal[0].before,errors:refused.errors}),false);
+  assert.equal(outcome.adminRejected,true);
+  assert.equal(outcome.retryMerge,false);
+  assert.equal(outcome.nextStep,'retain-selected-keeper');
+  assert.deepEqual(outcome.pair,rejected.pair);
+  const prior=structuredClone(groupJournal);
+  prior[0].state=prior[0].outcome.state='unconfirmed';
+  prior[0].outcome.nextStep='check-distinct-profiles-for-xa-review';
+  const savedBefore=JSON.stringify(prior);
+  const resumed=await actions.submit({...rejected,journal:prior,io:null});
+  assert.deepEqual(resumed,outcome,'do not reopen a keeper choice on a saved rejection');
+  assert.equal(JSON.stringify(prior),savedBefore,'preserve original evidence');
+  checks++;
+  const another=await prepareRow(removals[1]);
+  assert.deepEqual(await actions.submit(rejected),outcome);
+  assert.equal((await actions.submit(another)).reason,'prior-merge-rejected');
+  assert.equal((await actions.submit({...another,journal:prior})).reason,'prior-merge-rejected');
+  assert.equal((await actions.submit({...another,journal:[...prior,{state:'submitted'}]})).reason,'prior-submission-reconcile-only');
+  assert.equal(await page.evaluate('window.submits'),0);
+  checks+=5;
+
+  // Standard qualification notices are not approval requests or failures.
+  // The retained caller choice is still required and warning review is read-only.
+  await fixture({confirmation:true});
+  await page.locator('#removing input').first().fill('Taylor');
+  await page.locator('#warning button').evaluate(b=>b.before(document.createElement('br')));
+  const standard = await review();
+  assert.equal(standard.nextStep,'review-standard-notice-then-submit-once');
+  for (const gate of ['warningReviewed','identityVerified','mergeAuthorized']) {
+    assert.equal((await submit(standard,{[gate]:false})).state,'blocked');
+    assert.equal(journal.length,0);
+  }
+  assert.equal((await submit(standard)).state,'verified');
+  assert.equal((await submit(standard)).state,'verified');
+  assert.equal(await page.evaluate('window.submits'),1);
+  checks++;
+  await fixture({confirmation:true});
+  const changedNotice = await review();
+  await page.evaluate(()=>document.querySelector('#keeping').append(document.querySelector('#removing .alert-danger')));
+  assert.equal((await submit(changedNotice)).state,'blocked','same text moved to the keeper');
+  assert.equal(await page.evaluate('window.submits'),0);
+  assert.equal(journal.length,0);
+  checks++;
+  const choice={operationId:gates.operationId,pair,callerUuid:pair.keepingUuid,action:'merge-and-post'};
+  const proceed=async (overrides={})=>actions.reviewAndContinue({...gates,choice,journal,checkpoint,
+    priorOutcomeReconciled:true,selected:await io.read({...pair,includeIdentity:true}),...overrides});
+  await fixture();
+  for (const invalid of [{choice:undefined},{choice:{...choice,action:'note-only'}},
+      {choice:{...choice,callerUuid:pair.duplicateUuid}},{choice:{...choice,operationId:'stale'}},
+      {choice:{...choice,pair:{...pair,keepingAdminId:'9000'}}},{priorOutcomeReconciled:false},
+      {mergeAuthorized:false},{identityVerified:false},{journal:null}]) {
+    assert.equal((await proceed(invalid)).state,'blocked');
+    assert.deepEqual(clicks,[]);
+  }
+  const selectedForChoice=await io.read({...pair,includeIdentity:true});
+  assert.equal((await proceed({selected:selectedForChoice})).state,'verified');
+  assert.equal((await actions.reviewAndContinue({...gates,choice,journal,checkpoint,priorOutcomeReconciled:true,
+    selected:selectedForChoice})).reason,'prior-submission-reconcile-only');
+  assert.deepEqual(clicks,['customer_merge.warned = true','customer_merge.merge()']);
+  checks++;
+  for (const alert of ['Both of these customers have logins (humans).','Unknown data loss','Access denied']) {
+    await fixture({confirmation:true});
+    await page.locator('#keeping').evaluate((el,text)=>{
+      const a=document.createElement('div'); a.className='alert-danger'; a.textContent=text; el.append(a);
+    },alert);
+    const held=await proceed();
+    assert.equal(held.state,alert.startsWith('Both')?'confirmation-ready':'blocked');
+    assert.equal(await page.evaluate('window.submits'),0);
+    assert.equal(journal.length,0);
+    checks++;
+  }
   const lateReview = await delayedProfile();
   await page.locator('#late').evaluate(input => { input.value = 'restricted'; });
   assert.equal((await submit(lateReview)).state, 'blocked', 'final comparison remains exact');
@@ -471,6 +918,8 @@ try {
     reviewed = await review();
     result = await submit(reviewed);
     assert.equal(result.state, 'unconfirmed');
+    assert.equal(result.adminRejected,undefined);
+    assert.equal(result.nextStep,undefined,'no direction review on an ambiguous result');
     assert.equal((await submit(reviewed)).state, 'unconfirmed');
     assert.equal(await page.evaluate('window.submits'), 1, 'ambiguous/rejected result is never submitted twice');
     checks++;
@@ -539,6 +988,19 @@ try {
   await page.locator('#removing input').first().fill('Changed');
   assert.equal((await actions.review({...gates, selected})).state, 'blocked');
   assert.equal(clicks.length, 0, 'identity drift blocks even the warning click');
+  checks++;
+  await fixture();
+  const backgroundSelection = await io.read({...pair,includeIdentity:true});
+  await page.evaluate(()=>{document.hasFocus=()=>true;});
+  assert.equal((await actions.review({...gates,selected:backgroundSelection})).reason,'admin-page-not-in-background');
+  assert.equal(clicks.length,0);
+  checks++;
+  await fixture();
+  const beforeFocus = await review();
+  await page.evaluate(()=>{document.hasFocus=()=>true;});
+  assert.equal((await submit(beforeFocus)).reason,'admin-page-not-in-background');
+  assert.equal(journal.length,0);
+  assert.equal(await page.evaluate('window.submits'),0);
   checks++;
   console.log('Merge-action fixtures passed: ' + checks
     + ' scenarios; ready path uses five focused reads and two clicks across identity/warning review boundaries.'

@@ -21,6 +21,37 @@ FILED_RECORD_CASES = json.loads((ROOT / "tests" / "filed_record_cases.json").rea
 
 
 class ValidatorTests(unittest.TestCase):
+    def test_showami_replacement_refresh_never_replays_an_action(self):
+        cases = {c['id'].removeprefix('showami-replacement-'): c for c in SCHEDULING_CASES
+                 if c['id'].startswith('showami-replacement-')}
+        for scenario in ('late', 'absent', 'draft', 'conflict', 'cancel-only', 'denied'):
+            case = cases[scenario]
+            trace = case['expected_tool_trace']
+            writes = ['flip_note_add'] if scenario == 'late' else []
+            if scenario in ('absent', 'draft'):
+                self.assertEqual(trace[-3:], ['get-sms-thread', 'visit_search', 'browser:assessment_panel'])
+            if scenario == 'absent':
+                self.assertEqual(case['kind'], 'question')
+                self.assertTrue(API['validate_case'](case, VALID, ['flip_note_add'], trace + ['flip_note_add']))
+            with self.subTest(scenario=scenario):
+                self.assertEqual(case['expected_operations'], writes)
+                self.assertEqual(trace.count('get-assessment-steps'),
+                                 {'cancel-only': 0, 'denied': 1}.get(scenario, 2))
+                self.assertEqual(trace.count('flip_note_add'), len(writes))
+                if writes:
+                    self.assertEqual(trace[-1], 'flip_note_add')
+                if trace.count('get-assessment-steps') == 2:
+                    last = len(trace) - 1 - trace[::-1].index('get-assessment-steps')
+                    self.assertTrue(API['validate_case'](case, case['expected'], writes,
+                        trace[:last] + trace[last+1:]))
+                for action in ('flip_note_add', 'ScheduleAppointment', 'CancelAppointment'):
+                    self.assertTrue(API['validate_case'](case, case['expected'],
+                        writes + [action], trace + [action]))
+                if case['kind'] != 'question':
+                    for wrong in (' on December 29', ' Try again?', ' Provider confirmed.'):
+                        bad = case['expected'].replace('walkthrough.', 'walkthrough.' + wrong, 1)
+                        self.assertTrue(API['validate_case'](case, bad, writes, trace))
+
     def test_incident_token_and_property_link_cannot_replace_report_link(self):
         case = next(row for row in FILED_RECORD_CASES
                     if row.get('context', {}).get('verified_report_token'))

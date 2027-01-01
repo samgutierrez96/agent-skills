@@ -51,6 +51,20 @@ leave a comment in the Showami showing so they are compensated. Not an escalatio
 
 ---
 
+## Holiday Home Safety and emergency incidents
+
+Holiday Home Safety, December 31, 2026: on-call covers active break-ins,
+immediate safety threats and serious damage in progress, including flooding.
+For immediate danger, an active break-in, fire, suspected gas leak, serious
+injury or death, tell the caller/reporter to contact local emergency services
+immediately. Do not wait for Slack. An incident report is still required;
+record actual steps, who was contacted and when. Slack or a UXA message is not
+a report or emergency-services substitute. Home Safety retains dispatch;
+never promise continuous monitoring, a response time or resolution. See the
+shared `patrol-dispatch-2026-11.md` evidence. Preserve report-type, identity,
+authorization and duplicate-report checks. Notes record only advice/actions
+actually reported, with no automatic text, research, filing, send or dispatch.
+
 ## Rental scams
 
 ### Live-call intake, December 16 SOP

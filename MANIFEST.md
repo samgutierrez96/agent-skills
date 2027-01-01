@@ -1,11 +1,197 @@
 # Skill manifest
 
+## Mixed agent and non-agent merge readiness, December 31, 2026
+
+For a known agent keeper with a stable empty status and empty credentials,
+the other profile may be a named same-person non-agent with a separate email.
+The staged helper requires explicit non-agent evidence, both exact profiles,
+the shared phone and the removing profile's own saved email. Conflicting
+Agent evidence blocks review. This changes readiness only, not verification,
+login consent, warning review, submission or posting authority. Synthetic
+coverage lives in the merge-action fixtures.
+
+## Holiday Home Safety source routing, December 31, 2026
+
+Shared KB, Zendesk incident guidance, Notes and compact/detailed Escalations
+use the existing local-only patrol/safety reference for emergency-services-first
+and incident-report guidance. Preserve report/dispatch authorization, actual
+contacts/actions/timing and no-tools Notes. Coverage is intermittent, not a
+customer response promise. Canonical pairs and independent installed variants
+are reconciled locally; business evidence/history remains local. No Router
+overlay, service restart, live acceptance or daytime publication is implied.
+The independent installed Notes process appendix also reconciles its older
+live-call intake passage with the already accepted SOP, not a new policy.
+
+## Grouped contact cleanup and directory exclusions, December 31, 2026
+
+The XA merge skill gathers the keeper's contact edits and confirmed
+wrong-phone fixes into one displayed approval after required merges.
+Each target retains its own exact preview, current-state checks, update
+and verification. A verified non-keeper with a primary @opendoor.com
+email and definitive exact employee-directory miss is left untouched.
+Directory errors and unresolved prior submissions do not qualify. This
+workflow preference does not authorize deleting a login or changing access.
+
+## Same-person duplicate login groups, December 31, 2026
+
+The account-merge owner accepts one informed decision for a named set of
+duplicate logins. Each warning, identity and result is still checked per pair.
+Protected login conflicts preserve the selected profile without asking
+the XA to switch it. A contact edit does not prove a login transfer.
+Pair-bound Admin refusals remain distinct from pre-submit warnings and
+uncertain writes. Prior verified pairs stay complete; contact previews
+and original posting receipts remain separate.
+An explicit case-only exclusion can leave a protected duplicate untouched
+and continue the remaining plan after verified rejection. The excluded
+record stays in the original audit history, never in the success count.
+Covered by the isolated merge-action and Router handoff fixtures.
+
+## Advisor coverage precedence, December 31, 2026
+
+The Escalations runtime, project adapter and detailed guide prioritize the
+assigned advisor's current OOO ping over availability indicators or historical
+office tags. Posted Slack Working Hours independently trigger coverage
+outside the advisor's shift, even without an OOO ping. Use one verified
+team only when personal coverage is absent. This does not establish leave,
+change scheduling or authorize extra outreach.
+Unresolved identities still require verification. No new action permissions.
+
+## Showami visit payment wording, December 31, 2026
+
+The Escalations runtime and detailed source distinguish an agent's failed
+access due to seller nonresponse from a separately completed assessment.
+The summary and Request Details relay completion and request payment for
+the trip. This is a wording correction, not payment approval or submission.
+
+## Dated disclosure advisory source routing, December 31, 2026
+
+Shared KB, Zendesk's disclosure section, Notes and compact/detailed Escalations
+retain one shared reference for a temporary owner advisory. Preserve its dated
+window, existing request/delivery checks and actual-action-only notes. No new
+delivery promise, escalation route, customer action or Notes research is added.
+Canonical runtime/context mirrors and inventory hashes are reconciled locally.
+Business evidence/history remains local; the existing evening sync publishes.
+
+## Showami replacement checks, December 28, 2026
+
+OpsHub Context checks qualified assessment steps independently of task search
+and refreshes once for a missing replacement. XA Notes Part 2 requires the
+replacement date, time/window and zone even when both actions are known.
+The assessment reference supplies Router's conditional attachment and field
+checks. Missing timing holds posting and in-place edit previews.
+Scheduling fixtures cover late and missing times, conflicts, access failure,
+draft scope and cancellation alone. No change to booking or posting authority.
+
+## Interactive connector sign-in, December 28, 2026
+
+The 14 operational skill entry points and Zendesk's project-first adapter
+surface explicit authentication failures outside customer content. Use the
+current host's approved prompt once, or one concrete renewal step. An operator
+session check is not a retry. Keep no-tool, background, audit and training
+paths passive. Never infer a login requirement from a timeout or role denial.
+
+The XA Live 1.2.2 candidate carries the same boundary in the shared library,
+all nine self-contained workflows, three project formats and connection
+guidance. Personal permissions and local commands do not transfer to the team.
+The private refresh_signin.py starts from pinned preview 1.2.1 and permits
+only the reviewed work-scope and onboarding changes. The previous preview
+remains immutable. Keep the approved 1.2 kit unchanged until separate approval.
+
+## Zendesk offer refresh and assessment reuse, December 24, 2026
+
+The active Zendesk project and packaged rules keep applicable restrictions,
+assessment photo evidence and necessary report dates in OpsHub MCP on both
+manual and automatic checks. Preserve verified facts and concrete operator
+follow-up without provider diagnostics. Separate UI-only access checks remain.
+
+## Zendesk disclosure and listing-agent handoffs, December 24, 2026
+
+The active Zendesk project and adapter flag only work due now. Verify the
+current resale creation task across owners separately from file availability.
+Waiting alone uses `Status only: Waiting`, not an action prompt. Keep genuine
+verification, filing and attachment steps. Provide verified direct agent
+contact without assigning outreach unless separately requested or required.
+No filing, outreach, upload or send is authorized by these instructions.
+
+## Zendesk escalation follow-ups, December 24, 2026
+
+The Escalations runtime and detailed owner keep offer-thread replies brief
+with the verified continuing ticket link. The Zendesk follow-up recipe
+distinguishes verified delivery from a draft, preserves open questions and
+updates both draft fields without repeating an escalation or posting a note.
+
+## HSA coverage tags, December 24, 2026
+
+The later same-day advisor clarification replaces the blanket group exclusion.
+Escalations, its typed mention check, Notes, final-offer scheduling and Zendesk
+use the verified advisor team for coverage: Agent Acquisition or one Core
+office. The OpsHub Acq EP label covers both teams; Slack group membership
+can corroborate an advisor's profile. The KB maps to local-only evidence.
+Router tests exercise the skill's
+validator without a separate application routing table.
+
+## Advisor availability and merged-ticket drafts, December 24, 2026
+
+Zendesk checks for an absence through expiry before routine scheduling,
+keeps outstanding coverage visible outside both draft boxes, and distinguishes
+the earlier cross-channel reference from the single verified destination pair.
+Escalations, Notes and final-offer scheduling share the availability exception
+without adding action permissions or Notes lookups. The KB index routes to
+local-only evidence. Preserve verified thread and coverage checks.
+
+## Zendesk selling-option wording, December 24, 2026
+
+The Zendesk rules, product recipe, playbook and conventions distinguish Cash
+from Cash Now, More Later. Legacy labels are inputs only. A prior contact
+request is not evidence that later questions were escalated. The independent
+Zendesk install retains its own layout; product evidence and history stay local.
+
+## CNML resale-dashboard source routing, December 24, 2026
+
+Shared KB, Zendesk's full playbook/product card, Notes runtime/human reference,
+and compact/detailed Escalations preserve the new dashboard/high-level-status
+scope and continuing payment-inbox route. Canonical distribution pairs and
+independent installed variants are reconciled without broad replacement.
+Notes stays no-tools. Detailed evidence/history remains in the existing local
+CNML reference and policy database, not this public package. No customer action,
+Router overlay, live-model acceptance or daytime publication is implied.
+
+## Texas expanded-search source routing, December 23, 2026
+
+Shared KB discovery, Zendesk's full playbook and policy/tour/buyer-listing
+cards, and XA Notes route current Texas listing-action scope to the existing
+local-only topic reference. Preserve actual request/booking/offer distinctions,
+internal-source confidentiality, no unsolicited incentive pitch, other-market
+rules and access checks. Notes keeps its no-tools drafting path. The detailed
+business evidence and policy-history migration stay local; no Router overlay,
+customer action or publication is part of this reconciliation.
+
+## XA work-order and listing reads, December 23, 2026
+
+Supersedes the work-order limitation in the December 22 migration. The
+inventory-selected opshub-context skill owns read-only work-order, vendor
+thread, disclosure, listing readiness and pre-list evidence for Skill Router
+and direct workflows. Zendesk tool routing, buyer-condition research and
+caller answers use this owner. No new write authority, automatic research
+for note drafts, bulk monitoring or alternate browser path.
+
+The XA Live 1.2 library carries compact guidance in section 08 for all three
+projects. Standalone workflows 03 and 08 carry the scoped read instructions.
+The private refresh_setup.py checks the pinned original and reviewed source
+digests, updates both project formats and the two individual skill ZIPs,
+and stages a separate local candidate. Preserve the approved archives.
+The retired practice builder and Academy exercises are not live installers.
+
 ## Experience team live distribution, December 23, 2026
 
 Use adapters/experience-live/release.json for the nine approved live workflows
 and their active source owners. The team versions are self-contained, scoped
 adaptations. Personal preauthorizations, workstation paths and unsanctioned
-workflows do not transfer. XA Live 1.2 ships exactly three workspaces:
+workflows do not transfer. Onboarding uses two Work chats, not two more
+daily projects. Implementation is for setup, sign-in guidance and fixes.
+Test starts after OpsHub is saved. Use it for checks, pairing and the
+public page, then keep that exact chat for requested work-site checks.
+XA Live 1.2 ships exactly three daily workspaces:
 XA Post Call Notes, Escalations and Zendesk. The projects map in release.json
 assigns multiple skills to each. Adding a skill never creates a new project.
 The xa-experience-live library is a build input, not an installable project.
@@ -18,6 +204,23 @@ workspace, training material, media or reviews in either live archive.
 The profile helper is setup only. A ticket number in Zendesk starts a
 read-only lookup and two drafts, not a send or merge. A connector test
 checks views, not tickets. Use fictional cases only when explicitly requested.
+
+Guided Zendesk setup: Connector check.txt owns the handoff prompt.
+The private Mac package holds the local service, setup guide and preparation
+helper. Expect missing uv and Python on new Macs. Offer only missing tools
+with consent where permitted. IT is for a concrete access, policy or repair
+block, not a routine prerequisite. Preserve existing installations. The
+1.2.5 guided setup replaces the portable experiment. The 1.2.6 package
+retains its service and adds a project-specific Personalize.txt under
+each Projects/<name> in both layers. Use the writing-prompts/<name>.txt
+adapter copies for Academy. Keep answers out of every template. Run the
+private Production/live/refresh_interviews.py for 1.2.6. For the 1.2.7
+first-use walkthrough use Production/live/refresh_walkthrough.py, built
+from the pinned interview archive. Keep the same interviews, service and
+Test check. Use the validated Python path for setup, retry sign-in only
+after timeout and resume in Implementation at Step 7 after a pass. No personal environment,
+credentials, binaries, installer or private appendix in this repository
+or the portable chat ZIP. Use a new kit only after release review.
 
 Agent 360 setup.txt owns extension installation, local registration, the public
 browser test and the separate, requested work-site checks. The public test
@@ -50,6 +253,12 @@ separate from the same-named end-user folder XA AI Toolkit. The December 23
 onboarding refresh uses Production/live/refresh_setup.py with the pinned
 previous ZIP for unchanged files and the private appendix only. Both starts
 and the Academy use the same onboarding and connection-resume prompts.
+The December 28 writing refresh uses Production/live/refresh_profile.py
+from the verified sign-in preview. Keep the profile helper, library setup
+section and private project exports aligned. Both start guides own the same
+daily check and profile-only recovery prompts. A combined check can start
+the interview when missing; plain Mode? is still status only. Never ship
+a filled profile or treat a template as a saved preference.
 First-time setup guides manual OpsHub registration inline after the profile.
 Do not rebuild from personalized project folders. The full build_live.py
 workspace is separate and must be located before a full rebuild. Review the underlying
@@ -187,7 +396,8 @@ Supersedes the December 18 temporary split. The shared OpsHub context package
 maps official reads, explicit qualified-flip selection, recent history coverage
 and direct CONTACT appends for an explicit posting request, without a second
 prompt. Generated edits still require approval of the exact preview. Consumers keep draft/identity gates and
-separate CONTACT, task and flip targets. No work-order permission change.
+separate CONTACT, task and flip targets. For subsequent work-order reads,
+see the December 23 update above.
 Existing Zendesk, Admin, verification, scheduling and browser pilot paths
 remain independent. Historical operation labels are not connector selections.
 Only the inventory-selected packages and adapters are distributed; no private

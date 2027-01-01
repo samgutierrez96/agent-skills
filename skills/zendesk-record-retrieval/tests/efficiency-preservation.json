@@ -5,7 +5,10 @@
     {
       "id": "tool-map",
       "path": "skills/zendesk-record-retrieval/guides/tool-routing.md",
-      "sha256": "4fe0e5b4b6736df7b778fbba0920c1c9019b769c30d8204ed14506c19d0914d4"
+      "sha256": "9f671e183c97aed37336fb83f4249d4f6a57fa8e39444c066f83733eeae7641f",
+      "previous_sha256": "6c1aee6a98e67daddd4c139924ffc05fd57fd89135fc27ffa374559f1993a992",
+      "reviewed_on": "2026-12-24",
+      "review": "Verify the current seller disclosure creation task across owners separately from document availability. Preserve all prior identity, work-order, access and MCP-only refresh and assessment reuse checks."
     },
     {
       "id": "ticket-consolidation",
@@ -48,11 +51,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "9df63494972ba20815244e146cc5554b9a4345feb9b2727d174195a6100a27cf",
+      "sha256": "a38ec6ac354de0a04b24f1db503d5d538786355be76b418319c85e2d7b984b82",
       "whole_file": true,
-      "previous_sha256": "56052969896300f29ddef30007bcf027716f5f7d0933e99802690fe119844fb3",
-      "reviewed_on": "2026-12-17",
-      "review": "Current qualified header governs property display independently of participation. Retain the property-only warning. Keep requester matching for private disclosure and refresh, and preserve side, history, qualification, finalization and action gates."
+      "previous_sha256": "4745539dfcc7d989940946304399bf99a5f8af8190d2dd12cdf33775b27a42b5",
+      "reviewed_on": "2026-12-31",
+      "review": "Sent with Final means numbers prepared, not proof of release. Check offer review call evidence before visibility claims. Retain both badges, unit, identity, qualification, null versus missing underwriting, delivery and fallback checks."
     },
     {
       "id": "no-reply-freshness",

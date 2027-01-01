@@ -60,6 +60,13 @@ each customer run. A read-only helper test is not proof of live browser reliabil
 
 ## Search-form Enter compatibility
 
+**Exception: Agent 360 Admin account merges.** Never apply the field fill,
+focus or key guidance below to these searches. Loading the verified form's
+read-only results in the same bound tab avoids the page focus observed
+after even a CSS fill. Use the current account-merge admin_access helper's
+io.search for both searches. Keep background and identity checks; never
+use a search as authority to submit a merge.
+
 For an observed read-only search form whose focused input is verified, use
 `tools.mcp__browser_mcp__browser_press_key(guard.searchEnter)`. The payload is
 `{key: "\r", code: "Enter"}` (an actual carriage-return character, not the two
@@ -79,8 +86,13 @@ state, never from the warning or acknowledgement alone. This narrow search
 compatibility handling does not change `guard.step`'s hard-failure behavior for
 other actions and never recovers or retries an uncertain mutation.
 
-Read the search input, its scoped form and existing results first; click the
-actual visible input through the documented UI tool if it is not focused. Send
+Read the search input, its scoped form and existing results first. In an
+unfocused Agent 360 window use the owning helper's exact CSS browser_fill
+on a unique, visible, enabled search input. Do not pre-click it or use a
+text selector: the pointer fallback can miss the field. An inactive input
+before fill is normal. Verify the original task tab and unfocused page
+before input, then the exact active field and value before Enter. Field
+focus is not window focus. Stop on ambiguous binding or actual focus loss; never raise the window. Send
 this search-only input once, then verify the settled matching result or explicit
 search state with a focused read/wait. If ordinary Enter already failed and no
 mutation was submitted, this is one distinct search recovery, not another

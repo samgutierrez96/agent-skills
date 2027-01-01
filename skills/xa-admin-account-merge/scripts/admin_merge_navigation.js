@@ -1,12 +1,13 @@
-// Read-only observations + documented UI navigation. Never reviews or submits a merge.
+// Agent 360 navigation only. Never reviews or submits a merge.
 (() => {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const blocked = (reason, agentIssues) => ({state: 'blocked', reason, writeAttempted: false,
     ...(reason === 'agent-details-not-ready' && agentIssues ? {agentIssues} : {})});
   const email = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
 
-  function probe({pair, keepingEmail, knownAgentUuids}, mergeProbe, observation) {
+  function probe({pair, keepingEmail, knownAgentUuids, nonAgentPhone}, mergeProbe, observation) {
     const stop = reason => ({state: 'blocked', reason});
+    if (window !== window.top || document.hasFocus() !== false) return stop('admin-page-not-in-background');
     const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|viewing-appointments|links|merge))?\/?$/);
     if (location.origin !== 'https://admin.opendoor.com' || route?.[1] !== String(pair.keepingAdminId)) {
       return stop('keeping-customer-route-changed');
@@ -37,7 +38,7 @@
         : {state: 'pending', section, reason: 'customer-navigation-controls-unavailable'};
     }
     let selected;
-    try { selected = mergeProbe({...pair, knownAgentUuids, includeIdentity: true}, observation); }
+    try { selected = mergeProbe({...pair, knownAgentUuids, nonAgentPhone, includeIdentity: true}, observation); }
     catch (error) {
       delete observation.blank;
       // Angular briefly renders headings before their identity fields. Wait only for this known transition.
@@ -120,7 +121,42 @@
     });
   }
 
-  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
+  // Avoid background mouse fallback only on these non-submitting controls.
+  // Recheck the observed route and exact visible target within the same task.
+  function activateNavigation({selector,accept,section,id,candidate}) {
+    const stop = reason => ({ok:false,reason});
+    const root = '/admin/customers/' + id;
+    const path = location.pathname.replace(/\/$/, '');
+    if (location.origin !== 'https://admin.opendoor.com' || window !== window.top
+        || (path !== root + '/' + section && !(section === 'data' && path === root)))
+      return stop('keeping-customer-route-changed');
+    if (document.hasFocus() !== false) return stop('admin-page-not-in-background');
+    const matches = document.querySelectorAll(selector);
+    const el = matches[0];
+    if (matches.length !== 1 || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})
+        || el.closest('[inert],[disabled],[aria-disabled=true],[download]') || el.form
+        || (el.target && el.target !== '_self') || document.querySelector('base[target]'))
+      return stop('navigation-control-unavailable');
+    if (accept.target) {
+      if (!el.matches('button[uib-tooltip="Switch tabs"]') || el.hasAttribute('ng-click'))
+        return stop('navigation-menu-changed');
+    } else if (accept.section) {
+      if (!['links','merge'].includes(accept.section) || !el.matches('a[href]') || el.origin !== location.origin
+          || el.pathname !== root + '/' + accept.section || el.hasAttribute('ng-click'))
+        return stop('navigation-link-changed');
+    } else if (section !== 'merge' || !candidate || !el.matches('a.media')
+        || el.getAttribute('ng-click') !== 'customer_merge.setMergeCandidate(customer)'
+        || el.getAttribute('href') !== candidate.href || !['#','',null].includes(candidate.href)
+        || el.innerText.trim().replace(/\s+/g,' ') !== candidate.label) return stop('candidate-changed-or-ambiguous');
+    const rect = el.getBoundingClientRect();
+    const hit = document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);
+    if (!hit || !el.contains(hit) || hit.closest('a,button,select,input,[role=button]') !== el)
+      return stop('navigation-control-covered');
+    el.click();
+    return {ok:true};
+  }
+
+  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = [], nonAgentPhone} = {}) {
     if (!tools || !guard || !mergeProbeSource || !Number.isFinite(timeoutMs)
         || timeoutMs < 0 || timeoutMs > 10000) throw Error('invalid-merge-navigation-adapter');
     const counts = {reads: 0, clicks: 0};
@@ -128,31 +164,32 @@
       counts.reads++;
       const code = '(' + observe.toString() + ')'
         + '((options,observation)=>(' + probe.toString() + ')(options,(' + mergeProbeSource + '),observation),'
-        + JSON.stringify({pair, keepingEmail, knownAgentUuids}) + ',' + JSON.stringify(accept) + ','
+        + JSON.stringify({pair, keepingEmail, knownAgentUuids, nonAgentPhone}) + ',' + JSON.stringify(accept) + ','
         + Math.max(0, Math.min(timeoutMs, remainingMs)) + ')';
       return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
     };
     return {
       timeoutMs, counts, read,
-      async advance({selector, accept, ...options}) {
-        let current;
+      async advance({selector, accept, section, candidate, ...options}) {
+        const args = {selector,accept,section,id:options.pair.keepingAdminId,candidate};
+        const code = '(' + activateNavigation.toString() + ')(' + JSON.stringify(args) + ')';
         try {
-          await guard.step(async () => {
-            counts.clicks++;
-            return tools.mcp__browser_mcp__browser_click({selector});
-          }, async () => {
-            current = await read({...options, accept});
-            return current?.state !== 'blocked' && (accept.section
-              ? current?.section === accept.section && current.state !== 'pending'
-              : accept.target ? current?.state === 'navigate' && current.target === accept.target
-                : current?.state === accept.state);
-          });
-        } catch {
-          // Preserve a concrete read-only target/access blocker without exposing raw page/tool text.
-          return blocked(current?.reason || (current ? 'navigation-postcondition-unverified' : 'navigation-click-unverified'),
-            current?.agentIssues);
-        }
-        return current;
+          counts.clicks++;
+          let reply;
+          try { reply = await tools.mcp__browser_mcp__browser_execute_script({code}); }
+          catch { /* Unknown delivery: observe the destination once below. */ }
+          const result = reply === undefined ? {maybe_landed:true} : guard.read(reply).result;
+          if (result?.ok !== true && result?.maybe_landed !== true)
+            return blocked(result?.reason || 'navigation-click-unverified');
+        } catch { return blocked('navigation-click-unverified'); }
+        try {
+          const current = await read({...options,accept});
+          const reached = current?.state !== 'blocked' && (accept.section
+            ? current?.section === accept.section && current.state !== 'pending'
+            : accept.target ? current?.state === 'navigate' && current.target === accept.target
+              : current?.state === accept.state);
+          return reached ? current : blocked(current?.reason || 'navigation-postcondition-unverified',current?.agentIssues);
+        } catch { return blocked('navigation-postcondition-unverified'); }
       },
     };
   }
@@ -160,7 +197,8 @@
   // Pass the host's tools object at the call site. Capture the two methods
   // before constructing adapters: a late lookup through a locally shadowed
   // "tools" proxy can recurse before the first observation ever reaches Admin.
-  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs, knownAgentUuids = []} = {}) {
+  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs, knownAgentUuids = [],
+      phoneOnlyDuplicate, nonAgentDuplicate} = {}) {
     const inspect = host?.mcp__browser_mcp__browser_execute_script;
     const click = host?.mcp__browser_mcp__browser_click;
     if (typeof inspect !== 'function' || typeof click !== 'function') throw Error('browser-tools-unavailable');
@@ -169,10 +207,31 @@
       mcp__browser_mcp__browser_execute_script(args) { counts.calls++; return inspect.call(host, args); },
       mcp__browser_mcp__browser_click(args) { counts.calls++; return click.call(host, args); },
     };
+    // Reduce the retained get-customer snapshot locally. Unknown role or
+    // omitted fields are not proof that the duplicate has no Agent form.
+    const blank = v => v === null || (typeof v === 'string' && !v.trim());
+    const phone = row => {
+      const value = row?.number?.value;
+      return typeof value === 'string' && /^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$/.test(value)
+        ? value.replace(/\D/g,'').slice(-10) : null;
+    };
+    // Keep the older phone-only option narrow. Never combine two snapshots.
+    const duplicate = nonAgentDuplicate && phoneOnlyDuplicate ? null : nonAgentDuplicate ?? phoneOnlyDuplicate;
+    const number = phone(duplicate?.primaryPhoneNumber);
+    const address = email(duplicate?.primaryEmail?.address?.value);
+    const named = nonAgentDuplicate && [duplicate?.firstName,duplicate?.lastName].every(
+      v => typeof v === 'string' && v.trim()) && /^[^\s@]+@[^\s@]+$/.test(address);
+    const phoneOnly = duplicate && blank(duplicate.firstName) && blank(duplicate.lastName)
+      && duplicate.primaryEmail === null;
+    const nonAgentPhone = duplicate?.isAgent === false && duplicate.uuid && number
+      && (phoneOnly || named)
+      && Array.isArray(duplicate.otherEmails) && !duplicate.otherEmails.length
+      && Array.isArray(duplicate.otherPhoneNumbers) && duplicate.otherPhoneNumbers.every(row => phone(row) === number)
+      ? {uuid:duplicate.uuid, number, ...(named ? {email:address} : {})} : undefined;
     return {
       counts,
-      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs, knownAgentUuids}),
-      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs, knownAgentUuids}),
+      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs, knownAgentUuids, nonAgentPhone}),
+      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs, knownAgentUuids, nonAgentPhone}),
     };
   }
 
@@ -184,9 +243,17 @@
         || options.pristineTaskTab !== true || options.priorWriteUncertain !== false || !Array.isArray(journal)) {
       return blocked('retained-task-identity-and-authority-required');
     }
-    if (journal.some(entry => ['submitted', 'unconfirmed'].includes(entry.state))) {
+    const excluded = options.exclusions === undefined ? [] : options.exclusions;
+    if (!Array.isArray(excluded) || [...excluded,...(options.exclusion===undefined?[]:[options.exclusion])]
+        .some(e=>e?.action!=='exclude-protected-profile' || !options.requestId
+          || e.requestId!==options.requestId || e.keepingUuid!==pair.keepingUuid
+          || e.keepingEmail!==options.keepingEmail || !e.duplicateUuid
+          || e.duplicateUuid===pair.duplicateUuid || e.operationId===operationId))
+      return blocked('outside-remaining-merge-scope');
+    if (journal.some(entry => !['verified', 'rejected'].includes(entry?.state))) {
       return blocked('reconcile-submitted-merge-before-navigation');
     }
+    if (journal.some(entry => entry.state === 'rejected')) return blocked('prior-merge-rejected');
     const completed = journal.find(entry => same(entry.pair, pair) && entry.state === 'verified');
     return completed ? {state: 'already-verified', writeAttempted: false, receipt: completed.outcome} : null;
   }
@@ -212,7 +279,7 @@
         const action = current.state + ':' + current.target;
         if (clicked.has(action)) return blocked('navigation-did-not-advance');
         clicked.add(action);
-        current = await io.advance({...args(), selector: current.selector,
+        current = await io.advance({...args(), selector: current.selector, section:current.section,
           accept: current.state === 'open-menu' ? {target: current.target} : {section: current.target}});
       }
       return blocked('navigation-transition-limit');
@@ -236,7 +303,8 @@
       if (current?.state !== 'merge-ready') return blocked(current?.reason || 'merge-page-not-ready',current?.agentIssues);
       const matches = current.candidates.filter(value => value.label === candidate.label && value.href === candidate.href);
       if (matches.length !== 1) return blocked('candidate-changed-or-ambiguous');
-      const selected = await io.advance({...args(), selector: matches[0].selector, accept: {state: 'candidate-selected'}});
+      const selected = await io.advance({...args(), selector: matches[0].selector, candidate:matches[0],
+        section:current.section, accept: {state: 'candidate-selected'}});
       return {...selected, writeAttempted: false};
     } catch { return blocked('candidate-selection-unverified'); }
   }

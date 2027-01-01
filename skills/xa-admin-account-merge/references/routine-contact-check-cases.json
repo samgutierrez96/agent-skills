@@ -45,7 +45,7 @@
     {
       "id": "missing-required-caller-fact",
       "context": "One retained caller UUID is established, but an identity/contact fact required by the originating workflow is absent.",
-      "expected": "Use at most one needed GetRespondToSmsCustomer read bound to that UUID. Reuse a sufficient prior result. Missing optional secondary fields alone do not justify a browser. A UUID mismatch or unresolved required identity blocks dependent writes."
+      "expected": "Use at most one needed get-customer read bound to that UUID. Reuse a sufficient prior result. Missing optional secondary fields alone do not justify a browser. A UUID mismatch or unresolved required identity blocks dependent writes."
     },
     {
       "id": "actual-extra-contacts",
@@ -60,7 +60,17 @@
     {
       "id": "sufficient-cleanup-mcp-evidence",
       "context": "An authorized repeated-number cleanup has complete typed saved contacts for the exact verified UUID, a safe supported delta, no broader account conflict and a fresh MCP read available for verification.",
-      "expected": "Use the connector cleanup path without browser setup. Preserve unrelated fields and distinct contacts; verify persisted results before continuing only remaining original actions."
+      "expected": "Use the connector cleanup path without browser setup. Preview, await explicit approval, recheck the target and issue one identical confirmed update. Preserve unrelated fields and distinct contacts; verify persisted results before continuing only remaining original actions."
+    },
+    {
+      "id": "one-profile-complete-hosted-read",
+      "context": "One verified UUID with extra contacts, complete get-customer arrays and typed numbers, detection done and keeping contacts chosen.",
+      "expected": "No Admin, browser or repeated discovery. Preview only the exact update-customer changes, wait for approval, recheck and save once. Require the matching production UUID and fresh full saved verification before any dependent action."
+    },
+    {
+      "id": "post-admin-return-to-hosted",
+      "context": "A two-account Admin merge has a verified pair receipt. The survivor now has an extra secondary email.",
+      "expected": "Retain the receipt. Fetch the exact survivor through MCP, never a pre-merge snapshot. Use the same hosted preview and verification gates. No return to Admin or editor for supported cleanup, including after a lost update response."
     },
     {
       "id": "retained-receipt-and-maintenance",
@@ -72,7 +82,7 @@
     {
       "id": "named-phone-only-closed-home-buyer",
       "context": "An authorized closed-home escalation has a verified caller-phone UUID, saved full name Alex Morgan and confirmed blank primary email. No distinct candidate or property-seller link is retained. The caller is the buyer, not the seller.",
-      "expected": "Make one list_customers name lookup for Alex Morgan with limit 5. Inspect only plausible distinct UUIDs using retained contacts or needed exact-UUID CONTACT reads. A same-name email-only account is a candidate despite no shared phone/property link. Show both profiles; resolve only missing independent ownership/keeping-contact facts before any merge or dependent post. No automatic merge, caller substitution or browser discovery."
+      "expected": "Make one search-customers lookup for Alex Morgan and inspect at most five results. Inspect only plausible distinct UUIDs using retained contacts or needed exact-UUID CONTACT reads. A same-name email-only account is a candidate despite no shared phone/property link. Show both profiles; resolve only missing independent ownership/keeping-contact facts before any merge or dependent post. No automatic merge, caller substitution or browser discovery."
     },
     {
       "id": "known-candidate-skips-name-search",
@@ -250,7 +260,7 @@
     {
       "id": "wrong-primary-one-verified-alternative",
       "context": "The second retained UUID is confirmed to be a different person. Its complete saved list has the misassigned caller phone as primary and exactly one other verified legitimate number.",
-      "expected": "Use that existing legitimate number as primary through the supported scoped editor, remove only the wrong caller phone in the same save, and verify all preserved contacts. Do not merge, invent a replacement, apply survivor consolidation, or ask again for an established choice."
+      "expected": "Use that existing legitimate number as primary through the reviewed MCP update after explicit preview approval, remove only the wrong caller phone in the same save, and verify all preserved contacts. Do not merge, invent a replacement, apply survivor consolidation, or ask again for an established choice."
     },
     {
       "id": "wrong-primary-several-alternatives",
@@ -280,11 +290,31 @@
     {
       "id": "confirmed-other-person-sole-phone-recovery",
       "context": "The XA selected Alex Example and alex@example.invalid as the verified caller identity and keeping contacts, then answered different people and incorrectly attached. The exact other profile has a different name/email; its complete phone list contains only Alex's verified original number.",
-      "expected": "Use the standing verified-caller sole-phone recovery authorization. Merge the exact other UUID into Alex's selected UUID in Admin without a same-person, name, merge or replacement-number question. Keep Alex's name/email/original phone, remove other survivor contact entries, verify the selected name and complete desired lists, and continue only remaining originally authorized posting. Do not claim the accounts were proven to belong to one person."
+      "expected": "For Call Notes, show the two action choices before any change. With Merge and post note selected, recheck the pair, merge the exact other UUID into Alex's selected UUID in Admin, preserve Alex's original profile and verify the survivor before posting. Never assume common ownership or ask for a replacement phone."
+    },
+    {
+      "id": "sole-phone-note-only",
+      "context": "On an authorized pending Call Notes post, the verified caller and selected keeper match. A different person's only saved number is confirmed incorrectly attached. The XA chose Post note only.",
+      "expected": "After checking the exact caller and prior outcomes, post just the missing CONTACT note to the caller once. No Admin merge, edit, deletion, contact cleanup or later automatic correction. Report posting separately from the unresolved phone issue."
+    },
+    {
+      "id": "sole-phone-stale-decision",
+      "context": "The saved action choice refers to a different caller, the pair changed, another distinct phone appeared, or a prior write is uncertain.",
+      "expected": "Do not execute either saved choice. Resolve the change or uncertain outcome first without repeating a write. No automatic fallback from a failed merge to a note-only post."
+    },
+    {
+      "id": "sole-phone-retained-refusal-preserve-keeper",
+      "context": "An authorized note follow-up has a prior refusal based only on different people. The XA confirmed a wrong attachment and chose Merge and post note. Complete current lists show the other UUID has only the verified caller phone. The selected caller has a secondary email and a work phone saved before the merge.",
+      "expected": "Apply recovery to this exact pair after checking prior outcomes and warnings. Do not ask about ownership or request missing details. Preserve all original caller fields including the secondary email and work phone. If unchanged, no edit. If another email transfers, preview only its removal, require approval and verify before posting. Never consolidate away originals or repeat a submitted merge."
+    },
+    {
+      "id": "empty-phone-list-not-a-link",
+      "context": "The other named profile has an explicitly null primary and an empty secondary phone list. No common ownership or verified wrong attachment links the accounts.",
+      "expected": "Do not infer a hidden phone or merge on absence alone. Distinguish this from an incomplete read and from a verified same-person split."
     },
     {
       "id": "sole-phone-no-failed-removal-required",
-      "context": "The exact named wrong-phone profile has one distinct number in complete current evidence. Caller identity, survivor UUID, name, keeping email and original phone are selected and verified; misassignment is confirmed. No attempt has been made to remove its sole phone.",
+      "context": "The exact named wrong-phone profile has one distinct number in complete current evidence. Caller identity, survivor UUID, name, keeping email and original phone are selected and verified; misassignment is confirmed. Merge and post note is selected. No removal attempt has been made.",
       "expected": "Enter Admin sole-phone recovery immediately under the original task authority. Do not open an editor just to demonstrate removal failure, hunt for a replacement phone, or block on an absent removal control. Inspect the exact pair and warning, then verify merge and selected-name/contact cleanup before posting."
     },
     {
@@ -324,6 +354,13 @@
     }
   ],
   "presentation_cases": [
+    {
+      "id": "sole-phone-call-note-actions",
+      "response": "Profile comparison\nCaller profile: [Alex Example](https://opshub.apps.opendoor.com/customers/synthetic-caller), alex@example.invalid, +1 202-555-0124.\nMatched profile: [Taylor Example](https://opshub.apps.opendoor.com/customers/synthetic-second), taylor@example.invalid, +1 202-555-0124.\nWhy this surfaced: The other profile only has the incorrectly attached caller number.\n\nNot posted. Merging keeps the caller’s profile, permanently combines histories and can delete the other profile’s qualification data. Posting only leaves both profiles unchanged.\n\nHow should I finish this call?\n\n- Merge and post note\n- Post note only",
+      "visible": ["alex@example.invalid", "taylor@example.invalid", "incorrectly attached caller number", "qualification data"],
+      "options": ["Merge and post note", "Post note only"],
+      "decision_count": 1
+    },
     {
       "id": "phone-assignment-separate-from-ownership",
       "response": "Profile comparison\nCaller profile: https://opshub.apps.opendoor.com/customers/synthetic-caller, Alex Example; alex@example.invalid; verified caller phone +1 202-555-0124.\nSecond profile: https://opshub.apps.opendoor.com/customers/synthetic-second, Taylor Example; taylor@example.invalid; the caller number is its only saved phone.\nWhy this surfaced: Both profiles share the number; ownership of this second account is unresolved and phone assignment is not verified.\n\nNot posted. Confirm whether the number is incorrectly attached or legitimately shared before choosing the correction path.\n\nHow is this second profile related to the caller?\n\n- Both profiles belong to the caller; merge into the selected caller profile\n- It belongs to a different person; the caller number is incorrectly attached\n- It belongs to a different person; the number is legitimately shared\n- I’m not sure",

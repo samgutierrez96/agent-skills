@@ -15,6 +15,11 @@ or to retry an uncertain write. New CONTACT notes, edits and deletions have
 distinct authorization and receipt requirements. See the [manifest](MANIFEST.md)
 for XA Live 1.2, its three workspaces and separate setup instructions.
 
+For relevant repair or listing questions, use the shared OpsHub skill's
+read-only work-order, vendor thread, disclosure, readiness and pre-list
+guidance. Match the transaction, protect internal details and flag incomplete
+evidence. These reads do not authorize a work order or listing change.
+
 `toolkit-maintenance` checks the Experience toolkit against its local baseline,
 flags affected lessons, and stages verified local packages, release notes and
 an unsent announcement. Run `python3 scripts/toolkit.py audit` from the skill

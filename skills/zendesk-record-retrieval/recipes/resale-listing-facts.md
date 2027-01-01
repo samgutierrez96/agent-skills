@@ -38,7 +38,9 @@ offers` branch. Keep this separate from seller acquisition offer-status question
    honor one booked afterward. Verify unknown timing before deciding and preserve
    required identity/access safeguards.
 
-For internal MLS listing, agent-on-file and general home-fact lookups, use
+For an assigned Opendoor listing agent's contact, use OpsHub per
+[Listing agent contact](../SKILL.md#listing-agent-contact), not an MLS lookup.
+For separate MLS listing, MLS agent-of-record and general home-fact lookups, use
 `https://investments.apps.opendoor.com/properties`, not deprecated Wally
 (official XA announcement, December 10, 2026). The corrected host is plural
 `investments`, with `/properties`. This does not authorize property edits,

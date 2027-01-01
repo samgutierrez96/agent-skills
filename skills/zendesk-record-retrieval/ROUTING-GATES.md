@@ -15,21 +15,18 @@ property/retrieval ladder unless the ticket contains a separate, distinct ask.
 1. Retrieve the ticket with the Zendesk MCP. For an exact ticket number, use
    `get_ticket` directly; use `search_tickets` only for a non-exact search. Add
    `get_ticket_comments` only when the full thread or newest inbound is needed.
-2. For email tickets that may be a repeated complaint, search Zendesk by the
-   requester email after the exact ticket read. If a solved matching ticket
-   already contains the answer, use the duplicate/no-reply close path and do
-   not run customer, property, activity, or offer lookups. Include the verified
-   source ticket's full Zendesk URL in the internal note.
+2. For a possible repeated email complaint, search Zendesk by requester email
+   after the exact ticket read. If a solved matching ticket fully answers it,
+   check consolidation and known-case context before a no-reply recommendation.
+   Keep the source ticket's full Zendesk URL in the note. Skip unrelated history.
 3. Let the ticket shape choose the shortest path below.
-4. Run independent reads together, stop when the customer-facing answer is
-   supported, and do not retrieve appendix-only context.
+4. Stop when the reply, internal note, required record checks and disposition
+   are supported. Don't research decorative appendix details.
 
-Routine-ticket target: finish in under 25 seconds (unverified until measured) with one Zendesk MCP read, one parallel
-recipe read block, and at most one dependent read. Skip OpsHub when the inbound
-already supports the reply; extract only the fields needed for the outward answer.
-Avoid verbose or full connector payloads when compact fields support the answer;
-extract only the needed status fields and draft without printing or re-reading large
-responses.
+Routine target: under 25 seconds (unverified), not a cap on required checks.
+Reuse a sufficient current ticket receipt per FAST-INDEX.md. Skip OpsHub only
+when the route permits. Inspect retained results together for relevant facts,
+coverage and conflicts; don't print or reread entire payloads.
 
 **Customer lookup rule:** Use official phone search or `search-customers`
 (queryString) then `get-customer` (uuid). For the same concern, read only
@@ -40,10 +37,22 @@ material gaps immediately; do not broaden a failed or denied request.
 
 ## Targeted playbook reads
 
+Track source, revision and covered sections in this chat. Reuse complete reads,
+including the stage card when a route also references Lifecycle stage. Give
+large independent guides separate output budgets; don't concatenate the shared
+OpsHub owner, cards and connector results under one limit. Check for truncation
+and missing ends. Recover only missing ranges from the same revision; on a
+revision change reload the affected source. A partial owner isn't loaded:
+finish required guidance before dependent lookups. Use the reader below for
+playbook continuations, not manual offsets.
+
 Read required sections together in one local execution after choosing the card.
-Use the exact `##` headings linked by that card, from each heading through the
-next heading of the same level; include its lower-level subsections. This avoids
-line-number drift and repeated keyword searches. Examples:
+Use each linked heading's exact title without the heading marks. The reader
+includes nested subsections up to the next heading of equal or higher rank.
+For disclosures use `--section "Seller's disclosure requests" --limit 6000`
+and, when needed, `--section "Listing agent contact"` in a separate bounded
+read. Both are subheadings; neither needs all of Public listings. Follow any
+continuation until complete. Other examples:
 
 - Agent verification: `Agents vs sellers`, `Access codes`, `Trust level`.
 - Backup offer: `Access codes`, `Submission surfaces`.
@@ -119,9 +128,10 @@ authority for disclosure and stage rules.
 
 **Recipe-before-draft guardrail:** If the ticket mentions photos, videos, an app,
 virtual assessment, walkthrough, upload, or assessment completion, read the matching
-section of the workspace `SKILL.md` before drafting. For the narrow agent
-existing-photo branch, the complete `recipes/agent-assessment-photos.md` card
-satisfies this read; do not load the broad playbook section as well. Generic Glean or Help Center
+section of the workspace `SKILL.md` before drafting. For existing photos the
+narrow seller path in `recipes/preliminary-next-steps.md` or the agent path in
+`recipes/agent-assessment-photos.md` satisfies its own matching read. Do not
+load the broad playbook section as well. Generic Glean or Help Center
 wording is supporting evidence only and must not override a workspace recipe or
 operator correction. Preserve exact customer-facing product names and required paths
 from the recipe (for example, **Opendoor Key App** for live assessment photos).
@@ -144,18 +154,16 @@ must contain the complete customer reply and the second the complete internal no
 Never emit a closing fence without its opening fence or place reply text outside
 the first fence.
 
-**No-outbound fast lane:** After the Zendesk MCP ticket read, explicit STOP/
-unsubscribe requests and unsolicited listing emails can go directly to the
-required close/no-reply disposition and internal note. Do not run customer,
-property, activity, or offer lookups. Privacy-owned requests, directed escalation
-guidance, and separate support questions remain exceptions and use their specific
-recipe.
+**No-outbound fast lane:** For STOP/unsubscribe or unsolicited listing emails,
+use the applicable card and exact disposition. Keep the requester's required
+identity check and known-property context per FAST-INDEX.md; skip unrelated
+activity and offers. Preserve explicit ticket-only exceptions. Privacy, directed
+escalation, separate asks and consolidation keep their own checks.
 
-If the operator asks to “check the reply” or “check the latest reply,” use
-Zendesk MCP `get_ticket_comments` first and use the newest inbound message. Use
-the live Zendesk ticket only when MCP omits the needed comment or a live-page
-check is explicitly requested. Do not ask the operator to paste a reply that is
-readable there.
+For a latest-reply check inspect the complete current exchange. If a verified
+server receipt doesn't cover it, retrieve the missing Zendesk comments via
+`get_ticket_comments`. Use the live ticket only if a necessary comment is still
+missing or a live check was explicitly requested. Don't ask for readable text.
 
 Before drafting from any live Zendesk fallback, verify the visible ticket number,
 requester, channel, and newest inbound message. An existing Zendesk workspace tab
@@ -175,8 +183,9 @@ alone is not sufficient.
   assessment field when neighboring property evidence can answer it.
 - Use Zendesk MCP for ticket and reply checks. Use the live Zendesk browser only
   when the MCP omits the needed comment or a live-page check is explicitly needed;
-  use browser for required page-only Flags, Assessments & Inspections, recent
-  customer notes or Home Visits facts that structured reads cannot expose.
+  keep offer-refresh and assessment-reuse restrictions, photos and report
+  dates MCP-only. Other required UI-only facts such as Home Visits or recent
+  notes retain their permitted fallback.
 - Preserve AGENTS.md's recent-notes/activity resolution check for record-specific
   replies, with its inbound-only and explicit fast-path exceptions. Do not
   classify that required check as appendix-only retrieval.

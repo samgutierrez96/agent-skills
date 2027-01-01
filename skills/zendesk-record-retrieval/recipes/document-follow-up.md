@@ -21,7 +21,10 @@ question mark. Before a generic acknowledgment or proposed handoff:
   acquisition Accepted identifies final-offer availability/reception, not the
   seller accepting/signing a purchase agreement. Do not require a second progress
   badge for Accepted or infer actual message delivery/contract execution from it.
-- On the same verified acquisition, a presented/viewed final offer, or completed
+- Apply shared **Offer review call tasks** before asserting dashboard access.
+  A ready email step cannot resolve a possible first-call hold. Use
+  [advisor routing](../guides/advisor-routing.md) for a pending review.
+- Absent conflicting evidence, a presented/viewed offer on that acquisition, or completed
   finalization with the completed `send_final_offer_ready_email` workflow step,
   supports saying the offer is ready to review in the dashboard. Give that
   useful current status alongside thanks for sharing the report; do not repeat

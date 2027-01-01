@@ -5,6 +5,24 @@ description: Resolve the customer and property currently in scope for an OpsHub 
 
 # OpsHub Context
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 After triage submission, Follow (upper right) is optional. Check the OpsHub bell (upper left) for eligible updates and closures. Task following alone does not subscribe to creation or overdue alerts. Preferences and suppression rules apply; no guaranteed DM, repair, mandatory monitoring or callback.
 
 When this workflow actually requires a browser, follow the shared
@@ -53,8 +71,37 @@ Never probe a second provider or use UI after a denial or uncertain write.
   `get-acq-sell-direct-offer`, `acq-get-flip-participants`, `mls_listing_get`,
   `flip_offer_history`, `flip_documents`, `mls_listing_photos`, `casey_search`,
   `ticket_search`, `visit_search` or scoped `flip_context`. Filter address-wide
-  results by flip. Document/photo indexes are not contents. Work orders require
-  separate read permission: report unauthorized as unavailable, not empty.
+  results by flip. Document/photo indexes are not contents.
+- In OpsHub, `Acq EP` applies to all HSAs. It cannot distinguish Core from
+  Agent Acquisition or select a Slack tag. For coverage, pass the verified
+  advisor to the escalation workflow for profile and, if needed, Slack
+  group membership checks. A context lookup alone does not require Slack.
+- XA work orders (read only): for a relevant repair, completion or vendor question,
+  reuse sufficient `flip_context` workOrders with status ok. Otherwise use
+  `work_order_search` (flipToken). It searches the whole address: match each
+  row's flipToken to the verified qualified transaction and match the exact
+  repair/system. Follow nextCursor as after until resolved or exhausted before
+  claiming absence. Only use matched workOrderIds for `work_order_get` (scope,
+  line items and state) or `work_order_messages` (vendor and on-site threads).
+  Distinguish requested, accepted, vendor-completed and validated work. Check
+  the actual scope, state and vendorCompletedAt; service is not replacement.
+  A message or scheduled date alone does not prove completion. Check per-ID
+  results. Each thread retains at most 50 notes; threadsUnavailable, denial,
+  missing, conflicting or partial data means unknown, not empty. Keep vendor
+  messages, contacts and internal costs private. No work-order writes.
+- Listing evidence (read only, as needed): `mls_listing_get` and
+  `mls_disclosure_get` take flipTokens. Internal questions, notes and reports
+  do not prove disclosure delivery or a public download. For readiness use
+  `mls_listing_readiness` with matched listingUuids or listingTaskIds; verify
+  the returned flip and address. Readiness is not live listing status.
+  `pre_list_monitor_flips` (flipTokens) covers the latest complete run only:
+  notFound means outside that snapshot, not missing or ready. Reserve
+  `pre_list_monitor_summary` for explicit aggregate requests. For Seller Listing
+  workflows only, use `seller_listings_for_address` (addressUuid), then a
+  uniquely matched listingUuid for `seller_listing_workflow_get` or
+  `seller_listing_property_data_snapshot_get` if permitted. Never substitute an
+  MLS ID. A null snapshot is not evidence about the home's condition.
+  `opshub_get_link` builds routes from verified IDs; a link grants no access.
 - Seller assessment: `get-assessment-steps` (flipToken); QC only:
   `get-quality-control-handoff` (taskId). Match current task and handoff;
   distinguish the confirmed Showami agent from the internal assignee.
@@ -281,6 +328,51 @@ evidence/time. This requirement applies when lifecycle is needed, not as extra
 research for a no-lookup note draft or every banner render. Preserve explicit
 no-new-lookups limits, caller identity and all downstream action permissions.
 
+## Offer review call tasks (read only)
+
+Before advising on visibility of a prepared Acquisition offer, a missing offer
+after a ready notice, or an offer review call, check Acquisition > Tasks
+via OpsHub MCP. Reuse current matched
+evidence or use `casey_get` with known taskIds. Otherwise call `casey_search`
+across assignees with one filter, substituting the verified address UUID:
+
+```json
+{"scope":"all","searchFilters":[{"addressIds":["<verified address UUID>"],"types":["first_final_offer_call","final_offer_call","hot_final_offer_call","eng_refreshed_final_offer_call"]}],"pagination":{"first":20}}
+```
+
+Use `casey_task_type_list` if the type map changes. Check returned tasks,
+page with `pagination.after` as needed and use `casey_get` for missing detail.
+Match sources to the requester's current qualified flip or its exact current
+offer, including the current offer cycle after a refresh. Address alone is
+insufficient. Verify the purpose is a call to review the offer, not a reminder
+or other outreach. To describe a pending review,
+require an activated `OPEN` or `IN_PROGRESS` item with no conflicting completion,
+cancellation or replacement. Check later same-case activity for a booking,
+completed discussion or resolution before suggesting a call is outstanding.
+Closed or canceled is not pending; closure alone does not prove a conversation.
+Ambiguous, partial or failed reads mean unknown. No match is not proof no one
+will call. Omit unsupported claims; do not turn this into a manual prerequisite.
+
+**First Final Offer Call** (`first_final_offer_call`) is first per lead/flip,
+not per person or home. Distinguish it from ordinary, hot and refreshed calls.
+On a direct seller's current `Sent · Final` with this active first-call task,
+check for a possible pre-release review. Numbers prepared is not dashboard
+access. Compare the matched latest offer state (including explicit
+`FINAL_OFFER_UNRELEASED`), release/view evidence and later communications.
+The task also occurs without a hold, including Agent leads, and can outlast
+release. A ready notification alone proves neither visibility nor a hold.
+Respect MSRE no-call restrictions even if an old task remains.
+Keep the exact header. If release is uncertain, report only the supported
+review step. Never infer no offer. For a verified hold the advisor can
+release during discussion; never mark a task complete to check or release it.
+
+Mention the review only to the verified seller or authorized contact, using
+“with you” only for the intended participant. Keep task details internal.
+Due and activation times are not appointments or callback promises. A task
+does not prove readiness, finality, assigned advisor, outreach or escalation.
+Preserve separate stage, expiry, advisor and booking checks. No new lookups
+for ordinary note drafts or display refreshes; no task changes or contact.
+
 ## Selected ticket property display
 
 The [transaction status vocabulary](references/transaction-status.json) is for
@@ -306,7 +398,10 @@ for the retained caller/property before asking the XA, including scoped drafts
 and escalations. Identity/participant reads alone are not a schedule check.
 
 - IWT/assessment or Showami: follow [assessment schedule](references/assessment-schedule.md).
-  An empty visit-history aggregate does not cover current Showami handoff tasks.
+  For a replacement, check the qualified flip's assessment steps directly,
+  even if visits and offer tasks are empty. Apply the same-turn refresh there
+  and scoped assessment panel fallback before returning a missing slot.
+  XA Notes requires replacement timing even when both actions are known.
 - Showing or buyer/agent/appraiser/inspector access visit: follow
   [viewing schedule](references/viewing-schedule.md): insufficient caller events
   require the focused Home Visits fallback and its one final caller-event refresh

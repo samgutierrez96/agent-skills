@@ -95,7 +95,7 @@ not denial/no offer. See the authoritative playbook's `Lifecycle stage` gate.
   agent-email 2–3 are stale / do not repeat).
 - Assessment new if prior > **180 days**.
 - Closing window sellers: **21–60** business days (check market nuances); never invent 14.
-- Cash Plus upside window **1 year** (early 2026); never quote fee/buyback %.
+- Cash Now, More Later upside window **1 year** (early 2026); never quote fee/buyback %.
 - Support / access line: **1-888-352-7075**. Rental scam report URL (this
   URL only): `https://www.opendoor.com/rental-scam`. Do not include a “learn
   more” line. XA files Atlassian **10603**. Do not send **10746** or

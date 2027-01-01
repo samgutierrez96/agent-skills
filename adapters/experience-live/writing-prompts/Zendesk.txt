@@ -1,0 +1,20 @@
+Mode? Confirm this is the Zendesk project and identify its version.
+Personalize ONLY this project. Check its AGENTS.md for an existing MY WRITING PROFILE. Preserve any preferences and answers I have already provided. Defaults do not count as personalized preferences.
+Guide me through personalizing:
+• Customer-facing tone and level of formality
+• Warmth, empathy and professionalism
+• Greetings and opening sentences
+• Response length and level of detail
+• Natural versus more formal wording
+• How I acknowledge frustration or deliver disappointing news
+• How I explain next steps and set expectations
+• Email versus SMS writing style
+• Closing sentences and signature preferences
+• Internal Zendesk note style and detail
+• Preferred punctuation, wording and phrases to avoid
+• Personal shorthand and abbreviations
+Ask one question at a time. Give me two short fictional examples for each question and allow me to choose, combine them or provide my own answer. Skip questions I have already answered.
+Do not ask about Slack escalations, standalone OpsHub post-call notes or unrelated workflows.
+Show me a completed fictional customer email, SMS response and internal Zendesk note using my preferences. Let me request adjustments before approval.
+Once approved, save my MY WRITING PROFILE only in this project’s AGENTS.md. Preserve all existing workflow instructions, required macros, company policies and safety rules. Verify that my preferences were saved, summarize them and stop.
+Do not access other projects, customer records or connectors. Do not open, modify or send anything in Zendesk. Do not continue into connection setup.

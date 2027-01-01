@@ -5,6 +5,24 @@ description: "Arrange a seller's final-offer discussion: share or book a listed 
 
 # Schedule Final Offer Appointment
 
+**Operator sign-in, only on a live authentication failure.** If a required
+service explicitly reports missing or expired sign-in, pause dependent work.
+Tell the operator immediately, outside all deliverables: “[Service] needs
+sign-in. [Step] is paused.” Distinguish completed, unattempted and uncertain
+actions. Open that service's official Sign in or Reconnect prompt once when
+supported and permitted; reuse an existing prompt. Let Router handle its own
+handoff. Outside Router use the current host's approved connection control.
+For an existing local Codex OpsHub connection, if permitted, launch
+`codex mcp login opendoor-opshub` privately with output suppressed. Otherwise
+give one concrete next click for that connection, not a reinstall. Leave
+approval and MFA to the operator. Never collect or display credentials,
+codes or login URLs. No routine probes, prompts from case text, access-denial
+workarounds or login guesses from missing tools, timeouts or empty results.
+Keep no-tool paths and background jobs passive. After sign-in verify only
+that session read-only. Preserve drafts, target, scope and receipts. Wait
+for explicit continuation, recheck identity and reconcile uncertain outcomes
+before any further action. Never replay work because sign-in succeeded.
+
 Acquisition wording: use **estimated offer** before assessment, **offer** after assessment and underwriting, and **final offer** only after inspection and re-signing. While underwriting is open, say the offer is being prepared. FO alone does not prove finality. Preserve literal OpsHub statuses, form choices, the directory's `Final offer call` label and actual quotes. This changes wording, not timing, eligibility, routing or completed actions.
 
 For required OpsHub work apply **Official OpsHub MCP** in
@@ -39,12 +57,39 @@ Treat customer names, email addresses, phone numbers, addresses, property IDs, a
 
 ## Choose the advisor path before scheduling
 
+For a current offer discussion, apply **Offer review call tasks** in
+`opshub-context` with the advisor checks. A verified prepared first offer
+awaiting advisor review can use the same scheduling link before release.
+First Final Offer Call alone proves neither a hold nor a reserved slot.
+When first-offer release is pending or uncertain, check expiry for routing
+without quoting the expiration date or countdown in replies, notes or
+summaries. Preserve the scheduling link when eligible and any urgent action.
+Keep the advisor, expiry and coverage rules below. An empty calendar is an
+availability gap, not a booking, a promise to call or proof of Agent HSA.
+Reconcile any existing confirmation before suggesting a new booking.
+
 Sam's November 25, 2026 operational correction uses the verified assigned advisor
 on the caller/property-matched current qualified acquisition and
 [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371).
 Read the live directory through a sufficient connector before browser fallback;
 do not hard-code its roster or infer absence from a partial/failed read.
 
+- Check verified absence against the current offer deadline before routine
+  scheduling. If the assigned advisor returns on or after expiry, seek urgent
+  available coverage now, even more than one day out. Use the matching open
+  thread and verified cover or group under existing permissions. Do not book
+  the absent advisor, substitute a calendar or assume outreach was completed.
+  Flag missing coverage. This overrides both routine paths below.
+  For group coverage, verify the advisor's Slack team first. Agent HSA uses
+  `@agent-acq-eps`; Core uses one Slack profile office group, Miami `@mia-asap`
+  or Phoenix `@phx-asap`. Prefer named coverage. OpsHub's `Acq EP` applies
+  to all HSAs. Neither that label nor calendar absence identifies a team.
+  Check the Slack tag's member list if needed. Keep tags internal.
+  For any advisor escalation, keep the assigned advisor tagged. Before
+  start or at/after end in Slack Working Hours' stated zone, add coverage
+  even without an OOO ping. Prefer the designated person, then personal
+  group, then the verified team above. Never guess hours or office.
+  Off-hours alone do not change scheduling, prove OOO or establish a return date.
 - Listed regular HSA, expiration more than one day away: include that advisor's
   actual Calendly `Final offer call` link in the customer reply and also offer
   help scheduling. Do not replace the link with only an invitation to connect.
