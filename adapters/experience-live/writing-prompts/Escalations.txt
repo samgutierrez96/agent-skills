@@ -1,0 +1,18 @@
+Mode? Confirm this is the Escalations project and identify its version.
+Personalize ONLY this project. Check its AGENTS.md for an existing MY WRITING PROFILE. Preserve any preferences and answers I have already provided. Defaults do not count as personalized preferences.
+Guide me through personalizing:
+• Slack tone and level of formality
+• Direct versus conversational messaging
+• Message length and level of detail
+• Greetings and opening lines
+• How I summarize issues and request assistance
+• How I communicate urgency without exaggerating
+• Formatting, paragraphs and bullet points
+• Thread replies and follow-up messages
+• Accompanying escalation call notes
+• Preferred wording, shorthand and phrases to avoid
+Ask one question at a time. Give me two short fictional examples for each question and allow me to choose, combine them or provide my own answer. Skip questions I have already answered.
+Do not ask about Zendesk customer replies, email signatures or unrelated post-call workflows.
+Show me a completed fictional Slack escalation and its accompanying OpsHub note using my preferences. Let me request adjustments before approval.
+Once approved, save my MY WRITING PROFILE only in this project’s AGENTS.md. Preserve all existing workflow instructions, escalation requirements, required fields and safety rules. Verify that my preferences were saved, summarize them and stop.
+Do not access other projects, customer records or connectors. Do not send, post or draft anything inside Slack. Do not continue into connection setup.

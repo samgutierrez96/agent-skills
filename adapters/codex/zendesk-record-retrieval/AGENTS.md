@@ -715,9 +715,16 @@ The Opendoor Team
   name. Do not imply that completion is uncertain or mention the missing name in the
   customer reply.
 - **One property → one offer outward** — never mention multiple offer records/flips.
-- Callback, advisor outreach, presented-final-offer or advisor fee discussion:
+- Callback, advisor outreach, prepared first offer awaiting review,
+  presented-final-offer or advisor fee discussion:
   read [advisor routing](skills/zendesk-record-retrieval/guides/advisor-routing.md)
-  before choosing a path. First compare any verified advisor absence (including
+  before choosing a path. Check shared OpsHub **Offer review call tasks** for
+  review or visibility questions. First Final Offer Call is not a booking or
+  proof of a hold. Keep the usual scheduling path for verified pre-release
+  reviews. While first-offer release is pending or uncertain, omit the
+  expiration date from both drafts and the appendix, including urgent
+  follow-up lines. Preserve urgency checks and the applicable next step.
+  First compare any verified advisor absence (including
   auto-replies in either linked conversation) with the live offer expiration.
   If the advisor returns on or after expiry, request urgent available coverage
   in the matched thread, even more than one day out. Do not direct the seller

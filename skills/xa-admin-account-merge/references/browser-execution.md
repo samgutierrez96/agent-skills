@@ -162,8 +162,9 @@ prepared/warning objects, not the original caller, decisions or journal.
 Use the returned fresh `merge-ready` result for normal candidate targeting
 and review immediately. Only `merge-ready` or a verified current
 `candidate-selected` proceeds; `already-verified` skips the pair. Stop on
-any other result and report the exact step. Approval for one login never
-applies to a different login. After the last verified pair, leave Admin and
+any other result and report the exact step. A single-login approval never
+covers another login. Reuse the exact approved group entries below, not
+the prior pair's decision. After the last verified pair, leave Admin and
 start the connector-first procedure below without another Continue prompt.
 
 ## Search submission and same-run recovery
@@ -371,13 +372,23 @@ before the first navigation click. Pass `knownAgentUuids` on every binding:
 the exact UUIDs of the pair already identified as agents in retained evidence,
 including isAgent true. Use [] only if none are known. This prevents an entire
 late Agent section from looking like a non-agent. Keep the journal's pair
-unchanged. Missing or ambiguous evidence still blocks:
+unchanged. For a known agent keeper and a qualified non-agent duplicate,
+also pass `nonAgentDuplicate` on every binding, including review, submission
+and fresh continuations. Reuse the retained `data.customerService.get.customer`
+for that removing UUID with explicit `isAgent: false`, only the verified
+caller number and complete secondary lists. It may have blank names and
+no email, or both names and one primary email on an established same-person
+pair. The older `phoneOnlyDuplicate` option is for unnamed phone-only
+records only. Never pass both. Omit this option for other pairs. Do not
+infer a role from a candidate label or a missing Agent section.
 
 ```javascript
 const nav = eval(load('adminNavigationSource'));
 const runner = eval(load('mergeActionsSource'));
 const guard = eval(load('agent360GuardSource'));
-const bound = nav.bindAgent360(tools, {guard, runner, knownAgentUuids, mergeProbeSource: load('mergeProbeSource')});
+const bound = nav.bindAgent360(tools, {guard, runner, knownAgentUuids,
+  nonAgentDuplicate, // retained qualifying customer object, otherwise undefined
+  mergeProbeSource: load('mergeProbeSource')});
 const navigationOptions = {operationId: retainedNavigationRequestId, pair,
   keepingEmail: confirmedPrimaryEmail, identityVerified: true,
   mergeAuthorized: true, pristineTaskTab: true, priorWriteUncertain: false,
@@ -408,11 +419,14 @@ is reviewed (already-retained qualification can continue in the same call):
 ```javascript
 const selection = await nav.select({...navigationOptions,
   prepared, candidate: reviewedCandidateDescriptor});
-store('mergeSelected', selection.selected);
+if (selection.state === 'candidate-selected') store('mergeSelected', selection.selected);
 text(selection);
 ```
 
-Inspect `selection.selected`'s full exact pair before warning review. Use the
+On a blocked result stop this sequence and report its reason and any
+`agentIssues` directly. Do not store an absent selection, use a stale one
+or repeat a timed-out read. Inspect a successful `selection.selected`'s
+full exact pair before warning review. Use the
 bound choice path below or staged review before submission. Neither gate is
 skipped by navigation or earlier same-person confirmation. The helper freshly
 checks the original route, keeper email/UUID and candidate descriptor; stale,
@@ -442,7 +456,7 @@ the trusted runner expression and use
 `pair = {keepingAdminId, keepingUuid, duplicateUuid}`.
 
 Reuse `selection.selected` from `nav.select` or the already-selected result
-of `nav.open`. Only if selection did not supply that observation, obtain
+of `nav.open`. Only if a successful selection lacked that observation, obtain
 `io.read({...pair, includeIdentity: true})` in the same orchestration call.
 It returns scoped identity UUIDs/input values, unique observed plain-CSS controls
 and state. Review those identities under the entry skill, not more ancestors or
@@ -471,7 +485,7 @@ text(outcome);
 
 Only the exact scoped standard qualification notice and ordinary confirmation
 take the combined path. It rechecks the unchanged pair and warning and saves
-intent before the one final click. A verified or unconfirmed result has
+intent before the one final click. A verified, rejected or unconfirmed result has
 already reached submission: use the result handling below, never submit it
 again. A returned `confirmation-ready` is instead a non-submitting review:
 inspect that result as `reviewed` under the separate warning rules below.
@@ -486,13 +500,27 @@ and `nextStep`. Keep the whole result, not just the raw alert text.
 It never submits. Review the returned irreversible/login consequences before
 the next phase; an already-open final warning skips the first Merge button.
 
+In both review paths the helper may center the first Merge button once
+when clipped by the background window or a scroll pane. Scrolling does not
+click. The helper rechecks the exact pair, contacts, warning control, route,
+background state and unobstructed center before revealing the warning.
+Do not scroll or click manually to work around a stop. Report a covered,
+unavailable, changed or still off-screen button as blocked before submission,
+not an Admin rejection. Preserve the selected pair and prior receipts.
+This recovery never applies to the final confirmation or a prior submission.
+
 The runner compares each card to itself. For an Agent pair the helper waits
 inside the bounded observation for each displayed Agent Verification Status
 to settle, including property-only field updates. Only the current helper may
 classify one explicitly blank Material status as `agentStatus: ""`:
 the enabled labelled display and backing input agree, the same card's MLS ID
-and license number are present, enabled and empty, the other status is populated and the
-pair stays stable. Recheck through the same staged helper at warning review
+and license number are present, enabled and empty, and the pair stays stable.
+The other status must be populated unless the blank is on the known agent
+keeper and the bound non-agent has no Agent section. The same full phone
+must appear on both exact cards. The removing card must show its own saved
+email if named, no email if phone-only, and no competing contact. This
+only resolves field readiness, never ownership or consent to disable a login.
+Recheck through the same staged helper at warning review
 and submission. Never convert null, a missing control, timeout or an empty
 selector result into a settled blank. On a later authorized continuation
 after this pre-submit blocker, reload current helpers, retain the original
@@ -502,6 +530,8 @@ in this same run. A populated status on one card need not equal the other
 card's status. Neither status authorizes an action. A status that changes on
 the **same** card after inspection is different: keep the exact comparison,
 reinspect only before submission, and review any new evidence and warning.
+An `agent-role-conflict` means the removing profile was identified as a
+non-agent but has Agent evidence. Stop and reconcile that discrepancy.
 An unsettled field after the bounded wait is `agent-details-not-ready`, not
 evidence of conflicting licenses. Use the returned `agentIssues` by card.
 Disabled controls indicate validation may still be in progress, not proof
@@ -529,7 +559,197 @@ establish completion. A changed classification on the final read stops the
 click even if the visible words are unchanged. For `review-warning`, inspect
 all consequences as usual; never treat it as clearance for an unknown loss.
 
-When the warning identifies two logins, separately retain the operator's
+### Employee directory check
+
+After the keeper and same-person duplicates are confirmed, before building
+the login list, use the current merge_actions.js locally. No browser setup
+is needed for this read. Use only Glean Employee Search on the duplicate's
+exact primary work email. No broad content search, alternate spellings,
+phone/name guesses, directory scans or search for the keeper. Bind its
+documented tool once and return its unmodified result:
+
+```javascript
+const result = await runner.directoryExclusion({
+  requestId, operationId, keeper, candidate, keepingEmail,
+  keeperVerified, duplicateVerified, mergeAuthorized, priorWriteUncertain,
+  journal:retainedJournal, lookup: query => tools.mcp__codex_apps__glean_glean_opendoor_employee_search({
+    _user_goal:operatorRequest, query
+  })
+});
+```
+
+Use the current host's documented equivalent Glean employee search if
+the binding name differs. Use the actual original XA request for the goal.
+Use fresh verified customer objects, original request and pair IDs, and
+real authorization flags. Cache one successful exact-address result per
+unchanged request. For a never-submitted pair only `excluded` narrows the
+worklist. For a previously rejected pair first recover the matching journal
+below. Pass the rejected operationId, callerPhone and matching after result
+as well; only `scoped` permits continuing with that active journal and its
+excludedEntry retained. A miss alone never settles any prior submission.
+Keep the returned exclusion
+with the original caller and verified contacts across replies. Pass the
+array as `exclusions`, with requestId and keepingEmail, through navigation,
+selection, review and submission. Remove these UUIDs from the login group,
+Admin candidates and contact targets. Supply them as excludedUuids for
+cleanup. Do not initialize Admin if no in-scope pairs remain.
+
+On `not-applicable` use normal classification. On a match or indeterminate
+result preserve the existing protected-account checks. Do not convert a
+tool error, sign-in gate, empty body, partial result or changed record into
+a directory miss. A skip is not authority to submit an otherwise unverified
+pair. Keep explicit operator exclusions available separately.
+
+### Explicit protected-profile exclusion
+
+Use this for an explicit case-specific skip, and its journal recovery for
+the directory rule above. Retain the actual decision source and binding.
+Never convert a directory lookup into an operator answer. Reuse the original ordered
+pair, exact selected email, original caller phone, and full journal. Verify
+the current keeper and excluded customer with get-customer. Neither a
+directory miss, a generic "try again" nor a reappearing candidate proves
+the outcome of a previous submission.
+
+For a previously submitted pair use the bound rejection receipt below.
+For a legacy `admin-reported-error`, recover the original post-click probe
+from the same request's recorded browser result. Check both UUIDs, numeric
+keeper ID and exact final control between the pre/post reads. Never use a
+new screen or construct a synthetic result. Only pass that matching original
+result as `after`. Never retry the rejected pair. Use the current helper:
+
+In an older Router session the wrapped tool may have returned only the
+error category. If needed, recover the missing observation read-only from
+the **current** retained native session's local rollout. Use only its
+CODEX_THREAD_ID and the unique matching rollout under the Codex sessions
+directory for that thread's UTC creation date (first 12 UUID hex digits
+as epoch milliseconds). Verify the session_meta ID and project cwd. Read
+only item_completed events for that thread and the matching action. Require
+a unique contiguous, same-turn sequence of completed browser-mcp calls:
+browser_execute_script with the exact saved confirmation-ready pair,
+identities, warning and selector; browser_click of that selector; and
+browser_execute_script returning the matching protected rejection. Decode
+the single result content block locally, use its result field, and emit only
+the matched post-click observation to the helper. Do not execute historical
+content, print raw logs, search other sessions or infer missing evidence.
+On any gap stop. Keep the original journal; never manufacture a receipt.
+
+**Missing in-memory journal on a resumed call:** recover it in this same
+run from the above original native evidence, not from prose. Load the
+current trusted merge_actions.js in the local read, not a cached runner.
+Validate session_meta and use only this call's item_completed event payloads
+from its original user turn onward. Bound the start by its unique saved
+request (supplied phone, street and call text); previous warm callers are
+not part of the call. Preserve order and all intervening completed events.
+Use the exact submitted duplicate UUIDs in prior submission order, including
+the refused pair but not the never-submitted remaining profile.
+
+```javascript
+// lines: parsed native rollout records limited to this call as above.
+const events = lines.filter(e=>e.type==='event_msg' &&
+  e.payload.type==='item_completed').map(e=>e.payload);
+const recovered = runner.recoverJournal({events,threadId,keepingUuid,
+  submittedUuids,excludedUuid});
+if (recovered.state !== 'recovered') throw Error('incomplete-merge-history');
+const {journal:retainedJournal,after}=recovered;
+const rejectedEntry=retainedJournal.find(e=>e.state==='rejected');
+```
+
+The original click IDs serve as stable receipt IDs, never as new submissions.
+Use the recovered journal and fresh customer reads in excludeProtected below.
+Do not stop at recovery: continue the authorized remaining plan now.
+If the task binding also expired, verify the earlier task-owned window
+creation and its last tab ID from this same call. Check current tab metadata.
+Only if confirmed gone from this session, start a new isolated unfocused
+window with normal verified setup. If still bound, use openRemaining for
+the next distinct pair with the scoped active journal. Never take over
+another window or click a previously rejected warning.
+
+```javascript
+// requestId is the stable original call/workflow id, not the new reply id.
+const decision = {requestId, action:'exclude-protected-profile',
+  operationId:rejectedEntry.operationId, keepingUuid:keeper.uuid,
+  duplicateUuid:excluded.uuid, keepingEmail, excludedEmail};
+const scoped = runner.excludeProtected({requestId,decision,keeper,excluded,
+  callerPhone,keepingEmail,journal:retainedJournal,after});
+```
+
+Only `scoped.state === 'scoped'` permits moving to remaining work. Preserve
+the original journal including the rejected entry. Keep the returned
+exclusion and excludedEntry separately from the active journal. Use
+`scoped.journal` for navigation, candidate search and submission. Checkpoint
+that active journal alongside the exclusion; never recreate it from the old
+snapshot after another action. Pass `requestId, keepingEmail, exclusion:
+scoped.exclusion` to review and submit. Check scope again before candidate
+selection. Use only remaining authorized UUIDs and their own operation IDs.
+Do not select a completed or excluded candidate. A stale rejected warning
+is not the next pair. Use the verified keeper in a fresh separate unfocused
+task window if the old task was closed; otherwise follow Next pair background
+recovery. Verify each in-scope result and use steps 6–8; never edit the
+excluded customer. If nothing was ever submitted for the excluded account,
+keep the explicit exclusion separately, with the full original journal and
+all prior-outcome checks; do not invent a rejection.
+
+### Bound login decisions
+
+Before starting a multi-profile merge, inspect any candidate with an
+@opendoor.com primary email first. If a warning says Admin would disable
+that address, stop on `protected-opendoor-login` before even asking about
+login loss. Never infer protection solely from an unrelated secondary address.
+For an earlier submission, the exact pair-bound Admin error "Cannot delete
+human with opendoor.com email" is a protected-login rejection. Use the
+original matching post-click error, not a paraphrase, a second search hit
+or a missing success toast. For saved submissions with the original action
+evidence, verify the retained request, ordered pair and exact final click
+between the two observations. Use the pure read-only classifier
+`runner.protectedRejection(after, pair, before)` on those observations.
+Never submit to classify a prior action. Only a match or a bound rejection
+receipt means `rejected`. A pre-submit warning is `blocked`, not an attempted
+write; incomplete or mixed evidence stays `unconfirmed`. Neither proves
+completion. A `prior-merge-rejected` stop needs no duplicate login approval,
+polling or retry. Report the refusal and keep dependent work pending
+unless the exact profile has a validated exclusion as described above.
+Retain the blocked journal entry even if the
+toast disappears. Do not reselect, resubmit, or infer completion from a
+later blank screen. For other ambiguous outcomes use read-only recovery
+below, without offering a direction change.
+
+For a pre-submit protected warning or an exact rejection, retain the
+selected keeper. Even a saved earlier suggestion to review the opposite
+direction is not a pending decision. Verify the two exact UUIDs, caller
+and known contacts before reporting what is still separate. Do not
+offer a switch. Only on an independent XA request to review a different
+direction, explain it without making changes. Check agent roles and known
+qualifications; do not promise transfer or alter credentials. Do not send
+the original approval, switch profiles in the saved call, clear a journal,
+or reuse a pair operation ID to try the other direction. A changed keeper
+needs a separately authorized plan tied to this request, both UUIDs and
+fresh warning review. A new plan must retain prior receipts and exclude
+already completed pairs. No new action on ambiguous or conflicting evidence.
+
+For the entry skill's **explicit group decision**, freeze this record with
+the original request, caller, operator, comparison and answer. Keep the
+same unique operation IDs across replies and fresh sessions:
+
+```javascript
+// Only after an informed affirmative answer covering these exact rows.
+const loginGroupApproval = {approved:true, samePersonConfirmed:true,
+  requestId, keepingUuid, keepingEmail,
+  removals: reviewedLoginRows.map(({operationId, duplicateUuid, email}) =>
+    ({operationId, duplicateUuid, email}))};
+```
+
+Include only confirmed same-person duplicates with distinct disclosed
+primary logins at risk. Do not construct a new list from later suggestions.
+Before each submit, reconcile the saved request, operator, selected keeper,
+current primary emails, exact identity, group answer and journal. Pass the
+original group, request ID and independently verified keeping email to
+`submit`. The runner checks the actual standard Admin warning against the
+listed duplicate UUID, operation and exact login. Keep the original group
+intact as pairs finish. A newly exposed login, new consequence or changed
+target is not covered. Never downgrade a group mismatch into an automatic
+single-pair approval. Without a login consequence use the normal review.
+
+For a single warning outside a group, separately retain the operator's
 explicit decision about loss of that exact login. Bind it to the original
 operation ID, keeping and duplicate UUIDs, and verbatim reviewed warning.
 For a matching approval only, set `loginLossApproval` to the retained
@@ -543,10 +763,12 @@ Once reviewed, execute the final phase in one orchestration call:
 
 ```javascript
 const journal = retainedJournal;
+// Supply only the applicable retained decision; neither for ordinary merges.
 const loginLossApproval = load('approvedLoginLoss') || undefined;
 const outcome = await runner.submit({operationId: retainedPairRequestId, pair,
   reviewed, warningReviewed: true, identityVerified: true, mergeAuthorized: true,
-  loginLossApproval, // undefined for an ordinary merge without login loss
+  ...(retainedGroup ? {loginGroupApproval:retainedGroup, requestId, keepingEmail}
+                     : {loginLossApproval}),
   io, journal, checkpoint: entries => store('adminMergeJournal', entries)});
 store('adminMergeOutcome', outcome);
 text(outcome);
@@ -641,6 +863,64 @@ write and second read and is not a cleanup receipt. A conflict or ambiguous/miss
 
 The broader `plan` path below is for authorized consolidation to confirmed sole
 contacts, not repeated-number-only cleanup.
+
+### Grouped cleanup
+
+For a single caller with multiple in-scope edits, start here before showing
+any cleanup question. Use the current contact_cleanup.js and
+contact_update_plan.js. Bind query, describe and mutate to the official
+connector as below. Confirm all applicable mergers and the selected
+survivor first. Keep one stable original requestId, operatorId, keeperUuid,
+callerPhone, unique batchId for this preview version, and excludedUuids
+(empty array if none). Use these fields in options with the planner, tools,
+verified identityVerified, detectionComplete, requiredMergesVerified and
+cleanupAuthorized gates, accountConflict:false and priorWriteUncertain:false
+only when established.
+
+Set options.targets to the complete ordered list. Each target has its own
+stable operationId, customerUuid, identityVerified and cleanupAuthorized.
+Reuse currentProfile only when fresh. If only wrong-phone edits remain,
+omit the keeper from targets only with keeperAlreadyVerified:true and
+fresh verified caller evidence. Otherwise put the keeper first, mode
+`consolidate`, primaryEmail and any confirmed name options. For other
+verified people use `misassigned-phone`, misassignmentConfirmed:true and
+replacementPhone only when a primary needs replacing and the alternative
+was resolved. Never consolidate another person's emails or remove a sole
+phone. Excluded, ambiguous or shared contacts are not cleanup candidates.
+
+1. Call `await cleanup.prepareBatch(options)`. It builds and previews a
+   separate exact update per changed UUID without submitting any. Resolve
+   blockers first. For `not-needed` continue without approval. For
+   `approval-required`, retain the entire returned batch, including before
+   snapshots, variables and raw previews. Show all non-null reviews in one
+   complete preview using the entry skill's combined question. Never show
+   only the first record, turn an unfinished preview into approval or
+   treat a null review as an edit.
+2. Only after explicit approval of the displayed set, bind the decision
+   to a frozen copy of that exact batch: `{approved:true,batch}`. Never
+   reconstruct an approval from a fresh plan or a different request. Recheck
+   current binding, operator, authority, exclusions and prior receipts.
+   Call `await cleanup.runBatch({...options,batch,decision,checkpoint})`.
+   Supply a checkpoint callback that retains each target's submission
+   intent and result in the original workflow, separately from approvals.
+   It must throw on failure. Do not print raw snapshots or connector data.
+3. The runner rechecks the set before the first write, then saves and
+   verifies each edit in order. A grouped approval is not an atomic save:
+   on failure stop with the actual target and retain each completed
+   receipt. Reconcile uncertain writes read-only, never replay a batch.
+   When a runtime is lost, recover the original approvals, previews and
+   receipts or stop. Changed plans require a new batchId and one new
+   approval of the complete remaining set, never silent carryover to
+   different edits. Exclude verified saves and reconcile any uncertainty
+   first. On verified success continue only the original
+   remaining actions. Never add another post or approval for a finished step.
+
+Single-target edits use the following procedure. If a different supported
+narrow edit cannot use the batch planner, collect its validated preview
+alongside the others before the same combined question. Recheck each
+approved exact payload and target under the same guards; do not broaden
+a planner's scope to make it fit. A prerequisite whose result changes
+later contacts must be verified first; never pre-approve unseen changes.
 
 ### Hosted cleanup: plan, preview, then verify
 

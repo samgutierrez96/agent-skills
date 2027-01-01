@@ -1,5 +1,77 @@
 # Skill manifest
 
+## Mixed agent and non-agent merge readiness, December 31, 2026
+
+For a known agent keeper with a stable empty status and empty credentials,
+the other profile may be a named same-person non-agent with a separate email.
+The staged helper requires explicit non-agent evidence, both exact profiles,
+the shared phone and the removing profile's own saved email. Conflicting
+Agent evidence blocks review. This changes readiness only, not verification,
+login consent, warning review, submission or posting authority. Synthetic
+coverage lives in the merge-action fixtures.
+
+## Holiday Home Safety source routing, December 31, 2026
+
+Shared KB, Zendesk incident guidance, Notes and compact/detailed Escalations
+use the existing local-only patrol/safety reference for emergency-services-first
+and incident-report guidance. Preserve report/dispatch authorization, actual
+contacts/actions/timing and no-tools Notes. Coverage is intermittent, not a
+customer response promise. Canonical pairs and independent installed variants
+are reconciled locally; business evidence/history remains local. No Router
+overlay, service restart, live acceptance or daytime publication is implied.
+The independent installed Notes process appendix also reconciles its older
+live-call intake passage with the already accepted SOP, not a new policy.
+
+## Grouped contact cleanup and directory exclusions, December 31, 2026
+
+The XA merge skill gathers the keeper's contact edits and confirmed
+wrong-phone fixes into one displayed approval after required merges.
+Each target retains its own exact preview, current-state checks, update
+and verification. A verified non-keeper with a primary @opendoor.com
+email and definitive exact employee-directory miss is left untouched.
+Directory errors and unresolved prior submissions do not qualify. This
+workflow preference does not authorize deleting a login or changing access.
+
+## Same-person duplicate login groups, December 31, 2026
+
+The account-merge owner accepts one informed decision for a named set of
+duplicate logins. Each warning, identity and result is still checked per pair.
+Protected login conflicts preserve the selected profile without asking
+the XA to switch it. A contact edit does not prove a login transfer.
+Pair-bound Admin refusals remain distinct from pre-submit warnings and
+uncertain writes. Prior verified pairs stay complete; contact previews
+and original posting receipts remain separate.
+An explicit case-only exclusion can leave a protected duplicate untouched
+and continue the remaining plan after verified rejection. The excluded
+record stays in the original audit history, never in the success count.
+Covered by the isolated merge-action and Router handoff fixtures.
+
+## Advisor coverage precedence, December 31, 2026
+
+The Escalations runtime, project adapter and detailed guide prioritize the
+assigned advisor's current OOO ping over availability indicators or historical
+office tags. Posted Slack Working Hours independently trigger coverage
+outside the advisor's shift, even without an OOO ping. Use one verified
+team only when personal coverage is absent. This does not establish leave,
+change scheduling or authorize extra outreach.
+Unresolved identities still require verification. No new action permissions.
+
+## Showami visit payment wording, December 31, 2026
+
+The Escalations runtime and detailed source distinguish an agent's failed
+access due to seller nonresponse from a separately completed assessment.
+The summary and Request Details relay completion and request payment for
+the trip. This is a wording correction, not payment approval or submission.
+
+## Dated disclosure advisory source routing, December 31, 2026
+
+Shared KB, Zendesk's disclosure section, Notes and compact/detailed Escalations
+retain one shared reference for a temporary owner advisory. Preserve its dated
+window, existing request/delivery checks and actual-action-only notes. No new
+delivery promise, escalation route, customer action or Notes research is added.
+Canonical runtime/context mirrors and inventory hashes are reconciled locally.
+Business evidence/history remains local; the existing evening sync publishes.
+
 ## Showami replacement checks, December 28, 2026
 
 OpsHub Context checks qualified assessment steps independently of task search
@@ -133,12 +205,22 @@ The profile helper is setup only. A ticket number in Zendesk starts a
 read-only lookup and two drafts, not a send or merge. A connector test
 checks views, not tickets. Use fictional cases only when explicitly requested.
 
-Portable Zendesk preview: Connector check.txt owns the handoff prompt.
-Only the private Mac package carries the runtime and server. The local
-Production/live/portable_zendesk.py and refresh_portable.py build that
-candidate separately. No personal environment, credentials, binaries,
-installer or private appendix in this repository or the portable chat ZIP.
-Use the new kit only after release review. Keep working servers in place.
+Guided Zendesk setup: Connector check.txt owns the handoff prompt.
+The private Mac package holds the local service, setup guide and preparation
+helper. Expect missing uv and Python on new Macs. Offer only missing tools
+with consent where permitted. IT is for a concrete access, policy or repair
+block, not a routine prerequisite. Preserve existing installations. The
+1.2.5 guided setup replaces the portable experiment. The 1.2.6 package
+retains its service and adds a project-specific Personalize.txt under
+each Projects/<name> in both layers. Use the writing-prompts/<name>.txt
+adapter copies for Academy. Keep answers out of every template. Run the
+private Production/live/refresh_interviews.py for 1.2.6. For the 1.2.7
+first-use walkthrough use Production/live/refresh_walkthrough.py, built
+from the pinned interview archive. Keep the same interviews, service and
+Test check. Use the validated Python path for setup, retry sign-in only
+after timeout and resume in Implementation at Step 7 after a pass. No personal environment,
+credentials, binaries, installer or private appendix in this repository
+or the portable chat ZIP. Use a new kit only after release review.
 
 Agent 360 setup.txt owns extension installation, local registration, the public
 browser test and the separate, requested work-site checks. The public test

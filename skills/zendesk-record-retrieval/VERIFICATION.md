@@ -239,6 +239,30 @@ Synthetic acceptance scenarios, not generated-model or live-action results:
   reply boxes in the appendix. No appendix-only research, external write, send,
   post, assignment, service restart or automatic replay is authorized.
 
+### Offer review call task checks (synthetic, December 31, 2026)
+
+- “How do I contact my advisor?” on a follow-up, presented offer, active
+  `first_final_offer_call` owned by a different operator on the current flip:
+  acknowledge the pending review, give the applicable verified contact path,
+  and keep the task label/status internal. No scheduled time from the due date.
+- Direct seller, Sent · Final, active first call, ready SMS but no visible
+  offer: check release separately. Verified hold: explain advisor review and
+  possible release on the call; keep the verified regular scheduling link
+  when eligible. Unknown: offer review without claiming held, visible or absent.
+  Already released or Agent lead: no hold inferred from the same task.
+- First review with a displayed expiration but release pending or uncertain:
+  no expiration date or countdown in either draft or appendix, including
+  revisions. Retain the verified event link when eligible and any required
+  urgent coverage without guessing release status.
+- Authorized representative, call intended for the seller: describe a review
+  with their client, not a promise to call the agent. No disclosure to an
+  unrelated contact. Same address, older offer or different flip is not a match.
+- Closed, canceled, superseded, partial or conflicting results: no pending
+  claim or assumption of completed contact. A newer booking or completed
+  review supersedes a stale open task. Do not offer a duplicate booking.
+- Open task during Finalizing or after expiry: no upgrade to ready. Preserve
+  timing or refresh rules. Urgent coverage still applies despite an open task.
+
 ### Presented-final-offer advisor routing — November 25, 2026
 
 Synthetic acceptance scenarios only, not a semantic-model evaluation or
@@ -259,6 +283,11 @@ permission for a live lookup, send, booking, escalation or post:
   fees or correct a bedroom count: the reply includes that HSA's actual verified
   Final offer call link AND offers scheduling help. A generic invitation to
   connect, another advisor's calendar or the support line alone fails.
+- “Yes please, how do I reach her?” after scheduling help was offered, earlier
+  calendar showed no slots, eligible regular advisor with a directory homepage:
+  verify the named event, lead with its direct URL, retain the concern and
+  offer help by reply. Email-only, a homepage, re-asking for opt-in and
+  treating a task deadline as offer expiry fail this case.
 - Listed advisor with a directory homepage: verify its Final offer call event
   before including the link; do not guess the URL suffix or use a 15-minute event.
 - Current Agent HSA with an older regular-HSA calendar in message history:

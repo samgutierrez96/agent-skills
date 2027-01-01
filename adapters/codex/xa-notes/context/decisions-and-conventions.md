@@ -9,6 +9,15 @@ _Last condensed: 2026-09-10 for Codex transfer._
 ## Standing product / architecture
 
 - **Output:** five-field OpsHub note only. Never Slack in this project.
+- **Temporary disclosure advisory, December 30, 2026:** requests and clarifications
+  may run behind for the owner's next 48 hours, December 30 through January 1.
+  This is not a delivery/recovery promise or permanent timing rule. See the shared
+  XA workflow reference and recheck the owner outside that window. Notes record
+  only guidance actually given, with no automatic text, lookup or customer action.
+- Holiday Home Safety: emergency services immediately for immediate danger,
+  then the required incident report with actual contacts/actions and timing.
+  Do not wait for Slack or promise dispatch/response. See shared
+  `patrol-dispatch-2026-11.md`; no automatic note text, research or filing.
 - **Showami** performs in-home walkthroughs (not homes project managers).
 - **Assessment** comes after initial estimated offer and before Final Offer.
 - **Final Offer clock:** 3–5 business days from assessment **completion**, not the call date.

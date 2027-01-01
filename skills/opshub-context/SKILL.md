@@ -328,6 +328,51 @@ evidence/time. This requirement applies when lifecycle is needed, not as extra
 research for a no-lookup note draft or every banner render. Preserve explicit
 no-new-lookups limits, caller identity and all downstream action permissions.
 
+## Offer review call tasks (read only)
+
+Before advising on visibility of a prepared Acquisition offer, a missing offer
+after a ready notice, or an offer review call, check Acquisition > Tasks
+via OpsHub MCP. Reuse current matched
+evidence or use `casey_get` with known taskIds. Otherwise call `casey_search`
+across assignees with one filter, substituting the verified address UUID:
+
+```json
+{"scope":"all","searchFilters":[{"addressIds":["<verified address UUID>"],"types":["first_final_offer_call","final_offer_call","hot_final_offer_call","eng_refreshed_final_offer_call"]}],"pagination":{"first":20}}
+```
+
+Use `casey_task_type_list` if the type map changes. Check returned tasks,
+page with `pagination.after` as needed and use `casey_get` for missing detail.
+Match sources to the requester's current qualified flip or its exact current
+offer, including the current offer cycle after a refresh. Address alone is
+insufficient. Verify the purpose is a call to review the offer, not a reminder
+or other outreach. To describe a pending review,
+require an activated `OPEN` or `IN_PROGRESS` item with no conflicting completion,
+cancellation or replacement. Check later same-case activity for a booking,
+completed discussion or resolution before suggesting a call is outstanding.
+Closed or canceled is not pending; closure alone does not prove a conversation.
+Ambiguous, partial or failed reads mean unknown. No match is not proof no one
+will call. Omit unsupported claims; do not turn this into a manual prerequisite.
+
+**First Final Offer Call** (`first_final_offer_call`) is first per lead/flip,
+not per person or home. Distinguish it from ordinary, hot and refreshed calls.
+On a direct seller's current `Sent · Final` with this active first-call task,
+check for a possible pre-release review. Numbers prepared is not dashboard
+access. Compare the matched latest offer state (including explicit
+`FINAL_OFFER_UNRELEASED`), release/view evidence and later communications.
+The task also occurs without a hold, including Agent leads, and can outlast
+release. A ready notification alone proves neither visibility nor a hold.
+Respect MSRE no-call restrictions even if an old task remains.
+Keep the exact header. If release is uncertain, report only the supported
+review step. Never infer no offer. For a verified hold the advisor can
+release during discussion; never mark a task complete to check or release it.
+
+Mention the review only to the verified seller or authorized contact, using
+“with you” only for the intended participant. Keep task details internal.
+Due and activation times are not appointments or callback promises. A task
+does not prove readiness, finality, assigned advisor, outreach or escalation.
+Preserve separate stage, expiry, advisor and booking checks. No new lookups
+for ordinary note drafts or display refreshes; no task changes or contact.
+
 ## Selected ticket property display
 
 The [transaction status vocabulary](references/transaction-status.json) is for

@@ -47,6 +47,13 @@ unknown required Flags or unverified association require the applicable
 exception or explicit gap. Photo/access, history, disputes and separate
 substantive asks retain their own recipes.
 
+Before claiming dashboard availability or answering “I got a ready message
+but can't see it,” apply shared **Offer review call tasks** via OpsHub MCP.
+For a prepared offer with an outstanding review, including a possible
+pre-release **First Final Offer Call**, use [advisor routing](../guides/advisor-routing.md)
+and the usual verified scheduling path. Keep the actual header. Neither
+the task nor a ready notification proves release, a hold or a booking.
+
 For a new assessment completion with verified Finalizing, give the relative
 window below. No estimated-offer redirect, repeat assessment, calendar dates
 or implied delivery/signature. Use verified refresh timing for refreshed offers;

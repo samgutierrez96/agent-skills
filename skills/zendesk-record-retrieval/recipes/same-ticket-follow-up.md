@@ -13,6 +13,13 @@ disclosures and agent contact). A new inbound, changed case, disputed fact,
 freshness requirement or new claim goes to its matching route. Recheck only
 the affected evidence and dependencies. Draft text is not a receipt.
 
+When “yes, please” or “how do I contact them?” follows an offer to help
+schedule an offer review, treat it as a scheduling request. Use the prior
+exchange and [advisor routing](../guides/advisor-routing.md), even on a
+revision. On the regular link path, verify the direct event URL is in the
+customer box alongside scheduling help. Email alone does not answer this.
+Keep the original discussion topic and any failed calendar attempt.
+
 For a simple existing-photo question use the matching seller or agent photo
 card in FAST-INDEX.md, reusing the verified exchange. For other
 assessment/photo/app/walkthrough, stage-sensitive, ambiguous, or multi-record asks,

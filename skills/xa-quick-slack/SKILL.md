@@ -608,14 +608,33 @@ Agent <https://opshub.apps.opendoor.com/customers/{customer_uuid}|Agent Name> ca
 
 ## Typed Slack mention preflight — November 25, 2026
 
-**HSA coverage override, December 24, 2026.** For new posts, continued threads,
-Zendesk handoffs and recipient choices, verify the assigned advisor's current
-team in Slack. When coverage is needed (OOO or unreachable), retain the
-assigned person and use a confirmed named cover or personal coverage first.
-Otherwise use exactly one group:
-- Agent Acquisition (Agent HSA): `@agent-acq-eps`, regardless of office.
-- Core HSA: use the advisor's Slack profile office, Miami `@mia-asap` or
-  Phoenix `@phx-asap`. Never use both or mix Core and Agent groups.
+**HSA coverage override, December 31, 2026.** For new posts, continued threads,
+Zendesk handoffs and retags, read the assigned advisor's detailed Slack profile.
+Check status, real/display names and About me > Working Hours, even with a green
+dot or no OOO ping. Compare the current time at draft/send (again after a
+delay) with the applicable shift in its stated time zone, observing listed
+days and daylight saving. A clear schedule in the name also counts. Before
+the start, at or after the end, or on a listed day off, coverage is required
+even without an away status. For 9 am to 5 pm ET, 9 am is in and 5 pm is out.
+Hours can trigger coverage but do not prove OOO or identify a backup.
+Do not guess a shift or zone. Missing or conflicting hours alone do not
+trigger coverage; flag material uncertainty. During the shift, still honor
+OOO and other coverage signals. Keep schedule details out of Slack prose.
+
+When outside working hours, OOO or unreachable, keep the assigned advisor
+tagged and resolve coverage in this order:
+
+1. An active OOO instruction such as `ping @person` designates the cover.
+   Verify the member and tag both people. The cover's away, snoozed or
+   unavailable indicator does not cancel that instruction. Do not follow
+   another coverage chain, offer an ASAP alternative or ask the XA to choose.
+2. With no named person, honor a verified personal coverage group if given.
+3. Only when no personal coverage is specified, verify the assigned advisor's
+   team in Slack and add exactly one fallback:
+
+   - Agent Acquisition (Agent HSA): `@agent-acq-eps`, regardless of office.
+   - Core HSA: use the advisor's Slack profile office, Miami `@mia-asap` or
+     Phoenix `@phx-asap`. Never use both or mix Core and Agent groups.
 
 OpsHub's `Acq EP` applies to all HSAs, both Core and Agent Acquisition.
 It does not select a group. Check the assigned advisor's current Slack profile
@@ -623,9 +642,13 @@ for team, office, status and coverage. If needed, cross-check the advisor's
 identity against the Slack tag's current member list. A group name or count
 alone is not membership. Do not infer team or office from caller type,
 property location, time zone, scheduling directory absence or old tags.
-If unclear, ask which team covers; ask Miami or Phoenix only for confirmed
-Core. Clarify a conflicting explicit target before acting. A group is not a
-default CC. Preserve existing thread, urgency and authorization checks.
+An unreadable profile or unresolved named identity is a verification gap,
+not evidence of no cover. Clarify only genuine ambiguity or a conflicting
+explicit XA target. For a missing fallback team ask Core or Agent Acquisition;
+ask Miami or Phoenix only for confirmed Core with unknown office. End each
+finite question with its own list, one answer per bullet for the reply
+buttons. Keep pending status separate. Preserve thread, urgency, identity
+and authorization checks.
 
 Apply before every Slack send or draft, new post or thread reply, for the target
 and every required coverage tag. A readable OpsHub note, display label, channel
@@ -1120,9 +1143,9 @@ Never conclude that the message was not sent merely because search missed it.
    `draft_id` leaves draft creation unconfirmed; it does not prove the draft
    is absent. Follow **Draft safety** recovery; a failed draft call never authorizes switching channels.
 
-If the related prior escalation's assigned person is out of office, consider
-continuing that escalation in its existing thread and add the deterministic
-coverage group when the profile supplies one. A new escalation is also valid
+For a related prior escalation, apply current coverage in the existing
+thread, including the HSA working-hours check even without OOO. Do not
+reuse an earlier tag decision across a shift boundary. A new escalation is also valid
 when the new call is materially separate; choose based on the ticket shape and
 the user's stated intent. Do not lose the prior escalation's context.
 
@@ -1333,6 +1356,12 @@ boundary and continuation choices.
   do not wait for the absent advisor alone. If coverage is unclear, flag
   the gap. Keep prior outreach distinct from verified coverage and never
   infer a send. Otherwise use the usual advisor and urgency split.
+  Use shared OpsHub **Offer review call tasks** when verifying a first-offer
+  review. A prepared offer awaiting advisor discussion before release follows
+  the same advisor and scheduling rules below, not a Pricing delay. First Final
+  Offer Call alone proves neither a hold nor a booking or outreach. Do not
+  complete the task, promise a callback or treat it as escalation authority.
+
   For a presented-offer discussion, apply Sam's November 25 advisor/expiry split:
   a regular HSA listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
   with expiration more than one day away uses their verified `Final offer call`
@@ -1486,7 +1515,18 @@ boundary and continuation choices.
   generic closed-homes route. A Cash Now More Later second-half offer/process question remains a
   post-call note workflow, not closed homes.
 - Home damage/issue: `Filed a home issue report.` Emergency message prefix is
-  `UXA - `.
+  `UXA - `. This prefix never replaces emergency services or an incident report.
+  Holiday Home Safety, December 31, 2026: on-call covers active break-ins,
+  immediate safety threats and serious damage in progress, including flooding.
+  For immediate danger, an active break-in, fire, suspected gas leak, serious
+  injury or death, tell the caller/reporter to contact local emergency services
+  immediately. Do not wait for Slack. An incident report is still required;
+  record actual steps, who was contacted and when. Slack or a UXA message is not
+  a report or emergency-services substitute. Home Safety retains dispatch;
+  never promise continuous monitoring, a response time or resolution. See the
+  shared `patrol-dispatch-2026-11.md` evidence. Preserve report-type, identity,
+  authorization and duplicate-report checks. Notes record only advice/actions
+  actually reported, with no automatic text, research, filing, send or dispatch.
   For access-issue Home Feedback ticket input, use the home-issue macro fields
   `Severity`, `Issue`, `Area`, `Notes`, `Able To Access`; the last value is exactly
   `Yes` or `No` from confirmed facts. Clarify unknowns, never infer no access from
@@ -1513,6 +1553,15 @@ boundary and continuation choices.
   https://opendoor.slack.com/archives/C02K6JVSNUF/p1795560605110109.
 - Completed assessment showing not started: `#keyapp-escalations`.
 - Property line/boundary concern: corresponding team member.
+**Temporary disclosure advisory, December 30, 2026.** Requests and
+clarifications may run behind during the disclosure team's next-48-hours window
+(December 30 through January 1). This is not a delivery or recovery deadline.
+Set delay expectations without promising a date. Recheck current owner guidance
+before reusing the warning outside that window or declaring recovery. Keep
+existing request/delivery checks, escalation routing and duplicate-task safeguards.
+Do not disclose internal technical causes. See the shared
+`xa-workflow-updates-2026-12.md` evidence.
+
 - Seller's disclosure: request with disclosure team; only Slack if contract
   pending and avoid duplicate OpsHub tasks. Named listing partner plus
   “place an offer” stays listing partner; disclosure is the concern, not the
@@ -1664,6 +1713,18 @@ does not turn an unverified explanation into a confirmed fact.
   channel ID, bot-inclusive detailed search and the bounded recent-history
   fallback under **Authoritative meaning of `post it`**, including when this
   chat prepared only the fields and the XA submitted the form manually.
+  - **Agent arrived, seller did not respond, assessment completed separately.**
+    Showami cannot see Opendoor's assessment status. In the summary and
+    `Request Details`, distinguish the agent's unsuccessful visit from the
+    completed assessment. Report the known completion and ask Showami to pay
+    the agent who made the trip, not to investigate or confirm why it was
+    marked complete. For example: “The Showami agent arrived but could not
+    get in because the seller did not respond. We confirmed the assessment
+    was completed separately. Please pay the agent for the trip.”
+    For a matching thread, include only the new update and outstanding ask.
+    Do not infer separate completion from failed access, imply payment was
+    approved or issued, or add a payment request for an agent no-show or
+    a status-only inquiry.
   - **Existing Showami ticket reply (Shape B)** is not intake. For a current
     escalation or explicit Slack draft request, once one same-issue parent
     and the caller, property, recipient and coverage checks are verified,
@@ -2015,12 +2076,9 @@ OOO groups:
 - HSA managers `<!subteam^S0912QTHAQJ|@acq-hsa-managers>`
 - Darius coverage `<!subteam^S03EEQ55SUT|@dariustoneyscoverage>`
 
-Known cover chains: Bill Kellogg → Candy Kissner; Michelle Huemmer → Steven
-Gomez; Lisa McGill → Whitney Hunt-Sailors; Kendra Gallagher → phx-asap.
-Display-name hours are not OOO coverage. A profile's named cover or personal
-coverage group beats a market group subject to the HSA coverage override.
-Use the advisor fallback only when out or unreachable and uncovered.
-Tag the named person too.
+Historical examples only: Bill Kellogg → Candy Kissner; Michelle Huemmer →
+Steven Gomez; Lisa McGill → Whitney Hunt-Sailors. Verify current coverage
+under the HSA coverage override for advisors, including Working Hours.
 
 ## Fast tool paths
 
@@ -2085,8 +2143,9 @@ participants panel to resolve and validate the assigned target; do not use
   **Slack identity recovery** if missing, not another assignment decision. Call
   `slack_read_user_profile` for every named individual before drafting, even
   when the participant is already verified and the XA says nothing about
-  appointment availability or OOO status. Use the profile's OOO/cover status
-  to add the required cover or coverage group. No browser or progress
+  appointment availability or OOO status. Apply the HSA coverage override
+  including Working Hours for advisors. Add the required cover or coverage
+  group under the applicable role rules. No browser or progress
   narration. Do not serialize OOO in Slack; report the coverage decision only
   below the finished output when needed.
 For explicit `send and post it`, use the Workflow commands above after

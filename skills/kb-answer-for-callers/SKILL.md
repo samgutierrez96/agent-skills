@@ -190,7 +190,8 @@ The local `~/.codex/skills/company-knowledge-update/references/` folder contains
 the following topic evidence. This is a routing map, not policy text:
 
 - Assessment removal, winter inspection, listing prep funds, live-call coaching,
-  unsolicited assessments and escalation handoffs: `xa-workflow-updates-2026-12.md`.
+  unsolicited assessments, escalation handoffs, resale seller's disclosure
+  access and the dated December 30 disclosure-delay advisory: `xa-workflow-updates-2026-12.md`.
 - HVAC age/disclosure evidence and Sam-confirmed required prior-owner wording:
   `hvac-age-evidence-2026-12.md`.
 - Rental-scam live-call intake, access/damage and pushback exceptions:
@@ -220,10 +221,12 @@ the following topic evidence. This is a routing map, not policy text:
 - December 5 closing reset and legacy cohorts: `year-end-closing-dates-2026-11.md`.
 - Pricing valuation: `pricing-valuation-scope-2026-10.md`.
 - OpsHub `Acq EP` and Slack group membership checks:
-  Core HSA office tags versus Agent Acquisition coverage, final-offer discussion,
+  First Final Offer Call vs. release status, Core HSA office tags versus
+  Agent Acquisition coverage, final-offer discussion,
   advisor absence through expiry and regular versus Agent HSA routing:
   `final-offer-advisor-routing-2026-11.md`.
-- Patrol dispatch: `patrol-dispatch-2026-11.md`.
+- Patrol dispatch and holiday Home Safety emergency/report guidance:
+  `patrol-dispatch-2026-11.md`.
 - OpsHub task notification preferences and eligible task Follow events:
   `opshub-task-notifications-2026-12.md`.
 - ShowingTime/static-code access, failed tours and ticket macro: `failed-tour-access-2026-11.md`.

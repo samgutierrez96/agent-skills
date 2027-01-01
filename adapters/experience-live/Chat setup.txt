@@ -1,32 +1,43 @@
 XA LIVE 1.2 | Three projects, nine skills
 
 WHICH CHAT? | One Onboarding project, two Work chats
-Implementation = your first conversation. Use it to check folder access, save your style, set up apps, install missing connections and fix issues.
+Implementation = the first chat for setup and fixes. Use the three matching daily projects for separate interviews.
 Test = your second conversation. Start it inside Onboarding after saving OpsHub. Use it to check connections without changing settings or customer data. If possible, name these chats Implementation and Test. They are labels, not buttons or new projects.
 
-Save and sign in first. Then return to Test. If a newly added tool is missing, start a fresh Test chat inside Onboarding. If it still fails, return to Implementation with only the tool name and a short, non-sensitive error. After the fix, repeat just that check in Test. For Admin, Alfred and the credential form, stay in the exact Test conversation where Agent 360 opened Example Domain.
+If you saw “Connected. Zendesk responded.” skip Zendesk and go to Step 7 in the Mac guide. Save and sign in first. Then return to Test. If a newly added tool is missing, start a fresh Test chat inside Onboarding. If it still fails, return to Implementation with only the tool name and a short, non-sensitive error. After the fix, repeat just that check in Test. For Admin, Alfred and the credential form, stay in the exact Test conversation where Agent 360 opened Example Domain.
 Use a fresh chat in the matching daily project to check its saved writing style or start real work. Never put customer information in Onboarding.
 
 Quick help: In any of the three working projects, ask “What can I do in this project?” or type “menu”. You’ll see that project’s skills, example requests and expected results. This does not open records or test sign-ins. Replace bracketed placeholders before using an example.
 Use this kit only in your approved work account. Say “Set up XA Live”, “Upgrade my XA projects”, “Connect all” or “Set up Agent 360”.
 
-For guided setup, send in Implementation:
+PERSONALIZE EACH PROJECT | Recommended
+For a new Mac setup, follow START HERE.txt in the full extracted XA AI Toolkit, not this optional inner ZIP. This smaller ZIP alone does not include the Zendesk installer. Create or reuse each daily project with its matching Projects subfolder. Never replace an existing personalized folder. Start a fresh chat inside the named daily project. Open the matching file and copy its entire message into that chat, not into Onboarding or a customer conversation.
+
+1. Projects/XA Post Call Notes/Personalize.txt: call notes and spoken answers.
+2. Projects/Escalations/Personalize.txt: Slack escalations and the matching note.
+3. Projects/Zendesk/Personalize.txt: email, SMS and internal notes.
+
+Answer only the remaining questions. Review the fictional sample before approving. Check in a fresh chat in that same project:
+“Mode? Name this XA Live project and version. Read only this project's MY WRITING PROFILE and summarize one saved preference. Do not count defaults or a blank template. If missing, point me to this project’s Personalize.txt. Do not change anything, use connectors or open records.”
+
+After all three checks, use the connection message below in Onboarding → Implementation. Skip shared personalization unless you want the same style everywhere.
+
+OPTIONAL | One shared style for all three projects, in Onboarding → Implementation only
 “Read 00 Personalize me.txt. This is Onboarding, Implementation. Help me personalize XA Post Call Notes, Escalations and Zendesk together. If there’s no saved writing profile, ask the first question now with two examples. Wait for each answer. Don’t assume defaults. Let me reuse an existing profile. Preview my choices, ask for approval, then save and verify each project separately. Only after that, follow XA-Connect-All.txt for missing connections. Show manual OpsHub setup using Streamable HTTP with the exact server name and URL. Give one step at a time, label each destination and keep read-only checks in Test. No customer records.”
 
 WRITING STYLE ONLY | Already set up or only seeing defaults?
-In Onboarding → Implementation, use this if you want one profile across the three projects. You can also use it if the first question never appeared:
+In Onboarding → Implementation, use this if you want one profile across the three projects. Do not use this to replace different project preferences:
 “Help me finish writing setup only for XA Post Call Notes, Escalations and Zendesk. Check their private AGENTS.md files. If a profile exists, ask which to reuse and preserve differences. If none exists, ask me one question at a time, starting now with two examples of note detail. Cover Slack tone, customer replies and sign-off, spoken answers, wording and optional shorthand. Preview MY WRITING PROFILE and the target projects. Wait for approval. Add only the approved block where missing, preserve other instructions and verify each save by reading it back. If blocked, give me the block and manual steps. No connectors or customer records.”
 
-CHECK OR PERSONALIZE ONE PROJECT | Use a new chat in each matching daily project, not a customer conversation. If you want a different style for each, answer separately here:
-“Mode? Name this XA Live project and version. Check only this project’s instructions for MY WRITING PROFILE. If saved, summarize one actual preference and stop. Defaults and blank templates don’t count. If missing, start personalizing now. Ask one question at a time and wait. Start with note detail for XA Post Call Notes, Slack tone for Escalations, or customer tone for Zendesk. Give two short fictional examples and let me choose or write my own. Cover other relevant writing choices, wording to avoid and optional shorthand. Preview my profile and ask before saving only that block here. Preserve all other instructions. Read it back to verify or give me the block and manual steps if you can’t save. No connectors or customer records.”
+VERIFY YOUR SAVE
 After approving a new profile, repeat the check in a fresh chat. If the folder is inaccessible or the project name is wrong, check the linked source folder first. No reinstall is needed.
 
-Already personalized? Resume only if needed:
-“Read XA-Connect-All.txt. This is my Implementation chat. Walk me through my missing connections one step at a time. Show me how to add OpsHub manually in Settings using Streamable HTTP. Give me the name and URL for Settings. Tell me when to switch to Test and what to paste there. Skip working connections. No customer records.”
+Connect work apps in Onboarding → Implementation. Start or resume:
+“Read XA-Connect-All.txt in Onboarding. Help me connect my work apps one step at a time. Skip what already works. Show me the exact name and URL to add OpsHub manually using Streamable HTTP. Tell me when to switch to Test and what to paste. Do not open customer records.”
 
-Assistant: for full onboarding only, follow 00 Personalize me.txt for one shared writing profile. Continue directly into XA-Connect-All.txt in the same Onboarding → Implementation chat after verifying all saves. Never assume OpsHub is preinstalled. Show Name and URL separately from the internal reference for manual Streamable HTTP setup. Follow Upgrade.txt for migration. Use a separate Test chat for read-only checks. For Agent 360 use Agent 360 setup.txt and start with the manual Chrome check. Don't run sample tasks, open records or install software without a separate setup request.
+Assistant: use 00 Personalize me.txt for a shared profile only if requested. Otherwise keep each daily interview separate. Continue directly into XA-Connect-All.txt in the same Onboarding → Implementation chat after verifying all saves. Never assume OpsHub is preinstalled. Show Name and URL separately from the internal reference for manual Streamable HTTP setup. Follow Upgrade.txt for migration. Use a separate Test chat for read-only checks. For Agent 360 use Agent 360 setup.txt and start with the manual Chrome check. Don't run sample tasks, open records or install software without a separate setup request.
 
-Use only XA Post Call Notes, Escalations and Zendesk as daily projects. In a local client open the corresponding folders under Projects. For a host with saved project instructions use Project instructions/<project>.txt plus the same private profile in each. For an approved Gem or similar workspace, use the matching text. Do not truncate instructions or mix different projects. If limits prevent loading them, use the complete local folder instead. Individual skill ZIPs are optional alternatives for native import into the matching project only. Do not install a duplicate or create projects per skill. An attachment is not a permanent install. Save each project's complete instructions, including the background-window rule. Never use your current Chrome window as a substitute.
+Use only XA Post Call Notes, Escalations and Zendesk as daily projects. In a local client open the corresponding folders under Projects. For a host with saved project instructions use Project instructions/<project>.txt plus that project's approved private profile. For an approved Gem or similar workspace, use the matching text. Do not truncate instructions or mix different projects. If limits prevent loading them, use the complete local folder instead. Individual skill ZIPs are optional alternatives for native import into the matching project only. Do not install a duplicate or create projects per skill. An attachment is not a permanent install. Save each project's complete instructions, including the background-window rule. Never use your current Chrome window as a substitute.
 
 A new chat in Zendesk accepts an authorized ticket number for two drafts and handles ticket merge review in place. Ask “Mode?” to check each project's instructions. Live tools require the teammate's own permissions in the actual client.
 

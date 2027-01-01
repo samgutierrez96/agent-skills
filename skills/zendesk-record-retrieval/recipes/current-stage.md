@@ -58,7 +58,8 @@ explicit `underwriting: null` means Estimated. For an object require both
 APPROVED, COMPLETED or WALKED with a positive finalized price means Final;
 other populated states mean Finalizing. Omitted fields, errors or truncation
 are gaps, not null. Keep both badges: `Sent · Estimated` is preliminary,
-`Sent · Finalizing` still pending, `Sent · Final` numbers ready. Keep
+`Sent · Finalizing` still pending, `Sent · Final` numbers prepared, not proof
+of release. Check shared **Offer review call tasks** before visibility claims. Keep
 `Expired · Final` when verified; expiry doesn't negate qualification.
 Offered, Sent alone, completed assessment or saved history cannot prove
 progress. Keep literal Accepted (final offer available/received), not Sent

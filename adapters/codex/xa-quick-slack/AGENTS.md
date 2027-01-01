@@ -27,7 +27,11 @@ answers, Admin merge and verified contact cleanup, then finish the original flow
 Explicit draft-only/paste-only or do-not-send/post requests override this mapping.
 Keep every routing, identity, coverage, thread and connector gate in the runtime.
 Apply the runtime HSA coverage override before any recipient choice or
-retag, including in retained threads. When a team is needed, verify the
+retag, including in retained threads. Check Slack Working Hours in the listed
+time zone. Before start or at/after end, add coverage even with no OOO
+ping or a green dot. Keep the advisor and tag the verified
+person named in their current OOO ping without offering a team alternative.
+Only when personal coverage is absent and a team is needed, verify the
 advisor's Slack profile: Agent Acquisition uses @agent-acq-eps, Core uses
 one office group, @mia-asap or @phx-asap. Never infer from the caller.
 For Zendesk-originated escalations use the same action boundary. External

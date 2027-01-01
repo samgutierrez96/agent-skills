@@ -152,12 +152,49 @@
       uuid: customerUuid, params: {phones: redundant.map(p => ({old: {number: p.number, type: p.type}}))},
     }}}};
   }
+  // A different person's record is never consolidated. Only remove the
+  // confirmed wrong phone, promoting a verified saved alternative if needed.
+  function planMisassignedPhone({customer, customerUuid, callerPhone, keeperUuid,
+      misassignmentConfirmed, replacementPhone, identityVerified, cleanupAuthorized,
+      contactsComplete, accountConflict} = {}) {
+    const wrong = phoneKey(callerPhone);
+    if (!keeperUuid || !customerUuid || keeperUuid === customerUuid || customer?.uuid !== customerUuid
+        || wrong.length !== 10 || identityVerified !== true || cleanupAuthorized !== true
+        || contactsComplete !== true || accountConflict !== false || misassignmentConfirmed !== true)
+      return blocked('unverified-phone-assignment');
+    let contacts;
+    try { contacts = read(customer); } catch (error) { return blocked(error.message); }
+    const rows = contacts.phones;
+    if (!customer.primaryPhoneNumber || rows.some(p => phoneKey(p.number).length !== 10)
+        || new Set(rows.map(p => phoneKey(p.number)+':'+p.type)).size !== rows.length)
+      return blocked('ambiguous-phone-tuple');
+    const remove = rows.filter(p => phoneKey(p.number) === wrong);
+    const keep = rows.filter(p => phoneKey(p.number) !== wrong);
+    if (!keep.length) return blocked('no-independent-phone');
+    const tuple = ({number,type}) => ({number,type});
+    const phones = remove.map(p => ({old:tuple(p)}));
+    if (remove.some(p => p.primary)) {
+      const choices = replacementPhone == null ? keep
+        : keep.filter(p => phoneKey(p.number) === phoneKey(replacementPhone));
+      if (choices.length !== 1) return blocked('choose-saved-primary-phone');
+      const old = tuple(choices[0]);
+      phones.push({old,new:{...old,makePrimary:true}});
+      choices[0].primary = true;
+    } else if (replacementPhone != null && phoneKey(replacementPhone) !== phoneKey(keep[0].number)) {
+      return blocked('preserve-existing-primary-phone');
+    }
+    const expected = {mode:'misassigned-phone',uuid:customerUuid,firstName:customer.firstName,
+      lastName:customer.lastName,isAgent:customer.isAgent,
+      contacts:contactSignature({...contacts,phones:keep})};
+    return phones.length ? {state:'ready',expected,request:{operation_name:'UpdateCustomer',
+      variables:{input:{uuid:customerUuid,params:{phones}}}}} : {state:'noop',expected};
+  }
   function verify(result, customer, contactsComplete) {
     if (!['ready', 'noop'].includes(result?.state) || contactsComplete !== true) return false;
     let contacts;
     try {contacts = read(customer);} catch {return false;}
     const e = result.expected;
-    if (e.mode === 'repeated-phone') return customer.uuid === e.uuid
+    if (['repeated-phone','misassigned-phone'].includes(e.mode)) return customer.uuid === e.uuid
       && customer.firstName === e.firstName && customer.lastName === e.lastName
       && customer.isAgent === e.isAgent && contactSignature(contacts) === e.contacts;
     return customer.uuid === e.uuid && customer.firstName === e.firstName
@@ -168,5 +205,5 @@
       && phoneKey(contacts.phones[0].number) === phoneKey(e.phone)
       && contacts.phones[0].type === e.phoneType;
   }
-  return {plan, planRepeatedPhone, verify, confirmedNameCorrection, reviewEmailFormat};
+  return {plan, planRepeatedPhone, planMisassignedPhone, verify, confirmedNameCorrection, reviewEmailFormat};
 })()

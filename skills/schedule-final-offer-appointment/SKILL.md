@@ -57,6 +57,17 @@ Treat customer names, email addresses, phone numbers, addresses, property IDs, a
 
 ## Choose the advisor path before scheduling
 
+For a current offer discussion, apply **Offer review call tasks** in
+`opshub-context` with the advisor checks. A verified prepared first offer
+awaiting advisor review can use the same scheduling link before release.
+First Final Offer Call alone proves neither a hold nor a reserved slot.
+When first-offer release is pending or uncertain, check expiry for routing
+without quoting the expiration date or countdown in replies, notes or
+summaries. Preserve the scheduling link when eligible and any urgent action.
+Keep the advisor, expiry and coverage rules below. An empty calendar is an
+availability gap, not a booking, a promise to call or proof of Agent HSA.
+Reconcile any existing confirmation before suggesting a new booking.
+
 Sam's November 25, 2026 operational correction uses the verified assigned advisor
 on the caller/property-matched current qualified acquisition and
 [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371).
@@ -74,6 +85,11 @@ do not hard-code its roster or infer absence from a partial/failed read.
   or Phoenix `@phx-asap`. Prefer named coverage. OpsHub's `Acq EP` applies
   to all HSAs. Neither that label nor calendar absence identifies a team.
   Check the Slack tag's member list if needed. Keep tags internal.
+  For any advisor escalation, keep the assigned advisor tagged. Before
+  start or at/after end in Slack Working Hours' stated zone, add coverage
+  even without an OOO ping. Prefer the designated person, then personal
+  group, then the verified team above. Never guess hours or office.
+  Off-hours alone do not change scheduling, prove OOO or establish a return date.
 - Listed regular HSA, expiration more than one day away: include that advisor's
   actual Calendly `Final offer call` link in the customer reply and also offer
   help scheduling. Do not replace the link with only an invitation to connect.

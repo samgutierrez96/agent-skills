@@ -233,6 +233,12 @@
     };
   }
 
+  function planFor(planner, mode, args) {
+    if (mode === 'misassigned-phone') return planner.planMisassignedPhone(args);
+    if (mode === 'repeated-phone') return planner.planRepeatedPhone(args);
+    return planner.plan(args);
+  }
+
   function run(options = {}) {
     const {operationId, mode, customerUuid, primaryEmail, callerPhone, identityVerified,
       cleanupAuthorized, accountConflict, detectionComplete, nameCorrectionPending = false,
@@ -240,7 +246,9 @@
       priorWriteUncertain = false, repeatedPhoneCleanupRequested = false,
       planner, readSavedContacts, updateCustomer} = options;
     if (!operationId || typeof operationId !== 'string' || !customerUuid
-        || !['repeated-phone', 'consolidate'].includes(mode)) return Promise.resolve(stopped('missing-bound-operation'));
+        || !['repeated-phone', 'consolidate','misassigned-phone'].includes(mode)
+        || (mode === 'misassigned-phone' && (options.hosted !== true || options.misassignmentConfirmed !== true)))
+      return Promise.resolve(stopped('missing-bound-operation'));
     // Decisions come from the owning skill and retained original request.
     // The helper never infers identity, a keeping contact or permission to edit.
     const hasName = nameCorrection !== undefined;
@@ -253,7 +261,8 @@
       return Promise.resolve(stopped('unresolved-identity-authority-detection-or-prior-write'));
     }
     const signature = JSON.stringify([mode, customerUuid, primaryEmail, callerPhone, repeatedPhoneCleanupRequested,
-      options.hosted === true ? [options.operatorId, canonical(options.review?.variables)] : null,
+      options.hosted === true ? [options.operatorId, canonical(options.review?.variables),
+        options.keeperUuid, options.replacementPhone] : null,
       hasName ? [nameCorrection.firstName, nameCorrection.lastName] : null]);
     const previous = attempts.get(operationId);
     if (previous) return previous.signature === signature ? previous.promise : Promise.resolve(stopped('operation-scope-mismatch'));
@@ -279,7 +288,8 @@
           identityVerified, cleanupAuthorized, accountConflict, contactsComplete: true,
           nameCorrectionPending, nameCorrection, nameCorrectionConfirmed};
         stage = 'plan';
-        plan = mode === 'repeated-phone' ? planner.planRepeatedPhone(args) : planner.plan(args);
+        plan = planFor(planner,mode,{...args,keeperUuid:options.keeperUuid,
+          misassignmentConfirmed:options.misassignmentConfirmed,replacementPhone:options.replacementPhone});
         if (!['ready', 'noop'].includes(plan.state)) return {
           ...stopped(plan.reason || 'unsafe-contact-plan'),
           ...(plan.emailFormatReview ? {emailFormatReview: plan.emailFormatReview} : {}),
@@ -334,7 +344,8 @@
       currentProfile, currentDescription, mode} = options;
     if (!operationId || !operatorId || !customerUuid || options.identityVerified !== true
         || options.cleanupAuthorized !== true || options.accountConflict !== false
-        || options.priorWriteUncertain !== false || mode !== 'consolidate' || options.detectionComplete !== true)
+        || options.priorWriteUncertain !== false || !['consolidate','misassigned-phone'].includes(mode)
+        || options.detectionComplete !== true)
       return stopped('unresolved-identity-authority-detection-or-prior-write');
     if (typeof query !== 'function' || typeof planner?.plan !== 'function' || typeof planner.verify !== 'function')
       return stopped('executor-unavailable');
@@ -343,7 +354,7 @@
       const raw = currentProfile ?? await query({id:'get-customer',variables:{uuid:customerUuid}});
       const customer = production(raw,'opshub_execute_action')?.customerService?.get?.customer;
       if (customer?.uuid !== customerUuid) return stopped('unverified-contact-target');
-      const plan = planner.plan({...options,customer,contactsComplete:true});
+      const plan = planFor(planner,mode,{...options,customer,contactsComplete:true});
       if (plan.state === 'noop') return planner.verify(plan,customer,true)
         ? {state:'not-needed',reason:'already-correct',customerUuid,writeAttempted:false}
         : stopped('noop-verification-failed');
@@ -384,5 +395,101 @@
         id: 'update-customer', variables: request.variables, confirmed: true}),
     });
   }
-  return {run, readHosted, prepareHosted, runHosted, agent360Reader, snapshot};
+  // One operator decision binds the complete displayed set. It does not
+  // grant authority to select customers or add a target on continuation.
+  function batchScope(o) {
+    const {requestId, operatorId, batchId, keeperUuid, callerPhone, targets, excludedUuids} = o;
+    if (![requestId,operatorId,batchId,keeperUuid,callerPhone].every(v=>typeof v==='string' && v.trim())
+        || !Array.isArray(targets) || !targets.length || !Array.isArray(excludedUuids)
+        || o.priorWriteUncertain !== false || o.detectionComplete !== true
+        || o.cleanupAuthorized !== true || o.identityVerified !== true || o.accountConflict !== false
+        || o.requiredMergesVerified !== true || excludedUuids.includes(keeperUuid)) return null;
+    if (targets[0]?.customerUuid !== keeperUuid && o.keeperAlreadyVerified !== true) return null;
+    const ids = new Set(excludedUuids), ops = new Set();
+    const specs = [];
+    for (const t of targets) {
+      if (!t?.customerUuid || ids.has(t.customerUuid) || !t.operationId || ops.has(t.operationId)
+          || t.identityVerified !== true || t.cleanupAuthorized !== true) return null;
+      const isKeeper = t.customerUuid === keeperUuid;
+      if (isKeeper ? (specs.length || t.mode !== 'consolidate' || !t.primaryEmail)
+          : (t.mode !== 'misassigned-phone' || t.misassignmentConfirmed !== true || t.nameCorrection != null))
+        return null;
+      ids.add(t.customerUuid); ops.add(t.operationId);
+      const {operationId,customerUuid,mode,primaryEmail,nameCorrection,nameCorrectionConfirmed,
+        nameCorrectionPending,misassignmentConfirmed,replacementPhone} = t;
+      specs.push({operationId,customerUuid,mode,primaryEmail,nameCorrection,nameCorrectionConfirmed,
+        nameCorrectionPending,misassignmentConfirmed,replacementPhone});
+    }
+    return copy({requestId,operatorId,batchId,keeperUuid,callerPhone,excludedUuids,specs});
+  }
+
+  async function prepareBatch(o) {
+    const scope = batchScope(o);
+    if (!scope) return stopped('invalid-cleanup-scope');
+    let description = o.currentDescription;
+    const describe = args => description ??= o.describe(args);
+    const prepared = await Promise.all(scope.specs.map((spec,i)=>prepareHosted({
+      ...o,...spec,currentProfile:o.targets[i].currentProfile,describe,currentDescription:undefined})));
+    const failed = prepared.findIndex(p=>!['approval-required','not-needed'].includes(p.state));
+    if (failed !== -1) return {...prepared[failed],customerUuid:scope.specs[failed].customerUuid};
+    const reviews = prepared.map(p=>p.review || null);
+    if (!reviews.some(Boolean)) return {state:'not-needed',writeAttempted:false};
+    return {state:'approval-required',writeAttempted:false,batch:{scope,reviews:copy(reviews)}};
+  }
+
+  const batchAttempts = new Set();
+  async function runBatch(o) {
+    const scope = batchScope(o);
+    const {batch,decision,query,planner,mutate,checkpoint} = o;
+    if (!scope || !same(scope,batch?.scope) || decision?.approved !== true
+        || !same(decision.batch,batch) || !Array.isArray(batch.reviews)
+        || batch.reviews.length !== scope.specs.length || !batch.reviews.some(Boolean)
+        || typeof checkpoint !== 'function' || typeof mutate !== 'function')
+      return stopped('missing-or-stale-batch-approval');
+    const saved = copy(batch);
+    const key = canonical([scope.requestId,scope.batchId]);
+    if (batchAttempts.has(key)) return stopped('batch-already-started-check-receipts');
+    batchAttempts.add(key);
+    const results = [];
+    const stop = reason => ({...stopped(reason),results,
+      writeAttempted:results.some(r=>r.writeAttempted)});
+    // Replan the whole set before writing anything. A changed contact,
+    // earlier no-op or different operator invalidates the displayed set.
+    let fresh;
+    try {
+      fresh = await Promise.all(scope.specs.map(t=>readHosted(query,t.customerUuid)));
+      for (const [i,spec] of scope.specs.entries()) {
+        const before=fresh[i], review=saved.reviews[i];
+        const opts={...o,...spec,review,customer:before.customer,contactsComplete:true};
+        const plan=planFor(planner,spec.mode,opts);
+        if (review === null ? (plan.state!=='noop' || !planner.verify(plan,before.customer,true))
+          : (plan.state!=='ready' || review.approved !== false || !approved({...opts,
+            review:{...review,approved:true}},before,plan.request) || attempts.has(spec.operationId)))
+          return stop('changed-cleanup-preview');
+      }
+    } catch { return stop('batch-read-unavailable'); }
+    for (const [i,spec] of scope.specs.entries()) {
+      if (!saved.reviews[i]) continue;
+      const current = () => same(batchScope(o),scope) && same(saved,decision.batch)
+        && same(saved,batch) && decision.approved === true;
+      if (!current())
+        return stop('changed-cleanup-scope');
+      const review={...saved.reviews[i],approved:true};
+      const result=await run({...o,...spec,review,hosted:true,
+        readSavedContacts:({phase})=>phase==='before' && !results.length
+          ? fresh[i] : readHosted(query,spec.customerUuid),
+        updateCustomer:async request=>{
+          await checkpoint({batchId:scope.batchId,operationId:spec.operationId,
+            customerUuid:spec.customerUuid,state:'submitting'});
+          if (!current()) throw Error('changed-cleanup-scope');
+          return mutate({id:'update-customer',variables:request.variables,confirmed:true});
+        }});
+      results.push({...result,customerUuid:spec.customerUuid,operationId:spec.operationId});
+      try { await checkpoint(copy(results.at(-1))); }
+      catch { return {...stop('batch-checkpoint-failed'),state:'unconfirmed'}; }
+      if (result.state!=='verified') return {...stop(result.reason),state:result.state};
+    }
+    return {state:'verified',writeAttempted:true,results};
+  }
+  return {run, readHosted, prepareHosted, runHosted, prepareBatch, runBatch, agent360Reader, snapshot};
 })()

@@ -390,3 +390,89 @@ for (const scenario of ['consolidate', 'repeated-phone', 'no-approval', 'changed
   assert.deepEqual(f.calls, [], 'no alternate reader or update');
 }
 console.log('PASS: hosted cleanup cases, approved deltas, exact receipts, fresh verification and no replay.');
+
+// One approval for the survivor's email and two different wrong-phone edits.
+// Every operation below uses in-memory connector envelopes.
+for (const scenario of ['approve','decline','operator','request','removed','changed-preview',
+    'stale-last','lost-second','stale-after-first','sole-phone','shared','duplicate','excluded',
+    'noop','keeper-noop','unresolved','ambiguous','checkpoint']) {
+  const c=fresh(), ids=['keeper','secondary','primary'], calls=[], writes=[], previews=[], checkpoints=[];
+  const wrong=phone('+12025550123','OTHER'), a=phone('+12025550141','MOBILE'), b=phone('+12025550142','WORK');
+  const saved=ids.map((uuid,i)=>({...clone(customer),uuid,primaryPhoneNumber:[customer.primaryPhoneNumber,a,wrong][i],
+    otherPhoneNumbers:[[],[wrong],[b]][i]}));
+  const clean=clone(saved);
+  clean[0].otherEmails=[];clean[1].otherPhoneNumbers=[];clean[2].primaryPhoneNumber=b;clean[2].otherPhoneNumbers=[];
+  if(scenario==='sole-phone') saved[2].otherPhoneNumbers=[];
+  if(scenario==='ambiguous') saved[2].otherPhoneNumbers.push(a);
+  if(scenario==='noop') saved.splice(0,3,...clone(clean));
+  if(scenario==='keeper-noop') saved[0]=clone(clean[0]);
+  const targets=ids.map((customerUuid,i)=>({customerUuid,operationId:'fixture-'+i,
+    identityVerified:true,cleanupAuthorized:true,...(i===0?{mode:'consolidate',primaryEmail:'alex@example.invalid'}
+      :{mode:'misassigned-phone',misassignmentConfirmed:scenario!=='shared'})}));
+  if(scenario==='duplicate')targets.push(targets[2]);
+  const options={requestId:'one-call',operatorId:'operator',batchId:'batch-v1',keeperUuid:ids[0],
+    callerPhone:'+12025550123',targets,excludedUuids:[scenario==='excluded'?ids[2]:'skipped'],
+    requiredMergesVerified:scenario!=='unresolved',identityVerified:true,cleanupAuthorized:true,
+    accountConflict:false,detectionComplete:true,priorWriteUncertain:false,planner,
+    describe:async()=>{calls.push('describe');return described;},
+    query:async({id,variables})=>{
+      const uid=variables.uuid||variables.id||variables.customerUuid;
+      calls.push(uid);
+      return id==='get-customer'?profile(saved[ids.indexOf(uid)]):id==='get-contact'?contact(uid):prefs(settings());
+    },
+    checkpoint:async row=>{checkpoints.push(row);if(scenario==='checkpoint')throw Error('offline');},
+    mutate:async({variables,confirmed})=>{
+      const i=ids.indexOf(variables.input.uuid);
+      if(confirmed===undefined){
+        previews.push(clone(variables));
+        return mutation({status:'preview_only',nothingChanged:true,action:{actionId:'update-customer',
+          kind:'mutation',operationName:'UpdateCustomer',variables}});
+      }
+      assert.equal(confirmed,true);
+      assert.deepEqual(clone(variables),previews.find(p=>p.input.uuid===ids[i]));
+      writes.push(ids[i]);
+      if(scenario==='lost-second'&&i===1)throw Error('lost response');
+      saved[i]=clone(clean[i]);
+      if(scenario==='stale-after-first'&&i===0)saved[1].firstName='Changed';
+      return mutation({customerService:{update:{updatedCustomer:{uuid:ids[i]}}}});
+    }};
+  const prepared=await c.prepareBatch(options);
+  assert.equal(writes.length,0);
+  assert.ok(!calls.includes('skipped'));
+  if(['duplicate','excluded','shared','unresolved','sole-phone','ambiguous'].includes(scenario)){
+    assert.equal(prepared.state,'blocked',scenario);
+    if(!['sole-phone','ambiguous'].includes(scenario))assert.equal(calls.length,0);
+    continue;
+  }
+  if(scenario==='noop'){assert.equal(prepared.state,'not-needed');assert.equal(previews.length,0);continue;}
+  assert.equal(prepared.state,'approval-required',scenario);
+  assert.equal(calls.filter(id=>id==='describe').length,1);
+  assert.equal(previews.length,scenario==='keeper-noop'?2:3);
+  assert.deepEqual(previews.find(p=>p.input.uuid===ids[1]).input.params,
+    {phones:[{old:{number:wrong.number.value,type:wrong.type}}]});
+  const promoted={number:b.number.value,type:b.type};
+  assert.deepEqual(previews.find(p=>p.input.uuid===ids[2]).input.params,{phones:[
+    {old:{number:wrong.number.value,type:wrong.type}},{old:promoted,new:{...promoted,makePrimary:true}}]});
+  const batch=clone(prepared.batch),decision={approved:scenario!=='decline',batch:clone(batch)};
+  if(scenario==='operator')options.operatorId='different';
+  if(scenario==='request')options.requestId='new-call';
+  if(scenario==='removed')options.targets.pop();
+  if(scenario==='changed-preview')batch.reviews[1].variables.input.params.phones=[];
+  if(scenario==='stale-last')saved[2].lastName='Changed';
+  const result=await c.runBatch({...options,batch,decision});
+  if(['approve','keeper-noop'].includes(scenario)){
+    assert.equal(result.state,'verified',JSON.stringify(result));
+    assert.deepEqual(writes,scenario==='approve'?ids:ids.slice(1));
+    assert.deepEqual(saved,clean);
+    assert.equal(checkpoints.filter(r=>r.state==='verified').length,writes.length);
+  }else if(scenario==='lost-second'){
+    assert.equal(result.state,'unconfirmed');assert.deepEqual(writes,ids.slice(0,2));
+    assert.equal(result.results[0].state,'verified');
+  }else if(scenario==='stale-after-first'){
+    assert.equal(result.state,'blocked');assert.deepEqual(writes,[ids[0]]);
+  }else{assert.notEqual(result.state,'verified',scenario);assert.equal(writes.length,0,scenario);}
+  const count=writes.length;
+  await c.runBatch({...options,batch,decision});
+  assert.equal(writes.length,count,'no repeated writes');
+}
+console.log('PASS: one scoped mixed cleanup review, no-op, exclusions, stale targets, partial failures and no replay.');

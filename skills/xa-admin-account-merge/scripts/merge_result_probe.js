@@ -2,7 +2,7 @@
 // Keep the returned pre-submit snapshot; pass it back only after invoking the
 // final reviewed merge, on the same page without another candidate selection.
 (({keepingAdminId, keepingUuid, duplicateUuid, before = null, submitted = false, includeIdentity = false,
-    knownAgentUuids = []}, observation) => {
+    knownAgentUuids = [], nonAgentPhone}, observation) => {
   const visible = e => e.getClientRects().length > 0
     && getComputedStyle(e).visibility !== 'hidden';
   const uuid = text => text.match(/UUID:\s*([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})/i)?.[1] || null;
@@ -228,7 +228,20 @@
       const keeperBlank = blankControls.has(keeping);
       const control = blankControls.get(keeperBlank ? keeping : removing);
       const peer = keeperBlank ? identities.removing : identities.keeping;
-      if (peer?.agentStatus && !/^(loading|select)(?:\b|…)/i.test(peer.agentStatus)) {
+      // A known non-agent has no status to populate. Never
+      // substitute a missing or unresolved Agent field for that evidence.
+      const phone = value => /^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$/.test(value)
+        ? value.replace(/\D/g,'').slice(-10) : null;
+      const expected = phone(nonAgentPhone?.number);
+      const emails = peer?.values.filter(v => v.includes('@')).map(v => v.trim().toLowerCase());
+      const nonAgentPeer = keeperBlank && expected && nonAgentPhone.uuid === duplicateUuid
+        && knownAgentUuids.includes(keepingUuid) && peer && !('agentStatus' in peer)
+        && identities.keeping.values.some(v => phone(v) === expected)
+        && peer.values.some(v => phone(v) === expected)
+        && !peer.values.some(v => phone(v) && phone(v) !== expected)
+        && (nonAgentPhone.email ? emails.length > 0 && emails.every(v => v === nonAgentPhone.email)
+          : emails.length === 0);
+      if (nonAgentPeer || (peer?.agentStatus && !/^(loading|select)(?:\b|…)/i.test(peer.agentStatus))) {
         const key = JSON.stringify([identities, controls, profileWarnings]);
         const now = performance.now();
         observation.blank = prev?.control === control && prev.key === key ? prev : {control, key, since: now};
@@ -241,10 +254,14 @@
   if (!submitted && removing && identities) {
     for (const [role, panel] of Object.entries({keeping, removing})) {
       const value = identities[role]?.agentStatus;
-      if (value !== null && !/^(loading|select)(?:\b|…)/i.test(value || '')) continue;
+      // A populated Agent form must not override a retained non-agent role.
+      const roleConflict = role === 'removing' && nonAgentPhone?.uuid === duplicateUuid
+        && identities.removing?.uuid === duplicateUuid && value !== undefined;
+      if (!roleConflict && value !== null && !/^(loading|select)(?:\b|…)/i.test(value || '')) continue;
       snapshot.ready = false;
       snapshot.agentDetailsPending = true;
-      (snapshot.agentIssues ||= {})[role] = agentIssues.get(panel) || 'status-control-not-ready';
+      (snapshot.agentIssues ||= {})[role] = roleConflict ? 'agent-role-conflict'
+        : agentIssues.get(panel) || 'status-control-not-ready';
     }
   }
   const result = (state, evidence = null) => ({state, evidence, snapshot, errors, profileWarnings, controls,

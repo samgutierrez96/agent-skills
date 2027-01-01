@@ -1782,6 +1782,18 @@ of escrow window applies rather than 21 to 60.
 
 ## Seller's disclosure (sd, disclosure)
 
+**Temporary disclosure advisory, December 30, 2026.** Requests and
+clarifications may run behind during the disclosure team's next-48-hours window
+(December 30 through January 1). This is not a delivery or recovery deadline.
+Set delay expectations without promising a date. Recheck current owner guidance
+before reusing the warning outside that window or declaring recovery. Keep
+existing request/delivery checks, escalation routing and duplicate-task safeguards.
+Do not disclose internal technical causes. See the shared
+`xa-workflow-updates-2026-12.md` evidence.
+
+Record delay guidance only when the XA actually gave it. Do not add automatic
+note text, research, a callback or a completed action.
+
 Agent requests one → "Put the request in with our team and will send it over once
 completed." Never "submitted a request" or "logged a request."
 
@@ -1793,6 +1805,18 @@ rolls into mechanical systems, and no age fields. An age has to come from an
 inspection report, the county assessor, or permit records.
 
 ## Incident reports (incident)
+
+Holiday Home Safety, December 31, 2026: on-call covers active break-ins,
+immediate safety threats and serious damage in progress, including flooding.
+For immediate danger, an active break-in, fire, suspected gas leak, serious
+injury or death, tell the caller/reporter to contact local emergency services
+immediately. Do not wait for Slack. An incident report is still required;
+record actual steps, who was contacted and when. Slack or a UXA message is not
+a report or emergency-services substitute. Home Safety retains dispatch;
+never promise continuous monitoring, a response time or resolution. See the
+shared `patrol-dispatch-2026-11.md` evidence. Preserve report-type, identity,
+authorization and duplicate-report checks. Notes record only advice/actions
+actually reported, with no automatic text, research, filing, send or dispatch.
 
 **Access-issue ticket macro (November 24):** A Home Feedback/access-issue ticket
 uses the home-issue macro: `Severity`, `Issue`, `Area`, `Notes`, `Able To Access`.
@@ -1859,6 +1883,11 @@ If the assigned advisor returns on or after expiry, urgent available coverage
 takes precedence over routine scheduling even more than one day out. Record
 only what the XA actually did; no inferred escalation or additional lookup.
 
+First Final Offer Call can mean a prepared first offer needs advisor review
+before release. The same scheduling rules below apply. The task alone proves
+neither a hold nor a booking, call, release or escalation. Record only what
+the XA reports; ordinary note drafts add no lookup.
+
 **Presented Final Offer discussion — Sam, November 25, 2026:** A regular HSA
 listed in [HSA Schedules for XA](https://docs.google.com/spreadsheets/d/1gMPcyjLEEF4yBYiuTZybVaxzgr9UWiaYcFUoYb93zBs/edit?gid=741428371#gid=741428371)
 with expiration more than one day away uses their verified Final offer call
@@ -1895,7 +1924,9 @@ does not prove absence, contact or resolution. Do not infer a new tag from
 an old note. Coverage follows the advisor's verified team, not the caller,
 property or an old thread. OpsHub's `Acq EP` applies to all HSAs, so do not
 infer Agent Acquisition or a group from it. A named cover takes priority.
-Record only the reported action. No automatic lookup or action.
+Outside the advisor's posted working hours can require coverage without
+an OOO ping. Record only the reported tags and reason. Do not turn
+off-hours into a claim of OOO, or add a lookup, tag or action to a note.
 
 | Group | Meaning |
 |---|---|

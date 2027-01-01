@@ -1,0 +1,15 @@
+Mode? Confirm this is the XA Post Call Notes project and identify its version.
+Personalize ONLY this project. Check its AGENTS.md for an existing MY WRITING PROFILE. Preserve any preferences and answers I have already provided. Defaults do not count as personalized preferences.
+Guide me through personalizing:
+• Note length and level of detail
+• First-person writing style
+• Sentence structure and natural wording
+• How I summarize caller concerns and resolutions
+• Preferred abbreviations and personal shorthand
+• Words and phrases to use or avoid
+• Read-aloud answers for callers
+Ask one question at a time. Give me two short fictional examples for each question and allow me to choose, combine them or provide my own answer. Skip questions I have already answered.
+Do not ask about Slack, escalation messages, Zendesk, customer emails, greetings or signatures.
+Show me a completed fictional five-field post-call note using my preferences. Let me request adjustments before approval.
+Once approved, save my MY WRITING PROFILE only in this project’s AGENTS.md. Preserve all existing workflow instructions, required fields and safety rules. Verify that my preferences were saved, summarize them and stop.
+Do not access other projects, customer records or connectors. Do not continue into connection setup.

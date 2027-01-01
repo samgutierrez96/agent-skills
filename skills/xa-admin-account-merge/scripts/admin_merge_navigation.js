@@ -5,7 +5,7 @@
     ...(reason === 'agent-details-not-ready' && agentIssues ? {agentIssues} : {})});
   const email = value => typeof value === 'string' ? value.trim().toLowerCase() : '';
 
-  function probe({pair, keepingEmail, knownAgentUuids}, mergeProbe, observation) {
+  function probe({pair, keepingEmail, knownAgentUuids, nonAgentPhone}, mergeProbe, observation) {
     const stop = reason => ({state: 'blocked', reason});
     if (window !== window.top || document.hasFocus() !== false) return stop('admin-page-not-in-background');
     const route = location.pathname.match(/^\/admin\/customers\/(\d+)(?:\/(data|viewing-appointments|links|merge))?\/?$/);
@@ -38,7 +38,7 @@
         : {state: 'pending', section, reason: 'customer-navigation-controls-unavailable'};
     }
     let selected;
-    try { selected = mergeProbe({...pair, knownAgentUuids, includeIdentity: true}, observation); }
+    try { selected = mergeProbe({...pair, knownAgentUuids, nonAgentPhone, includeIdentity: true}, observation); }
     catch (error) {
       delete observation.blank;
       // Angular briefly renders headings before their identity fields. Wait only for this known transition.
@@ -156,7 +156,7 @@
     return {ok:true};
   }
 
-  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = []} = {}) {
+  function agent360({tools, guard, mergeProbeSource, timeoutMs = 10000, knownAgentUuids = [], nonAgentPhone} = {}) {
     if (!tools || !guard || !mergeProbeSource || !Number.isFinite(timeoutMs)
         || timeoutMs < 0 || timeoutMs > 10000) throw Error('invalid-merge-navigation-adapter');
     const counts = {reads: 0, clicks: 0};
@@ -164,7 +164,7 @@
       counts.reads++;
       const code = '(' + observe.toString() + ')'
         + '((options,observation)=>(' + probe.toString() + ')(options,(' + mergeProbeSource + '),observation),'
-        + JSON.stringify({pair, keepingEmail, knownAgentUuids}) + ',' + JSON.stringify(accept) + ','
+        + JSON.stringify({pair, keepingEmail, knownAgentUuids, nonAgentPhone}) + ',' + JSON.stringify(accept) + ','
         + Math.max(0, Math.min(timeoutMs, remainingMs)) + ')';
       return guard.read(await tools.mcp__browser_mcp__browser_execute_script({code})).result;
     };
@@ -197,7 +197,8 @@
   // Pass the host's tools object at the call site. Capture the two methods
   // before constructing adapters: a late lookup through a locally shadowed
   // "tools" proxy can recurse before the first observation ever reaches Admin.
-  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs, knownAgentUuids = []} = {}) {
+  function bindAgent360(host, {guard, runner, mergeProbeSource, timeoutMs, knownAgentUuids = [],
+      phoneOnlyDuplicate, nonAgentDuplicate} = {}) {
     const inspect = host?.mcp__browser_mcp__browser_execute_script;
     const click = host?.mcp__browser_mcp__browser_click;
     if (typeof inspect !== 'function' || typeof click !== 'function') throw Error('browser-tools-unavailable');
@@ -206,10 +207,31 @@
       mcp__browser_mcp__browser_execute_script(args) { counts.calls++; return inspect.call(host, args); },
       mcp__browser_mcp__browser_click(args) { counts.calls++; return click.call(host, args); },
     };
+    // Reduce the retained get-customer snapshot locally. Unknown role or
+    // omitted fields are not proof that the duplicate has no Agent form.
+    const blank = v => v === null || (typeof v === 'string' && !v.trim());
+    const phone = row => {
+      const value = row?.number?.value;
+      return typeof value === 'string' && /^(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}$/.test(value)
+        ? value.replace(/\D/g,'').slice(-10) : null;
+    };
+    // Keep the older phone-only option narrow. Never combine two snapshots.
+    const duplicate = nonAgentDuplicate && phoneOnlyDuplicate ? null : nonAgentDuplicate ?? phoneOnlyDuplicate;
+    const number = phone(duplicate?.primaryPhoneNumber);
+    const address = email(duplicate?.primaryEmail?.address?.value);
+    const named = nonAgentDuplicate && [duplicate?.firstName,duplicate?.lastName].every(
+      v => typeof v === 'string' && v.trim()) && /^[^\s@]+@[^\s@]+$/.test(address);
+    const phoneOnly = duplicate && blank(duplicate.firstName) && blank(duplicate.lastName)
+      && duplicate.primaryEmail === null;
+    const nonAgentPhone = duplicate?.isAgent === false && duplicate.uuid && number
+      && (phoneOnly || named)
+      && Array.isArray(duplicate.otherEmails) && !duplicate.otherEmails.length
+      && Array.isArray(duplicate.otherPhoneNumbers) && duplicate.otherPhoneNumbers.every(row => phone(row) === number)
+      ? {uuid:duplicate.uuid, number, ...(named ? {email:address} : {})} : undefined;
     return {
       counts,
-      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs, knownAgentUuids}),
-      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs, knownAgentUuids}),
+      navigation: agent360({tools: direct, guard, mergeProbeSource, timeoutMs, knownAgentUuids, nonAgentPhone}),
+      actions: runner.agent360({tools: direct, guard, probeSource: mergeProbeSource, timeoutMs, knownAgentUuids, nonAgentPhone}),
     };
   }
 
@@ -221,9 +243,17 @@
         || options.pristineTaskTab !== true || options.priorWriteUncertain !== false || !Array.isArray(journal)) {
       return blocked('retained-task-identity-and-authority-required');
     }
-    if (journal.some(entry => ['submitted', 'unconfirmed'].includes(entry.state))) {
+    const excluded = options.exclusions === undefined ? [] : options.exclusions;
+    if (!Array.isArray(excluded) || [...excluded,...(options.exclusion===undefined?[]:[options.exclusion])]
+        .some(e=>e?.action!=='exclude-protected-profile' || !options.requestId
+          || e.requestId!==options.requestId || e.keepingUuid!==pair.keepingUuid
+          || e.keepingEmail!==options.keepingEmail || !e.duplicateUuid
+          || e.duplicateUuid===pair.duplicateUuid || e.operationId===operationId))
+      return blocked('outside-remaining-merge-scope');
+    if (journal.some(entry => !['verified', 'rejected'].includes(entry?.state))) {
       return blocked('reconcile-submitted-merge-before-navigation');
     }
+    if (journal.some(entry => entry.state === 'rejected')) return blocked('prior-merge-rejected');
     const completed = journal.find(entry => same(entry.pair, pair) && entry.state === 'verified');
     return completed ? {state: 'already-verified', writeAttempted: false, receipt: completed.outcome} : null;
   }

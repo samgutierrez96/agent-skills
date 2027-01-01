@@ -269,7 +269,9 @@ asks. Read a linked detailed section only for the condition named on that line.
 - Presented-final-offer discussion / fee questions for the advisor, or
   property-detail correction / revised-offer request when a final offer is already
   available → SKILL.md → Per-type recipes → `Seller wants to speak with someone
-  about their offer`. Advise discussion with the Home Sale Advisor; do not
+  about their offer`. Also use this for a prepared first offer awaiting
+  review or a follow-up asking how to connect. Check [First Final Offer Call](guides/advisor-routing.md)
+  via OpsHub MCP with advisor reads. Advise discussion with the Home Sale Advisor; do not
   default to a Pricing submission. Compare verified absence with expiry first:
   return on or after expiry means [urgent coverage](guides/advisor-routing.md)
   even when several days remain. Otherwise verify assigned advisor and expiry: listed

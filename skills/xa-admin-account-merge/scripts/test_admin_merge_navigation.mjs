@@ -258,10 +258,11 @@ try {
   assert.equal(clicks.length, 5, 'selection only, no warning or submit');
   checks++;
 
-  for (const state of ['submitted', 'unconfirmed', 'verified']) {
+  for (const state of ['submitted', 'unconfirmed', 'rejected', 'verified']) {
     const resumed = navigation.bindAgent360(tools, {guard, runner, mergeProbeSource});
     const outcome = await navigation.open({...retained, io: resumed.navigation, journal: [{pair, state}]});
     assert.equal(outcome.state, state === 'verified' ? 'already-verified' : 'blocked');
+    if (state === 'rejected') assert.equal(outcome.reason,'prior-merge-rejected');
     assert.equal(resumed.counts.calls, 0, 'fresh binding does not reset the retained journal');
     checks++;
   }
@@ -366,6 +367,14 @@ try {
     assert.equal((await open(override)).state, 'blocked');
   }
   assert.equal(io.counts.reads, 0, 'missing gates and uncertain writes stop before the browser');
+  const omission={requestId:'one',operationId:'ignored',action:'exclude-protected-profile',
+    keepingUuid:pair.keepingUuid,keepingEmail:retained.keepingEmail,duplicateUuid:pair.duplicateUuid};
+  for(const exclusions of [[omission],[{...omission,requestId:'old',duplicateUuid:'another'}]]){
+    const scope={...retained,requestId:'one',exclusions,io};
+    assert.equal((await navigation.open(scope)).reason,'outside-remaining-merge-scope');
+    assert.equal((await navigation.select(scope)).reason,'outside-remaining-merge-scope');
+    assert.equal(io.counts.reads,0);
+  }
   result = await open({journal: [{pair, state: 'verified', outcome: {state: 'verified'}}]});
   assert.equal(result.state, 'already-verified');
   assert.equal(io.counts.reads, 0, 'completed-pair receipts bypass navigation entirely');

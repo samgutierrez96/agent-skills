@@ -1,59 +1,78 @@
-XA Live 1.2 | THREE PROJECTS
+XA Live 1.2 | Mac kit 1.2.7 | START HERE
 
-WHICH CHAT? | One Onboarding project, two Work chats
-Implementation = your first conversation. Use it to check folder access, save your style, set up apps, install missing connections and fix issues.
-Test = your second conversation. Start it inside Onboarding after saving OpsHub. Use it to check connections without changing settings or customer data. If possible, name these chats Implementation and Test. They are labels, not buttons or new projects.
+Already set up? Keep your projects and connections. Skip to the first step you haven’t finished. If your Test chat said “Connected. Zendesk responded.”, Step 6 is done. Go straight to Step 7. No reinstall.
 
-Save and sign in first. Then return to Test. If a newly added tool is missing, start a fresh Test chat inside Onboarding. If it still fails, return to Implementation with only the tool name and a short, non-sensitive error. After the fix, repeat just that check in Test. For Admin, Alfred and the credential form, stay in the exact Test conversation where Agent 360 opened Example Domain.
-Use a fresh chat in the matching daily project to check its saved writing style or start real work. Never put customer information in Onboarding.
+FIRST TIME USING AI?
+A prompt is a message you send. Copy just the message between the quotation marks. In ChatGPT desktop, pick the project and chat named above it, click the message box, press ⌘ V and then Return. Wait for the reply. The guide cannot switch chats for you.
+Use your work account. Never paste customer details, passwords or verification codes into setup chats. Keep the kit private. Do not upload it or replace a folder you already use.
 
-Quick help: In any of the three working projects, ask “What can I do in this project?” or type “menu”. You’ll see that project’s skills, example requests and expected results. This does not open records or test sign-ins. Replace bracketed placeholders before using an example.
-Use your own approved work account on your Mac. Keep your local copy private. Unzip the Mac kit. Never upload the whole kit, the Zendesk installer or a personalized folder.
+1 | UNZIP ONCE
+Double-click XA AI Toolkit.zip. Keep the extracted XA AI Toolkit folder together in a private work location. Leave the ZIPs inside it closed. If upgrading, read Upgrade.txt before changing anything.
 
-Already using XA Live? Keep your connections. Finish Agent 360 configuration in Implementation. Use Test for pairing and checks. For your projects, use Upgrade.txt. The ZIP does not change existing folders automatically.
+2 | OPEN ONBOARDING
+In ChatGPT desktop, click + beside Projects. Create or reuse Onboarding. Under Source folders, choose Add and select the entire extracted XA AI Toolkit folder. Use Work with folder access. If you only see a regular chat without local tools, switch to your work project’s Codex mode before continuing.
 
-NEW SETUP | One message to start
-In ChatGPT desktop, create or reuse an Onboarding project. Under Source folders, add the entire unzipped XA AI Toolkit folder on this Mac. In its first Work chat (Implementation), copy just this message:
+Use just two chats in Onboarding:
+• Implementation: your first chat. Set up and fix things here.
+• Test: a second chat you’ll open after saving OpsHub. Reuse it for the next check. Don’t create a new chat for every step.
 
+Paste in Onboarding → Implementation:
+“This is my Implementation chat in Onboarding. Check that the linked XA AI Toolkit contains 00 Personalize me.txt and the XA Post Call Notes, Escalations and Zendesk project folders with their instructions. Tell me if anything is missing. Do not change files or open work apps.”
+
+3 | CHOOSE YOUR WRITING STYLE
+For a different voice in each project, go to Step 4. A shared interview is optional at the end. Don’t do both unless you want to make changes.
+
+4 | PERSONALIZE EACH DAILY PROJECT
+Create or reuse each project below. Under Source folders link only its matching Projects subfolder. Open Personalize.txt there, select all and copy. Paste into a fresh chat in the matching project, not Onboarding. Do one project at a time:
+
+• XA Post Call Notes: Projects/XA Post Call Notes/Personalize.txt
+• Escalations: Projects/Escalations/Personalize.txt
+• Zendesk: Projects/Zendesk/Personalize.txt
+
+Choose an example, combine the two, or write your own. Review the fictional sample before approving. To check your save, paste this in a new chat in that same project:
+“Mode? Name this XA Live project and version. Read only this project's MY WRITING PROFILE and summarize one saved preference. Do not count defaults or a blank template. If missing, point me to this project’s Personalize.txt. Do not change anything, use connectors or open records.”
+
+5 | CONNECT WORK APPS AND OPSHUB
+Return to Onboarding → Implementation:
+“Read XA-Connect-All.txt in Onboarding. Help me connect my work apps one step at a time. Skip what already works. Show me the exact name and URL to add OpsHub manually using Streamable HTTP. Tell me when to switch to Test and what to paste. Do not open customer records.”
+
+Connect Slack, Glean and Google Drive if missing. For OpsHub open your profile → Settings → MCP servers → Add server → Streamable HTTP. Use the exact Name and URL from Implementation in Settings only. Reuse an existing entry. Save and sign in privately.
+Open Onboarding → Test. Paste only the OpsHub check from Implementation. If it passes, return to Implementation and say “OpsHub passed.” Otherwise bring back just the error, not account details.
+
+6 | CONNECT ZENDESK
+Return to Onboarding → Implementation. If setup is already running, follow its next step instead of sending the message twice.
+“Help me set up XA Zendesk on this Mac, one step at a time. Use Setup guide.txt and xa-service.zip in the linked XA Zendesk Local folder. Check what already works and resume there. If I need uv or Python, guide me through just what’s missing. Check user installs and the Mac Python framework first.
+
+Ask before changes. Keep my projects, settings and other connections. Stop if files conflict or access is blocked. Let me sign in privately through Okta. Confirm one Zendesk connection and check the tool names without opening tickets. Give me the message to paste in Test.”
+
+It’s normal to need uv and Python. The assistant checks for both, including copies installed just for you. If either is missing, review the download before agreeing. No need to open Terminal. For step-by-step help, open XA Zendesk Local → START HERE.txt.
+Sign in through Okta in the window that opens. It may say Google Chrome for Testing. If Zendesk opens, leave it alone until the window closes. Wait for the chat to confirm one registered connection.
+Only if the chat says sign-in timed out, return to the same Implementation chat and send this once:
+“Try again. Reopen only the Zendesk sign-in window using the existing installation. Do not reinstall anything.”
+Never retry an access denial or account mismatch. Stop if the Mac blocks the app, files are missing from an older install or an administrator password is required. Do not delete or restore files.
+
+After registration, paste in Onboarding → Test:
+Test my local XA Zendesk connection. Call only list_views once, with no arguments. Don’t open, search or change tickets. Don’t show any data. If Zendesk responds successfully, say “Connected. Zendesk responded.” Otherwise say “Not verified” and give me one next step. Seeing the tool listed isn’t a pass.
+
+Look for “Connected. Zendesk responded.” You can pause here. This verifies a connection, not permission to merge tickets. If a tool is missing, check for one enabled Zendesk entry in Settings. Do not add a second one.
+
+7 | CONTINUE WITH AGENT 360
+After Zendesk passes, paste in Onboarding → Implementation, now or when you return:
+“Zendesk passed. I got “Connected. Zendesk responded.” Pick up at Step 7. Guide me through Agent 360 one step at a time using Agent 360 setup.txt. Skip anything already complete. Don’t reinstall Zendesk or repeat earlier checks. Tell me when to switch to Test. No customer records.”
+
+Agent 360 is a browser helper, not a project. Follow the steps in Implementation. Switch to Test when told. The public check must use a separate background window and show Example Domain. Pair privately. Never paste pairing codes into chat. If your working Chrome window is used, stop.
+
+8 | CHECK WORK SITES
+Stay in the exact Test chat that opened Example Domain. When ready to check access, send:
+“Read Agent 360 setup.txt. Pairing passed. Check work sites using steps 6 and 7 only. If the file is unavailable, stop and ask for the instructions from Implementation.”
+Check Admin Customers, Alfred User Reviews and the blank credential form. Do not open records. Seeing a page does not prove permission to perform an action.
+
+9 | FINISH
+Mark only confirmed steps in the Academy checklist. Keep anything unresolved pending. Start everyday work in the matching daily project. For examples, ask “What can I do in this project?” there.
+
+OPTIONAL | ONE SHARED STYLE INSTEAD OF SEPARATE INTERVIEWS
+Only if you want one shared profile, use Onboarding → Implementation:
 “Read 00 Personalize me.txt. This is Onboarding, Implementation. Help me personalize XA Post Call Notes, Escalations and Zendesk together. If there’s no saved writing profile, ask the first question now with two examples. Wait for each answer. Don’t assume defaults. Let me reuse an existing profile. Preview my choices, ask for approval, then save and verify each project separately. Only after that, follow XA-Connect-All.txt for missing connections. Show manual OpsHub setup using Streamable HTTP with the exact server name and URL. Give one step at a time, label each destination and keep read-only checks in Test. No customer records.”
-
-Review your writing profile before saving. Expect a verified result for each folder before moving to connections.
-
-WRITING STYLE ONLY | Already set up or only seeing defaults?
-In Onboarding → Implementation, use this if you want one profile across the three projects. You can also use it if the first question never appeared:
+For profile-only recovery in that same chat:
 “Help me finish writing setup only for XA Post Call Notes, Escalations and Zendesk. Check their private AGENTS.md files. If a profile exists, ask which to reuse and preserve differences. If none exists, ask me one question at a time, starting now with two examples of note detail. Cover Slack tone, customer replies and sign-off, spoken answers, wording and optional shorthand. Preview MY WRITING PROFILE and the target projects. Wait for approval. Add only the approved block where missing, preserve other instructions and verify each save by reading it back. If blocked, give me the block and manual steps. No connectors or customer records.”
-
-CHECK OR PERSONALIZE ONE PROJECT | Use a new chat in each matching daily project, not a customer conversation. If you want a different style for each, answer separately here:
-“Mode? Name this XA Live project and version. Check only this project’s instructions for MY WRITING PROFILE. If saved, summarize one actual preference and stop. Defaults and blank templates don’t count. If missing, start personalizing now. Ask one question at a time and wait. Start with note detail for XA Post Call Notes, Slack tone for Escalations, or customer tone for Zendesk. Give two short fictional examples and let me choose or write my own. Cover other relevant writing choices, wording to avoid and optional shorthand. Preview my profile and ask before saving only that block here. Preserve all other instructions. Read it back to verify or give me the block and manual steps if you can’t save. No connectors or customer records.”
-After approving a new profile, repeat the check in a fresh chat. If the folder is inaccessible or the project name is wrong, check the linked source folder first. No reinstall is needed.
-
-ALREADY PERSONALIZED? | Only if you need to resume
-In the same Implementation chat, copy this message:
-
-“Read XA-Connect-All.txt. This is my Implementation chat. Walk me through my missing connections one step at a time. Show me how to add OpsHub manually in Settings using Streamable HTTP. Give me the name and URL for Settings. Tell me when to switch to Test and what to paste there. Skip working connections. No customer records.”
-
-OpsHub is a manual setup, not an app to find in the directory. Go to your profile → Settings → MCP servers → Add server → Streamable HTTP. Use the Name and URL the assistant gives you in Settings only. Save and sign in privately. If already configured, use the existing entry. Start or reopen the second Work chat inside Onboarding (Test) for the read-only check, not a real customer record.
-
-DAILY WORK
-Use the matching folder inside Projects as the source for each of the three working projects. The instructions and skills are already there. Do not add hidden skill folders as projects.
-
-XA Post Call Notes
-Enter call shorthand for a five-field note. Ask a caller question in the same project. OpsHub context, agent verification and duplicate account review support the call here.
-
-Escalations
-Describe who called, the issue and the escalation target. Get the call note and Slack draft together. Review the destination before any send.
-
-Zendesk
-Use Onboarding → Test for the Zendesk connection check. It does not prove merge permission. In the Zendesk project, start a new chat, enter just an authorized ticket number, and expect a customer draft and separate internal note. Stay here for follow-up questions and ticket merge review. Entering a number never sends a message or merges records.
-
-CHECK YOUR SETUP
-Ask “Mode?” inside each new project. Expect XA Live 1.2 and the matching project name. Keep setup instructions in Onboarding, not in customer chats. For other approved apps use only XA-Skills-Live.zip in chat; save the three matching project instructions, not this setup guide. No chat attachment can grant company access.
-
-AGENT 360 | A skill, not a project
-Agent 360 must create its own unfocused window for each browser task and verify it. If your current Chrome window is used or activated, stop before doing any work. Existing users: follow Upgrade.txt once to save the rule across projects.
-Already pinned in Chrome? In Implementation, send: “Agent 360 is pinned. Resume at step 3 of Agent 360 setup.txt. Check my Mac for npx, use the per-user setup if needed and permitted, then give me the public check to paste into Test. Skip the audit.” No Mac administrator password is needed for the user-local method. Do not double-click files under Setup or upload them.
-In Implementation, say “Set up Agent 360 using Agent 360 setup.txt. Skip the audit.” Check your approved work Chrome profile under Extensions > Manage Extensions. The guide covers adding the extension, connecting Codex, pairing and testing on a public page. Admin and Alfred are websites. No customer records are needed for setup.
-
-AFTER PAIRING | Check work sites
-Seeing “Example Domain” as the tab title or heading verifies the browser only. No need to pair again. Stay in the Test chat that passed the browser check. Send: “Read Agent 360 setup.txt. Pairing passed. Check work sites using steps 6 and 7 only. If the file is unavailable, stop and ask for the instructions from Implementation.”
-Expect separate results for Admin Customers (duplicate accounts), Alfred User Reviews (agent verification) and the empty credential lookup form. A visible page does not prove permission to merge or close cases. Do not test on a customer.
+Preserve differences. Check each save in a fresh daily chat. If connection guidance is already underway, do not repeat it.

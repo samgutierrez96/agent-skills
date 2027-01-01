@@ -728,9 +728,10 @@ before testing removal. For remaining cleanup-only targets, inspect the supporte
 MCP schema first, then only a permitted editor fallback. A real access/edit restriction
 retains the exact blocker; do not merge a multi-phone profile as a workaround.
 
-For mixed targets, complete steps 1–7 for same-person duplicates and qualified
-sole-phone recovery targets, then required unrelated-profile phone cleanup
-before step 8. If no required Admin merges remain, skip Admin and perform only
+For mixed targets, complete required Admin merges first. Plan survivor
+cleanup and confirmed wrong-phone corrections together for **one combined
+cleanup approval** below. Apply and verify the survivor first, then each
+remaining correction, before step 8. If no required Admin merges remain, skip Admin and perform only
 remaining cleanup and original posting. Preserve concrete missing facts/access
 blockers and independent merge/cleanup/posting receipts. Reuse completed steps
 on continuation and never repost an already verified note. Report an Admin merge
@@ -782,8 +783,9 @@ for the next distinct pair, not a cached selection wrapper. If the old Admin
 page reports focus, stop input there. The helper can replace a verified,
 pristine task window once in this run, then recheck the same keeper and
 fresh candidate pane. Never ask the XA to switch windows or press Continue
-again for that check. Review the remaining pair and warning independently;
-neither a prior login-loss approval nor a completed receipt transfers.
+again for that check. Review the remaining pair and warning independently.
+Reuse its own entry in an approved group below. A one-pair decision or
+completed receipt never transfers to another pair.
 If every pair is verified, skip all browser recovery and proceed straight
 to the OpsHub MCP cleanup preview or verified no-op, then the remaining
 original steps. A real access, identity, focus or uncertain-action blocker
@@ -792,7 +794,15 @@ stays pending; report verified pairs and the specific pending step separately.
 **Agent details:** wait for the selected cards' Agent fields to settle using
 the current navigation and merge helpers before comparing snapshots. A helper
 result of `agentStatus: ""` means a stable, explicitly blank status on a
-ready form, not a verification decision. Admin disables these controls during
+ready form, not a verification decision. For an agent keeper and a qualified
+non-agent duplicate with the same phone, pass the removing profile's complete
+retained `get-customer` customer object as `nonAgentDuplicate` on every
+`nav.bindAgent360` call, including continuations. This includes a named
+non-agent with its own saved email as well as an unnamed phone-only profile.
+Only explicit `isAgent: false` and the execution reference's matching
+card evidence qualify. A missing Agent section alone is insufficient.
+Keep the normal keeper, warning and submission
+checks. Admin disables these controls during
 validation. Continue to normal warning review only after the helper is ready.
 Null, missing or conflicting Agent evidence is different: if the helper returns
 `agent-details-not-ready` before any submission, report "Account merge blocked
@@ -833,6 +843,11 @@ prior outcomes. It performs the exact standard warning review and journaled
 submission together. On verified success go straight to survivor verification
 and the pending note. Do not call submit again. For other authorized merges
 use the staged `runner.review` and inspect the returned warning yourself.
+For a saved stop at the first Merge button, reload the current merge helper
+and execution reference on authorized continuation. Reconcile prior outcomes
+and recheck the same pair. The helper handles an off-screen button once.
+If still blocked, name the specific failed check and whether submission was
+attempted. Do not ask for a blind retry or bypass a covered control.
 “This qualification data will be deleted” on the removing card or “kept” on
 the keeper describes the ordinary irreversible merge. It is not an Admin
 rejection or another XA decision. For an already authorized, verified merge,
@@ -849,7 +864,127 @@ pair and its current warning. Never submit from old prose or an old snapshot.
 Do not present the initial two choices again. Never switch on failure or
 bypass another restriction. Reconcile uncertain actions read-only.
 
-**Separate login warning:** If Admin says the other account's login will
+**Directory check before the login list (Sam's standing merge preference).**
+On an authorized merge with a confirmed keeper, check each verified
+same-person non-keeper whose current primary email is exactly on the
+@opendoor.com domain. Before opening Admin or asking for login approval,
+use the [employee directory check](references/browser-execution.md#employee-directory-check).
+An explicit Glean Employee Search no-result for the exact address means
+**leave only that duplicate separate and continue**. Do not ask the XA to
+skip it, change the keeper, disable a login or escalate. Never delete or edit
+the excluded profile, remove its phone, count it as merged, or include it
+in login or cleanup approvals. Report it briefly as excluded. A directory
+miss does not establish non-employment, account ownership or login status.
+
+Do not apply this to the keeper, a secondary email, a similar domain,
+unrelated people or unresolved identity. A possible employee match,
+failed, partial, unavailable or inconclusive search is not a miss. Keep
+protected-login, authorization, explicit exclusion and uncertain-action
+safeguards below. No directory lookups for drafts, maintenance, ordinary
+posts or other domains. After a submission never auto-exclude an uncertain
+attempt: require the exact protected rejection and scoped journal below.
+
+**One login decision for multiple same-person duplicates.** Once the keeper
+and exact caller group are known, list the keeper and each remaining duplicate
+by linked profile and its own primary email. Exclude other people, shared or
+misassigned numbers, completed pairs and phone-only accounts from login consent.
+For accounts still in scope, prioritize inspecting a proposed removal with an
+@opendoor.com primary email for a protected login. An email alone is not
+proof of a login. Apply the protected-login stop below before partial work.
+
+For two or more distinct eligible duplicate logins or potential logins,
+include this decision **once**, alongside any final independent name choice
+when possible. Say exactly which login stays and which listed addresses, if
+they have a separate login, will be permanently blocked from signing in or
+registering again. Explain that merges are irreversible and can delete the
+removing profiles' qualification data. Use Profile comparison with Keeping
+and Removing rows. Do not claim uninspected logins exist.
+
+Disable the listed duplicate logins and merge these profiles?
+
+- Yes, disable the listed duplicate logins and merge
+- No, leave the remaining profiles unchanged
+
+Retain the explicit group answer under the [bound login procedure](references/browser-execution.md#bound-login-decisions).
+An equivalent prior informed instruction covering exactly those logins counts.
+Email, identity, name, a prior single-login answer or generic approval alone
+does not. On decline stop. On approval inspect each warning, submit and verify
+each covered pair sequentially without another XA click. Do not ask about
+phone-only pairs without a login warning. Stop on changed scope, actual
+restrictions, conflicting evidence or unverified outcomes. A new login or
+consequence needs its own review. Keep the separate MCP preview for actual edits.
+
+**Explicitly leave one protected duplicate separate.** When the XA says to
+skip the @opendoor.com profile and proceed, narrow this retained request only.
+This is not an instruction to change the keeper, disable that login, remove
+a contact on the excluded profile, or abandon the remaining merge and note.
+This explicit instruction is independent of the standing exact directory
+check. A domain, error or generic continue alone never excludes a record.
+Require a unique identified same-person duplicate, confirmed keeper
+and current distinct records. Never exclude the keeper or an unrelated person.
+
+Before any submission on that pair, retain the explicit exclusion with its
+UUID and omit that account from the plan. For either exclusion path after submission, require the
+exact protected-login rejection and the [scoped journal](references/browser-execution.md#explicit-protected-profile-exclusion)
+before proceeding. On a saved continuation with missing in-memory journal,
+use the same reference's read-only `runner.recoverJournal` on the original
+call's recorded observations before declaring them unavailable. Reload
+current helpers after a source refresh, including on a resumed session.
+Unknown outcomes, a different error, changed identity
+or another unresolved attempt still stop the workflow. Preserve the refused
+pair as excluded, not merged, and the verified pairs as complete. Leave the
+excluded profile, login and all its contacts untouched even if the caller
+number remains there. Do not rediscover it as a duplicate or a wrong-phone
+cleanup target. Keep the exclusion through later replies for this request.
+
+Continue the remaining authorized pairs immediately with their own identity
+and warning checks. Then verify the selected survivor, finish required
+cleanup on in-scope records with exact MCP preview approval for changes, and
+resume the original authorized post once. Report verified merges and the
+separate excluded profile distinctly. The protected-login stop below applies
+to required pairs, not an already reconciled excluded account.
+
+**Protected login and XA review:** In this workflow the XA handles authorized
+merges in Admin. Do not suggest or initiate Identity Escalations just because
+there are duplicates or Admin protects a login. This is not a waiver of an
+actual access restriction, credential conflict or Trust & Safety hold.
+
+If Admin would disable an Opendoor login, stop before submission. For a
+previous attempt use the [bound login procedure](references/browser-execution.md#bound-login-decisions)
+to distinguish a verified protected-login rejection from an uncertain write.
+If the XA has already approved the exact login loss, the approval is
+settled. Do not treat it as missing, ask again or describe a rejection
+as a risk to the keeper. Distinguish a normal login warning from Admin
+actually refusing to disable the duplicate's @opendoor.com login. On a
+confirmed refusal report "Admin rejected the merge" with that reason,
+verified pair count and outstanding steps. No retry or approval will
+change an Admin restriction. Preserve the original choice, verified pairs
+and note intent. Never retry the rejected direction,
+change an email to evade protection, skip a required pair or post early.
+
+The XA's explicit keeper is settled. Preserve that exact UUID, role,
+chosen email and original phone on every continuation. Do not propose a
+switch, ask the XA to choose again or treat Admin's suggestion to keep
+the other customer as a new selection. Name both as Opendoor profiles
+identified by their emails, not as accounts with different companies.
+Report whether the chosen profile already has the requested primary
+contacts. Distinguish that from full cleanup, account consolidation and
+sign-in: an Admin merge may retire the other login as a side effect even
+when no deletion was requested. A contact change is not proof of login
+transfer or a way to resolve a blocked merge.
+
+Only if the XA independently requests an alternative review for the same
+verified person, explain the affected logins, qualification data and agent
+status. Review is not permission to change the survivor or disable a login.
+Keep a real credential or access conflict blocked. Require a new explicit
+survivor selection and exact informed login-loss decision before any changed
+plan can run. Never reverse a completed merge. Verify any reported manual
+resolution against the original pair before continuing. After all required
+merges and cleanup, use the verified final UUID for the original note and
+check its ID and full body on that CONTACT before claiming completion.
+
+**Single login warning:** If no matching group decision covers this login and
+Admin says the other account's login will
 be disabled, first verify both IDs, the retained login and the exact login
 at risk. Show the profile comparison and explain the actual sign-in and
 registration consequences. Ask only for this new decision if not already
@@ -860,9 +995,40 @@ Should I disable the other login and complete this merge?
 - Yes, disable that login and merge
 - No, leave both accounts unchanged
 
-Use the execution reference's bound login-loss approval. This exception
+Use the execution reference's single-pair login-loss approval. This exception
 does not add a confirmation to routine merges, authorize another account,
 or resolve a credential conflict, access denial or uncertain submission.
+
+**One combined cleanup approval.** Once all in-scope merges are verified,
+resolve any remaining contact choices together and prepare every ready
+contact change for this same request before asking for approval. Include
+the keeper's email, phone and any confirmed name change in one update,
+plus the narrow wrong-number fixes on other verified records. Do not ask
+for the keeper's cleanup first and only then prepare the other records.
+Use the [grouped cleanup procedure](references/browser-execution.md#grouped-cleanup)
+for multiple targets. Do not mix callers, requests or prerequisite edits.
+
+Show one **Contact cleanup preview** outside copy boxes. List each linked
+target, what stays, exact removals, additions and primary changes. Omit
+no-op edits; no edits means no approval. Use only one decision for all
+displayed changes, including across profiles:
+
+Apply all listed contact changes?
+
+- Yes, apply all listed changes
+- No, leave contacts unchanged
+
+One explicit approval of that complete preview covers each exact listed
+edit. Do not re-ask between records or for the original authorized note.
+Identity, keeping-contact and login approvals are not cleanup approval.
+Decline means no edits. For a partial answer, never infer consent for the
+rest. Stop on stale evidence, missing approval, failed verification or
+uncertainty. Preserve successes and reconcile before any further action.
+Reuse unchanged preview evidence, but never transfer approval to a revised
+set. If a change requires a new decision, show all remaining edits together
+once, highlight the difference and omit verified work. Keep a separate
+receipt per target. After verification resume the original authorized
+post once, with the surviving UUID and required read-back.
 
 **MCP contact procedure for every authorized cleanup.** Keep any Admin
 pair receipt and survivor across replies. Never repeat a merge to finish
@@ -891,7 +1057,8 @@ that fact. Do not infer a completed merge from the button or prose alone.
    `opshub_execute_mutation` without `confirmed`. Show the target, retained
    contacts, precise additions/removals/primary and name changes, and pending
    work. The workflow's identity and keeping-contact choices are not approval
-   of the preview. Ask separately for the actual target:
+   of the preview. For multiple targets use the combined question above
+   instead of this one. For a single target ask once:
 
 Apply this exact contact cleanup to the selected profile?
 

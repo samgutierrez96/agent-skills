@@ -51,11 +51,11 @@
     {
       "id": "lifecycle-stage",
       "path": "skills/zendesk-record-retrieval/recipes/current-stage.md",
-      "sha256": "4745539dfcc7d989940946304399bf99a5f8af8190d2dd12cdf33775b27a42b5",
+      "sha256": "a38ec6ac354de0a04b24f1db503d5d538786355be76b418319c85e2d7b984b82",
       "whole_file": true,
-      "previous_sha256": "2f3b330203214761a11aa18b227d998360cfc84c0cb9cb7a2522b86a996df471",
-      "reviewed_on": "2026-12-28",
-      "review": "Read both acquisition badges from the current qualified offer, distinguishing split units and explicit null underwriting from missing data. Preserve identity, qualification, independent delivery and material fallback checks."
+      "previous_sha256": "4745539dfcc7d989940946304399bf99a5f8af8190d2dd12cdf33775b27a42b5",
+      "reviewed_on": "2026-12-31",
+      "review": "Sent with Final means numbers prepared, not proof of release. Check offer review call evidence before visibility claims. Retain both badges, unit, identity, qualification, null versus missing underwriting, delivery and fallback checks."
     },
     {
       "id": "no-reply-freshness",
